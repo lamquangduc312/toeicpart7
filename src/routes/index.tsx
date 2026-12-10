@@ -42,36 +42,38 @@ function Index() {
   const totalLessons = TOPICS.reduce((n, t) => n + t.stats.lessons, 0);
   return (
     <Page>
-      <section className="mx-auto max-w-6xl px-4 pb-10 pt-8 md:pb-12 md:pt-12">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-foreground sm:text-sm">
-          <span className="inline-block rounded bg-accent px-2.5 py-1">Phương pháp thực học mới</span>
-        </p>
-        <div className="mt-5 flex flex-nowrap items-center gap-2 sm:gap-3">
-          <a
-            href="#chuyen-de-section"
-            className="whitespace-nowrap rounded-md bg-primary px-3.5 py-2 text-xs font-semibold text-primary-foreground shadow-sm transition hover:bg-primary/90 sm:px-5 sm:py-3 sm:text-base"
-          >
-            Bắt đầu học ngay
-          </a>
-          <a
-            href="#cach-hoc"
-            className="whitespace-nowrap rounded-md border border-border px-3.5 py-2 text-xs font-semibold transition hover:bg-secondary sm:px-5 sm:py-3 sm:text-base"
-          >
-            Cách học hoạt động
-          </a>
+      <section className="mx-auto max-w-6xl px-4 py-6 md:py-8">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+            <span className="whitespace-nowrap rounded bg-accent px-2.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-accent-foreground">
+              Phương pháp thực học mới
+            </span>
+            <a
+              href="#chuyen-de-section"
+              className="whitespace-nowrap rounded-md bg-primary px-3.5 py-2 text-xs font-semibold text-primary-foreground shadow-sm transition hover:bg-primary/90 sm:px-4 sm:py-2 sm:text-sm"
+            >
+              Bắt đầu học ngay
+            </a>
+            <a
+              href="#cach-hoc"
+              className="whitespace-nowrap rounded-md border border-border px-3.5 py-2 text-xs font-semibold transition hover:bg-secondary sm:px-4 sm:py-2 sm:text-sm"
+            >
+              Cách học hoạt động
+            </a>
+          </div>
+          <dl className="flex items-center gap-5 border-t border-border pt-3 lg:border-t-0 lg:border-l lg:pl-6 lg:pt-0">
+            {[
+              [TOPICS.length, "chuyên đề"],
+              [totalLessons, "bài thực hành"],
+              [totalLessons * 5, "câu hỏi ETS"],
+            ].map(([n, l]) => (
+              <div key={String(l)} className="flex items-baseline gap-1.5 whitespace-nowrap">
+                <dt className="font-display text-xl font-extrabold leading-none sm:text-2xl">{n}</dt>
+                <dd className="text-xs text-muted-foreground sm:text-sm">{l}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-        <dl className="mt-8 grid max-w-xl grid-cols-3 gap-4 border-t border-border pt-5 sm:gap-6 sm:pt-6">
-          {[
-            [TOPICS.length, "chuyên đề"],
-            [totalLessons, "bài thực hành"],
-            [totalLessons * 5, "câu hỏi ETS"],
-          ].map(([n, l]) => (
-            <div key={String(l)}>
-              <dt className="font-display text-2xl font-extrabold leading-none sm:text-3xl">{n}</dt>
-              <dd className="mt-1 text-xs text-muted-foreground sm:text-sm">{l}</dd>
-            </div>
-          ))}
-        </dl>
       </section>
 
       <section id="cach-hoc" className="bg-primary py-12 text-primary-foreground md:py-16">
