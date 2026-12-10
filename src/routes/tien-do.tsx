@@ -270,16 +270,13 @@ function ProgressPage() {
             </p>
           ) : authReady && user ? (
             <>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="font-semibold text-emerald-700 dark:text-emerald-300">
-                  {syncStatus === "syncing"
-                    ? "⏳ Đang đồng bộ..."
-                    : syncStatus === "error"
-                    ? "⚠️ Mất kết nối — đang lưu tạm trên máy"
-                    : "☁️ Đã đồng bộ Firebase"}
-                </span>
-                <span className="text-muted-foreground">· {user.email}</span>
-              </div>
+              <span className="font-semibold text-emerald-700 dark:text-emerald-300">
+                {syncStatus === "syncing"
+                  ? "⏳ Đang đồng bộ..."
+                  : syncStatus === "error"
+                  ? "⚠️ Mất kết nối — đang lưu tạm trên máy"
+                  : "☁️ Đã đồng bộ Firebase"}
+              </span>
               <button
                 type="button"
                 onClick={() => void signOutUser()}
