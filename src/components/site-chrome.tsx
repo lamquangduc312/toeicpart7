@@ -31,6 +31,13 @@ export function SiteHeader() {
             Phương pháp
           </Link>
           <Link
+            to="/tu-vung"
+            className="whitespace-nowrap rounded-md px-2 py-1.5 text-muted-foreground hover:text-foreground sm:px-3 sm:py-2"
+            activeProps={{ className: "text-foreground font-semibold" }}
+          >
+            Từ vựng
+          </Link>
+          <Link
             to="/tien-do"
             className="inline-flex whitespace-nowrap items-center gap-1 rounded-md px-2 py-1.5 text-muted-foreground hover:text-foreground sm:gap-1.5 sm:px-3 sm:py-2"
             activeProps={{ className: "text-foreground font-semibold" }}

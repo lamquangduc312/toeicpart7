@@ -2,13 +2,31 @@ import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { useMemo, useState, useRef, useEffect } from "react";
 import { Page, SiteHeader } from "@/components/site-chrome";
 import { PracticeWorkspace } from "@/components/practice-workspace";
+import { VocabStudio } from "@/components/vocab-studio";
 import { getTopicMeta, hasTopic, loadTopic } from "@/data/topics";
+import { useProgress } from "@/lib/progress";
 import { parseTopic } from "@/lib/topic-parser";
+import { buildTopicVocabCards } from "@/lib/vocab-cards";
 
 export const Route = createFileRoute("/chuyen-de/$slug")({
-  validateSearch: (search: Record<string, unknown>): { tab?: "practice"; mode?: "fix" } => ({
-    ...(search["tab"] === "practice" ? { tab: "practice" as const } : {}),
+  validateSearch: (search: Record<string, unknown>): {
+    tab?: "practice" | "vocab";
+    mode?: "fix";
+    lesson?: number;
+    highlight?: string;
+  } => ({
+    ...(search["tab"] === "practice" || search["tab"] === "vocab"
+      ? { tab: search["tab"] }
+      : {}),
     ...(search["mode"] === "fix" ? { mode: "fix" as const } : {}),
+    ...(typeof search["lesson"] === "number"
+      ? { lesson: search["lesson"] }
+      : typeof search["lesson"] === "string" && /^\d+$/.test(search["lesson"])
+      ? { lesson: Number(search["lesson"]) }
+      : {}),
+    ...(typeof search["highlight"] === "string" && search["highlight"]
+      ? { highlight: search["highlight"] }
+      : {}),
   }),
   loader: async ({ params }) => {
     if (!hasTopic(params.slug)) throw notFound();
@@ -53,14 +71,26 @@ function TopicPage() {
   const data = Route.useLoaderData();
   const meta = getTopicMeta(slug);
   const topic = useMemo(() => parseTopic(data), [data]);
-  const [activeTab, setActiveTab] = useState<"landing" | "react">(
-    search.tab === "practice" ? "react" : "landing"
+  const [activeTab, setActiveTab] = useState<"landing" | "react" | "vocab">(
+    search.tab === "practice" ? "react" : search.tab === "vocab" ? "vocab" : "landing"
   );
+  const [vocabLessonFilter, setVocabLessonFilter] = useState<"all" | "studied" | number>(
+    search.lesson !== undefined ? search.lesson : "all"
+  );
+  const store = useProgress();
+  const allVocabCards = useMemo(() => buildTopicVocabCards(slug, topic), [slug, topic]);
   const landingUrl = meta?.landingUrl || `/landing/${slug}.html`;
 
   useEffect(() => {
     if (search.tab === "practice") setActiveTab("react");
+    else if (search.tab === "vocab") setActiveTab("vocab");
   }, [search.tab]);
+
+  useEffect(() => {
+    if (search.lesson !== undefined && activeTab === "vocab") {
+      setVocabLessonFilter(search.lesson);
+    }
+  }, [search.lesson, activeTab]);
 
   // Tự động cuộn và ẩn 2 dòng đầu khi đọc bài, chỉ giữ lại thanh bài học
   const headerRef = useRef<HTMLDivElement>(null);
@@ -245,6 +275,13 @@ function TopicPage() {
                 >
                   Luyện đề & Thực học
                 </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("vocab")}
+                  className="rounded px-2.5 py-1 font-medium text-muted-foreground transition hover:text-foreground"
+                >
+                  📚 Từ vựng ({allVocabCards.length})
+                </button>
               </div>
 
               {/* Mở toàn màn hình */}
@@ -320,9 +357,24 @@ function TopicPage() {
               <button
                 type="button"
                 onClick={() => setActiveTab("react")}
-                className="rounded-md px-3 py-1.5 font-medium bg-primary text-primary-foreground shadow-sm transition"
+                className={`rounded-md px-3 py-1.5 font-medium transition ${
+                  activeTab === "react"
+                    ? "bg-primary text-primary-foreground shadow-sm"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
               >
                 Luyện đề & Thực học
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab("vocab")}
+                className={`rounded-md px-3 py-1.5 font-medium transition ${
+                  activeTab === "vocab"
+                    ? "bg-primary text-primary-foreground shadow-sm"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                📚 Từ vựng ({allVocabCards.length})
               </button>
             </div>
 
@@ -354,14 +406,117 @@ function TopicPage() {
         </div>
 
         <div className="mt-6">
-          <PracticeWorkspace
-            slug={slug}
-            topicName={meta?.name ?? data.title}
-            topic={topic}
-            initialFixMode={search.mode === "fix"}
-          />
+          {activeTab === "vocab" ? (
+            <TopicVocabTab
+              slug={slug}
+              topicName={meta?.name ?? data.title}
+              topic={topic}
+              cards={allVocabCards}
+              filter={vocabLessonFilter}
+              onChangeFilter={setVocabLessonFilter}
+              storeQuestions={store.questions}
+            />
+          ) : (
+            <PracticeWorkspace
+              slug={slug}
+              topicName={meta?.name ?? data.title}
+              topic={topic}
+              initialFixMode={search.mode === "fix"}
+              initialLesson={search.lesson}
+              highlightTerm={search.highlight}
+              onOpenVocabForLesson={(idx) => {
+                setVocabLessonFilter(idx);
+                setActiveTab("vocab");
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+            />
+          )}
         </div>
       </section>
     </Page>
+  );
+}
+
+function TopicVocabTab({
+  slug,
+  topicName,
+  topic,
+  cards,
+  filter,
+  onChangeFilter,
+  storeQuestions,
+}: {
+  slug: string;
+  topicName: string;
+  topic: ReturnType<typeof parseTopic>;
+  cards: ReturnType<typeof buildTopicVocabCards>;
+  filter: "all" | "studied" | number;
+  onChangeFilter: (v: "all" | "studied" | number) => void;
+  storeQuestions: Record<string, { slug: string; lessonIdx: number }>;
+}) {
+  const studiedLessons = useMemo(() => {
+    const set = new Set<number>();
+    for (const q of Object.values(storeQuestions)) {
+      if (q.slug === slug) set.add(q.lessonIdx);
+    }
+    return set;
+  }, [storeQuestions, slug]);
+
+  const filteredCards = useMemo(() => {
+    if (filter === "all") return cards;
+    if (filter === "studied") return cards.filter((c) => c.context && studiedLessons.has(c.context.lessonIdx));
+    return cards.filter((c) => c.context?.lessonIdx === filter);
+  }, [cards, filter, studiedLessons]);
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap gap-1.5 rounded-xl border border-border bg-card p-3">
+        <button
+          type="button"
+          onClick={() => onChangeFilter("all")}
+          className={`rounded-md border px-2.5 py-1 text-xs font-semibold transition ${
+            filter === "all"
+              ? "border-primary bg-primary text-primary-foreground"
+              : "border-border bg-background hover:bg-secondary"
+          }`}
+        >
+          Tất cả ({cards.length})
+        </button>
+        {studiedLessons.size > 0 ? (
+          <button
+            type="button"
+            onClick={() => onChangeFilter("studied")}
+            className={`rounded-md border px-2.5 py-1 text-xs font-semibold transition ${
+              filter === "studied"
+                ? "border-emerald-600 bg-emerald-600 text-white"
+                : "border-border bg-background hover:bg-secondary"
+            }`}
+          >
+            Bài đã làm ({studiedLessons.size} bài)
+          </button>
+        ) : null}
+        {topic.lessons.map((l, idx) => (
+          <button
+            key={idx}
+            type="button"
+            onClick={() => onChangeFilter(idx)}
+            className={`rounded-md border px-2.5 py-1 text-xs font-medium transition ${
+              filter === idx
+                ? "border-primary bg-primary text-primary-foreground"
+                : "border-border bg-background hover:bg-secondary"
+            }`}
+          >
+            Bài {l.n}
+          </button>
+        ))}
+      </div>
+
+      <VocabStudio
+        title={`Từ vựng · ${topicName}`}
+        cards={filteredCards}
+        defaultMode="flashcard"
+        emptyMessage="Bạn chưa làm bài nào trong chuyên đề này — hãy chọn 'Tất cả' hoặc từng Bài 1..9 để học."
+      />
+    </div>
   );
 }

@@ -20,10 +20,23 @@ export interface RoundSummary {
   count: number;
 }
 
+export interface VocabRecord {
+  id: string;
+  /** 1 = Quên, 2 = Khó, 3 = Nhớ, 4 = Dễ */
+  lastRating: 1 | 2 | 3 | 4;
+  ease: number;
+  intervalDays: number;
+  reps: number;
+  lapses: number;
+  nextReviewAt: number;
+  updatedAt: number;
+}
+
 export interface ProgressStore {
   version: 1;
   questions: Record<string, QuestionRecord>;
   rounds: Record<string, RoundSummary>;
+  vocab: Record<string, VocabRecord>;
   daily: { date: string; count: number };
 }
 
@@ -66,7 +79,13 @@ function todayKey(): string {
 }
 
 function emptyStore(): ProgressStore {
-  return { version: 1, questions: {}, rounds: {}, daily: { date: todayKey(), count: 0 } };
+  return {
+    version: 1,
+    questions: {},
+    rounds: {},
+    vocab: {},
+    daily: { date: todayKey(), count: 0 },
+  };
 }
 
 function readRawStorage(): string | null {
@@ -106,6 +125,7 @@ export function loadProgress(): ProgressStore {
       version: 1,
       questions: parsed.questions ?? {},
       rounds: parsed.rounds ?? {},
+      vocab: parsed.vocab ?? {},
       daily,
     };
   } catch {
@@ -124,6 +144,7 @@ async function pushToCloud(uid: string, email: string, store: ProgressStore): Pr
         email: email.slice(0, 120),
         questions: store.questions,
         rounds: store.rounds,
+        vocab: store.vocab,
         daily: store.daily,
         updatedAt: Date.now(),
       })
@@ -189,6 +210,14 @@ export function mergeProgressStores(
     }
   }
 
+  const vocab: Record<string, VocabRecord> = { ...local.vocab };
+  for (const [k, cRec] of Object.entries(cloud.vocab ?? {})) {
+    const lRec = vocab[k];
+    if (!lRec || cRec.updatedAt >= lRec.updatedAt) {
+      vocab[k] = cRec;
+    }
+  }
+
   const today = todayKey();
   const lCount = local.daily.date === today ? local.daily.count : 0;
   const cCount = cloud.daily?.date === today ? cloud.daily.count : 0;
@@ -197,6 +226,7 @@ export function mergeProgressStores(
     version: 1,
     questions,
     rounds,
+    vocab,
     daily: { date: today, count: Math.max(lCount, cCount) },
   };
 }
@@ -218,7 +248,8 @@ export async function syncProgressWithCloud(uid: string, email: string): Promise
       // Nếu máy cục bộ có thêm dữ liệu chưa lên cloud → đẩy ngược lên cloud
       if (
         Object.keys(merged.questions).length > Object.keys(cloud.questions ?? {}).length ||
-        Object.keys(merged.rounds).length > Object.keys(cloud.rounds ?? {}).length
+        Object.keys(merged.rounds).length > Object.keys(cloud.rounds ?? {}).length ||
+        Object.keys(merged.vocab).length > Object.keys(cloud.vocab ?? {}).length
       ) {
         await pushToCloud(uid, email, merged);
       } else {
@@ -289,6 +320,65 @@ export function recordLessonRound(
 
 export function clearProgress(): void {
   saveProgress(emptyStore());
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Thuật toán Spaced Repetition SM-2 cho từ vựng (1=Quên, 2=Khó, 3=Nhớ, 4=Dễ). */
+export function recordVocabReview(
+  vocabId: string,
+  rating: 1 | 2 | 3 | 4,
+  now = Date.now()
+): ProgressStore {
+  const store = loadProgress();
+  const prev = store.vocab[vocabId];
+  let ease = prev?.ease ?? 2.5;
+  let reps = prev?.reps ?? 0;
+  let intervalDays = prev?.intervalDays ?? 0;
+  let lapses = prev?.lapses ?? 0;
+
+  if (rating === 1) {
+    reps = 0;
+    intervalDays = 0;
+    lapses += 1;
+    ease = Math.max(1.3, ease - 0.2);
+  } else {
+    if (rating === 2) {
+      intervalDays = reps === 0 ? 1 : Math.max(1, Math.round(intervalDays * 1.2));
+      ease = Math.max(1.3, ease - 0.15);
+    } else if (rating === 3) {
+      if (reps === 0) intervalDays = 1;
+      else if (reps === 1) intervalDays = 4;
+      else intervalDays = Math.round(intervalDays * ease);
+    } else {
+      if (reps === 0) intervalDays = 3;
+      else if (reps === 1) intervalDays = 7;
+      else intervalDays = Math.round(intervalDays * ease * 1.3);
+      ease = Math.min(3.0, ease + 0.1);
+    }
+    reps += 1;
+  }
+
+  const nextReviewAt = rating === 1 ? now + 5 * 60 * 1000 : now + intervalDays * DAY_MS;
+
+  store.vocab[vocabId] = {
+    id: vocabId,
+    lastRating: rating,
+    ease: Math.round(ease * 100) / 100,
+    intervalDays,
+    reps,
+    lapses,
+    nextReviewAt,
+    updatedAt: now,
+  };
+
+  saveProgress(store);
+  return store;
+}
+
+export function isVocabDue(rec: VocabRecord | undefined, now = Date.now()): boolean {
+  if (!rec) return true;
+  return rec.nextReviewAt <= now;
 }
 
 export function levelOf(accuracy: number | null, answered: number): TopicLevel {

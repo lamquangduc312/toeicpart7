@@ -22,6 +22,7 @@ rules_version = '2';
 //   - questions: map (required)
 //   - rounds: map (required)
 //   - daily: map (required)
+//   - vocab: map (optional, SM-2 spaced repetition vocabulary progress)
 //   - updatedAt: int (required, >= 0, epoch ms)
 //
 // ===============================================================
@@ -78,13 +79,14 @@ service cloud.firestore {
     // ===============================================================
 
     function isValidToeicProgress(d) {
-      return d.keys().hasOnly(['version', 'ownerUid', 'email', 'questions', 'rounds', 'daily', 'updatedAt'])
+      return d.keys().hasOnly(['version', 'ownerUid', 'email', 'questions', 'rounds', 'daily', 'vocab', 'updatedAt'])
         && d.ownerUid == request.auth.uid
         && d.version == 1
         && d.email is string && d.email.size() <= 120
         && d.questions is map
         && d.rounds is map
         && d.daily is map
+        && (!('vocab' in d) || d.vocab is map)
         && d.updatedAt is int && d.updatedAt >= 0;
     }
 

@@ -10,7 +10,7 @@ describe("App routing", () => {
   it("matches /, /chuyen-de, /tien-do, and /chuyen-de/$slug", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
-    for (const path of ["/", "/chuyen-de", "/tien-do", "/chuyen-de/banle_tmdt_rma"]) {
+    for (const path of ["/", "/chuyen-de", "/tu-vung", "/tien-do", "/chuyen-de/banle_tmdt_rma"]) {
       const matches = router.matchRoutes(path);
       expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
     }

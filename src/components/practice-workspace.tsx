@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { MistakesModal } from "@/components/mistakes-modal";
 import { ScoreRange, TONES, TOPIC_TONE } from "@/components/score-level";
+import { HighlightText } from "@/components/vocab-studio";
 import { optionKey, typingTarget } from "@/lib/keys";
 import {
   getTopicProgress,
@@ -15,6 +16,9 @@ interface PracticeWorkspaceProps {
   topicName: string;
   topic: ParsedTopic;
   initialFixMode?: boolean;
+  initialLesson?: number | undefined;
+  highlightTerm?: string | undefined;
+  onOpenVocabForLesson?: ((lessonIdx: number) => void) | undefined;
 }
 
 export function PracticeWorkspace({
@@ -22,13 +26,27 @@ export function PracticeWorkspace({
   topicName,
   topic,
   initialFixMode = false,
+  initialLesson,
+  highlightTerm,
+  onOpenVocabForLesson,
 }: PracticeWorkspaceProps) {
   const store = useProgress();
   const topicProg = useMemo(() => getTopicProgress(store, slug), [store, slug]);
 
-  const [lessonIdx, setLessonIdx] = useState(0);
+  const [lessonIdx, setLessonIdx] = useState(() =>
+    initialLesson !== undefined && initialLesson >= 0 && initialLesson < topic.lessons.length
+      ? initialLesson
+      : 0
+  );
   const [fixMode, setFixMode] = useState(initialFixMode);
   const [showMistakesModal, setShowMistakesModal] = useState(false);
+
+  useEffect(() => {
+    if (initialLesson !== undefined && initialLesson >= 0 && initialLesson < topic.lessons.length) {
+      setLessonIdx(initialLesson);
+      setFixMode(false);
+    }
+  }, [initialLesson, topic.lessons.length]);
 
   // Snapshot danh sách câu sai khi bắt đầu phiên ôn lỗi để danh sách không nhảy lung tung khi vừa làm đúng
   const [fixQueue, setFixQueue] = useState<{ lessonIdx: number; questionNo: string }[]>([]);
@@ -205,6 +223,8 @@ export function PracticeWorkspace({
           lesson={currentLesson}
           roundSummary={store.rounds[`${slug}:${lessonIdx}`]}
           hasNextLesson={lessonIdx < topic.lessons.length - 1}
+          highlightTerm={highlightTerm}
+          onOpenVocab={onOpenVocabForLesson ? () => onOpenVocabForLesson(lessonIdx) : undefined}
           onNextLesson={() => {
             setLessonIdx((v) => Math.min(topic.lessons.length - 1, v + 1));
             window.scrollTo({ top: 0, behavior: "smooth" });
@@ -231,6 +251,8 @@ function LessonPracticeView({
   lesson,
   roundSummary,
   hasNextLesson,
+  highlightTerm,
+  onOpenVocab,
   onNextLesson,
 }: {
   slug: string;
@@ -238,6 +260,8 @@ function LessonPracticeView({
   lesson: Lesson;
   roundSummary?: { best: number; worst: number; last: number; count: number } | undefined;
   hasNextLesson: boolean;
+  highlightTerm?: string | undefined;
+  onOpenVocab?: (() => void) | undefined;
   onNextLesson: () => void;
 }) {
   const [activeQIdx, setActiveQIdx] = useState(0);
@@ -262,6 +286,8 @@ function LessonPracticeView({
           onSelectQIdx={setActiveQIdx}
           onAnswered={(qNo, opt, ok) => recordAnswer(slug, lessonIdx, qNo, opt, ok)}
           onCompleteRound={(correct, total) => recordLessonRound(slug, lessonIdx, correct, total)}
+          highlightTerm={highlightTerm}
+          onOpenVocab={onOpenVocab}
           onNextLesson={hasNextLesson ? onNextLesson : undefined}
           nextLabel="Sang bài tiếp theo →"
         />
@@ -311,6 +337,8 @@ function SplitQuestionSession({
   onSelectQIdx,
   onAnswered,
   onCompleteRound,
+  highlightTerm,
+  onOpenVocab,
   onNextLesson,
   nextLabel = "Bài tiếp theo →",
 }: {
@@ -322,6 +350,8 @@ function SplitQuestionSession({
   onSelectQIdx: (idx: number) => void;
   onAnswered: (qNo: string, opt: string, ok: boolean) => void;
   onCompleteRound?: ((correct: number, total: number) => void) | undefined;
+  highlightTerm?: string | undefined;
+  onOpenVocab?: (() => void) | undefined;
   onNextLesson?: (() => void) | undefined;
   nextLabel?: string;
 }) {
@@ -330,6 +360,15 @@ function SplitQuestionSession({
   const [showTranslation, setShowTranslation] = useState(false);
   const [roundSaved, setRoundSaved] = useState(false);
   const feedbackRef = useRef<HTMLDivElement>(null);
+  const passageRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!highlightTerm || !passageRef.current) return;
+    const mark = passageRef.current.querySelector("mark");
+    if (mark) {
+      mark.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }, [highlightTerm, lesson.n]);
 
   const part1 = lesson.parts[0];
   const passageRaw = useMemo(() => {
@@ -436,8 +475,8 @@ function SplitQuestionSession({
             </button>
           ) : null}
         </div>
-        <div className="max-h-[55vh] overflow-y-auto p-4 lg:max-h-[calc(100vh-14rem)]">
-          <Lines items={passageRaw} />
+        <div ref={passageRef} className="max-h-[55vh] overflow-y-auto p-4 lg:max-h-[calc(100vh-14rem)]">
+          <Lines items={passageRaw} highlightTerm={highlightTerm} />
           {showTranslation && translationRaw.length > 0 ? (
             <div className="mt-5 border-t border-dashed border-border pt-4">
               <p className="mb-2 text-xs font-bold uppercase tracking-wider text-primary">
@@ -617,6 +656,15 @@ function SplitQuestionSession({
                 >
                   Làm lại
                 </button>
+                {onOpenVocab ? (
+                  <button
+                    type="button"
+                    onClick={onOpenVocab}
+                    className="rounded-md border border-primary/40 bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary hover:text-primary-foreground"
+                  >
+                    📚 Học từ mới Bài {lesson.n}
+                  </button>
+                ) : null}
                 {onNextLesson ? (
                   <button
                     type="button"
@@ -635,13 +683,13 @@ function SplitQuestionSession({
   );
 }
 
-function Lines({ items }: { items: unknown[] }) {
+function Lines({ items, highlightTerm }: { items: unknown[]; highlightTerm?: string | undefined }) {
   return (
     <div className="space-y-2">
       {items.map((x, k) =>
         typeof x === "string" ? (
           <p key={k} className="text-sm leading-relaxed">
-            {x}
+            {highlightTerm ? <HighlightText text={x} query={highlightTerm} /> : x}
           </p>
         ) : (
           <div key={k} className="overflow-x-auto">

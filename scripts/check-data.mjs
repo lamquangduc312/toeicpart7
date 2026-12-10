@@ -218,8 +218,12 @@ function main() {
     }
   }
 
+  const vocabReport = checkVocabGroups();
+  errors += vocabReport.errors;
+  warnings += vocabReport.warnings;
+
   console.log(
-    `\n📊 Tổng kết: ${metaBySlug.size} chuyên đề · ${sumLessons} bài · ${sumQuestions} câu hỏi ETS`
+    `\n📊 Tổng kết: ${metaBySlug.size} chuyên đề · ${sumLessons} bài · ${sumQuestions} câu hỏi ETS | ${vocabReport.groups} nhóm từ · ${vocabReport.terms} từ vựng`
   );
   if (errors === 0 && warnings === 0) {
     console.log("✅ Dữ liệu hoàn toàn hợp lệ, không có lỗi hay cảnh báo!");
@@ -227,6 +231,69 @@ function main() {
     console.log(`Kết quả: ${errors} lỗi, ${warnings} cảnh báo.`);
   }
   process.exit(errors > 0 ? 1 : 0);
+}
+
+function checkVocabGroups() {
+  const vocabPath = path.join(ROOT, "src", "data", "vocab-groups.ts");
+  if (!fs.existsSync(vocabPath)) return { groups: 0, terms: 0, errors: 0, warnings: 0 };
+
+  const content = fs.readFileSync(vocabPath, "utf8");
+  let errors = 0;
+  let warnings = 0;
+
+  const groupMatches = [...content.matchAll(/id:\s*"([^"]+)",\s*\r?\n\s*title:\s*"([^"]+)"/g)];
+  const groupIds = new Set();
+  for (const m of groupMatches) {
+    if (groupIds.has(m[1])) {
+      console.error(`❌ Trùng ID nhóm từ vựng: ${m[1]}`);
+      errors++;
+    }
+    groupIds.add(m[1]);
+  }
+
+  const itemMatches = [
+    ...content.matchAll(
+      /\{\s*id:\s*"([^"]+)",\s*term:\s*"([^"]*)",\s*ipa:\s*"([^"]*)",\s*pos:\s*"([^"]*)",\s*meaning:\s*"([^"]*)",\s*collocations:\s*"([^"]*)"\s*\}/g
+    ),
+  ];
+
+  const entryIds = new Set();
+  const termToGroups = new Map();
+  let currentGroup = "";
+  const lines = content.split(/\r?\n/);
+
+  for (const line of lines) {
+    const gm = line.match(/title:\s*"([^"]+)"/);
+    if (gm) currentGroup = gm[1];
+    const im = line.match(/\{\s*id:\s*"([^"]+)",\s*term:\s*"([^"]*)"/);
+    if (im) {
+      const termNorm = im[2].split("/")[0].trim().toLowerCase();
+      if (!termToGroups.has(termNorm)) termToGroups.set(termNorm, []);
+      termToGroups.get(termNorm).push(currentGroup);
+    }
+  }
+
+  for (const m of itemMatches) {
+    const [, id, term, ipa, pos, meaning, collocations] = m;
+    if (entryIds.has(id)) {
+      console.error(`❌ Trùng ID từ vựng: ${id}`);
+      errors++;
+    }
+    entryIds.add(id);
+    if (!term || !ipa || !pos || !meaning || !collocations) {
+      console.warn(`⚠️  Thiếu trường ở từ [${id}] (${term})`);
+      warnings++;
+    }
+  }
+
+  for (const [term, groups] of termToGroups.entries()) {
+    if (groups.length > 1) {
+      console.warn(`⚠️  Từ "${term}" xuất hiện ở ${groups.length} nhóm: ${groups.join(" | ")}`);
+      warnings++;
+    }
+  }
+
+  return { groups: groupMatches.length, terms: itemMatches.length, errors, warnings };
 }
 
 main();

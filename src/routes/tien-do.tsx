@@ -230,6 +230,12 @@ function ProgressPage() {
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
+            <Link
+              to="/tu-vung"
+              className="rounded-md border border-primary/40 bg-primary/10 px-4 py-2 text-sm font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground"
+            >
+              📚 Ôn từ vựng ({Object.keys(store.vocab).length} đã ghi nhận)
+            </Link>
             {allWrong.length > 0 ? (
               <button
                 type="button"

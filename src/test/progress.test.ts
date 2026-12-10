@@ -1,13 +1,16 @@
 import { beforeEach, describe, expect, it } from "vitest";
+import { longmanUrl, oxfordUrl } from "@/lib/dictionary";
 import { optionKey } from "@/lib/keys";
 import {
   clearProgress,
   getAllWrongItems,
   getTopicProgress,
+  isVocabDue,
   loadProgress,
   mergeProgressStores,
   recordAnswer,
   recordLessonRound,
+  recordVocabReview,
 } from "@/lib/progress";
 
 describe("progress store", () => {
@@ -61,6 +64,7 @@ describe("progress store", () => {
         },
       },
       rounds: { "logistics:0": { best: 8, worst: 6, last: 8, count: 2 } },
+      vocab: {},
       daily: { date: "2026-12-10", count: 3 },
     };
     const cloud = {
@@ -93,5 +97,34 @@ describe("keyboard optionKey helper", () => {
     expect(optionKey("D", 4)).toBe(3);
     expect(optionKey("5", 4)).toBe(-1);
     expect(optionKey("e", 4)).toBe(-1);
+  });
+});
+
+describe("SM-2 vocabulary spaced repetition & dictionary URLs", () => {
+  beforeEach(() => {
+    clearProgress();
+  });
+
+  it("schedules next review with SM-2 ratings", () => {
+    const t0 = 1_700_000_000_000;
+    recordVocabReview("grp:oth-verify", 3, t0);
+    let rec = loadProgress().vocab["grp:oth-verify"];
+    expect(rec?.intervalDays).toBe(1);
+    expect(rec?.reps).toBe(1);
+    expect(isVocabDue(rec, t0 + 1000)).toBe(false);
+    expect(isVocabDue(rec, t0 + 2 * 24 * 3600 * 1000)).toBe(true);
+
+    // Quên -> reset reps=0, lapses=1
+    recordVocabReview("grp:oth-verify", 1, t0 + 2 * 24 * 3600 * 1000);
+    rec = loadProgress().vocab["grp:oth-verify"];
+    expect(rec?.reps).toBe(0);
+    expect(rec?.lapses).toBe(1);
+  });
+
+  it("builds valid Longman and Oxford URLs for single words and phrases", () => {
+    expect(longmanUrl("Verify")).toBe("https://www.ldoceonline.com/dictionary/verify");
+    expect(longmanUrl("Out of order")).toContain("ldoceonline.com/search/english/direct/?q=");
+    expect(oxfordUrl("Verify")).toBe("https://www.oxfordlearnersdictionaries.com/definition/english/verify");
+    expect(oxfordUrl("Out of order")).toContain("oxfordlearnersdictionaries.com/search/english/?q=");
   });
 });
