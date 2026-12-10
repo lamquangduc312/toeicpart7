@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { HeaderAuthButton } from "@/components/auth-button";
 import { getAllWrongItems, useProgress } from "@/lib/progress";
@@ -6,6 +6,24 @@ import { getAllWrongItems, useProgress } from "@/lib/progress";
 export function SiteHeader() {
   const store = useProgress();
   const wrongCount = getAllWrongItems(store).length;
+  const location = useRouterState({ select: (s) => s.location });
+  const pathname = location.pathname;
+  const hash = location.hash;
+
+  const activeTab = pathname.startsWith("/tu-vung")
+    ? "vocab"
+    : pathname.startsWith("/tien-do")
+    ? "progress"
+    : pathname === "/" && hash === "#cach-hoc"
+    ? "method"
+    : "topics";
+
+  const tabCls = (isActive: boolean, px = "px-2 sm:px-3") =>
+    `whitespace-nowrap rounded-md ${px} py-1.5 sm:py-2 transition ${
+      isActive
+        ? "bg-primary font-semibold text-primary-foreground shadow-sm"
+        : "text-muted-foreground hover:bg-secondary/70 hover:text-foreground"
+    }`;
 
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur">
@@ -22,37 +40,26 @@ export function SiteHeader() {
           </span>
         </Link>
         <nav className="flex min-w-0 items-center gap-1 text-xs font-medium sm:gap-1.5 sm:text-sm">
-          <Link
-            to="/chuyen-de"
-            className="whitespace-nowrap rounded-md bg-primary px-2 py-1.5 text-primary-foreground shadow-sm transition hover:bg-primary/90 sm:px-3 sm:py-2"
-          >
+          <Link to="/chuyen-de" className={tabCls(activeTab === "topics")}>
             Chuyên đề
           </Link>
-          <Link
-            to="/tu-vung"
-            className="whitespace-nowrap rounded-md px-1.5 py-1.5 text-muted-foreground hover:text-foreground sm:px-3 sm:py-2"
-            activeProps={{ className: "text-foreground font-semibold" }}
-          >
+          <Link to="/tu-vung" className={tabCls(activeTab === "vocab")}>
             Từ vựng
           </Link>
           <Link
             to="/tien-do"
-            className="inline-flex whitespace-nowrap items-center gap-1 rounded-md px-1.5 py-1.5 text-muted-foreground hover:text-foreground sm:gap-1.5 sm:px-3 sm:py-2"
-            activeProps={{ className: "text-foreground font-semibold" }}
+            className={`inline-flex items-center gap-1 sm:gap-1.5 ${tabCls(activeTab === "progress")}`}
           >
             <span>Tiến độ</span>
             {wrongCount > 0 ? (
-              <span className="rounded-full bg-rose-600 px-1.5 py-0.5 text-[10px] font-bold leading-none text-white sm:text-[11px]">
+              <span className="rounded-full bg-rose-500 px-1.5 py-0.5 text-[10px] font-bold leading-none text-white sm:text-[11px]">
                 {wrongCount}
               </span>
             ) : null}
           </Link>
-          <a
-            href="/#cach-hoc"
-            className="whitespace-nowrap rounded-md px-1.5 py-1.5 text-muted-foreground hover:text-foreground sm:px-3 sm:py-2"
-          >
+          <Link to="/" hash="cach-hoc" className={tabCls(activeTab === "method")}>
             Phương pháp
-          </a>
+          </Link>
           <HeaderAuthButton />
         </nav>
       </div>
