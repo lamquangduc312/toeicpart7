@@ -3,8 +3,6 @@ import { useMemo, useState } from "react";
 import { Page } from "@/components/site-chrome";
 import { TONES, TOPIC_TONE, TopicLegend } from "@/components/score-level";
 import { getTopicMeta, loadTopic, TOPICS } from "@/data/topics";
-import { isInAppBrowser, signInWithGoogle, signOutUser, useAuthUser } from "@/lib/auth";
-import { isFirebaseConfigured } from "@/lib/firebase";
 import {
   clearProgress,
   DAILY_GOAL,
@@ -12,7 +10,6 @@ import {
   getTopicProgress,
   recordAnswer,
   useProgress,
-  useSyncStatus,
 } from "@/lib/progress";
 import { parseTopic, passageItems, type Answer, type Lesson, type Question } from "@/lib/topic-parser";
 
@@ -37,8 +34,6 @@ interface LoadedWrongItem {
 
 function ProgressPage() {
   const store = useProgress();
-  const { user, ready: authReady } = useAuthUser();
-  const syncStatus = useSyncStatus();
   const allWrong = useMemo(() => getAllWrongItems(store), [store]);
   const allAnswered = Object.values(store.questions);
   const totalAnswered = allAnswered.length;
@@ -260,51 +255,6 @@ function ProgressPage() {
               </button>
             ) : null}
           </div>
-        </div>
-
-        {/* Trạng thái đồng bộ Firebase / Gmail */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3 text-sm">
-          {!isFirebaseConfigured ? (
-            <p className="text-muted-foreground">
-              💾 Đang lưu cục bộ trên trình duyệt (chưa cấu hình <code className="text-xs">.env.local</code> cho Firebase).
-            </p>
-          ) : authReady && user ? (
-            <>
-              <span className="font-semibold text-emerald-700 dark:text-emerald-300">
-                {syncStatus === "syncing"
-                  ? "⏳ Đang đồng bộ..."
-                  : syncStatus === "error"
-                  ? "⚠️ Mất kết nối — đang lưu tạm trên máy"
-                  : "☁️ Đã đồng bộ Firebase"}
-              </span>
-              <button
-                type="button"
-                onClick={() => void signOutUser()}
-                className="rounded-md border border-border px-3 py-1 text-xs font-semibold hover:bg-secondary"
-              >
-                Đăng xuất
-              </button>
-            </>
-          ) : (
-            <>
-              <p className="text-muted-foreground">
-                💾 Đang lưu trên máy này. Đăng nhập Gmail để đồng bộ tiến độ giữa các thiết bị.
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  if (isInAppBrowser()) {
-                    window.alert("Vui lòng mở bằng Chrome hoặc Safari để đăng nhập Google.");
-                    return;
-                  }
-                  void signInWithGoogle();
-                }}
-                className="rounded-md bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground hover:bg-primary/90"
-              >
-                Đăng nhập Gmail
-              </button>
-            </>
-          )}
         </div>
 
         {/* Thống kê nhanh */}
