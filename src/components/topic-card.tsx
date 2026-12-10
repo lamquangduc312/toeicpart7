@@ -3,6 +3,9 @@ import { TONES, TOPIC_TONE } from "@/components/score-level";
 import type { TopicMeta } from "@/data/topics";
 import { getTopicProgress, useProgress } from "@/lib/progress";
 
+// Mỗi chuyên đề một màu số thứ tự cho vui mắt (xoay vòng)
+const NUM_COLORS = ["text-pink-500", "text-orange-500", "text-indigo-500", "text-teal-500", "text-violet-500", "text-sky-500"];
+
 export function TopicCard({ topic, index }: { topic: TopicMeta; index: number }) {
   const s = topic.stats;
   const landingUrl = topic.landingUrl || `/landing/${topic.slug}.html`;
@@ -15,11 +18,11 @@ export function TopicCard({ topic, index }: { topic: TopicMeta; index: number })
 
   return (
     <div
-      className={`group flex flex-col justify-between rounded-xl border p-5 transition hover:-translate-y-0.5 hover:border-primary hover:shadow-lg ${tone.card}`}
+      className={`group flex flex-col justify-between rounded-3xl border-2 p-5 shadow-[0_12px_30px_-18px_rgba(234,88,12,0.45)] transition hover:-translate-y-1 hover:border-indigo-300 hover:shadow-[0_18px_36px_-18px_rgba(79,70,229,0.45)] ${tone.card}`}
     >
       <div>
         <div className="flex items-start justify-between gap-2">
-          <span className="font-display text-3xl font-extrabold text-accent">
+          <span className={`font-display text-4xl font-extrabold leading-none ${NUM_COLORS[index % NUM_COLORS.length]}`}>
             {String(index + 1).padStart(2, "0")}
           </span>
           {prog.answered > 0 ? (
@@ -56,18 +59,18 @@ export function TopicCard({ topic, index }: { topic: TopicMeta; index: number })
                 </span>
               )}
             </div>
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-secondary">
+            <div className="h-2 w-full overflow-hidden rounded-full bg-orange-100">
               <div className={`h-full transition-all ${tone.bar}`} style={{ width: `${pct}%` }} />
             </div>
           </div>
         ) : null}
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-3 text-xs">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t-2 border-dashed border-orange-100 pt-3 text-xs">
         <div className="flex flex-wrap gap-1.5 font-medium">
-          <span className="rounded bg-secondary px-2 py-1 text-secondary-foreground">{s.lessons} bài</span>
+          <span className="chip bg-orange-50 text-orange-700">📄 {s.lessons} bài</span>
           {s.questions ? (
-            <span className="rounded bg-secondary px-2 py-1 text-secondary-foreground">{s.questions} câu</span>
+            <span className="chip bg-indigo-50 text-indigo-700">❓ {s.questions} câu</span>
           ) : null}
         </div>
 
@@ -77,7 +80,7 @@ export function TopicCard({ topic, index }: { topic: TopicMeta; index: number })
               to="/chuyen-de/$slug"
               params={{ slug: topic.slug }}
               search={{ tab: "practice", mode: "fix" }}
-              className="rounded bg-rose-600 px-2.5 py-1 font-semibold text-white transition hover:bg-rose-500"
+              className="btn btn-sm btn-rose"
             >
               🎯 Ôn {prog.wrongItems.length} lỗi
             </Link>
@@ -86,7 +89,7 @@ export function TopicCard({ topic, index }: { topic: TopicMeta; index: number })
               to="/chuyen-de/$slug"
               params={{ slug: topic.slug }}
               search={{ tab: "practice" }}
-              className="rounded bg-secondary px-2.5 py-1 font-semibold text-secondary-foreground transition hover:bg-primary hover:text-primary-foreground"
+              className="btn btn-sm btn-indigo"
             >
               Luyện đề
             </Link>
@@ -95,7 +98,7 @@ export function TopicCard({ topic, index }: { topic: TopicMeta; index: number })
             href={landingUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 rounded bg-primary/10 px-2.5 py-1 font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground"
+            className="btn btn-sm btn-white"
             title="Mở giao diện Landing Page gốc toàn màn hình"
           >
             <span>Landing</span>

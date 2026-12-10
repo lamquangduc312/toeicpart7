@@ -67,7 +67,7 @@ export function HeaderAuthButton() {
           aria-label="Tài khoản đã đăng nhập"
           aria-expanded={menuOpen}
           title={`${statusText} · Bấm để đăng xuất`}
-          className="relative inline-flex h-8 w-8 items-center justify-center rounded-md border border-emerald-500/60 bg-emerald-50 text-emerald-700 transition hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 sm:h-9 sm:w-9"
+          className="relative inline-flex h-8 w-8 items-center justify-center rounded-xl border-2 border-b-4 border-emerald-300 bg-emerald-50 text-emerald-700 transition hover:bg-emerald-100 active:translate-y-[2px] active:border-b-2 dark:bg-emerald-950/40 dark:text-emerald-300 sm:h-9 sm:w-9"
         >
           <UserCheck className="h-4 w-4" />
           <span
@@ -76,7 +76,7 @@ export function HeaderAuthButton() {
         </button>
 
         {menuOpen ? (
-          <div className="absolute right-0 top-full z-50 mt-1.5 w-48 rounded-lg border border-border bg-card p-2 shadow-lg">
+          <div className="absolute right-0 top-full z-50 mt-1.5 w-48 rounded-2xl border-2 border-orange-100 bg-card p-2 shadow-lg animate-pop">
             <p className="px-2 py-1 text-xs font-medium text-muted-foreground">{statusText}</p>
             <button
               type="button"
@@ -119,7 +119,7 @@ export function HeaderAuthButton() {
       onClick={() => void handleLogin()}
       aria-label="Đăng nhập"
       title="Đăng nhập để lưu & đồng bộ tiến độ lên Firebase"
-      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border bg-background text-foreground transition hover:bg-secondary disabled:opacity-50 sm:h-9 sm:w-9"
+      className="btn btn-white h-8 w-8 shrink-0 !p-0 text-indigo-600 disabled:opacity-50 sm:h-9 sm:w-9"
     >
       {busy ? <span className="text-xs font-semibold">...</span> : <LogIn className="h-4 w-4" />}
     </button>

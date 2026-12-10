@@ -93,12 +93,12 @@ function ProgressPage() {
     return (
       <Page>
         <section className="mx-auto max-w-7xl px-4 py-6 space-y-4">
-          <div className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-300 bg-rose-50/95 px-4 py-2.5 backdrop-blur dark:border-rose-900 dark:bg-rose-950/80">
+          <div className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-rose-200 bg-rose-50/95 px-4 py-2.5 backdrop-blur dark:border-rose-900 dark:bg-rose-950/80">
             <div className="flex items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => setReviewQueue(null)}
-                className="rounded-md border border-border bg-background px-2.5 py-1 text-xs font-semibold hover:bg-secondary"
+                className="btn btn-sm btn-white"
               >
                 ← Quay lại Tiến độ
               </button>
@@ -111,7 +111,7 @@ function ProgressPage() {
                 type="button"
                 disabled={reviewIdx === 0}
                 onClick={() => setReviewIdx((v) => Math.max(0, v - 1))}
-                className="rounded-md border border-border bg-background px-2.5 py-1 text-xs font-semibold disabled:opacity-40"
+                className="btn btn-sm btn-white disabled:opacity-40"
               >
                 ‹ Trước
               </button>
@@ -119,7 +119,7 @@ function ProgressPage() {
                 type="button"
                 disabled={reviewIdx >= reviewQueue.length - 1}
                 onClick={() => setReviewIdx((v) => Math.min(reviewQueue.length - 1, v + 1))}
-                className="rounded-md border border-border bg-background px-2.5 py-1 text-xs font-semibold disabled:opacity-40"
+                className="btn btn-sm btn-white disabled:opacity-40"
               >
                 Sau ›
               </button>
@@ -127,7 +127,7 @@ function ProgressPage() {
           </div>
 
           <div className="grid gap-5 lg:grid-cols-12 lg:items-start">
-            <div className="rounded-xl border border-border bg-card lg:sticky lg:top-20 lg:col-span-7">
+            <div className="card lg:sticky lg:top-20 lg:col-span-7">
               <div className="border-b border-border bg-muted/40 px-4 py-2.5 font-display text-sm font-extrabold text-primary">
                 📜 Bài {item.lesson.n}: {item.lesson.label} ({item.lesson.qr})
               </div>
@@ -142,7 +142,7 @@ function ProgressPage() {
               </div>
             </div>
 
-            <div className="rounded-xl border border-border bg-card p-4 shadow-sm lg:col-span-5">
+            <div className="card p-4 shadow-sm lg:col-span-5">
               <p className="font-semibold text-foreground">
                 {item.question.no}. {item.question.stem}
               </p>
@@ -154,7 +154,7 @@ function ProgressPage() {
                       : o.k === p
                       ? "border-rose-400 bg-rose-50 text-rose-900 dark:bg-rose-950/30 dark:text-rose-200"
                       : "border-border opacity-70"
-                    : "border-border hover:border-primary/60 hover:bg-secondary/60";
+                    : "border-orange-100 bg-white hover:border-indigo-300 hover:bg-indigo-50/60";
                   return (
                     <button
                       key={o.k}
@@ -165,7 +165,7 @@ function ProgressPage() {
                         setPicked((prev) => ({ ...prev, [key]: o.k }));
                         recordAnswer(item.slug, item.lessonIdx, item.question.no, o.k, ok);
                       }}
-                      className={`rounded-lg border px-3 py-2 text-left text-sm transition ${state}`}
+                      className={`rounded-2xl border-2 border-b-4 px-3 py-2 text-left text-sm transition ${state}`}
                     >
                       <span className="font-bold">({o.k})</span> {o.t}
                     </button>
@@ -175,7 +175,7 @@ function ProgressPage() {
 
               {p && item.answer ? (
                 <div
-                  className={`mt-4 space-y-1.5 rounded-lg border p-3 text-sm ${
+                  className={`animate-pop mt-4 space-y-1.5 rounded-2xl border-2 p-3 text-sm ${
                     isRight
                       ? "border-emerald-300 bg-emerald-50/70 dark:border-emerald-900 dark:bg-emerald-950/25"
                       : "border-rose-300 bg-rose-50/70 dark:border-rose-900 dark:bg-rose-950/25"
@@ -200,7 +200,7 @@ function ProgressPage() {
                     <button
                       type="button"
                       onClick={() => setReviewIdx(reviewIdx + 1)}
-                      className="mt-2 rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground"
+                      className="mt-2 btn btn-sm btn-indigo"
                     >
                       Câu sai tiếp theo →
                     </button>
@@ -221,7 +221,7 @@ function ProgressPage() {
           <div className="flex flex-wrap gap-2">
             <Link
               to="/tu-vung"
-              className="rounded-md border border-primary/40 bg-primary/10 px-4 py-2 text-sm font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground"
+              className="btn btn-white text-sm text-indigo-700"
             >
               📚 Ôn từ vựng ({Object.keys(store.vocab).length} đã ghi nhận)
             </Link>
@@ -230,7 +230,7 @@ function ProgressPage() {
                 type="button"
                 disabled={loadingFix}
                 onClick={startGlobalFix}
-                className="rounded-md bg-rose-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-rose-500 disabled:opacity-60"
+                className="btn btn-rose text-sm disabled:opacity-60"
               >
                 {loadingFix ? "Đang tải..." : `🎯 Ôn toàn bộ ${allWrong.length} câu sai`}
               </button>
@@ -243,7 +243,7 @@ function ProgressPage() {
                     clearProgress();
                   }
                 }}
-                className="rounded-md border border-border px-3 py-2 text-xs font-semibold text-muted-foreground hover:bg-secondary hover:text-foreground"
+                className="btn btn-sm btn-white text-muted-foreground"
               >
                 Đặt lại tiến độ
               </button>
@@ -253,13 +253,13 @@ function ProgressPage() {
 
         {/* Thống kê nhanh */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-xl border border-border bg-card p-4">
+          <div className="card p-4">
             <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Tổng câu đã làm
             </p>
             <p className="mt-1 font-display text-3xl font-extrabold">{totalAnswered}</p>
           </div>
-          <div className="rounded-xl border border-border bg-card p-4">
+          <div className="card p-4">
             <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Tỉ lệ đúng hiện tại
             </p>
@@ -267,7 +267,7 @@ function ProgressPage() {
               {totalAnswered > 0 ? `${accuracy}%` : "—"}
             </p>
           </div>
-          <div className="rounded-xl border border-border bg-card p-4">
+          <div className="card p-4">
             <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Câu còn sai
             </p>
@@ -275,7 +275,7 @@ function ProgressPage() {
               {allWrong.length}
             </p>
           </div>
-          <div className="rounded-xl border border-border bg-card p-4">
+          <div className="card p-4">
             <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Hôm nay
             </p>
@@ -303,7 +303,7 @@ function ProgressPage() {
               return (
                 <div
                   key={t.slug}
-                  className={`flex flex-col justify-between rounded-xl border p-4 ${tone.card}`}
+                  className={`flex flex-col justify-between rounded-3xl border-2 p-4 shadow-[0_12px_30px_-18px_rgba(234,88,12,0.45)] ${tone.card}`}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
@@ -339,7 +339,7 @@ function ProgressPage() {
                       to="/chuyen-de/$slug"
                       params={{ slug: t.slug }}
                       search={{ tab: "practice" }}
-                      className="rounded border border-border bg-background px-2.5 py-1 text-xs font-semibold hover:bg-secondary"
+                      className="btn btn-sm btn-white"
                     >
                       Luyện đề →
                     </Link>

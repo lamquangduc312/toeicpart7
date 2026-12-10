@@ -382,7 +382,7 @@ function TopicPage() {
               href={landingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-primary bg-primary/10 px-3.5 py-1.5 text-xs font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground"
+              className="inline-flex items-center gap-1.5 btn btn-sm btn-white text-indigo-700"
               title="Mở toàn màn hình trong tab mới độc lập"
             >
               <span>Toàn màn hình</span>
@@ -470,11 +470,11 @@ function TopicVocabTab({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap gap-1.5 rounded-xl border border-border bg-card p-3">
+      <div className="flex flex-wrap gap-1.5 card p-3">
         <button
           type="button"
           onClick={() => onChangeFilter("all")}
-          className={`rounded-md border px-2.5 py-1 text-xs font-semibold transition ${
+          className={`rounded-xl border-2 px-2.5 py-1 text-xs font-semibold transition ${
             filter === "all"
               ? "border-primary bg-primary text-primary-foreground"
               : "border-border bg-background hover:bg-secondary"
@@ -486,7 +486,7 @@ function TopicVocabTab({
           <button
             type="button"
             onClick={() => onChangeFilter("studied")}
-            className={`rounded-md border px-2.5 py-1 text-xs font-semibold transition ${
+            className={`rounded-xl border-2 px-2.5 py-1 text-xs font-semibold transition ${
               filter === "studied"
                 ? "border-emerald-600 bg-emerald-600 text-white"
                 : "border-border bg-background hover:bg-secondary"
@@ -500,7 +500,7 @@ function TopicVocabTab({
             key={idx}
             type="button"
             onClick={() => onChangeFilter(idx)}
-            className={`rounded-md border px-2.5 py-1 text-xs font-medium transition ${
+            className={`rounded-xl border-2 px-2.5 py-1 text-xs font-medium transition ${
               filter === idx
                 ? "border-primary bg-primary text-primary-foreground"
                 : "border-border bg-background hover:bg-secondary"

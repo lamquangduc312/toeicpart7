@@ -18,46 +18,52 @@ export function SiteHeader() {
     ? "method"
     : "topics";
 
-  const tabCls = (isActive: boolean, px = "px-2 sm:px-3") =>
-    `whitespace-nowrap rounded-md ${px} py-1.5 sm:py-2 transition ${
-      isActive
-        ? "bg-primary font-semibold text-primary-foreground shadow-sm"
-        : "text-muted-foreground hover:bg-secondary/70 hover:text-foreground"
+  // Mỗi tab một màu riêng khi đang chọn (giống toanlop5), dạng nút "bấm lún"
+  const TAB_ACTIVE = {
+    topics: "border-pink-700 bg-pink-500 text-white",
+    vocab: "border-teal-700 bg-teal-500 text-white",
+    progress: "border-emerald-700 bg-emerald-500 text-white",
+    method: "border-indigo-800 bg-indigo-600 text-white",
+  } as const;
+
+  const tabCls = (tab: keyof typeof TAB_ACTIVE) =>
+    `whitespace-nowrap rounded-xl border-b-[3px] px-1.5 py-1 font-display text-[12px] font-bold transition-all active:translate-y-[2px] active:border-b sm:px-3 sm:py-1.5 sm:text-[15px] ${
+      activeTab === tab
+        ? TAB_ACTIVE[tab]
+        : "border-transparent text-slate-500 hover:bg-orange-50 hover:text-slate-800"
     }`;
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur">
-      <div className="mx-auto flex w-full max-w-[1720px] items-center justify-between gap-2 px-3 py-2.5 sm:gap-4 sm:px-6 sm:py-3 lg:px-8">
+    <header className="sticky top-0 z-30 border-b-2 border-orange-100 bg-white/90 backdrop-blur">
+      <div className="rainbow-bar h-1.5" />
+      <div className="mx-auto flex w-full max-w-[1720px] items-center justify-between gap-1.5 px-2.5 py-2 sm:gap-4 sm:px-6 sm:py-2.5 lg:px-8">
         <Link to="/" className="flex shrink-0 items-center gap-2">
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-primary font-display text-base font-extrabold text-primary-foreground sm:h-9 sm:w-9 sm:text-lg">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl border-b-4 border-pink-700 bg-gradient-to-br from-orange-400 to-pink-500 font-display text-base font-extrabold text-white shadow-sm sm:h-10 sm:w-10 sm:text-lg">
             P7
           </span>
           <span className="hidden min-w-0 leading-tight md:block">
-            <span className="block truncate font-display text-base font-extrabold text-foreground">
-              TOEIC ETS Part 7
+            <span className="block truncate font-display text-lg font-extrabold leading-none text-slate-800">
+              TOEIC <span className="text-indigo-600">Part 7</span>
             </span>
-            <span className="block text-xs text-muted-foreground">Thực học theo chuyên đề</span>
+            <span className="mt-0.5 block text-xs text-muted-foreground">Thực học theo chuyên đề</span>
           </span>
         </Link>
-        <nav className="flex min-w-0 items-center gap-1 text-xs font-medium sm:gap-1.5 sm:text-sm">
-          <Link to="/chuyen-de" className={tabCls(activeTab === "topics")}>
+        <nav className="flex min-w-0 items-center gap-0.5 sm:gap-1.5">
+          <Link to="/chuyen-de" className={tabCls("topics")}>
             Chuyên đề
           </Link>
-          <Link to="/tu-vung" className={tabCls(activeTab === "vocab")}>
+          <Link to="/tu-vung" className={tabCls("vocab")}>
             Từ vựng
           </Link>
-          <Link
-            to="/tien-do"
-            className={`inline-flex items-center gap-1 sm:gap-1.5 ${tabCls(activeTab === "progress")}`}
-          >
+          <Link to="/tien-do" className={`inline-flex items-center gap-1 sm:gap-1.5 ${tabCls("progress")}`}>
             <span>Tiến độ</span>
             {wrongCount > 0 ? (
-              <span className="rounded-full bg-rose-500 px-1.5 py-0.5 text-[10px] font-bold leading-none text-white sm:text-[11px]">
+              <span className="rounded-full bg-rose-500 px-1.5 py-0.5 font-sans text-[10px] font-bold leading-none text-white ring-2 ring-white sm:text-[11px]">
                 {wrongCount}
               </span>
             ) : null}
           </Link>
-          <Link to="/" hash="cach-hoc" className={tabCls(activeTab === "method")}>
+          <Link to="/" hash="cach-hoc" className={tabCls("method")}>
             Phương pháp
           </Link>
           <HeaderAuthButton />
@@ -69,7 +75,7 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="mt-20 border-t border-border">
+    <footer className="mt-20 border-t-2 border-orange-100 bg-white/70">
       <div className="mx-auto w-full max-w-[1720px] px-4 py-8 text-sm text-muted-foreground sm:px-6 lg:px-8">
         TOEIC ETS Part 7 theo chuyên đề — học đọc hiểu qua tình huống doanh nghiệp thật.
       </div>
@@ -79,7 +85,7 @@ export function SiteFooter() {
 
 export function Page({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-screen bg-background font-sans text-foreground">
+    <div className="min-h-screen font-sans text-foreground">
       <SiteHeader />
       {children}
       <SiteFooter />

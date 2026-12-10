@@ -42,8 +42,9 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
-  --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
-  --font-display: "Fraunces", Georgia, serif;
+  /* Lexend: dễ đọc khi đọc bài dài; Baloo 2: tròn, thân thiện cho tiêu đề – đều hỗ trợ tiếng Việt */
+  --font-sans: "Lexend", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Baloo 2", "Lexend", ui-sans-serif, system-ui, sans-serif;
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
@@ -65,42 +66,46 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/*
+ * Bảng màu sáng – tham chiếu toanlop5:
+ * nền kem ấm, chàm (indigo) làm màu chính, cam/hồng làm điểm nhấn.
+ */
 :root {
-  --radius: 0.5rem;
-  --background: oklch(0.975 0.012 85);
-  --foreground: oklch(0.22 0.04 255);
-  --card: oklch(0.995 0.005 85);
-  --card-foreground: oklch(0.22 0.04 255);
-  --popover: oklch(0.995 0.005 85);
-  --popover-foreground: oklch(0.22 0.04 255);
-  --primary: oklch(0.3 0.08 255);
-  --primary-foreground: oklch(0.98 0.01 85);
-  --secondary: oklch(0.93 0.02 85);
-  --secondary-foreground: oklch(0.25 0.05 255);
-  --muted: oklch(0.94 0.015 85);
-  --muted-foreground: oklch(0.48 0.03 255);
-  --accent: oklch(0.78 0.15 70);
-  --accent-foreground: oklch(0.22 0.04 255);
-  --success: oklch(0.55 0.13 155);
-  --success-foreground: oklch(0.98 0.01 85);
-  --destructive: oklch(0.56 0.2 27);
-  --destructive-foreground: oklch(0.98 0.01 85);
-  --border: oklch(0.88 0.02 85);
-  --input: oklch(0.88 0.02 85);
-  --ring: oklch(0.3 0.08 255);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --radius: 0.875rem;
+  --background: oklch(0.986 0.016 80); /* #fff9ef */
+  --foreground: oklch(0.279 0.041 260); /* slate-800 */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.279 0.041 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.279 0.041 260);
+  --primary: oklch(0.511 0.262 276.966); /* indigo-600 */
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.962 0.03 80); /* kem cam rất nhạt */
+  --secondary-foreground: oklch(0.372 0.044 257);
+  --muted: oklch(0.968 0.02 80);
+  --muted-foreground: oklch(0.5 0.045 257);
+  --accent: oklch(0.954 0.038 75.164); /* orange-100 – nền hover nhẹ */
+  --accent-foreground: oklch(0.47 0.157 37.304); /* orange-800 */
+  --success: oklch(0.596 0.145 163.225); /* emerald-600 */
+  --success-foreground: oklch(1 0 0);
+  --destructive: oklch(0.586 0.253 17.585); /* rose-600 */
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.93 0.035 75); /* viền kem cam */
+  --input: oklch(0.9 0.035 75);
+  --ring: oklch(0.585 0.233 277.117); /* indigo-500 */
+  --chart-1: oklch(0.585 0.233 277.117);
+  --chart-2: oklch(0.656 0.241 354.308);
+  --chart-3: oklch(0.705 0.213 47.604);
+  --chart-4: oklch(0.696 0.17 162.48);
+  --chart-5: oklch(0.685 0.169 237.323);
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.279 0.041 260);
+  --sidebar-primary: oklch(0.511 0.262 276.966);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.954 0.038 75.164);
+  --sidebar-accent-foreground: oklch(0.47 0.157 37.304);
+  --sidebar-border: oklch(0.93 0.035 75);
+  --sidebar-ring: oklch(0.585 0.233 277.117);
 }
 
 .dark {
@@ -143,8 +148,84 @@
     border-color: var(--color-border);
   }
 
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    /* Nền kem ấm với chấm bi rất nhẹ (giống toanlop5) */
+    background-image: radial-gradient(circle at 1px 1px, rgba(251, 146, 60, 0.14) 1.2px, transparent 0);
+    background-size: 24px 24px;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer components {
+  /* Nút "bấm lún" vui mắt */
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-1.5 rounded-xl border-b-4 px-4 py-2 font-display font-bold leading-tight transition-all duration-100 active:translate-y-[3px] active:border-b disabled:cursor-not-allowed disabled:opacity-50 disabled:active:translate-y-0 disabled:active:border-b-4;
+  }
+  .btn-sm {
+    @apply rounded-lg border-b-[3px] px-2.5 py-1 text-xs active:translate-y-[2px];
+  }
+  .btn-indigo {
+    @apply border-indigo-800 bg-indigo-600 text-white hover:bg-indigo-500;
+  }
+  .btn-pink {
+    @apply border-pink-700 bg-pink-500 text-white hover:bg-pink-400;
+  }
+  .btn-orange {
+    @apply border-orange-700 bg-orange-500 text-white hover:bg-orange-400;
+  }
+  .btn-emerald {
+    @apply border-emerald-700 bg-emerald-500 text-white hover:bg-emerald-400;
+  }
+  .btn-rose {
+    @apply border-rose-800 bg-rose-600 text-white hover:bg-rose-500;
+  }
+  .btn-white {
+    @apply border-2 border-b-4 border-orange-100 bg-white text-slate-700 hover:bg-orange-50;
+  }
+
+  .card {
+    @apply rounded-3xl border-2 border-white bg-white shadow-[0_12px_30px_-18px_rgba(234,88,12,0.45)];
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+
+  /* Dải cầu vồng trên đầu trang */
+  .rainbow-bar {
+    background: linear-gradient(90deg, #f472b6, #fb923c, #facc15, #34d399, #38bdf8, #a78bfa);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-pop {
+  animation: pop 0.35s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop {
+    animation: none;
+  }
+  .btn {
+    transition: none;
   }
 }

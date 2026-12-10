@@ -118,11 +118,11 @@ function VocabPage() {
 
         {tab === "groups" ? (
           <div className="space-y-4">
-            <div className="flex flex-wrap gap-1.5 rounded-xl border border-border bg-card p-3">
+            <div className="flex flex-wrap gap-1.5 card p-3">
               <button
                 type="button"
                 onClick={() => setSelectedGroup("all")}
-                className={`rounded-md border px-2.5 py-1 text-xs font-semibold transition ${
+                className={`rounded-xl border-2 px-2.5 py-1 text-xs font-semibold transition ${
                   selectedGroup === "all"
                     ? "border-primary bg-primary text-primary-foreground"
                     : "border-border bg-background hover:bg-secondary"
@@ -135,7 +135,7 @@ function VocabPage() {
                   key={g.id}
                   type="button"
                   onClick={() => setSelectedGroup(g.id)}
-                  className={`rounded-md border px-2.5 py-1 text-xs font-medium transition ${
+                  className={`rounded-xl border-2 px-2.5 py-1 text-xs font-medium transition ${
                     selectedGroup === g.id
                       ? "border-primary bg-primary text-primary-foreground"
                       : "border-border bg-background hover:bg-secondary"
@@ -157,7 +157,7 @@ function VocabPage() {
             />
           </div>
         ) : loadingCombined ? (
-          <div className="rounded-xl border border-border bg-card p-8 text-center text-sm text-muted-foreground">
+          <div className="card p-8 text-center text-sm text-muted-foreground">
             Đang tổng hợp từ vựng từ các bài bạn đã học...
           </div>
         ) : (

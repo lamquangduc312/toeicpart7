@@ -88,12 +88,12 @@ export function PracticeWorkspace({
 
     return (
       <div className="space-y-4">
-        <div className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-300 bg-rose-50/95 px-4 py-2.5 backdrop-blur dark:border-rose-900 dark:bg-rose-950/80">
+        <div className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-rose-200 bg-rose-50/95 px-4 py-2.5 backdrop-blur dark:border-rose-900 dark:bg-rose-950/80">
           <div className="flex items-center gap-2.5">
             <button
               type="button"
               onClick={() => setFixMode(false)}
-              className="rounded-md border border-border bg-background px-2.5 py-1 text-xs font-semibold hover:bg-secondary"
+              className="btn btn-sm btn-white"
             >
               ← Quay lại bài học
             </button>
@@ -106,7 +106,7 @@ export function PracticeWorkspace({
               type="button"
               disabled={fixIdx === 0}
               onClick={() => setFixIdx((v) => Math.max(0, v - 1))}
-              className="rounded-md border border-border bg-background px-2.5 py-1 text-xs font-semibold disabled:opacity-40"
+              className="btn btn-sm btn-white disabled:opacity-40"
             >
               ‹ Trước
             </button>
@@ -114,7 +114,7 @@ export function PracticeWorkspace({
               type="button"
               disabled={fixIdx >= fixQueue.length - 1}
               onClick={() => setFixIdx((v) => Math.min(fixQueue.length - 1, v + 1))}
-              className="rounded-md border border-border bg-background px-2.5 py-1 text-xs font-semibold disabled:opacity-40"
+              className="btn btn-sm btn-white disabled:opacity-40"
             >
               Sau ›
             </button>
@@ -144,7 +144,7 @@ export function PracticeWorkspace({
   return (
     <div className="space-y-6">
       {/* Thanh điều khiển dính trên cùng kiểu toanlop5 */}
-      <div className="sticky top-0 z-20 rounded-xl border border-border bg-card/95 p-3 shadow-sm backdrop-blur">
+      <div className="sticky top-0 z-20 rounded-2xl border-2 border-white bg-white/95 p-3 shadow-[0_12px_30px_-18px_rgba(234,88,12,0.45)] backdrop-blur">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <span
@@ -163,7 +163,7 @@ export function PracticeWorkspace({
               <button
                 type="button"
                 onClick={() => setShowMistakesModal(true)}
-                className="rounded-md border border-border bg-background px-2.5 py-1 text-xs font-semibold hover:bg-secondary"
+                className="btn btn-sm btn-white"
               >
                 👀 Xem lỗi ({topicProg.everWrongItems.length})
               </button>
@@ -172,7 +172,7 @@ export function PracticeWorkspace({
               <button
                 type="button"
                 onClick={startFixMode}
-                className="rounded-md bg-rose-600 px-3 py-1 text-xs font-semibold text-white shadow-sm transition hover:bg-rose-500"
+                className="btn btn-sm btn-rose"
               >
                 🎯 Ôn {topicProg.wrongItems.length} câu sai
               </button>
@@ -191,14 +191,14 @@ export function PracticeWorkspace({
                 key={k}
                 type="button"
                 onClick={() => setLessonIdx(k)}
-                className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium transition sm:text-sm ${
+                className={`inline-flex items-center gap-1.5 rounded-xl border-2 border-b-4 px-2.5 py-1.5 text-xs font-medium transition active:translate-y-[2px] active:border-b-2 sm:text-sm ${
                   isActive
-                    ? "border-primary bg-primary text-primary-foreground shadow-sm"
+                    ? "border-indigo-800 bg-indigo-600 text-white"
                     : hasWrong
                     ? "border-rose-300 bg-rose-50/70 text-rose-800 hover:bg-rose-100 dark:border-rose-900 dark:bg-rose-950/30 dark:text-rose-200"
                     : round
                     ? "border-emerald-300 bg-emerald-50/70 text-emerald-800 hover:bg-emerald-100 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-200"
-                    : "border-border bg-background hover:bg-secondary"
+                    : "border-orange-100 bg-white hover:bg-orange-50"
                 }`}
               >
                 <span>
@@ -301,7 +301,7 @@ function LessonPracticeView({
         {lesson.parts.map((pt, k) => (
           <details
             key={k}
-            className="rounded-xl border border-border bg-card p-4"
+            className="card p-4"
             open={k === 1}
           >
             <summary className="cursor-pointer font-display text-base font-extrabold sm:text-lg">
@@ -456,8 +456,8 @@ function SplitQuestionSession({
   return (
     <div className="grid gap-5 lg:grid-cols-12 lg:items-start">
       {/* Cột trái: Bài đọc ETS gốc (cuộn độc lập trên màn hình lớn) */}
-      <div className="rounded-xl border border-border bg-card lg:sticky lg:top-28 lg:col-span-7">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-muted/40 px-4 py-2.5">
+      <div className="card overflow-hidden lg:sticky lg:top-28 lg:col-span-7">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-orange-100 bg-orange-50/70 px-4 py-2.5">
           <span className="font-display text-sm font-extrabold text-primary">
             📜 Bài đọc gốc ETS ({lesson.qr || `Bài ${lesson.n}`})
           </span>
@@ -465,10 +465,10 @@ function SplitQuestionSession({
             <button
               type="button"
               onClick={() => setShowTranslation((v) => !v)}
-              className={`rounded-md border px-2.5 py-1 text-xs font-semibold transition ${
+              className={`btn btn-sm ${
                 showTranslation
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border bg-background hover:bg-secondary"
+                  ? "btn-indigo"
+                  : "btn-white"
               }`}
             >
               {showTranslation ? "Ẩn bản dịch" : "🌐 Xem dịch song ngữ"}
@@ -490,7 +490,7 @@ function SplitQuestionSession({
 
       {/* Cột phải: Câu hỏi & giải thích */}
       <div className="space-y-4 lg:col-span-5">
-        <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
+        <div className="card p-4">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
             <div>
               <h3 className="font-display text-base font-extrabold">
@@ -504,7 +504,7 @@ function SplitQuestionSession({
               <button
                 type="button"
                 onClick={() => setViewAll((v) => !v)}
-                className="rounded-md border border-border bg-secondary/60 px-2.5 py-1 text-xs font-medium hover:bg-secondary"
+                className="btn btn-sm btn-white"
               >
                 {viewAll ? "Chế độ từng câu" : "Hiện tất cả"}
               </button>
@@ -526,14 +526,14 @@ function SplitQuestionSession({
                       key={q.no}
                       type="button"
                       onClick={() => onSelectQIdx(idx)}
-                      className={`rounded-md border px-2.5 py-1 text-xs font-bold transition ${
+                      className={`grid h-8 min-w-8 place-items-center rounded-xl border-2 border-b-4 px-1.5 font-display text-sm font-bold transition active:translate-y-[2px] active:border-b-2 ${
                         isCur
-                          ? "border-primary bg-primary text-primary-foreground ring-2 ring-primary/25"
+                          ? "border-indigo-800 bg-indigo-600 text-white"
                           : isOk
                           ? "border-emerald-500 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
                           : isBad
                           ? "border-rose-400 bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300"
-                          : "border-border bg-background hover:bg-secondary"
+                          : "border-orange-100 bg-white hover:bg-orange-50"
                       }`}
                     >
                       {q.no}
@@ -546,7 +546,7 @@ function SplitQuestionSession({
                   type="button"
                   disabled={activeQIdx === 0}
                   onClick={() => onSelectQIdx(Math.max(0, activeQIdx - 1))}
-                  className="rounded border border-border px-2 py-1 text-xs font-semibold disabled:opacity-40"
+                  className="btn btn-sm btn-white disabled:opacity-40"
                 >
                   ‹
                 </button>
@@ -554,7 +554,7 @@ function SplitQuestionSession({
                   type="button"
                   disabled={activeQIdx >= questions.length - 1}
                   onClick={() => onSelectQIdx(Math.min(questions.length - 1, activeQIdx + 1))}
-                  className="rounded border border-border px-2 py-1 text-xs font-semibold disabled:opacity-40"
+                  className="btn btn-sm btn-white disabled:opacity-40"
                 >
                   ›
                 </button>
@@ -578,17 +578,20 @@ function SplitQuestionSession({
                         ? "border-emerald-500 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-200"
                         : o.k === p
                         ? "border-rose-400 bg-rose-50 text-rose-900 dark:bg-rose-950/30 dark:text-rose-200"
-                        : "border-border opacity-70"
-                      : "border-border hover:border-primary/60 hover:bg-secondary/60";
+                        : "border-orange-100 bg-white opacity-60"
+                      : "border-orange-100 bg-white hover:border-indigo-300 hover:bg-indigo-50/60";
                     return (
                       <button
                         key={o.k}
                         type="button"
                         disabled={!!p}
                         onClick={() => handlePick(q, o.k)}
-                        className={`rounded-lg border px-3 py-2 text-left text-sm transition ${state}`}
+                        className={`group/opt flex items-start gap-2.5 rounded-2xl border-2 border-b-4 px-3 py-2.5 text-left text-sm transition enabled:active:translate-y-[2px] enabled:active:border-b-2 ${state}`}
                       >
-                        <span className="font-bold">({o.k})</span> {o.t}
+                        <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-indigo-100 font-display text-sm font-bold text-indigo-700">
+                          {o.k}
+                        </span>
+                        <span className="pt-0.5">{o.t}</span>
                       </button>
                     );
                   })}
@@ -597,7 +600,7 @@ function SplitQuestionSession({
                 {p && ans ? (
                   <div
                     ref={feedbackRef}
-                    className={`mt-3 space-y-1.5 rounded-lg border p-3 text-sm ${
+                    className={`animate-pop mt-3 space-y-1.5 rounded-2xl border-2 p-3 text-sm ${
                       isRight
                         ? "border-emerald-300 bg-emerald-50/70 dark:border-emerald-900 dark:bg-emerald-950/25"
                         : "border-rose-300 bg-rose-50/70 dark:border-rose-900 dark:bg-rose-950/25"
@@ -639,7 +642,7 @@ function SplitQuestionSession({
 
           {/* Tổng kết khi làm xong cả bài */}
           {allDone ? (
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-primary/30 bg-primary/5 p-3">
+            <div className="animate-pop mt-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-indigo-200 bg-indigo-50 p-3">
               <div className="text-sm font-bold">
                 Hoàn thành: {correctCount}/{questions.length} câu đúng (
                 {Math.round((correctCount / questions.length) * 100)}%)
@@ -652,7 +655,7 @@ function SplitQuestionSession({
                     setRoundSaved(false);
                     onSelectQIdx(0);
                   }}
-                  className="rounded-md border border-border bg-background px-3 py-1.5 text-xs font-semibold hover:bg-secondary"
+                  className="btn btn-sm btn-white"
                 >
                   Làm lại
                 </button>
@@ -660,7 +663,7 @@ function SplitQuestionSession({
                   <button
                     type="button"
                     onClick={onOpenVocab}
-                    className="rounded-md border border-primary/40 bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary hover:text-primary-foreground"
+                    className="btn btn-sm btn-orange"
                   >
                     📚 Học từ mới Bài {lesson.n}
                   </button>
@@ -669,7 +672,7 @@ function SplitQuestionSession({
                   <button
                     type="button"
                     onClick={onNextLesson}
-                    className="rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground hover:bg-primary/90"
+                    className="btn btn-sm btn-indigo"
                   >
                     {nextLabel}
                   </button>

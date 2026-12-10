@@ -54,7 +54,7 @@ export function MistakesModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-md border border-border bg-secondary px-3 py-1.5 text-sm font-semibold hover:bg-secondary/80"
+              className="btn btn-white text-sm"
             >
               ✕ Đóng (Esc)
             </button>
@@ -63,7 +63,7 @@ export function MistakesModal({
             <button
               type="button"
               onClick={() => setFilter("still")}
-              className={`rounded-md border px-3 py-1.5 text-xs font-semibold transition ${
+              className={`rounded-xl border-2 px-3 py-1.5 text-xs font-semibold transition ${
                 filter === "still"
                   ? "border-rose-600 bg-rose-600 text-white"
                   : "border-border bg-background hover:bg-secondary"
@@ -74,7 +74,7 @@ export function MistakesModal({
             <button
               type="button"
               onClick={() => setFilter("all")}
-              className={`rounded-md border px-3 py-1.5 text-xs font-semibold transition ${
+              className={`rounded-xl border-2 px-3 py-1.5 text-xs font-semibold transition ${
                 filter === "all"
                   ? "border-primary bg-primary text-primary-foreground"
                   : "border-border bg-background hover:bg-secondary"
@@ -86,7 +86,7 @@ export function MistakesModal({
               <button
                 type="button"
                 onClick={onFix}
-                className="ml-auto rounded-md bg-rose-600 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-rose-500"
+                className="ml-auto btn btn-sm btn-rose"
               >
                 🎯 Làm {stillWrong.length} câu sai
               </button>
@@ -98,7 +98,7 @@ export function MistakesModal({
       <div className="flex-1 overflow-y-auto">
         <div className="mx-auto max-w-5xl space-y-4 p-4 sm:p-6">
           {list.length === 0 ? (
-            <div className="rounded-xl border border-emerald-300 bg-emerald-50 p-8 text-center font-display text-xl font-bold text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-300">
+            <div className="rounded-3xl border-2 border-emerald-300 bg-emerald-50 p-8 text-center font-display text-xl font-bold text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-300">
               ✅ Hết câu sai trong chuyên đề này!
             </div>
           ) : (
@@ -111,7 +111,7 @@ export function MistakesModal({
               return (
                 <div
                   key={`${rec.lessonIdx}:${rec.questionNo}`}
-                  className="rounded-xl border border-border bg-card p-4 shadow-sm sm:p-5"
+                  className="card p-4 shadow-sm sm:p-5"
                 >
                   <div className="mb-2 flex flex-wrap items-center gap-2 text-xs">
                     {rec.correct ? (

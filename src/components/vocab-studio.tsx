@@ -184,7 +184,7 @@ export function VocabStudio({
   return (
     <div className="space-y-4">
       {/* Thanh điều khiển chế độ & thống kê */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card p-3.5 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 card p-3.5 shadow-sm">
         <div>
           <h3 className="font-display text-base font-extrabold sm:text-lg">{title}</h3>
           <p className="text-xs text-muted-foreground">
@@ -203,7 +203,7 @@ export function VocabStudio({
           <button
             type="button"
             onClick={() => setOnlyDue((v) => !v)}
-            className={`rounded-md border px-2.5 py-1.5 text-xs font-semibold transition ${
+            className={`rounded-xl border-2 px-2.5 py-1.5 text-xs font-semibold transition ${
               onlyDue
                 ? "border-amber-500 bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200"
                 : "border-border bg-background hover:bg-secondary"
@@ -242,7 +242,7 @@ export function VocabStudio({
       </div>
 
       {activeCards.length === 0 ? (
-        <div className="rounded-xl border border-emerald-300 bg-emerald-50/70 p-8 text-center dark:border-emerald-900 dark:bg-emerald-950/25">
+        <div className="rounded-3xl border-2 border-emerald-300 bg-emerald-50/70 p-8 text-center dark:border-emerald-900 dark:bg-emerald-950/25">
           <p className="font-display text-lg font-extrabold text-emerald-700 dark:text-emerald-300">
             {onlyDue ? "✅ Bạn đã ôn hết các từ đến hạn!" : emptyMessage}
           </p>
@@ -250,14 +250,14 @@ export function VocabStudio({
             <button
               type="button"
               onClick={() => setOnlyDue(false)}
-              className="mt-3 rounded-md border border-border bg-background px-3 py-1.5 text-xs font-semibold hover:bg-secondary"
+              className="mt-3 btn btn-sm btn-white"
             >
               Xem toàn bộ {cards.length} từ
             </button>
           ) : null}
         </div>
       ) : mode === "table" ? (
-        <div className="overflow-x-auto rounded-xl border border-border bg-card shadow-sm">
+        <div className="overflow-x-auto card shadow-sm">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-border bg-muted/50 text-xs uppercase tracking-wider text-muted-foreground">
@@ -309,7 +309,7 @@ export function VocabStudio({
                         <button
                           type="button"
                           onClick={() => speakEnglish(c.term, 1.0)}
-                          className="rounded border border-border bg-background px-2 py-1 text-xs hover:bg-secondary"
+                          className="btn btn-sm btn-white"
                           title="Phát âm chuẩn"
                         >
                           🔊
@@ -318,7 +318,7 @@ export function VocabStudio({
                           href={longmanUrl(c.term)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="rounded border border-border bg-background px-2 py-1 text-xs font-medium hover:bg-secondary"
+                          className="btn btn-sm btn-white"
                           title="Tra Longman Dictionary"
                         >
                           Longman
@@ -327,7 +327,7 @@ export function VocabStudio({
                           href={oxfordUrl(c.term)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="rounded border border-border bg-background px-2 py-1 text-xs font-medium hover:bg-secondary"
+                          className="btn btn-sm btn-white"
                           title="Tra Oxford Learner's Dictionary"
                         >
                           Oxford
@@ -336,7 +336,7 @@ export function VocabStudio({
                           <button
                             type="button"
                             onClick={() => setContextCard(c)}
-                            className="rounded border border-primary/40 bg-primary/10 px-2 py-1 text-xs font-semibold text-primary hover:bg-primary hover:text-primary-foreground"
+                            className="btn btn-sm btn-white text-indigo-700"
                           >
                             Ngữ cảnh
                           </button>
@@ -394,7 +394,7 @@ export function VocabStudio({
           </div>
 
           {/* Thẻ Flashcard */}
-          <div className="overflow-hidden rounded-2xl border-2 border-border bg-card shadow-md">
+          <div className="overflow-hidden card">
             {/* Dải trên: Ngữ âm + Từ loại nổi bật ở trung tâm */}
             <div
               role="button"
@@ -528,7 +528,7 @@ export function VocabStudio({
         </div>
       ) : current ? (
         /* Trắc nghiệm Paraphrase / Nghĩa 5 giây */
-        <div className="mx-auto max-w-2xl rounded-2xl border border-border bg-card p-6 shadow-sm">
+        <div className="mx-auto max-w-2xl card p-6">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3 text-xs text-muted-foreground">
             <span>
               Câu {safeIdx + 1}/{activeCards.length} · Phím tắt 1–4 / A–D, Enter sang câu tiếp
@@ -580,7 +580,7 @@ export function VocabStudio({
                   : o.key === quizPicked
                   ? "border-rose-400 bg-rose-50 text-rose-900 dark:bg-rose-950/30 dark:text-rose-200"
                   : "border-border opacity-60"
-                : "border-border hover:border-primary/60 hover:bg-secondary/60";
+                : "border-orange-100 bg-white hover:border-indigo-300 hover:bg-indigo-50/60";
               return (
                 <button
                   key={o.key}
@@ -590,7 +590,7 @@ export function VocabStudio({
                     setQuizPicked(o.key);
                     recordVocabReview(current.id, o.isCorrect ? 3 : 1);
                   }}
-                  className={`rounded-lg border px-3.5 py-2.5 text-left text-sm transition ${cls}`}
+                  className={`rounded-2xl border-2 border-b-4 px-3.5 py-2.5 text-left text-sm transition ${cls}`}
                 >
                   <span className="font-bold">({o.key})</span> {o.text}
                 </button>
@@ -613,7 +613,7 @@ export function VocabStudio({
                   <button
                     type="button"
                     onClick={() => setContextCard(current)}
-                    className="rounded-md border border-primary/40 bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary"
+                    className="btn btn-sm btn-white text-indigo-700"
                   >
                     📖 Xem ngữ cảnh ({current.context.lessonTitle})
                   </button>
@@ -626,7 +626,7 @@ export function VocabStudio({
                     setQuizPicked(null);
                     setIndex((v) => (v < activeCards.length - 1 ? v + 1 : 0));
                   }}
-                  className="rounded-md bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground"
+                  className="btn btn-sm btn-indigo"
                 >
                   Từ tiếp theo (Enter) →
                 </button>
@@ -643,7 +643,7 @@ export function VocabStudio({
           role="dialog"
           aria-modal="true"
         >
-          <div className="flex max-h-[85vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-xl">
+          <div className="flex max-h-[85vh] w-full max-w-3xl flex-col overflow-hidden card shadow-xl">
             <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-3">
               <div className="min-w-0">
                 <h4 className="truncate font-display text-base font-extrabold">
@@ -656,7 +656,7 @@ export function VocabStudio({
               <button
                 type="button"
                 onClick={() => setContextCard(null)}
-                className="rounded-md border border-border px-2.5 py-1 text-xs font-semibold hover:bg-secondary"
+                className="btn btn-sm btn-white"
               >
                 ✕ Đóng
               </button>
@@ -676,7 +676,7 @@ export function VocabStudio({
               <button
                 type="button"
                 onClick={() => setContextCard(null)}
-                className="rounded-md border border-border bg-background px-3 py-1.5 text-xs font-semibold hover:bg-secondary"
+                className="btn btn-sm btn-white"
               >
                 Đóng để ôn tiếp
               </button>
@@ -689,7 +689,7 @@ export function VocabStudio({
                   highlight: cleanTermForLookup(contextCard.term),
                 }}
                 onClick={() => setContextCard(null)}
-                className="rounded-md bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground hover:bg-primary/90"
+                className="btn btn-sm btn-indigo"
               >
                 Mở thẳng Bài {contextCard.context.lessonIdx + 1} →
               </Link>

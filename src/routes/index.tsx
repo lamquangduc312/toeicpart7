@@ -32,6 +32,15 @@ const STEPS = [
   { t: "Ghi nhớ chủ động", d: "Bảng truy xuất 5 giây và bộ thuật ngữ — paraphrase sẵn sàng nạp vào Anki để ôn lặp lại." },
 ];
 
+const STEP_COLORS = [
+  "border-pink-200 bg-pink-50 text-pink-600",
+  "border-orange-200 bg-orange-50 text-orange-600",
+  "border-teal-200 bg-teal-50 text-teal-600",
+  "border-indigo-200 bg-indigo-50 text-indigo-600",
+];
+
+const WHY_ICONS = ["🗂️", "🏢", "🪤"];
+
 const WHY = [
   ["Theo chuyên đề, không theo đề", "Gom các bài cùng một lĩnh vực để từ vựng và mô-típ câu hỏi lặp lại, nhớ sâu và nhanh hơn."],
   ["Tình huống doanh nghiệp thật", "Hoàn tiền trừ đúp, phạt SLA, container bị giữ, đối soát công nợ — gặp trong đề và cả trong công việc."],
@@ -45,30 +54,37 @@ function Index() {
       <section className="mx-auto max-w-6xl px-4 py-6 md:py-8">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-            <span className="whitespace-nowrap rounded bg-accent px-2.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-accent-foreground">
-              Phương pháp thực học mới
+            <span className="chip whitespace-nowrap bg-orange-100 px-3 py-1 text-orange-700">
+              ✨ Phương pháp thực học mới
             </span>
             <a
               href="#chuyen-de-section"
-              className="whitespace-nowrap rounded-md bg-primary px-3.5 py-2 text-xs font-semibold text-primary-foreground shadow-sm transition hover:bg-primary/90 sm:px-4 sm:py-2 sm:text-sm"
+              className="btn btn-pink whitespace-nowrap px-3.5 py-1.5 text-sm sm:px-4 sm:text-base"
             >
-              Bắt đầu học ngay
+              🚀 Bắt đầu học ngay
             </a>
             <a
               href="#cach-hoc"
-              className="whitespace-nowrap rounded-md border border-border px-3.5 py-2 text-xs font-semibold transition hover:bg-secondary sm:px-4 sm:py-2 sm:text-sm"
+              className="btn btn-white whitespace-nowrap px-3.5 py-1.5 text-sm sm:px-4 sm:text-base"
             >
               Cách học hoạt động
             </a>
           </div>
-          <dl className="flex items-center gap-5 border-t border-border pt-3 lg:border-t-0 lg:border-l lg:pl-6 lg:pt-0">
+          <dl className="flex flex-wrap items-center gap-2">
             {[
               [TOPICS.length, "chuyên đề"],
               [totalLessons, "bài thực hành"],
               [totalLessons * 5, "câu hỏi ETS"],
-            ].map(([n, l]) => (
-              <div key={String(l)} className="flex items-baseline gap-1.5 whitespace-nowrap">
-                <dt className="font-display text-xl font-extrabold leading-none sm:text-2xl">{n}</dt>
+            ].map(([n, l], i) => (
+              <div
+                key={String(l)}
+                className="card flex items-baseline gap-1.5 whitespace-nowrap rounded-2xl px-3 py-1.5"
+              >
+                <dt
+                  className={`font-display text-xl font-extrabold leading-none sm:text-2xl ${["text-pink-500", "text-orange-500", "text-indigo-600"][i]}`}
+                >
+                  {n}
+                </dt>
                 <dd className="text-xs text-muted-foreground sm:text-sm">{l}</dd>
               </div>
             ))}
@@ -86,8 +102,8 @@ function Index() {
               Bao quát toàn bộ các tình huống nghiệp vụ: TMĐT, bảo trì, ESG, hợp đồng, IT, logistics, tài chính, nhân sự.
             </p>
           </div>
-          <Link to="/chuyen-de" className="text-sm font-semibold text-primary underline-offset-4 hover:underline">
-            Xem danh sách đầy đủ ({TOPICS.length})
+          <Link to="/chuyen-de" className="btn btn-sm btn-white text-sm">
+            Xem tất cả ({TOPICS.length}) →
           </Link>
         </div>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -97,27 +113,30 @@ function Index() {
         </div>
       </section>
 
-      <section id="cach-hoc" className="bg-primary py-12 text-primary-foreground md:py-16">
+      <section id="cach-hoc" className="scroll-mt-20 border-y-2 border-orange-100 bg-white/80 py-12 md:py-16">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="font-display text-2xl font-extrabold leading-tight sm:text-3xl md:text-4xl">
-            4 bước trong mỗi bài học
+            4 bước trong <span className="text-indigo-600">mỗi bài học</span>
           </h2>
           <ol className="mt-8 grid gap-6 md:mt-10 md:grid-cols-4">
             {STEPS.map((s, i) => (
-              <li key={s.t} className="border-t-2 border-accent pt-4">
-                <span className="font-display text-2xl font-extrabold text-accent">0{i + 1}</span>
-                <h3 className="mt-2 font-semibold">{s.t}</h3>
-                <p className="mt-2 text-sm opacity-80">{s.d}</p>
+              <li key={s.t} className={`rounded-3xl border-2 p-5 ${STEP_COLORS[i]}`}>
+                <span className="grid h-10 w-10 place-items-center rounded-2xl bg-white font-display text-xl font-extrabold shadow-sm">
+                  {i + 1}
+                </span>
+                <h3 className="mt-3 font-display text-lg font-extrabold text-slate-800">{s.t}</h3>
+                <p className="mt-1.5 text-sm text-slate-600">{s.d}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-3 md:py-16">
-        {WHY.map(([t, d]) => (
-          <div key={t}>
-            <h3 className="font-display text-xl font-extrabold">{t}</h3>
+      <section className="mx-auto grid max-w-6xl gap-5 px-4 py-12 md:grid-cols-3 md:py-16">
+        {WHY.map(([t, d], i) => (
+          <div key={t} className="card p-6">
+            <span className="text-3xl">{WHY_ICONS[i]}</span>
+            <h3 className="mt-2 font-display text-xl font-extrabold">{t}</h3>
             <p className="mt-2 text-muted-foreground">{d}</p>
           </div>
         ))}
