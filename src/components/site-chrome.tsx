@@ -31,7 +31,8 @@ export function SiteHeader() {
     ? "vocab"
     : pathname.startsWith("/tien-do")
     ? "progress"
-    : pathname === "/" && hash === "#cach-hoc"
+    : // TanStack Router trả hash KHÔNG có dấu "#" ("cach-hoc") – chuẩn hóa để so sánh được cả hai dạng
+    pathname === "/" && hash.replace(/^#/, "") === "cach-hoc"
     ? "method"
     : "topics";
 
