@@ -199,6 +199,13 @@
     @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
   }
 
+  /* Phiên âm IPA: font có đủ ký tự IPA (ɪ ə ʃ ŋ ɔː ˈ), chữ rõ, giãn nhẹ – không dùng font-mono */
+  .ipa {
+    font-family: "Noto Sans", "Segoe UI", "Lucida Sans Unicode", "Arial Unicode MS", sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
   /* Dải cầu vồng trên đầu trang */
   .rainbow-bar {
     background: linear-gradient(90deg, #f472b6, #fb923c, #facc15, #34d399, #38bdf8, #a78bfa);

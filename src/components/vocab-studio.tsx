@@ -30,6 +30,8 @@ export interface VocabCardData {
   example?: string;
   collocations?: string;
   groupLabel?: string;
+  /** Từ đồng nghĩa / gần nghĩa, đã xếp gần nghĩa nhất trước (kèm nghĩa nếu có). */
+  synonyms?: { term: string; meaning?: string }[];
   context?: VocabContextRef;
 }
 
@@ -71,6 +73,75 @@ const STATUS_META: Record<VocabStatus, { label: string; cls: string }> = {
   mastered: { label: "🌟 Vững", cls: "bg-emerald-100 text-emerald-700" },
 };
 const STATUS_ORDER: Record<VocabStatus, number> = { weak: 0, due: 1, new: 2, learning: 3, mastered: 4 };
+
+/**
+ * Đồng nghĩa xếp theo mức gần nghĩa (số 1 = gần nhất). 3 từ đầu nổi bật; từ có trong 14 nhóm hiện kèm nghĩa.
+ * Bấm vào từ để nghe phát âm (không lật thẻ).
+ */
+function SynonymList({ synonyms }: { synonyms: { term: string; meaning?: string }[] }) {
+  const withMeaning = synonyms.some((s) => s.meaning);
+  const top = withMeaning ? synonyms.slice(0, 5) : synonyms;
+  const rest = withMeaning ? synonyms.slice(5) : [];
+  const num = (i: number) => (
+    <span
+      className={`grid h-5 w-5 shrink-0 place-items-center rounded-full font-display text-[11px] font-bold ${
+        i < 3 ? "bg-indigo-600 text-white" : "bg-slate-200 text-slate-600"
+      }`}
+    >
+      {i + 1}
+    </span>
+  );
+  const speak = (e: React.MouseEvent, term: string) => {
+    e.stopPropagation();
+    speakEnglish(term, 1.0);
+  };
+  return (
+    <div className="rounded-2xl border-2 border-indigo-100 bg-indigo-50/50 p-3">
+      <p className="mb-2 text-xs font-bold text-indigo-700">≈ Đồng nghĩa · gần nghĩa nhất trước</p>
+      {withMeaning ? (
+        <ol className="space-y-1">
+          {top.map((s, i) => (
+            <li key={s.term}>
+              <button
+                type="button"
+                onClick={(e) => speak(e, s.term)}
+                title="Bấm để nghe"
+                className="flex w-full items-start gap-2 rounded-lg px-1.5 py-1 text-left transition hover:bg-white"
+              >
+                {num(i)}
+                <span className={`shrink-0 font-semibold ${i < 3 ? "text-indigo-900" : "text-slate-700"}`}>{s.term}</span>
+                {s.meaning ? <span className="min-w-0 text-sm text-muted-foreground">– {s.meaning}</span> : null}
+              </button>
+            </li>
+          ))}
+          {rest.length > 0 ? (
+            <li className="px-1.5 pt-1 text-xs text-muted-foreground">
+              Xa nghĩa hơn: {rest.map((s) => s.term).join(" · ")}
+            </li>
+          ) : null}
+        </ol>
+      ) : (
+        <ol className="flex flex-wrap gap-1.5">
+          {top.map((s, i) => (
+            <li key={s.term}>
+              <button
+                type="button"
+                onClick={(e) => speak(e, s.term)}
+                title="Bấm để nghe"
+                className={`inline-flex items-center gap-1.5 rounded-full border-2 bg-white px-2 py-1 text-left text-sm font-semibold transition hover:border-indigo-400 ${
+                  i < 3 ? "border-indigo-200 text-indigo-900" : "border-slate-200 text-slate-600"
+                }`}
+              >
+                {num(i)}
+                {s.term}
+              </button>
+            </li>
+          ))}
+        </ol>
+      )}
+    </div>
+  );
+}
 
 export function VocabStatusBadge({ status, className = "" }: { status: VocabStatus; className?: string }) {
   const m = STATUS_META[status];
@@ -117,11 +188,13 @@ function openDictionaryTab(url: string) {
   }, 0);
 }
 
+const AUTO_SPEAK_KEY = "toeicpart7:vocab-ui:auto-speak";
+
 /** Bảng phím tắt hiển thị dưới thẻ (màn hình lớn). */
 const VOCAB_SHORTCUTS: [string, string][] = [
-  ["Space", "lật"],
-  ["Enter", "đọc"],
-  ["⇧ Enter", "đọc chậm"],
+  ["Enter", "lật"],
+  ["Space", "đọc"],
+  ["⇧ Space", "đọc chậm"],
   ["Ctrl Space", "Longman"],
   ["Ctrl Enter", "Oxford"],
   ["1–4", "chấm"],
@@ -145,6 +218,24 @@ export function VocabStudio({
   const [flipped, setFlipped] = useState(false);
   const [contextCard, setContextCard] = useState<VocabCardData | null>(null);
   const [extraNew, setExtraNew] = useState(0);
+  // Tự đọc từ khi sang thẻ mới (nhớ lựa chọn trên máy)
+  const [autoSpeak, setAutoSpeak] = useState<boolean>(() => {
+    if (typeof window === "undefined") return true;
+    try {
+      return window.localStorage.getItem(AUTO_SPEAK_KEY) !== "0";
+    } catch {
+      return true;
+    }
+  });
+  const toggleAutoSpeak = () =>
+    setAutoSpeak((v) => {
+      try {
+        window.localStorage.setItem(AUTO_SPEAK_KEY, v ? "0" : "1");
+      } catch {
+        // bỏ qua
+      }
+      return !v;
+    });
   const [resetToken, setResetToken] = useState(0);
   const [reviewedCount, setReviewedCount] = useState(0);
   const requeueCount = useRef<Record<string, number>>({});
@@ -273,7 +364,16 @@ export function VocabStudio({
     }));
   }, [current, cards]);
 
-  // Phím tắt (xem VOCAB_SHORTCUTS): Space lật · Enter đọc · Shift+Enter đọc chậm
+  // Sang thẻ mới → tự đọc từ (trình duyệt chỉ cho phát tiếng sau lần bấm/gõ phím đầu tiên trên trang)
+  const currentId = current?.id;
+  const currentTerm = current?.term;
+  useEffect(() => {
+    if (!autoSpeak || mode === "table" || !currentTerm) return;
+    const t = window.setTimeout(() => speakEnglish(currentTerm, 1.0), 150);
+    return () => window.clearTimeout(t);
+  }, [autoSpeak, mode, currentId, currentTerm]);
+
+  // Phím tắt (xem VOCAB_SHORTCUTS): Enter lật · Space đọc · Shift+Space đọc chậm
   // Ctrl+Space tra Longman · Ctrl/⌘+Enter tra Oxford · 1–4 chấm · ← → chuyển thẻ
   useEffect(() => {
     if (mode === "table" || contextCard || !current) return;
@@ -293,18 +393,27 @@ export function VocabStudio({
       }
       if (e.ctrlKey || e.metaKey || e.altKey) return;
 
-      // Enter khi đang đứng trên nút / liên kết → để nút đó tự xử lý
-      const onControl = e.target instanceof HTMLElement && !!e.target.closest("button, a");
-      const speakKey = e.key === "Enter" && !onControl;
+      // Đang đứng trên liên kết (Longman/Oxford) → Enter để liên kết tự mở
+      const target = e.target instanceof HTMLElement ? e.target : null;
+      if (e.key === "Enter" && target?.closest("a")) return;
+      // Đang đứng trên nút (vừa bấm chuột) → bỏ focus để Space/Enter không "bấm" lại nút đó
+      const releaseButton = () => {
+        const btn = target?.closest("button");
+        if (btn instanceof HTMLElement) btn.blur();
+      };
+
+      // Space: đọc (Shift + Space: đọc chậm) – dùng chung cho Flashcard và Trắc nghiệm
+      if (e.code === "Space") {
+        e.preventDefault();
+        releaseButton();
+        speakEnglish(current.term, e.shiftKey ? 0.8 : 1.0);
+        return;
+      }
 
       if (mode === "flashcard") {
-        if (speakKey) {
+        if (e.key === "Enter") {
           e.preventDefault();
-          speakEnglish(current.term, e.shiftKey ? 0.8 : 1.0);
-          return;
-        }
-        if (e.code === "Space") {
-          e.preventDefault();
+          releaseButton();
           setFlipped((f) => !f);
           return;
         }
@@ -333,12 +442,8 @@ export function VocabStudio({
         }
         if (e.key === "Enter" && quizPicked) {
           e.preventDefault();
+          releaseButton();
           goNext();
-          return;
-        }
-        if (speakKey && !quizPicked) {
-          e.preventDefault();
-          speakEnglish(current.term, e.shiftKey ? 0.8 : 1.0);
         }
       }
     };
@@ -475,7 +580,7 @@ export function VocabStudio({
                         ) : null}
                       </div>
                       {c.ipa ? (
-                        <div className="font-mono text-xs text-primary">{c.ipa}</div>
+                        <div className="ipa text-sm text-sky-800">{c.ipa}</div>
                       ) : null}
                       {c.groupLabel ? (
                         <span className="mt-1 inline-block rounded bg-secondary px-1.5 py-0.5 text-[10px] font-medium text-secondary-foreground">
@@ -488,6 +593,11 @@ export function VocabStudio({
                       {c.paraphrases ? (
                         <p className="text-xs text-sky-700 dark:text-sky-300">
                           <b>Paraphrase:</b> {c.paraphrases}
+                        </p>
+                      ) : null}
+                      {!c.paraphrases && c.synonyms && c.synonyms.length > 0 ? (
+                        <p className="text-xs text-indigo-700">
+                          <b>≈</b> {c.synonyms.slice(0, 4).map((s) => s.term).join(" · ")}
                         </p>
                       ) : null}
                       {c.collocations ? (
@@ -555,6 +665,15 @@ export function VocabStudio({
             <div className="flex shrink-0 gap-1">
               <button
                 type="button"
+                onClick={toggleAutoSpeak}
+                aria-pressed={autoSpeak}
+                title={autoSpeak ? "Đang tự đọc khi sang từ mới – bấm để tắt" : "Bấm để tự đọc khi sang từ mới"}
+                className={`btn btn-sm ${autoSpeak ? "border-2 border-b-[3px] border-sky-300 bg-sky-50 text-sky-800" : "btn-white text-slate-400"}`}
+              >
+                {autoSpeak ? "🔊" : "🔇"}<span className="hidden sm:inline"> Tự đọc</span>
+              </button>
+              <button
+                type="button"
                 disabled={safeIdx === 0}
                 onClick={() => {
                   setFlipped(false);
@@ -603,7 +722,7 @@ export function VocabStudio({
               </h4>
               <div className="mt-2 flex flex-wrap items-center justify-center gap-2 text-sm">
                 {current.ipa ? (
-                  <span className="rounded bg-sky-50 px-2 py-0.5 font-mono text-sky-700 dark:bg-sky-950/40 dark:text-sky-300">
+                  <span className="ipa rounded-lg border-2 border-sky-100 bg-sky-50 px-2.5 py-0.5 text-lg text-slate-800 sm:text-xl">
                     {current.ipa}
                   </span>
                 ) : null}
@@ -620,7 +739,7 @@ export function VocabStudio({
                     speakEnglish(current.term, 1.0);
                   }}
                   className="btn btn-sm border-2 border-b-[3px] border-sky-300 bg-sky-50 px-2 text-sky-800 hover:bg-sky-100"
-                  title="Đọc (Enter)"
+                  title="Đọc (Space)"
                   aria-label="Đọc"
                 >
                   🔊<span className="hidden sm:inline"> Đọc</span>
@@ -632,7 +751,7 @@ export function VocabStudio({
                     speakEnglish(current.term, 0.8);
                   }}
                   className="btn btn-sm border-2 border-b-[3px] border-teal-300 bg-teal-50 px-2 text-teal-800 hover:bg-teal-100"
-                  title="Đọc chậm (Shift + Enter)"
+                  title="Đọc chậm (Shift + Space)"
                   aria-label="Đọc chậm"
                 >
                   🐢<span className="hidden sm:inline"> Chậm</span>
@@ -642,8 +761,10 @@ export function VocabStudio({
               {flipped ? (
                 <div className="animate-pop mt-5 space-y-2.5 border-t-2 border-dashed border-orange-100 pt-4 text-left">
                   <p className="text-base font-bold text-foreground">{current.meaning}</p>
-                  {current.paraphrases ? (
-                    <div className="rounded-lg border border-sky-200 bg-sky-50/80 p-3 text-sm text-sky-900 dark:border-sky-900 dark:bg-sky-950/30 dark:text-sky-200">
+                  {current.synonyms && current.synonyms.length > 0 ? (
+                    <SynonymList synonyms={current.synonyms} />
+                  ) : current.paraphrases ? (
+                    <div className="rounded-lg border border-sky-200 bg-sky-50/80 p-3 text-sm text-sky-900">
                       <b>Paraphrase ETS:</b> {current.paraphrases}
                     </div>
                   ) : null}
@@ -733,7 +854,7 @@ export function VocabStudio({
         <div className="mx-auto max-w-2xl card p-6">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3 text-xs text-muted-foreground">
             <span>
-              Câu {safeIdx + 1}/{queue.length} · 1–4 / A–D chọn · Enter đọc (sau khi chọn: câu tiếp) · Ctrl+Space Longman · Ctrl+Enter Oxford
+              Câu {safeIdx + 1}/{queue.length} · 1–4 / A–D chọn · Space đọc · Enter câu tiếp · Ctrl+Space Longman · Ctrl+Enter Oxford
             </span>
             <div className="flex items-center gap-2">
               <button
@@ -769,7 +890,7 @@ export function VocabStudio({
             <h4 className="mt-1 font-display text-2xl font-extrabold text-foreground">
               {current.term}{" "}
               {current.ipa ? (
-                <span className="font-mono text-sm font-normal text-primary">{current.ipa}</span>
+                <span className="ipa text-base font-normal text-sky-800">{current.ipa}</span>
               ) : null}
             </h4>
           </div>

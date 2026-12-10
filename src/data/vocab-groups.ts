@@ -202,3 +202,113 @@ export const VOCAB_GROUPS: VocabGroup[] = [
     ],
   },
 ];
+
+/**
+ * Từ đồng nghĩa / gần nghĩa của từng mục, XẾP THEO MỨC GẦN NGHĨA (gần nhất đứng đầu).
+ * Ưu tiên các từ trong cùng nhóm (hiện kèm nghĩa); nhóm "Từ vựng quan trọng khác" dùng từ ngoài danh sách.
+ * Khóa = id mục từ trong VOCAB_GROUPS.
+ */
+export const NEAR_SYNONYMS: Record<string, string[]> = {
+  // Yêu cầu, đòi hỏi
+  "req-request": ["Ask for", "Require", "Inquire"],
+  "req-require": ["Request", "Ask for", "Inquire"],
+  "req-inquire": ["Request", "Ask for", "Require"],
+  "req-ask-for": ["Request", "Require", "Inquire"],
+  // Nộp tài liệu
+  "sub-hand-in": ["Turn in", "Submit", "File"],
+  "sub-turn-in": ["Hand in", "Submit", "File"],
+  "sub-submit": ["Hand in", "Turn in", "File"],
+  "sub-file": ["Submit", "Hand in", "Turn in"],
+  // Tăng cường, cải thiện
+  "imp-enhance": ["Improve", "Boost", "Enrich", "Advance", "Promote"],
+  "imp-improve": ["Enhance", "Boost", "Advance", "Enrich", "Promote"],
+  "imp-promote": ["Boost", "Advance", "Enhance", "Improve", "Enrich"],
+  "imp-enrich": ["Enhance", "Improve", "Boost", "Advance", "Promote"],
+  "imp-advance": ["Promote", "Improve", "Enhance", "Boost", "Enrich"],
+  "imp-boost": ["Enhance", "Promote", "Improve", "Advance", "Enrich"],
+  // Lịch trình, kế hoạch
+  "sch-itinerary": ["Schedule", "Timetable", "Plan", "Agenda", "Calendar"],
+  "sch-schedule": ["Timetable", "Itinerary", "Calendar", "Agenda", "Plan"],
+  "sch-plan": ["Schedule", "Agenda", "Itinerary", "Timetable", "Calendar"],
+  "sch-agenda": ["Schedule", "Plan", "Itinerary", "Timetable", "Calendar"],
+  "sch-timetable": ["Schedule", "Itinerary", "Calendar", "Agenda", "Plan"],
+  "sch-calendar": ["Schedule", "Timetable", "Agenda", "Itinerary", "Plan"],
+  // Nhóm, đội ngũ
+  "grp-crew": ["Team", "Group", "Panel", "Board"],
+  "grp-team": ["Crew", "Group", "Panel", "Board"],
+  "grp-group": ["Team", "Crew", "Panel", "Board"],
+  "grp-board": ["Panel", "Group", "Team", "Crew"],
+  "grp-panel": ["Board", "Group", "Team", "Crew"],
+  // Thực hiện, thi hành
+  "exe-perform": ["Carry out", "Conduct", "Implement", "Adopt"],
+  "exe-carry-out": ["Conduct", "Perform", "Implement", "Adopt"],
+  "exe-conduct": ["Carry out", "Perform", "Implement", "Adopt"],
+  "exe-implement": ["Carry out", "Adopt", "Perform", "Conduct"],
+  "exe-adopt": ["Implement", "Carry out", "Perform", "Conduct"],
+  // Kiểm tra, giám sát, quản lý
+  "mon-inspect": ["Examine", "Go over", "Look over", "Monitor", "Investigate", "Observe", "Supervise", "Oversee", "Manage", "Direct"],
+  "mon-examine": ["Inspect", "Go over", "Investigate", "Look over", "Observe", "Monitor", "Oversee", "Supervise", "Manage", "Direct"],
+  "mon-supervise": ["Oversee", "Monitor", "Manage", "Direct", "Inspect", "Observe", "Examine", "Go over", "Look over", "Investigate"],
+  "mon-manage": ["Direct", "Supervise", "Oversee", "Monitor", "Inspect", "Observe", "Examine", "Go over", "Look over", "Investigate"],
+  "mon-investigate": ["Examine", "Inspect", "Go over", "Look over", "Observe", "Monitor", "Oversee", "Supervise", "Manage", "Direct"],
+  "mon-direct": ["Manage", "Supervise", "Oversee", "Monitor", "Inspect", "Observe", "Examine", "Go over", "Look over", "Investigate"],
+  "mon-oversee": ["Supervise", "Monitor", "Manage", "Direct", "Inspect", "Observe", "Examine", "Go over", "Look over", "Investigate"],
+  "mon-look-over": ["Go over", "Examine", "Inspect", "Observe", "Monitor", "Investigate", "Oversee", "Supervise", "Manage", "Direct"],
+  "mon-go-over": ["Look over", "Examine", "Inspect", "Investigate", "Observe", "Monitor", "Oversee", "Supervise", "Manage", "Direct"],
+  "mon-observe": ["Monitor", "Examine", "Inspect", "Look over", "Oversee", "Supervise", "Go over", "Investigate", "Manage", "Direct"],
+  "mon-monitor": ["Observe", "Oversee", "Supervise", "Inspect", "Examine", "Manage", "Direct", "Go over", "Look over", "Investigate"],
+  // Vượt trội, nổi bật
+  "exc-exceptional": ["Outstanding", "Extraordinary", "Remarkable"],
+  "exc-outstanding": ["Exceptional", "Remarkable", "Extraordinary"],
+  "exc-remarkable": ["Outstanding", "Extraordinary", "Exceptional"],
+  "exc-extraordinary": ["Exceptional", "Remarkable", "Outstanding"],
+  // Dự đoán, bất ngờ
+  "pre-forecast": ["Predict", "Anticipate", "Foresee", "Expect"],
+  "pre-foresee": ["Anticipate", "Predict", "Forecast", "Expect"],
+  "pre-expect": ["Anticipate", "Predict", "Foresee", "Forecast"],
+  "pre-anticipate": ["Foresee", "Expect", "Predict", "Forecast"],
+  "pre-predict": ["Forecast", "Foresee", "Anticipate", "Expect"],
+  "pre-unforeseen": ["Unexpected", "Unanticipated", "Unpredicted", "Sudden"],
+  // Hoàn thành
+  "cmp-complete": ["Finish", "Finalize", "Accomplish", "Fulfill"],
+  "cmp-finalize": ["Complete", "Finish", "Fulfill", "Accomplish"],
+  "cmp-finish": ["Complete", "Finalize", "Accomplish", "Fulfill"],
+  "cmp-accomplish": ["Fulfill", "Complete", "Finish", "Finalize"],
+  "cmp-fulfill": ["Accomplish", "Complete", "Finish", "Finalize"],
+  // Xử lý, giải quyết
+  "hdl-deal-with": ["Take care of", "Address", "Resolve", "Process"],
+  "hdl-take-care-of": ["Deal with", "Address", "Resolve", "Process"],
+  "hdl-address": ["Deal with", "Resolve", "Take care of", "Process"],
+  "hdl-resolve": ["Address", "Deal with", "Take care of", "Process"],
+  "hdl-process": ["Deal with", "Take care of", "Address", "Resolve"],
+  // Tung ra, công bố, tiết lộ
+  "rel-launch": ["Release", "Unveil", "Issue", "Publish", "Display", "Reveal", "Disclose", "Expose"],
+  "rel-publish": ["Release", "Issue", "Disclose", "Reveal", "Launch", "Unveil", "Display", "Expose"],
+  "rel-release": ["Launch", "Issue", "Publish", "Unveil", "Disclose", "Reveal", "Display", "Expose"],
+  "rel-expose": ["Reveal", "Disclose", "Unveil", "Display", "Release", "Publish", "Issue", "Launch"],
+  "rel-issue": ["Release", "Publish", "Launch", "Disclose", "Unveil", "Reveal", "Display", "Expose"],
+  "rel-disclose": ["Reveal", "Expose", "Release", "Publish", "Unveil", "Issue", "Display", "Launch"],
+  "rel-reveal": ["Disclose", "Unveil", "Expose", "Display", "Release", "Publish", "Launch", "Issue"],
+  "rel-unveil": ["Reveal", "Launch", "Release", "Display", "Disclose", "Publish", "Issue", "Expose"],
+  "rel-display": ["Unveil", "Reveal", "Expose", "Launch", "Release", "Publish", "Disclose", "Issue"],
+  // Chỉ sự hư hỏng, trục trặc
+  "brk-malfunction": ["Not working properly", "Out of order", "Defective", "Broken", "Out of service"],
+  "brk-out-of-order": ["Broken", "Out of service", "Malfunction", "Not working properly", "Defective"],
+  "brk-out-of-service": ["Out of order", "Not working properly", "Malfunction", "Broken", "Defective"],
+  "brk-not-working": ["Malfunction", "Out of order", "Defective", "Broken", "Out of service"],
+  "brk-broken": ["Out of order", "Defective", "Malfunction", "Not working properly", "Out of service"],
+  "brk-defective": ["Malfunction", "Broken", "Not working properly", "Out of order", "Out of service"],
+  // Từ vựng quan trọng khác (đồng nghĩa ngoài danh sách)
+  "oth-specify": ["Stipulate", "State", "Detail", "Indicate"],
+  "oth-verify": ["Confirm", "Check", "Validate", "Authenticate"],
+  "oth-prompt": ["Immediate", "Quick", "Timely", "Punctual"],
+  "oth-valid": ["Effective", "In effect", "Legitimate", "Acceptable"],
+  "oth-attach": ["Include", "Append", "Affix", "Enclose"],
+  "oth-estimate": ["Quotation", "Quote", "Assessment", "Approximation"],
+  "oth-vary": ["Differ", "Fluctuate", "Change", "Modify", "Adjust"],
+  "oth-distance": ["Range", "Span", "Gap"],
+  "oth-initial": ["Original", "First", "Preliminary", "Opening"],
+  "oth-extend": ["Prolong", "Lengthen", "Renew", "Expand"],
+  "oth-expand": ["Enlarge", "Broaden", "Grow", "Extend"],
+  "oth-consultant": ["Advisor", "Adviser", "Specialist", "Expert"],
+};

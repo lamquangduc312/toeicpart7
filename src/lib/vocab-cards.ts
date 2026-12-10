@@ -1,10 +1,32 @@
-import { VOCAB_GROUPS } from "@/data/vocab-groups";
+import { NEAR_SYNONYMS, VOCAB_GROUPS } from "@/data/vocab-groups";
 import { cleanTermForLookup } from "@/lib/dictionary";
 import { passageItems, type ParsedTopic } from "@/lib/topic-parser";
 import { extractTopicVocab } from "@/lib/vocab-parser";
 import type { VocabCardData } from "@/components/vocab-studio";
 
 const isStr = (x: unknown): x is string => typeof x === "string";
+
+/** Nghĩa tiếng Việt của mọi từ trong 14 nhóm – để chip đồng nghĩa hiện kèm nghĩa. */
+const GROUP_MEANING = new Map<string, string>(
+  VOCAB_GROUPS.flatMap((g) => g.items.map((it) => [it.term.toLowerCase(), it.meaning] as const))
+);
+
+/** Danh sách đồng nghĩa (đã xếp gần nghĩa nhất trước) → kèm nghĩa nếu từ có trong 14 nhóm. */
+function withMeaning(terms: string[]): { term: string; meaning?: string }[] {
+  return terms.map((term) => {
+    const meaning = GROUP_MEANING.get(term.toLowerCase());
+    return meaning ? { term, meaning } : { term };
+  });
+}
+
+/** Paraphrase của Phần 5 ("A / B / C") → danh sách, giữ thứ tự của đề gốc (từ đứng đầu là gần nghĩa nhất). */
+function splitParaphrases(p: string | undefined): string[] {
+  if (!p) return [];
+  return p
+    .split(/\s+\/\s+|\s*;\s*/)
+    .map((x) => x.trim())
+    .filter((x) => x.length > 1);
+}
 
 /** Trích đoạn văn tiếng Anh + bản dịch của Bài N có chứa từ khóa (hoặc đầu bài nếu không khớp trực tiếp). */
 function buildSnippet(topic: ParsedTopic, lessonIdx: number, term: string) {
@@ -49,6 +71,7 @@ export function buildTopicVocabCards(slug: string, topic: ParsedTopic): VocabCar
       meaning: v.meaning,
       example: v.example,
       groupLabel: v.lessonLabel,
+      synonyms: withMeaning(splitParaphrases(v.paraphrases)),
       ...(snip ? { context: { ...snip, slug } } : {}),
     };
   });
@@ -65,6 +88,7 @@ export function buildGroupVocabCards(groupId?: string): VocabCardData[] {
       meaning: item.meaning,
       collocations: item.collocations,
       groupLabel: g.title,
+      synonyms: withMeaning(NEAR_SYNONYMS[item.id] ?? []),
     }))
   );
 }
