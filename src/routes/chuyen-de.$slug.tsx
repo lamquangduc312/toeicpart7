@@ -75,17 +75,12 @@ function TopicPage() {
     search.tab === "practice" ? "react" : search.tab === "vocab" ? "vocab" : "landing"
   );
   const store = useProgress();
-  // Mặc định tab Từ vựng: bài được chỉ định → các bài đã làm đề → tất cả
-  const [vocabLessonFilter, setVocabLessonFilter] = useState<"all" | "studied" | number>(() => {
-    if (search.lesson !== undefined) return search.lesson;
-    return Object.values(store.questions).some((q) => q.slug === slug) ? "studied" : "all";
-  });
-  // Tiến độ có thể nạp sau lần hiển thị đầu → chọn "Bài đã làm" khi có dữ liệu, nếu người học chưa tự chọn
+  // Mặc định tab Từ vựng: bài được chỉ định (?lesson=) → TẤT CẢ các bài của chuyên đề
+  // (trong "Tất cả", từ của các bài đã làm đề được xếp lên trước – xem TopicVocabTab)
+  const [vocabLessonFilter, setVocabLessonFilter] = useState<"all" | "studied" | number>(() =>
+    search.lesson !== undefined ? search.lesson : "all"
+  );
   const filterTouched = useRef(search.lesson !== undefined);
-  const hasStudied = Object.values(store.questions).some((q) => q.slug === slug);
-  useEffect(() => {
-    if (!filterTouched.current && hasStudied) setVocabLessonFilter("studied");
-  }, [hasStudied]);
   const changeVocabFilter = (v: "all" | "studied" | number) => {
     filterTouched.current = true;
     setVocabLessonFilter(v);
@@ -496,7 +491,12 @@ function TopicVocabTab({
   }, [storeQuestions, slug]);
 
   const filteredCards = useMemo(() => {
-    if (filter === "all") return cards;
+    if (filter === "all") {
+      // Từ của các bài đã làm đề lên trước → hàng đợi "Hôm nay" lấy từ mới của các bài này trước
+      const done = cards.filter((c) => c.context && studiedLessons.has(c.context.lessonIdx));
+      const rest = cards.filter((c) => !(c.context && studiedLessons.has(c.context.lessonIdx)));
+      return [...done, ...rest];
+    }
     if (filter === "studied") return cards.filter((c) => c.context && studiedLessons.has(c.context.lessonIdx));
     return cards.filter((c) => c.context?.lessonIdx === filter);
   }, [cards, filter, studiedLessons]);

@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { TONES, TOPIC_TONE } from "@/components/score-level";
 import type { TopicMeta } from "@/data/topics";
-import { getTopicProgress, useProgress } from "@/lib/progress";
+import { getTopicProgress, isVocabDue, useProgress } from "@/lib/progress";
 
 // Mỗi chuyên đề một màu số thứ tự cho vui mắt (xoay vòng)
 const NUM_COLORS = ["text-pink-500", "text-orange-500", "text-indigo-500", "text-teal-500", "text-violet-500", "text-sky-500"];
@@ -15,10 +15,14 @@ export function TopicCard({ topic, index }: { topic: TopicMeta; index: number })
   const tone = TONES[toneInfo.tone];
   const totalQ = s.questions ?? s.lessons * 5;
   const pct = totalQ > 0 ? Math.min(100, Math.round((prog.answered / totalQ) * 100)) : 0;
+  // Số từ vựng của chuyên đề đang đến hạn ôn (mã thẻ bắt đầu bằng "<slug>:") – không cần nạp dữ liệu chuyên đề
+  const vocabDue = Object.entries(store.vocab).filter(
+    ([id, rec]) => id.startsWith(`${topic.slug}:`) && isVocabDue(rec)
+  ).length;
 
   return (
     <div
-      className={`group flex flex-col justify-between rounded-3xl border-2 p-5 shadow-[0_12px_30px_-18px_rgba(234,88,12,0.45)] transition hover:-translate-y-1 hover:border-indigo-300 hover:shadow-[0_18px_36px_-18px_rgba(79,70,229,0.45)] ${tone.card}`}
+      className={`@container group flex min-w-0 flex-col justify-between rounded-3xl border-2 p-5 shadow-[0_12px_30px_-18px_rgba(234,88,12,0.45)] transition hover:-translate-y-1 hover:border-indigo-300 hover:shadow-[0_18px_36px_-18px_rgba(79,70,229,0.45)] ${tone.card}`}
     >
       <div>
         <div className="flex items-start justify-between gap-2">
@@ -66,10 +70,15 @@ export function TopicCard({ topic, index }: { topic: TopicMeta; index: number })
         ) : null}
       </div>
 
-      {/* Chân thẻ: số bài/câu + nút hành động – luôn 1 dòng */}
+      {/* Chân thẻ: số bài/câu + nút hành động – luôn 1 dòng.
+          Thẻ hẹp (< 19–21rem, vd. lưới 2–3 cột, điện thoại) tự rút gọn nhãn theo bề rộng CỦA THẺ (container query). */}
       <div className="mt-4 flex items-center gap-1.5 whitespace-nowrap border-t-2 border-dashed border-orange-100 pt-3 text-xs">
         <span className="chip min-w-0 shrink truncate bg-orange-50 px-2 text-orange-700" title={`${s.lessons} bài · ${totalQ} câu`}>
-          {s.lessons} bài<span className="text-orange-300">·</span>{totalQ} câu
+          {s.lessons} bài
+          <span className="hidden @[19rem]:inline-flex @[19rem]:gap-1">
+            <span className="text-orange-300">·</span>
+            {totalQ} câu
+          </span>
         </span>
 
         <div className="ml-auto flex shrink-0 items-center gap-1.5">
@@ -78,29 +87,41 @@ export function TopicCard({ topic, index }: { topic: TopicMeta; index: number })
               to="/chuyen-de/$slug"
               params={{ slug: topic.slug }}
               search={{ tab: "practice", mode: "fix" }}
-              className="btn btn-sm btn-rose"
+              className="btn btn-sm btn-soft-rose"
             >
-              🎯 Ôn {prog.wrongItems.length} lỗi
+              🎯 <span className="hidden @[21rem]:inline">Ôn</span> {prog.wrongItems.length} lỗi
             </Link>
           ) : (
             <Link
               to="/chuyen-de/$slug"
               params={{ slug: topic.slug }}
               search={{ tab: "practice" }}
-              className="btn btn-sm btn-indigo"
+              className="btn btn-sm btn-soft-indigo"
             >
               Luyện đề
             </Link>
           )}
+          {/* Ôn từ vựng của các bài trong chuyên đề – dùng chung tiến độ với trang Từ vựng */}
+          <Link
+            to="/chuyen-de/$slug"
+            params={{ slug: topic.slug }}
+            search={{ tab: "vocab" }}
+            className="btn btn-sm btn-soft-teal"
+            title={vocabDue > 0 ? `Ôn từ vựng – ${vocabDue} từ đến hạn` : "Ôn từ vựng các bài của chuyên đề"}
+          >
+            Từ vựng
+            {vocabDue > 0 ? (
+              <span className="rounded-full bg-orange-500 px-1.5 text-[10px] font-bold leading-4 text-white">{vocabDue}</span>
+            ) : null}
+          </Link>
           <a
             href={landingUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-sm btn-white"
-            title="Mở giao diện Landing Page gốc toàn màn hình"
+            className="btn btn-sm btn-white px-1.5"
+            title="Mở Landing Page gốc toàn màn hình (tab mới)"
             aria-label="Mở Landing Page"
           >
-            <span className="sm:max-md:hidden">Landing</span>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="11"

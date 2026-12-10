@@ -187,6 +187,16 @@
   .btn-rose {
     @apply border-rose-800 bg-rose-600 text-white hover:bg-rose-500;
   }
+  /* Nút dịu (pastel): dùng khi nhiều nút đứng cạnh nhau, ví dụ chân thẻ chuyên đề – bớt gắt hơn nút nền đậm */
+  .btn-soft-indigo {
+    @apply border-2 border-b-4 border-indigo-200 bg-indigo-50 text-indigo-700 hover:border-indigo-300 hover:bg-indigo-100;
+  }
+  .btn-soft-teal {
+    @apply border-2 border-b-4 border-teal-200 bg-teal-50 text-teal-700 hover:border-teal-300 hover:bg-teal-100;
+  }
+  .btn-soft-rose {
+    @apply border-2 border-b-4 border-rose-200 bg-rose-50 text-rose-700 hover:border-rose-300 hover:bg-rose-100;
+  }
   .btn-white {
     @apply border-2 border-b-4 border-orange-100 bg-white text-slate-700 hover:bg-orange-50;
   }

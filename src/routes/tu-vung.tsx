@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Page } from "@/components/site-chrome";
 import { VocabStudio, type VocabCardData } from "@/components/vocab-studio";
-import { loadTopic } from "@/data/topics";
+import { loadTopic, TOPICS } from "@/data/topics";
 import { VOCAB_GROUPS } from "@/data/vocab-groups";
 import { isVocabDue, useProgress } from "@/lib/progress";
 import { parseTopic } from "@/lib/topic-parser";
@@ -40,13 +40,17 @@ function writePref(key: string, val: string) {
 
 const TAB_KEY = "toeicpart7:vocab-ui:tu-vung-tab";
 const GROUP_KEY = "toeicpart7:vocab-ui:tu-vung-group";
+const TOPIC_KEY = "toeicpart7:vocab-ui:tu-vung-topic";
+
+type VocabTab = "today" | "topics" | "groups";
 
 function VocabPage() {
   const store = useProgress();
-  const [tab, setTabState] = useState<"today" | "groups">(() =>
-    readPref(TAB_KEY) === "groups" ? "groups" : "today"
-  );
-  const setTab = (t: "today" | "groups") => {
+  const [tab, setTabState] = useState<VocabTab>(() => {
+    const t = readPref(TAB_KEY);
+    return t === "groups" || t === "topics" ? t : "today";
+  });
+  const setTab = (t: VocabTab) => {
     setTabState(t);
     writePref(TAB_KEY, t);
   };
@@ -58,6 +62,22 @@ function VocabPage() {
       m[g.id] = g.items.filter((it) => isVocabDue(store.vocab[`grp:${it.id}`])).length;
     }
     return m;
+  }, [store.vocab]);
+
+  // Từ vựng chuyên đề: mã thẻ "<slug>:L…" / "<slug>:T…" → đếm từ đến hạn & các chuyên đề đã bắt đầu học từ
+  const topicReviewCount = useMemo(() => {
+    const m: Record<string, number> = {};
+    for (const [id, rec] of Object.entries(store.vocab)) {
+      if (id.startsWith("grp:")) continue;
+      const slug = id.slice(0, id.indexOf(":"));
+      if (isVocabDue(rec)) m[slug] = (m[slug] ?? 0) + 1;
+    }
+    return m;
+  }, [store.vocab]);
+  const vocabSlugsKey = useMemo(() => {
+    const s = new Set<string>();
+    for (const id of Object.keys(store.vocab)) if (!id.startsWith("grp:")) s.add(id.slice(0, id.indexOf(":")));
+    return [...s].sort().join(",");
   }, [store.vocab]);
 
   // Nhóm mặc định: lần trước đã chọn → nhóm có nhiều từ cần ôn nhất → nhóm đầu tiên
@@ -78,6 +98,24 @@ function VocabPage() {
     pickedByUser.current = true;
     setSelectedGroupState(id);
     writePref(GROUP_KEY, id);
+  };
+
+  // Chuyên đề mặc định: lần trước đã chọn → chuyên đề có nhiều từ đến hạn nhất → chuyên đề đầu tiên
+  const [selectedTopic, setSelectedTopicState] = useState<string>(() => {
+    const saved = readPref(TOPIC_KEY);
+    return saved && TOPICS.some((t) => t.slug === saved) ? saved : (TOPICS[0]?.slug ?? "");
+  });
+  const topicPicked = useRef(readPref(TOPIC_KEY) !== null);
+  useEffect(() => {
+    if (topicPicked.current) return;
+    const best = [...TOPICS].sort((a, b) => (topicReviewCount[b.slug] ?? 0) - (topicReviewCount[a.slug] ?? 0))[0];
+    if (best && (topicReviewCount[best.slug] ?? 0) > 0) setSelectedTopicState(best.slug);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const setSelectedTopic = (slug: string) => {
+    topicPicked.current = true;
+    setSelectedTopicState(slug);
+    writePref(TOPIC_KEY, slug);
   };
 
   const groupCards = useMemo(
@@ -103,30 +141,35 @@ function VocabPage() {
     return map;
   }, [studiedKey]);
 
-  const [studiedTopicCards, setStudiedTopicCards] = useState<VocabCardData[]>([]);
+  // Ôn hôm nay: từ chuyên đề = từ của các bài đã làm đề + mọi từ chuyên đề đã từng ôn (kể cả ôn từ nút "Từ vựng"
+  // trên thẻ chuyên đề) → từ đến hạn ở chuyên đề nào cũng quay lại đây.
+  const [todayTopicCards, setTodayTopicCards] = useState<VocabCardData[]>([]);
   const [loadingToday, setLoadingToday] = useState(false);
+  const vocabRef = useRef(store.vocab);
+  vocabRef.current = store.vocab;
 
   useEffect(() => {
     if (tab !== "today") return;
-    if (studiedBySlug.size === 0) {
-      setStudiedTopicCards([]);
+    const slugs = new Set<string>([...studiedBySlug.keys(), ...(vocabSlugsKey ? vocabSlugsKey.split(",") : [])]);
+    if (slugs.size === 0) {
+      setTodayTopicCards([]);
       return;
     }
+    const vocabSnapshot = vocabRef.current;
     let cancelled = false;
     setLoadingToday(true);
     void (async () => {
       try {
-        const entries = [...studiedBySlug.entries()];
         const loaded = await Promise.all(
-          entries.map(async ([slug, lessonSet]) => {
-            const raw = await loadTopic(slug);
-            const parsed = parseTopic(raw);
-            return buildTopicVocabCards(slug, parsed).filter(
-              (c) => c.context && lessonSet.has(c.context.lessonIdx)
+          [...slugs].filter((s) => TOPICS.some((t) => t.slug === s)).map(async (slug) => {
+            const lessonSet = studiedBySlug.get(slug) ?? new Set<number>();
+            const cards = buildTopicVocabCards(slug, parseTopic(await loadTopic(slug)));
+            return cards.filter(
+              (c) => (c.context && lessonSet.has(c.context.lessonIdx)) || !!vocabSnapshot[c.id]
             );
           })
         );
-        if (!cancelled) setStudiedTopicCards(loaded.flat());
+        if (!cancelled) setTodayTopicCards(loaded.flat());
       } finally {
         if (!cancelled) setLoadingToday(false);
       }
@@ -134,11 +177,39 @@ function VocabPage() {
     return () => {
       cancelled = true;
     };
-  }, [tab, studiedBySlug]);
+  }, [tab, studiedBySlug, vocabSlugsKey]);
 
-  // Ôn hôm nay: từ của các bài đã làm đứng trước (được ưu tiên khi lấy từ mới), sau đó 14 nhóm từ.
+  // Từ chuyên đề đứng trước (được ưu tiên khi lấy từ mới), sau đó 14 nhóm từ.
   // Hàng đợi trong VocabStudio tự lọc: hay quên → đến hạn → tối đa 10 từ mới/ngày.
-  const todayCards = useMemo(() => [...studiedTopicCards, ...allGroupCards], [studiedTopicCards, allGroupCards]);
+  const todayCards = useMemo(() => [...todayTopicCards, ...allGroupCards], [todayTopicCards, allGroupCards]);
+  const todaySlugCount = useMemo(
+    () => new Set(todayTopicCards.map((c) => c.id.slice(0, c.id.indexOf(":")))).size,
+    [todayTopicCards]
+  );
+
+  // Tab Chuyên đề: toàn bộ từ của chuyên đề đang chọn, từ của bài đã làm đề lên trước
+  const [topicCards, setTopicCards] = useState<VocabCardData[]>([]);
+  const [loadingTopic, setLoadingTopic] = useState(false);
+  useEffect(() => {
+    if (tab !== "topics" || !selectedTopic) return;
+    let cancelled = false;
+    setLoadingTopic(true);
+    void (async () => {
+      try {
+        const cards = buildTopicVocabCards(selectedTopic, parseTopic(await loadTopic(selectedTopic)));
+        const done = studiedBySlug.get(selectedTopic) ?? new Set<number>();
+        const first = cards.filter((c) => c.context && done.has(c.context.lessonIdx));
+        const rest = cards.filter((c) => !(c.context && done.has(c.context.lessonIdx)));
+        if (!cancelled) setTopicCards([...first, ...rest]);
+      } finally {
+        if (!cancelled) setLoadingTopic(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [tab, selectedTopic, studiedBySlug]);
+  const activeTopic = TOPICS.find((t) => t.slug === selectedTopic);
 
   const activeGroupObj = VOCAB_GROUPS.find((g) => g.id === selectedGroup);
   const totalGroupWords = VOCAB_GROUPS.reduce((n, g) => n + g.items.length, 0);
@@ -160,40 +231,38 @@ function VocabPage() {
       </span>
     ) : null;
 
+  const TABS: [VocabTab, string, string][] = [
+    ["today", "🔥 Ôn hôm nay", "bg-orange-500"],
+    ["topics", `Chuyên đề (${TOPICS.length})`, "bg-pink-500"],
+    ["groups", `Nhóm từ (${VOCAB_GROUPS.length})`, "bg-teal-500"],
+  ];
+
   return (
     <Page>
       <section className="mx-auto max-w-6xl space-y-4 px-4 py-6">
-        <div className="grid w-full grid-cols-2 rounded-2xl border-2 border-orange-100 bg-white p-1 text-xs sm:w-auto sm:inline-grid sm:text-sm">
-          <button
-            type="button"
-            onClick={() => setTab("today")}
-            className={`whitespace-nowrap rounded-xl px-3 py-1.5 font-semibold transition ${
-              tab === "today" ? "bg-orange-500 text-white shadow-sm" : "text-muted-foreground hover:bg-orange-50"
-            }`}
-          >
-            🔥 Ôn hôm nay
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab("groups")}
-            className={`whitespace-nowrap rounded-xl px-3 py-1.5 font-semibold transition ${
-              tab === "groups" ? "bg-teal-500 text-white shadow-sm" : "text-muted-foreground hover:bg-orange-50"
-            }`}
-          >
-            Nhóm từ ({VOCAB_GROUPS.length})
-          </button>
+        <div className="grid w-full grid-cols-3 rounded-2xl border-2 border-orange-100 bg-white p-1 text-xs sm:inline-grid sm:w-auto sm:text-sm">
+          {TABS.map(([k, label, on]) => (
+            <button
+              key={k}
+              type="button"
+              onClick={() => setTab(k)}
+              className={`whitespace-nowrap rounded-xl px-2 py-1.5 font-semibold transition sm:px-3 ${
+                tab === k ? `${on} text-white shadow-sm` : "text-muted-foreground hover:bg-orange-50"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
         </div>
 
         {tab === "today" ? (
           loadingToday ? (
-            <div className="card p-8 text-center text-sm text-muted-foreground">
-              Đang tổng hợp từ vựng từ các bài bạn đã học...
-            </div>
+            <div className="card p-8 text-center text-sm text-muted-foreground">Đang tổng hợp từ vựng…</div>
           ) : (
             <VocabStudio
               title={
-                studiedTopicCards.length > 0
-                  ? `Ôn hôm nay · ${studiedBySlug.size} chuyên đề đã làm + 14 nhóm từ`
+                todaySlugCount > 0
+                  ? `Ôn hôm nay · ${todaySlugCount} chuyên đề + 14 nhóm từ`
                   : "Ôn hôm nay · 14 nhóm từ ngữ nghĩa"
               }
               cards={todayCards}
@@ -201,6 +270,34 @@ function VocabPage() {
               storageKey="tu-vung-today"
             />
           )
+        ) : tab === "topics" ? (
+          <div className="space-y-3">
+            {/* Dải chuyên đề 1 dòng, vuốt ngang; huy hiệu cam = số từ đến hạn */}
+            <div className="card flex gap-1.5 overflow-x-auto p-2.5 [scrollbar-width:none]">
+              {TOPICS.map((t, i) => (
+                <button
+                  key={t.slug}
+                  type="button"
+                  onClick={() => setSelectedTopic(t.slug)}
+                  className={chipCls(selectedTopic === t.slug)}
+                  title={t.title}
+                >
+                  <span className="opacity-60">{String(i + 1).padStart(2, "0")}</span> {t.name}
+                  {badge(topicReviewCount[t.slug] ?? 0, selectedTopic === t.slug)}
+                </button>
+              ))}
+            </div>
+            {loadingTopic ? (
+              <div className="card p-8 text-center text-sm text-muted-foreground">Đang tải từ vựng chuyên đề…</div>
+            ) : (
+              <VocabStudio
+                title={`Từ vựng · ${activeTopic?.name ?? ""}`}
+                cards={topicCards}
+                defaultMode="flashcard"
+                storageKey="topic"
+              />
+            )}
+          </div>
         ) : (
           <div className="space-y-3">
             {/* Dải nhóm 1 dòng, vuốt ngang; huy hiệu cam = số từ cần ôn */}
