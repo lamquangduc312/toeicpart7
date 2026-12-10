@@ -1,3 +1,4 @@
+import { LogIn } from "lucide-react";
 import { useEffect, useState } from "react";
 import { isInAppBrowser, signInWithGoogle, signOutUser, useAuthUser } from "@/lib/auth";
 import { isFirebaseConfigured } from "@/lib/firebase";
@@ -63,10 +64,11 @@ export function HeaderAuthButton() {
       type="button"
       disabled={busy}
       onClick={() => void handleLogin()}
-      className="whitespace-nowrap rounded-md border border-border bg-background px-2 py-1.5 text-xs font-semibold text-foreground transition hover:bg-secondary disabled:opacity-50 sm:px-2.5 sm:text-sm"
+      aria-label="Đăng nhập Gmail"
       title="Đăng nhập bằng Gmail để lưu & đồng bộ tiến độ lên Firebase"
+      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border bg-background text-foreground transition hover:bg-secondary disabled:opacity-50 sm:h-9 sm:w-9"
     >
-      {busy ? "..." : "Gmail"}
+      {busy ? <span className="text-xs font-semibold">...</span> : <LogIn className="h-4 w-4" />}
     </button>
   );
 }
