@@ -21,11 +21,23 @@ const isStr = (x: unknown): x is string => typeof x === "string";
  * Ví dụ: "1. Transition / Migrate  /træn.../  <=> Perform upgrade"
  * hoặc:  "BOPIS (Buy Online, Pick Up in Store)  /ˈboʊpɪs/  Click-and-Collect / ..."
  */
+/** Dòng đầu mục từ phải có phiên âm /.../ – để không nhận nhầm gạch đầu dòng, câu hỏi... thành từ vựng. */
+export function isVocabHeaderLine(line: string): boolean {
+  return /\s\/[^/\n]{1,80}\/(?:\s|$)/.test(line);
+}
+
+/** Cùng quy tắc tách với Landing Page (renderVocab) để tên từ hai bên khớp nhau. */
+const LANDING_HEAD_RE = /^(?:(\d+)\.\s*)?(.+?)\s+(\/[^/]+\/(?:\s*-\s*\/[^/]+\/)*)\s+(?:(?:<=>|=)\s*)?(.+)$/;
+
 function parseVocabHeaderLine(line: string): {
   term: string;
   ipa: string;
   paraphrases: string;
 } {
+  const lm = line.trim().match(LANDING_HEAD_RE);
+  if (lm && lm[2] && lm[3]) {
+    return { term: lm[2].trim(), ipa: lm[3].trim(), paraphrases: (lm[4] ?? "").trim() };
+  }
   let s = line.replace(/^\d+\.\s+/, "").trim();
   let paraphrases = "";
 
@@ -88,9 +100,11 @@ export function extractTopicVocab(slug: string, topic: ParsedTopic): TopicVocabI
   const seenTerms = new Set<string>();
 
   topic.lessons.forEach((lesson, lessonIdx) => {
-    const p5 = lesson.parts.find(
-      (p) => p.n === 5 || /TỪ VỰNG|VOCABULARY/i.test(p.title)
-    );
+    // Ưu tiên đúng Phần 5; chỉ dò theo tiêu đề khi bài không đánh số phần
+    // (tiêu đề Phần 3 hay có cụm "trích xuất từ vựng" nên không được dò theo tiêu đề trước).
+    const p5 =
+      lesson.parts.find((p) => p.n === 5) ??
+      lesson.parts.find((p) => /TỪ VỰNG|VOCABULARY/i.test(p.title));
     if (!p5) return;
 
     const lines = [
@@ -112,7 +126,11 @@ export function extractTopicVocab(slug: string, topic: ParsedTopic): TopicVocabI
         continue;
       }
 
-      // Dòng đầu của mục từ mới
+      // Dòng đầu của mục từ mới (bỏ qua dòng không có phiên âm)
+      if (!isVocabHeaderLine(line)) {
+        cur = null;
+        continue;
+      }
       const { term, ipa, paraphrases } = parseVocabHeaderLine(line);
       if (!term) continue;
       const norm = cleanTermForLookup(term).toLowerCase();

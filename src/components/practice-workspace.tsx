@@ -145,27 +145,27 @@ export function PracticeWorkspace({
     <div className="space-y-6">
       {/* Thanh điều khiển dính trên cùng kiểu toanlop5 */}
       <div className="sticky top-0 z-20 rounded-2xl border-2 border-white bg-white/95 p-3 shadow-[0_12px_30px_-18px_rgba(234,88,12,0.45)] backdrop-blur">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-2">
             <span
-              className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${TONES[tone.tone].card} ${TONES[tone.tone].text}`}
+              className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-semibold ${TONES[tone.tone].card} ${TONES[tone.tone].text}`}
             >
               {tone.label}
               {topicProg.accuracy !== null ? ` · ${Math.round(topicProg.accuracy * 100)}%` : ""}
             </span>
-            <span className="text-xs text-muted-foreground">
+            <span className="hidden truncate text-xs text-muted-foreground sm:inline">
               Đã làm {topicProg.answered} câu ({topicProg.correct} đúng)
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             {topicProg.everWrongItems.length > 0 ? (
               <button
                 type="button"
                 onClick={() => setShowMistakesModal(true)}
                 className="btn btn-sm btn-white"
               >
-                👀 Xem lỗi ({topicProg.everWrongItems.length})
+                👀<span className="hidden sm:inline"> Xem</span> lỗi ({topicProg.everWrongItems.length})
               </button>
             ) : null}
             {topicProg.wrongItems.length > 0 ? (
@@ -174,14 +174,14 @@ export function PracticeWorkspace({
                 onClick={startFixMode}
                 className="btn btn-sm btn-rose"
               >
-                🎯 Ôn {topicProg.wrongItems.length} câu sai
+                🎯 Ôn {topicProg.wrongItems.length}<span className="hidden sm:inline"> câu</span> sai
               </button>
             ) : null}
           </div>
         </div>
 
-        {/* Thanh chọn bài học */}
-        <div className="mt-2.5 flex flex-wrap gap-1.5">
+        {/* Thanh chọn bài học – điện thoại: 1 dải vuốt ngang; màn lớn: xuống dòng */}
+        <div className="-mx-3 mt-2.5 flex gap-1.5 overflow-x-auto px-3 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
           {topic.lessons.map((l, k) => {
             const round = store.rounds[`${slug}:${k}`];
             const hasWrong = topicProg.wrongItems.some((w) => w.lessonIdx === k);
@@ -191,7 +191,7 @@ export function PracticeWorkspace({
                 key={k}
                 type="button"
                 onClick={() => setLessonIdx(k)}
-                className={`inline-flex items-center gap-1.5 rounded-xl border-2 border-b-4 px-2.5 py-1.5 text-xs font-medium transition active:translate-y-[2px] active:border-b-2 sm:text-sm ${
+                className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border-2 border-b-4 px-2.5 py-1.5 text-xs font-medium transition active:translate-y-[2px] active:border-b-2 sm:text-sm ${
                   isActive
                     ? "border-indigo-800 bg-indigo-600 text-white"
                     : hasWrong
@@ -457,8 +457,8 @@ function SplitQuestionSession({
     <div className="grid gap-5 lg:grid-cols-12 lg:items-start">
       {/* Cột trái: Bài đọc ETS gốc (cuộn độc lập trên màn hình lớn) */}
       <div className="card overflow-hidden lg:sticky lg:top-28 lg:col-span-7">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-orange-100 bg-orange-50/70 px-4 py-2.5">
-          <span className="font-display text-sm font-extrabold text-primary">
+        <div className="flex items-center justify-between gap-2 border-b-2 border-orange-100 bg-orange-50/70 px-3 py-2.5 sm:px-4">
+          <span className="min-w-0 truncate font-display text-sm font-extrabold text-primary">
             📜 Bài đọc gốc ETS ({lesson.qr || `Bài ${lesson.n}`})
           </span>
           {translationRaw.length > 0 ? (
@@ -471,7 +471,13 @@ function SplitQuestionSession({
                   : "btn-white"
               }`}
             >
-              {showTranslation ? "Ẩn bản dịch" : "🌐 Xem dịch song ngữ"}
+              {showTranslation ? (
+                "Ẩn bản dịch"
+              ) : (
+                <>
+                  🌐<span className="hidden sm:inline"> Xem</span> dịch<span className="hidden sm:inline"> song ngữ</span>
+                </>
+              )}
             </button>
           ) : null}
         </div>
@@ -491,12 +497,12 @@ function SplitQuestionSession({
       {/* Cột phải: Câu hỏi & giải thích */}
       <div className="space-y-4 lg:col-span-5">
         <div className="card p-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
-            <div>
+          <div className="flex items-center justify-between gap-2 border-b-2 border-orange-100 pb-3">
+            <div className="min-w-0">
               <h3 className="font-display text-base font-extrabold">
                 Luyện đề ({answeredCount}/{questions.length})
               </h3>
-              <p className="text-[11px] text-muted-foreground">
+              <p className="hidden text-[11px] text-muted-foreground sm:block">
                 Phím tắt: 1–4 hoặc A–D chọn · ← → chuyển câu · Enter câu tiếp
               </p>
             </div>

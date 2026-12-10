@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { injectEnhance } from "./patch-landing.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -58,7 +59,8 @@ function main() {
 
   fs.mkdirSync(PUBLIC_LANDING_DIR, { recursive: true });
   const destHtml = path.join(PUBLIC_LANDING_DIR, `${slug}.html`);
-  fs.copyFileSync(htmlSrc, destHtml);
+  // Chép HTML và chèn script nâng cấp Phần 5 (thu gọn từ vựng + nhãn trạng thái ôn tập)
+  fs.writeFileSync(destHtml, injectEnhance(html), "utf8");
 
   const payload = { title, labels, raw };
   const destTs = path.join(TOPICS_DIR, `${slug}.ts`);

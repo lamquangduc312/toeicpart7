@@ -165,7 +165,7 @@
 @layer components {
   /* Nút "bấm lún" vui mắt */
   .btn {
-    @apply inline-flex select-none items-center justify-center gap-1.5 rounded-xl border-b-4 px-4 py-2 font-display font-bold leading-tight transition-all duration-100 active:translate-y-[3px] active:border-b disabled:cursor-not-allowed disabled:opacity-50 disabled:active:translate-y-0 disabled:active:border-b-4;
+    @apply inline-flex select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border-b-4 px-4 py-2 font-display font-bold leading-tight transition-all duration-100 active:translate-y-[3px] active:border-b disabled:cursor-not-allowed disabled:opacity-50 disabled:active:translate-y-0 disabled:active:border-b-4;
   }
   .btn-sm {
     @apply rounded-lg border-b-[3px] px-2.5 py-1 text-xs active:translate-y-[2px];

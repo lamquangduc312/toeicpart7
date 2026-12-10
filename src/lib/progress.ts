@@ -30,6 +30,8 @@ export interface VocabRecord {
   lapses: number;
   nextReviewAt: number;
   updatedAt: number;
+  /** Lần đầu học từ này (dùng để giới hạn số từ mới mỗi ngày). */
+  firstSeenAt?: number;
 }
 
 export interface ProgressStore {
@@ -49,6 +51,8 @@ const SYNC_EVENT = "toeicpart7:sync-changed";
 const FIREBASE_TIMEOUT_MS = 8000;
 export const MIN_SAMPLE = 5;
 export const DAILY_GOAL = 10;
+/** Số từ mới tối đa đưa vào hàng đợi "Hôm nay" mỗi ngày. */
+export const DAILY_NEW_VOCAB = 10;
 
 let memoryFallback: string | null = null;
 let currentSyncStatus: SyncStatus = "local";
@@ -370,15 +374,76 @@ export function recordVocabReview(
     lapses,
     nextReviewAt,
     updatedAt: now,
+    firstSeenAt: prev?.firstSeenAt ?? (prev ? prev.updatedAt : now),
   };
 
   saveProgress(store);
   return store;
 }
 
+/** Từ đã học và đã đến hạn ôn. Từ chưa học lần nào KHÔNG tính là đến hạn (đó là "từ mới"). */
 export function isVocabDue(rec: VocabRecord | undefined, now = Date.now()): boolean {
-  if (!rec) return true;
+  if (!rec) return false;
   return rec.nextReviewAt <= now;
+}
+
+/**
+ * Trạng thái hiển thị của 1 từ:
+ * - new: chưa học lần nào
+ * - weak: đến hạn và hay quên (quên ≥ 2 lần hoặc lần gần nhất chấm Quên/Khó)
+ * - due: đến hạn ôn
+ * - learning: đã học, chưa đến hạn, chưa vững
+ * - mastered: ôn ≥ 2 lần, lần gần nhất Nhớ/Dễ và chưa đến hạn
+ */
+export type VocabStatus = "new" | "weak" | "due" | "learning" | "mastered";
+
+export function vocabStatus(rec: VocabRecord | undefined, now = Date.now()): VocabStatus {
+  if (!rec) return "new";
+  const struggling = rec.lapses >= 2 || rec.lastRating <= 2;
+  if (rec.nextReviewAt <= now) return struggling ? "weak" : "due";
+  if (rec.reps >= 2 && !struggling) return "mastered";
+  return "learning";
+}
+
+function startOfToday(now: number): number {
+  const d = new Date(now);
+  d.setHours(0, 0, 0, 0);
+  return d.getTime();
+}
+
+/** Số từ mới đã bắt đầu học trong hôm nay (tính chung mọi nơi học). */
+export function newVocabLearnedToday(vocab: Record<string, VocabRecord>, now = Date.now()): number {
+  const start = startOfToday(now);
+  let n = 0;
+  for (const r of Object.values(vocab)) if ((r.firstSeenAt ?? 0) >= start) n++;
+  return n;
+}
+
+/**
+ * Hàng đợi ôn "Hôm nay" theo thứ tự ưu tiên:
+ * 1) Từ hay quên đến hạn, 2) từ đến hạn (quá hạn lâu nhất trước), 3) tối đa `newLimit` từ mới
+ * (giữ thứ tự đầu vào – nơi gọi tự xếp từ của bài đã làm lên trước).
+ */
+export function buildVocabQueue<T extends { id: string }>(
+  cards: T[],
+  vocab: Record<string, VocabRecord>,
+  newLimit: number,
+  now = Date.now()
+): T[] {
+  const reviews: T[] = [];
+  const fresh: T[] = [];
+  for (const c of cards) {
+    const st = vocabStatus(vocab[c.id], now);
+    if (st === "weak" || st === "due") reviews.push(c);
+    else if (st === "new") fresh.push(c);
+  }
+  reviews.sort((a, b) => {
+    const wa = vocabStatus(vocab[a.id], now) === "weak" ? 0 : 1;
+    const wb = vocabStatus(vocab[b.id], now) === "weak" ? 0 : 1;
+    if (wa !== wb) return wa - wb;
+    return (vocab[a.id]?.nextReviewAt ?? 0) - (vocab[b.id]?.nextReviewAt ?? 0);
+  });
+  return [...reviews, ...fresh.slice(0, Math.max(0, newLimit))];
 }
 
 export function levelOf(accuracy: number | null, answered: number): TopicLevel {

@@ -1,8 +1,16 @@
 import { Link } from "@tanstack/react-router";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { cleanTermForLookup, longmanUrl, oxfordUrl, speakEnglish } from "@/lib/dictionary";
 import { optionKey, typingTarget } from "@/lib/keys";
-import { isVocabDue, recordVocabReview, useProgress } from "@/lib/progress";
+import {
+  buildVocabQueue,
+  DAILY_NEW_VOCAB,
+  newVocabLearnedToday,
+  recordVocabReview,
+  useProgress,
+  vocabStatus,
+  type VocabStatus,
+} from "@/lib/progress";
 
 export interface VocabContextRef {
   slug: string;
@@ -30,6 +38,8 @@ interface VocabStudioProps {
   cards: VocabCardData[];
   defaultMode?: "flashcard" | "quiz" | "table";
   emptyMessage?: string;
+  /** Khóa để nhớ chế độ & phạm vi lần trước (localStorage). */
+  storageKey?: string;
 }
 
 /** Tô sáng (highlight) từ khóa trong đoạn văn bằng thẻ <mark>. */
@@ -53,58 +63,165 @@ export function HighlightText({ text, query }: { text: string; query: string }) 
   );
 }
 
+const STATUS_META: Record<VocabStatus, { label: string; cls: string }> = {
+  new: { label: "🆕 Mới", cls: "bg-slate-100 text-slate-600" },
+  weak: { label: "💪 Hay quên", cls: "bg-rose-100 text-rose-700" },
+  due: { label: "🔥 Đến hạn", cls: "bg-orange-100 text-orange-700" },
+  learning: { label: "⏳ Đang nhớ", cls: "bg-sky-100 text-sky-700" },
+  mastered: { label: "🌟 Vững", cls: "bg-emerald-100 text-emerald-700" },
+};
+const STATUS_ORDER: Record<VocabStatus, number> = { weak: 0, due: 1, new: 2, learning: 3, mastered: 4 };
+
+export function VocabStatusBadge({ status, className = "" }: { status: VocabStatus; className?: string }) {
+  const m = STATUS_META[status];
+  return (
+    <span className={`inline-block whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-bold ${m.cls} ${className}`}>
+      {m.label}
+    </span>
+  );
+}
+
+type Mode = "flashcard" | "quiz" | "table";
+type Scope = "today" | "all";
+
+function readUiPref(key: string | undefined): { mode?: Mode; scope?: Scope } {
+  if (!key || typeof window === "undefined") return {};
+  try {
+    return JSON.parse(window.localStorage.getItem(`toeicpart7:vocab-ui:${key}`) ?? "{}") as {
+      mode?: Mode;
+      scope?: Scope;
+    };
+  } catch {
+    return {};
+  }
+}
+
+function writeUiPref(key: string | undefined, val: { mode: Mode; scope: Scope }) {
+  if (!key || typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(`toeicpart7:vocab-ui:${key}`, JSON.stringify(val));
+  } catch {
+    // bỏ qua (chế độ ẩn danh / hết dung lượng)
+  }
+}
+
+/** Mỗi từ bấm "Quên" được chèn lại sau ngần này thẻ, tối đa MAX_REQUEUE lần / buổi. */
+const REQUEUE_GAP = 3;
+const MAX_REQUEUE = 3;
+const EXTRA_NEW_STEP = 10;
+
 export function VocabStudio({
   title,
   cards,
   defaultMode = "flashcard",
   emptyMessage = "Chưa có từ vựng nào trong phạm vi đã chọn.",
+  storageKey,
 }: VocabStudioProps) {
   const store = useProgress();
-  const [mode, setMode] = useState<"flashcard" | "quiz" | "table">(defaultMode);
-  const [onlyDue, setOnlyDue] = useState(false);
+  const [mode, setMode] = useState<Mode>(() => readUiPref(storageKey).mode ?? defaultMode);
+  const [scope, setScope] = useState<Scope>(() => readUiPref(storageKey).scope ?? "today");
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [contextCard, setContextCard] = useState<VocabCardData | null>(null);
+  const [extraNew, setExtraNew] = useState(0);
+  const [resetToken, setResetToken] = useState(0);
+  const [reviewedCount, setReviewedCount] = useState(0);
+  const requeueCount = useRef<Record<string, number>>({});
 
   // Quiz state
   const [quizPicked, setQuizPicked] = useState<string | null>(null);
 
-  const dueCount = useMemo(
-    () => cards.filter((c) => isVocabDue(store.vocab[c.id])).length,
-    [cards, store.vocab]
-  );
-  const masteredCount = useMemo(
-    () => cards.filter((c) => (store.vocab[c.id]?.reps ?? 0) >= 2 && !isVocabDue(store.vocab[c.id])).length,
-    [cards, store.vocab]
-  );
-
-  const activeCards = useMemo(() => {
-    const list = onlyDue ? cards.filter((c) => isVocabDue(store.vocab[c.id])) : cards;
-    return list;
-  }, [cards, onlyDue, store.vocab]);
-
-  const safeIdx = activeCards.length > 0 ? Math.min(index, activeCards.length - 1) : 0;
-  const current = activeCards[safeIdx];
-
   useEffect(() => {
+    writeUiPref(storageKey, { mode, scope });
+  }, [storageKey, mode, scope]);
+
+  const cardById = useMemo(() => new Map(cards.map((c) => [c.id, c])), [cards]);
+  const cardsKey = useMemo(() => cards.map((c) => c.id).join("|"), [cards]);
+
+  // Đếm theo trạng thái để hiển thị tổng quan
+  const counts = useMemo(() => {
+    const c = { new: 0, weak: 0, due: 0, learning: 0, mastered: 0 } as Record<VocabStatus, number>;
+    for (const card of cards) c[vocabStatus(store.vocab[card.id])]++;
+    return c;
+  }, [cards, store.vocab]);
+  const reviewCount = counts.weak + counts.due;
+
+  // Hàng đợi của buổi học: chụp lại 1 lần khi đổi phạm vi / bộ từ, không xếp lại sau mỗi lần chấm
+  const sessionKey = `${cardsKey}#${scope}#${extraNew}#${resetToken}`;
+  const buildSession = (): string[] => {
+    if (scope === "all") return cards.map((c) => c.id);
+    const left = Math.max(0, DAILY_NEW_VOCAB - newVocabLearnedToday(store.vocab)) + extraNew;
+    return buildVocabQueue(cards, store.vocab, left).map((c) => c.id);
+  };
+  const [session, setSession] = useState<{ key: string; ids: string[] }>(() => ({
+    key: sessionKey,
+    ids: buildSession(),
+  }));
+  if (session.key !== sessionKey) {
+    setSession({ key: sessionKey, ids: buildSession() });
     setIndex(0);
     setFlipped(false);
     setQuizPicked(null);
-  }, [cards, onlyDue]);
+    setReviewedCount(0);
+    requeueCount.current = {};
+  }
+
+  const queue = useMemo(
+    () => session.ids.map((id) => cardById.get(id)).filter((c): c is VocabCardData => !!c),
+    [session.ids, cardById]
+  );
+  const finished = queue.length > 0 && index >= queue.length;
+  const safeIdx = queue.length > 0 ? Math.min(index, queue.length - 1) : 0;
+  const current = finished ? undefined : queue[safeIdx];
+  const newLeftTotal = counts.new;
+
+  /** Ghi kết quả ôn; nếu quên thì chèn lại từ này sau vài thẻ trong cùng buổi. */
+  const review = useCallback(
+    (card: VocabCardData, rating: 1 | 2 | 3 | 4) => {
+      recordVocabReview(card.id, rating);
+      setReviewedCount((n) => n + 1);
+      if (rating === 1 && scope === "today") {
+        const times = requeueCount.current[card.id] ?? 0;
+        if (times < MAX_REQUEUE) {
+          requeueCount.current[card.id] = times + 1;
+          setSession((s) => {
+            const ids = [...s.ids];
+            ids.splice(Math.min(ids.length, safeIdx + 1 + REQUEUE_GAP), 0, card.id);
+            return { ...s, ids };
+          });
+        }
+      }
+    },
+    [scope, safeIdx]
+  );
+
+  const goNext = useCallback(() => {
+    setFlipped(false);
+    setQuizPicked(null);
+    setIndex((v) => v + 1);
+  }, []);
 
   const handleRate = useCallback(
     (rating: 1 | 2 | 3 | 4) => {
       if (!current) return;
-      recordVocabReview(current.id, rating);
-      setFlipped(false);
-      setQuizPicked(null);
-      if (safeIdx < activeCards.length - 1) {
-        setIndex(safeIdx + 1);
-      } else {
-        setIndex(0);
-      }
+      review(current, rating);
+      goNext();
     },
-    [current, safeIdx, activeCards.length]
+    [current, review, goNext]
+  );
+
+  const restart = () => {
+    setResetToken((t) => t + 1);
+  };
+
+  // Bảng từ: hiện tất cả, xếp theo mức ưu tiên ôn
+  const tableCards = useMemo(
+    () =>
+      [...cards].sort(
+        (a, b) => STATUS_ORDER[vocabStatus(store.vocab[a.id])] - STATUS_ORDER[vocabStatus(store.vocab[b.id])]
+      ),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [cards, mode]
   );
 
   // Tạo 4 lựa chọn cho Trắc nghiệm 5 giây
@@ -159,7 +276,7 @@ export function VocabStudio({
         } else if (e.key === "ArrowRight") {
           e.preventDefault();
           setFlipped(false);
-          setIndex((v) => Math.min(activeCards.length - 1, v + 1));
+          setIndex((v) => Math.min(queue.length - 1, v + 1));
         }
       } else if (mode === "quiz" && quizOptions.length > 0) {
         const optIdx = optionKey(e.key, quizOptions.length);
@@ -167,52 +284,59 @@ export function VocabStudio({
         if (opt && !quizPicked) {
           e.preventDefault();
           setQuizPicked(opt.key);
-          recordVocabReview(current.id, opt.isCorrect ? 3 : 1);
+          review(current, opt.isCorrect ? 3 : 1);
           return;
         }
         if (e.key === "Enter" && quizPicked) {
           e.preventDefault();
-          setQuizPicked(null);
-          setIndex((v) => (v < activeCards.length - 1 ? v + 1 : 0));
+          goNext();
         }
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [mode, contextCard, current, flipped, activeCards.length, handleRate, quizOptions, quizPicked]);
+  }, [mode, contextCard, current, flipped, queue.length, handleRate, quizOptions, quizPicked, review, goNext]);
 
   return (
     <div className="space-y-4">
-      {/* Thanh điều khiển chế độ & thống kê */}
-      <div className="flex flex-wrap items-center justify-between gap-3 card p-3.5 shadow-sm">
-        <div>
-          <h3 className="font-display text-base font-extrabold sm:text-lg">{title}</h3>
-          <p className="text-xs text-muted-foreground">
-            Tổng {cards.length} từ ·{" "}
-            <span className="font-semibold text-amber-600 dark:text-amber-400">
-              {dueCount} từ cần ôn
-            </span>{" "}
-            ·{" "}
-            <span className="font-semibold text-emerald-600 dark:text-emerald-400">
-              {masteredCount} đã vững
-            </span>
+      {/* Thanh điều khiển: tổng quan trạng thái + phạm vi + chế độ */}
+      <div className="card flex flex-wrap items-center justify-between gap-3 p-3.5">
+        <div className="min-w-0">
+          <h3 className="truncate font-display text-base font-extrabold sm:text-lg">{title}</h3>
+          <p className="mt-0.5 flex flex-wrap gap-x-2.5 gap-y-0.5 text-xs text-muted-foreground">
+            <span>{cards.length} từ</span>
+            {counts.weak > 0 ? <span className="font-semibold text-rose-600">💪 {counts.weak} hay quên</span> : null}
+            <span className="font-semibold text-orange-600">🔥 {counts.due} đến hạn</span>
+            <span>🆕 {counts.new} mới</span>
+            <span className="font-semibold text-emerald-600">🌟 {counts.mastered} vững</span>
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setOnlyDue((v) => !v)}
-            className={`rounded-xl border-2 px-2.5 py-1.5 text-xs font-semibold transition ${
-              onlyDue
-                ? "border-amber-500 bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200"
-                : "border-border bg-background hover:bg-secondary"
-            }`}
-          >
-            {onlyDue ? `Đang lọc: Cần ôn (${dueCount})` : `Chỉ ôn từ đến hạn (${dueCount})`}
-          </button>
+        <div className="grid w-full gap-2 sm:flex sm:w-auto sm:items-center">
+          {mode !== "table" ? (
+            <div className="grid grid-cols-2 rounded-xl border-2 border-orange-100 bg-white p-0.5 text-xs">
+              {(
+                [
+                  ["today", `Hôm nay (${scope === "today" ? queue.length : reviewCount + Math.min(counts.new, DAILY_NEW_VOCAB)})`],
+                  ["all", `Tất cả (${cards.length})`],
+                ] as const
+              ).map(([k, label]) => (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => setScope(k)}
+                  className={`whitespace-nowrap rounded-lg px-2.5 py-1.5 font-semibold transition ${
+                    scope === k ? "bg-orange-500 text-white shadow-sm" : "text-muted-foreground hover:bg-orange-50"
+                  }`}
+                  title={k === "today" ? "Từ hay quên → đến hạn → tối đa 10 từ mới/ngày" : "Toàn bộ từ theo thứ tự bài"}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          ) : null}
 
-          <div className="grid w-full grid-cols-3 rounded-lg border border-border bg-secondary/60 p-0.5 text-[11px] sm:w-auto sm:text-xs">
+          <div className="grid grid-cols-3 rounded-xl border-2 border-orange-100 bg-white p-0.5 text-xs">
             {(
               [
                 ["flashcard", "Flashcard"],
@@ -228,10 +352,8 @@ export function VocabStudio({
                   setFlipped(false);
                   setQuizPicked(null);
                 }}
-                className={`whitespace-nowrap rounded-md px-2.5 py-1.5 font-semibold transition ${
-                  mode === k
-                    ? "bg-primary text-primary-foreground shadow-sm"
-                    : "text-muted-foreground hover:text-foreground"
+                className={`whitespace-nowrap rounded-lg px-2.5 py-1.5 font-semibold transition ${
+                  mode === k ? "bg-indigo-600 text-white shadow-sm" : "text-muted-foreground hover:bg-orange-50"
                 }`}
               >
                 {label}
@@ -241,20 +363,44 @@ export function VocabStudio({
         </div>
       </div>
 
-      {activeCards.length === 0 ? (
-        <div className="rounded-3xl border-2 border-emerald-300 bg-emerald-50/70 p-8 text-center dark:border-emerald-900 dark:bg-emerald-950/25">
-          <p className="font-display text-lg font-extrabold text-emerald-700 dark:text-emerald-300">
-            {onlyDue ? "✅ Bạn đã ôn hết các từ đến hạn!" : emptyMessage}
+      {cards.length === 0 ? (
+        <div className="rounded-3xl border-2 border-orange-200 bg-orange-50 p-8 text-center">
+          <p className="font-display text-lg font-extrabold text-orange-700">{emptyMessage}</p>
+        </div>
+      ) : mode !== "table" && (queue.length === 0 || finished) ? (
+        <div className="animate-pop rounded-3xl border-2 border-emerald-300 bg-emerald-50 p-6 text-center sm:p-8">
+          <p className="font-display text-xl font-extrabold text-emerald-700">
+            {finished ? `🎉 Xong buổi ôn: ${reviewedCount} lượt chấm` : "✅ Hôm nay không còn từ cần ôn"}
           </p>
-          {onlyDue && cards.length > 0 ? (
+          <p className="mt-1 text-sm text-emerald-800/80">
+            {reviewCount > 0
+              ? `Còn ${reviewCount} từ đến hạn (từ vừa bấm Quên sẽ quay lại sau 5 phút).`
+              : newLeftTotal > 0
+              ? `Đã đủ ${DAILY_NEW_VOCAB} từ mới hôm nay – học thêm nếu bạn còn sức.`
+              : "Bạn đã học hết từ trong phạm vi này."}
+          </p>
+          <div className="mt-4 flex flex-wrap justify-center gap-2">
+            {reviewCount > 0 ? (
+              <button type="button" onClick={restart} className="btn btn-sm btn-orange">
+                🔥 Ôn {reviewCount} từ đến hạn
+              </button>
+            ) : null}
+            {newLeftTotal > 0 && scope === "today" ? (
+              <button type="button" onClick={() => setExtraNew((n) => n + EXTRA_NEW_STEP)} className="btn btn-sm btn-indigo">
+                🆕 Học thêm {Math.min(EXTRA_NEW_STEP, newLeftTotal)} từ mới
+              </button>
+            ) : null}
             <button
               type="button"
-              onClick={() => setOnlyDue(false)}
-              className="mt-3 btn btn-sm btn-white"
+              onClick={() => {
+                setScope("all");
+                restart();
+              }}
+              className="btn btn-sm btn-white"
             >
-              Xem toàn bộ {cards.length} từ
+              Xem tất cả {cards.length} từ
             </button>
-          ) : null}
+          </div>
         </div>
       ) : mode === "table" ? (
         <div className="overflow-x-auto card shadow-sm">
@@ -267,9 +413,9 @@ export function VocabStudio({
               </tr>
             </thead>
             <tbody>
-              {activeCards.map((c) => {
+              {tableCards.map((c) => {
                 const rec = store.vocab[c.id];
-                const due = isVocabDue(rec);
+                const st = vocabStatus(rec);
                 return (
                   <tr key={c.id} className="border-b border-border/60 last:border-0 hover:bg-muted/20">
                     <td className="p-3 align-top">
@@ -341,17 +487,7 @@ export function VocabStudio({
                             Ngữ cảnh
                           </button>
                         ) : null}
-                        <span
-                          className={`rounded px-1.5 py-1 text-[10px] font-bold ${
-                            !rec
-                              ? "bg-muted text-muted-foreground"
-                              : due
-                              ? "bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-200"
-                              : "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300"
-                          }`}
-                        >
-                          {!rec ? "Mới" : due ? "Cần ôn" : `${rec.intervalDays}d`}
-                        </span>
+                        <VocabStatusBadge status={st} className="py-1" />
                       </div>
                     </td>
                   </tr>
@@ -362,12 +498,12 @@ export function VocabStudio({
         </div>
       ) : mode === "flashcard" && current ? (
         <div className="mx-auto max-w-2xl space-y-4">
-          <div className="flex items-center justify-between text-xs text-muted-foreground">
-            <span>
-              Thẻ {safeIdx + 1}/{activeCards.length} ·{" "}
+          <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+            <span className="min-w-0 truncate">
+              {scope === "today" ? "Hôm nay" : "Thẻ"} {safeIdx + 1}/{queue.length} ·{" "}
               {current.groupLabel ?? "Từ vựng"}
             </span>
-            <div className="flex gap-1">
+            <div className="flex shrink-0 gap-1">
               <button
                 type="button"
                 disabled={safeIdx === 0}
@@ -375,18 +511,18 @@ export function VocabStudio({
                   setFlipped(false);
                   setIndex((v) => Math.max(0, v - 1));
                 }}
-                className="rounded border border-border px-2.5 py-1 font-semibold disabled:opacity-40"
+                className="btn btn-sm btn-white disabled:opacity-40"
               >
                 ‹ Trước
               </button>
               <button
                 type="button"
-                disabled={safeIdx >= activeCards.length - 1}
+                disabled={safeIdx >= queue.length - 1}
                 onClick={() => {
                   setFlipped(false);
-                  setIndex((v) => Math.min(activeCards.length - 1, v + 1));
+                  setIndex((v) => Math.min(queue.length - 1, v + 1));
                 }}
-                className="rounded border border-border px-2.5 py-1 font-semibold disabled:opacity-40"
+                className="btn btn-sm btn-white disabled:opacity-40"
               >
                 Sau ›
               </button>
@@ -405,11 +541,14 @@ export function VocabStudio({
               }}
               className="cursor-pointer select-none px-5 pb-6 pt-6 text-center transition hover:bg-muted/20 sm:px-8 sm:pt-8"
             >
-              {current.groupLabel ? (
-                <span className="inline-block rounded-full bg-primary/10 px-3 py-0.5 text-[11px] font-bold text-primary">
-                  {current.groupLabel}
-                </span>
-              ) : null}
+              <div className="flex flex-wrap items-center justify-center gap-1.5">
+                <VocabStatusBadge status={vocabStatus(store.vocab[current.id])} className="text-[11px]" />
+                {current.groupLabel ? (
+                  <span className="inline-block rounded-full bg-primary/10 px-3 py-0.5 text-[11px] font-bold text-primary">
+                    {current.groupLabel}
+                  </span>
+                ) : null}
+              </div>
 
               <h4 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
                 {current.term}
@@ -455,48 +594,48 @@ export function VocabStudio({
               )}
             </div>
 
-            {/* Thanh công cụ dưới thẻ: Tách rõ cụm Nghe (trái) và Tra cứu (phải) */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-muted/35 px-4 py-2.5 sm:px-6">
-              <div className="flex items-center gap-1.5">
+            {/* Thanh công cụ dưới thẻ – luôn 1 dòng: cụm Nghe (trái) · cụm Tra cứu (phải) */}
+            <div className="flex flex-nowrap items-center justify-between gap-1.5 overflow-x-auto whitespace-nowrap [scrollbar-width:none] border-t-2 border-dashed border-orange-100 bg-orange-50/50 px-3 py-2.5 sm:px-6">
+              <div className="flex shrink-0 items-center gap-1">
                 <button
                   type="button"
                   onClick={() => speakEnglish(current.term, 1.0)}
-                  className="whitespace-nowrap rounded-md border border-sky-300 bg-sky-50 px-2.5 py-1 text-xs font-semibold text-sky-800 transition hover:bg-sky-100 dark:border-sky-800 dark:bg-sky-950/50 dark:text-sky-200"
+                  className="btn btn-sm border-2 border-b-[3px] border-sky-300 bg-sky-50 px-2 text-sky-800 hover:bg-sky-100 dark:border-sky-800 dark:bg-sky-950/50 dark:text-sky-200"
                 >
-                  🔊 Đọc
+                  🔊<span className="hidden sm:inline"> Đọc</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => speakEnglish(current.term, 0.8)}
-                  className="whitespace-nowrap rounded-md border border-teal-300 bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-800 transition hover:bg-teal-100 dark:border-teal-800 dark:bg-teal-950/50 dark:text-teal-200"
+                  className="btn btn-sm border-2 border-b-[3px] border-teal-300 bg-teal-50 px-2 text-teal-800 hover:bg-teal-100 dark:border-teal-800 dark:bg-teal-950/50 dark:text-teal-200"
                 >
-                  🐢 Chậm
+                  🐢<span className="hidden sm:inline"> Chậm</span>
                 </button>
               </div>
-              <div className="flex flex-wrap items-center gap-1.5">
+              <div className="flex shrink-0 items-center gap-1">
                 <a
                   href={longmanUrl(current.term)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="whitespace-nowrap rounded-md border border-indigo-300 bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-800 transition hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950/50 dark:text-indigo-200"
+                  className="btn btn-sm border-2 border-b-[3px] border-indigo-300 bg-indigo-50 px-2 text-indigo-800 hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950/50 dark:text-indigo-200"
                 >
-                  📖 Longman
+                  <span className="hidden sm:inline">📖 </span>Longman
                 </a>
                 <a
                   href={oxfordUrl(current.term)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="whitespace-nowrap rounded-md border border-blue-300 bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-800 transition hover:bg-blue-100 dark:border-blue-800 dark:bg-blue-950/50 dark:text-blue-200"
+                  className="btn btn-sm border-2 border-b-[3px] border-blue-300 bg-blue-50 px-2 text-blue-800 hover:bg-blue-100 dark:border-blue-800 dark:bg-blue-950/50 dark:text-blue-200"
                 >
-                  📘 Oxford
+                  <span className="hidden sm:inline">📘 </span>Oxford
                 </a>
                 {current.context ? (
                   <button
                     type="button"
                     onClick={() => setContextCard(current)}
-                    className="whitespace-nowrap rounded-md border border-amber-400 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-900 transition hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-200"
+                    className="btn btn-sm border-2 border-b-[3px] border-amber-300 bg-amber-50 px-2 text-amber-900 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-200"
                   >
-                    📖 Ngữ cảnh
+                    <span className="hidden sm:inline">📖 </span>Ngữ cảnh
                   </button>
                 ) : null}
               </div>
@@ -516,7 +655,7 @@ export function VocabStudio({
                     key={rating}
                     type="button"
                     onClick={() => handleRate(rating)}
-                    className={`rounded-lg border p-2.5 text-center transition ${cls}`}
+                    className={`rounded-2xl border-2 border-b-4 p-2.5 text-center transition active:translate-y-[2px] active:border-b-2 ${cls}`}
                   >
                     <div className="text-xs font-extrabold">{label}</div>
                     <div className="text-[11px] opacity-80">{sub}</div>
@@ -531,13 +670,13 @@ export function VocabStudio({
         <div className="mx-auto max-w-2xl card p-6">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3 text-xs text-muted-foreground">
             <span>
-              Câu {safeIdx + 1}/{activeCards.length} · Phím tắt 1–4 / A–D, Enter sang câu tiếp
+              Câu {safeIdx + 1}/{queue.length} · Phím tắt 1–4 / A–D, Enter sang câu tiếp
             </span>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => speakEnglish(current.term, 1.0)}
-                className="rounded border border-border px-2 py-0.5 hover:bg-secondary"
+                className="btn btn-sm btn-white"
               >
                 🔊 Nghe
               </button>
@@ -588,7 +727,7 @@ export function VocabStudio({
                   disabled={!!quizPicked}
                   onClick={() => {
                     setQuizPicked(o.key);
-                    recordVocabReview(current.id, o.isCorrect ? 3 : 1);
+                    review(current, o.isCorrect ? 3 : 1);
                   }}
                   className={`rounded-2xl border-2 border-b-4 px-3.5 py-2.5 text-left text-sm transition ${cls}`}
                 >
@@ -622,10 +761,7 @@ export function VocabStudio({
                 )}
                 <button
                   type="button"
-                  onClick={() => {
-                    setQuizPicked(null);
-                    setIndex((v) => (v < activeCards.length - 1 ? v + 1 : 0));
-                  }}
+                  onClick={goNext}
                   className="btn btn-sm btn-indigo"
                 >
                   Từ tiếp theo (Enter) →

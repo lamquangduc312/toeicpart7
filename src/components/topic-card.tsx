@@ -66,15 +66,13 @@ export function TopicCard({ topic, index }: { topic: TopicMeta; index: number })
         ) : null}
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t-2 border-dashed border-orange-100 pt-3 text-xs">
-        <div className="flex flex-wrap gap-1.5 font-medium">
-          <span className="chip bg-orange-50 text-orange-700">📄 {s.lessons} bài</span>
-          {s.questions ? (
-            <span className="chip bg-indigo-50 text-indigo-700">❓ {s.questions} câu</span>
-          ) : null}
-        </div>
+      {/* Chân thẻ: số bài/câu + nút hành động – luôn 1 dòng */}
+      <div className="mt-4 flex items-center gap-1.5 whitespace-nowrap border-t-2 border-dashed border-orange-100 pt-3 text-xs">
+        <span className="chip min-w-0 shrink truncate bg-orange-50 px-2 text-orange-700" title={`${s.lessons} bài · ${totalQ} câu`}>
+          {s.lessons} bài<span className="text-orange-300">·</span>{totalQ} câu
+        </span>
 
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="ml-auto flex shrink-0 items-center gap-1.5">
           {prog.wrongItems.length > 0 ? (
             <Link
               to="/chuyen-de/$slug"
@@ -100,8 +98,9 @@ export function TopicCard({ topic, index }: { topic: TopicMeta; index: number })
             rel="noopener noreferrer"
             className="btn btn-sm btn-white"
             title="Mở giao diện Landing Page gốc toàn màn hình"
+            aria-label="Mở Landing Page"
           >
-            <span>Landing</span>
+            <span className="sm:max-md:hidden">Landing</span>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="11"

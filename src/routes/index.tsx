@@ -53,39 +53,44 @@ function Index() {
     <Page>
       <section className="mx-auto max-w-6xl px-4 py-6 md:py-8">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-            <span className="chip whitespace-nowrap bg-orange-100 px-3 py-1 text-orange-700">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <span className="chip hidden whitespace-nowrap bg-orange-100 px-3 py-1 text-orange-700 sm:inline-flex">
               ✨ Phương pháp thực học mới
             </span>
             <a
               href="#chuyen-de-section"
-              className="btn btn-pink whitespace-nowrap px-3.5 py-1.5 text-sm sm:px-4 sm:text-base"
+              className="btn btn-pink flex-1 px-3 py-1.5 text-sm sm:flex-none sm:px-4 sm:text-base"
             >
               🚀 Bắt đầu học ngay
             </a>
             <a
               href="#cach-hoc"
-              className="btn btn-white whitespace-nowrap px-3.5 py-1.5 text-sm sm:px-4 sm:text-base"
+              className="btn btn-white flex-1 px-3 py-1.5 text-sm sm:flex-none sm:px-4 sm:text-base"
             >
               Cách học hoạt động
             </a>
           </div>
-          <dl className="flex flex-wrap items-center gap-2">
-            {[
-              [TOPICS.length, "chuyên đề"],
-              [totalLessons, "bài thực hành"],
-              [totalLessons * 5, "câu hỏi ETS"],
-            ].map(([n, l], i) => (
+          <dl className="grid grid-cols-3 gap-2 sm:flex sm:items-center">
+            {(
+              [
+                [TOPICS.length, "chuyên đề", ""],
+                [totalLessons, "bài", " thực hành"],
+                [totalLessons * 5, "câu", " hỏi ETS"],
+              ] as const
+            ).map(([n, l, more], i) => (
               <div
                 key={String(l)}
-                className="card flex items-baseline gap-1.5 whitespace-nowrap rounded-2xl px-3 py-1.5"
+                className="card flex items-baseline justify-center gap-1 whitespace-nowrap rounded-2xl px-2 py-1.5 sm:gap-1.5 sm:px-3"
               >
                 <dt
                   className={`font-display text-xl font-extrabold leading-none sm:text-2xl ${["text-pink-500", "text-orange-500", "text-indigo-600"][i]}`}
                 >
                   {n}
                 </dt>
-                <dd className="text-xs text-muted-foreground sm:text-sm">{l}</dd>
+                <dd className="text-xs text-muted-foreground sm:text-sm">
+                  {l}
+                  {more ? <span className="hidden sm:inline">{more}</span> : null}
+                </dd>
               </div>
             ))}
           </dl>
@@ -93,8 +98,8 @@ function Index() {
       </section>
 
       <section id="chuyen-de-section" className="mx-auto max-w-6xl px-4 pb-12 pt-2">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
+        <div className="flex items-end justify-between gap-4">
+          <div className="min-w-0">
             <h2 className="font-display text-2xl font-extrabold sm:text-3xl md:text-4xl">
               16 Chuyên đề TOEIC Part 7
             </h2>
@@ -102,7 +107,7 @@ function Index() {
               Bao quát toàn bộ các tình huống nghiệp vụ: TMĐT, bảo trì, ESG, hợp đồng, IT, logistics, tài chính, nhân sự.
             </p>
           </div>
-          <Link to="/chuyen-de" className="btn btn-sm btn-white text-sm">
+          <Link to="/chuyen-de" className="btn btn-sm btn-white hidden shrink-0 text-sm sm:inline-flex">
             Xem tất cả ({TOPICS.length}) →
           </Link>
         </div>

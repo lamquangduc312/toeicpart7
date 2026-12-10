@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { longmanUrl, oxfordUrl } from "@/lib/dictionary";
 import { optionKey } from "@/lib/keys";
 import {
+  buildVocabQueue,
   clearProgress,
   getAllWrongItems,
   getTopicProgress,
@@ -10,7 +11,9 @@ import {
   mergeProgressStores,
   recordAnswer,
   recordLessonRound,
+  newVocabLearnedToday,
   recordVocabReview,
+  vocabStatus,
 } from "@/lib/progress";
 
 describe("progress store", () => {
@@ -119,6 +122,36 @@ describe("SM-2 vocabulary spaced repetition & dictionary URLs", () => {
     rec = loadProgress().vocab["grp:oth-verify"];
     expect(rec?.reps).toBe(0);
     expect(rec?.lapses).toBe(1);
+  });
+
+  it("treats never-studied words as new (not due) and classifies statuses", () => {
+    const t0 = 1_700_000_000_000;
+    const DAY = 24 * 3600 * 1000;
+    expect(isVocabDue(undefined, t0)).toBe(false);
+    expect(vocabStatus(undefined, t0)).toBe("new");
+
+    recordVocabReview("a", 3, t0);
+    expect(vocabStatus(loadProgress().vocab["a"], t0 + 1000)).toBe("learning");
+    expect(vocabStatus(loadProgress().vocab["a"], t0 + 2 * DAY)).toBe("due");
+
+    recordVocabReview("a", 4, t0 + 2 * DAY);
+    expect(vocabStatus(loadProgress().vocab["a"], t0 + 2 * DAY + 1000)).toBe("mastered");
+
+    recordVocabReview("b", 1, t0);
+    expect(vocabStatus(loadProgress().vocab["b"], t0 + 10 * 60 * 1000)).toBe("weak");
+  });
+
+  it("orders today queue: weak → due (most overdue first) → limited new words", () => {
+    const t0 = 1_700_000_000_000;
+    const DAY = 24 * 3600 * 1000;
+    recordVocabReview("due-old", 3, t0 - 10 * DAY);
+    recordVocabReview("due-new", 3, t0 - 3 * DAY);
+    recordVocabReview("weak", 1, t0 - DAY);
+    recordVocabReview("later", 4, t0);
+    const cards = ["n1", "due-new", "n2", "later", "weak", "n3", "due-old"].map((id) => ({ id }));
+    const q = buildVocabQueue(cards, loadProgress().vocab, 2, t0 + 1000).map((c) => c.id);
+    expect(q).toEqual(["weak", "due-old", "due-new", "n1", "n2"]);
+    expect(newVocabLearnedToday(loadProgress().vocab, t0 + 1000)).toBeGreaterThanOrEqual(1);
   });
 
   it("builds valid Longman and Oxford URLs for single words and phrases", () => {

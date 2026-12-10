@@ -27,7 +27,7 @@ export function SiteHeader() {
   } as const;
 
   const tabCls = (tab: keyof typeof TAB_ACTIVE) =>
-    `whitespace-nowrap rounded-xl border-b-[3px] px-1.5 py-1 font-display text-[12px] font-bold transition-all active:translate-y-[2px] active:border-b sm:px-3 sm:py-1.5 sm:text-[15px] ${
+    `whitespace-nowrap rounded-xl border-b-[3px] px-1 py-1 font-display text-[12px] font-bold min-[400px]:px-1.5 transition-all active:translate-y-[2px] active:border-b sm:px-3 sm:py-1.5 sm:text-[15px] ${
       activeTab === tab
         ? TAB_ACTIVE[tab]
         : "border-transparent text-slate-500 hover:bg-orange-50 hover:text-slate-800"
@@ -48,7 +48,7 @@ export function SiteHeader() {
             <span className="mt-0.5 block text-xs text-muted-foreground">Thực học theo chuyên đề</span>
           </span>
         </Link>
-        <nav className="flex min-w-0 items-center gap-0.5 sm:gap-1.5">
+        <nav className="flex min-w-0 items-center gap-0 min-[400px]:gap-0.5 sm:gap-1.5">
           <Link to="/chuyen-de" className={tabCls("topics")}>
             Chuyên đề
           </Link>

@@ -4,7 +4,7 @@ import { Page, SiteHeader } from "@/components/site-chrome";
 import { PracticeWorkspace } from "@/components/practice-workspace";
 import { VocabStudio } from "@/components/vocab-studio";
 import { getTopicMeta, hasTopic, loadTopic } from "@/data/topics";
-import { useProgress } from "@/lib/progress";
+import { isVocabDue, useProgress } from "@/lib/progress";
 import { parseTopic } from "@/lib/topic-parser";
 import { buildTopicVocabCards } from "@/lib/vocab-cards";
 
@@ -74,11 +74,41 @@ function TopicPage() {
   const [activeTab, setActiveTab] = useState<"landing" | "react" | "vocab">(
     search.tab === "practice" ? "react" : search.tab === "vocab" ? "vocab" : "landing"
   );
-  const [vocabLessonFilter, setVocabLessonFilter] = useState<"all" | "studied" | number>(
-    search.lesson !== undefined ? search.lesson : "all"
-  );
   const store = useProgress();
+  // Mặc định tab Từ vựng: bài được chỉ định → các bài đã làm đề → tất cả
+  const [vocabLessonFilter, setVocabLessonFilter] = useState<"all" | "studied" | number>(() => {
+    if (search.lesson !== undefined) return search.lesson;
+    return Object.values(store.questions).some((q) => q.slug === slug) ? "studied" : "all";
+  });
+  // Tiến độ có thể nạp sau lần hiển thị đầu → chọn "Bài đã làm" khi có dữ liệu, nếu người học chưa tự chọn
+  const filterTouched = useRef(search.lesson !== undefined);
+  const hasStudied = Object.values(store.questions).some((q) => q.slug === slug);
+  useEffect(() => {
+    if (!filterTouched.current && hasStudied) setVocabLessonFilter("studied");
+  }, [hasStudied]);
+  const changeVocabFilter = (v: "all" | "studied" | number) => {
+    filterTouched.current = true;
+    setVocabLessonFilter(v);
+  };
   const allVocabCards = useMemo(() => buildTopicVocabCards(slug, topic), [slug, topic]);
+
+  // Bảng tra từ → mã thẻ cho Landing Page (Phần 5) hiện nhãn trạng thái ôn tập. Xem public/landing/vocab-enhance.js
+  useEffect(() => {
+    try {
+      const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "");
+      const terms: Record<string, string> = {};
+      for (const c of allVocabCards) {
+        const li = c.context?.lessonIdx ?? 0;
+        const key = `${li}|${norm(c.term)}`;
+        if (!terms[key]) terms[key] = c.id;
+      }
+      const lessons: Record<string, number> = {};
+      topic.lessons.forEach((l, i) => (lessons[String(l.n)] = i));
+      window.localStorage.setItem(`toeicpart7:vocab-index:${slug}`, JSON.stringify({ v: 1, lessons, terms }));
+    } catch {
+      // bỏ qua
+    }
+  }, [slug, topic, allVocabCards]);
   const landingUrl = meta?.landingUrl || `/landing/${slug}.html`;
 
   useEffect(() => {
@@ -88,6 +118,7 @@ function TopicPage() {
 
   useEffect(() => {
     if (search.lesson !== undefined && activeTab === "vocab") {
+      filterTouched.current = true;
       setVocabLessonFilter(search.lesson);
     }
   }, [search.lesson, activeTab]);
@@ -216,8 +247,8 @@ function TopicPage() {
           <SiteHeader />
 
           {/* Dòng 2: Thanh điều khiển chuyên đề tinh gọn */}
-          <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-border bg-card/90 px-3 py-1.5 backdrop-blur sm:px-6">
-            <div className="flex min-w-0 items-center gap-2 text-xs">
+          <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b-2 border-orange-100 bg-white/90 px-3 py-1.5 md:flex-nowrap backdrop-blur sm:px-6">
+            <div className="flex min-w-0 flex-1 items-center gap-2 text-xs">
               <Link
                 to="/chuyen-de"
                 className="font-semibold text-muted-foreground transition-colors hover:text-primary whitespace-nowrap"
@@ -235,12 +266,12 @@ function TopicPage() {
               )}
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
               {/* Nút thủ công thu gọn 2 dòng đầu */}
               <button
                 type="button"
                 onClick={() => setIsHeaderHidden(true)}
-                className="hidden sm:inline-flex items-center gap-1 rounded-md border border-border bg-secondary/60 px-2 py-1 text-xs font-medium text-muted-foreground transition hover:text-foreground"
+                className="btn btn-sm btn-white hidden whitespace-nowrap text-muted-foreground sm:inline-flex"
                 title="Ẩn 2 dòng đầu để tối đa hóa không gian đọc bài học"
               >
                 <svg
@@ -260,25 +291,25 @@ function TopicPage() {
               </button>
 
               {/* Chuyển đổi giao diện */}
-              <div className="flex rounded-md border border-border bg-secondary/60 p-0.5 text-xs">
+              <div className="flex whitespace-nowrap rounded-xl border-2 border-orange-100 bg-white p-0.5 text-xs">
                 <button
                   type="button"
                   onClick={() => setActiveTab("landing")}
-                  className="rounded px-2.5 py-1 font-semibold bg-primary text-primary-foreground shadow-sm transition"
+                  className="rounded-lg bg-indigo-600 px-2 py-1 font-semibold text-white shadow-sm transition sm:px-2.5"
                 >
-                  Landing Page tương tác
+                  Landing<span className="hidden lg:inline"> Page tương tác</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveTab("react")}
-                  className="rounded px-2.5 py-1 font-medium text-muted-foreground transition hover:text-foreground"
+                  className="rounded-lg px-2 py-1 font-medium text-muted-foreground transition hover:bg-orange-50 hover:text-foreground sm:px-2.5"
                 >
-                  Luyện đề & Thực học
+                  Luyện đề<span className="hidden lg:inline"> & Thực học</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveTab("vocab")}
-                  className="rounded px-2.5 py-1 font-medium text-muted-foreground transition hover:text-foreground"
+                  className="rounded-lg px-2 py-1 font-medium text-muted-foreground transition hover:bg-orange-50 hover:text-foreground sm:px-2.5"
                 >
                   📚 Từ vựng ({allVocabCards.length})
                 </button>
@@ -289,10 +320,11 @@ function TopicPage() {
                 href={landingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-md border border-primary/30 bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground"
+                className="btn btn-sm btn-white whitespace-nowrap text-indigo-700"
                 title="Mở toàn màn hình trong tab mới độc lập"
+                aria-label="Mở toàn màn hình trong tab mới"
               >
-                <span>Toàn màn hình</span>
+                <span className="hidden sm:inline">Toàn màn hình</span>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="12"
@@ -345,33 +377,33 @@ function TopicPage() {
             <p className="text-xs uppercase tracking-wide text-muted-foreground">{meta?.enSub}</p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="flex rounded-lg border border-border bg-secondary/50 p-1 text-xs">
+          <div className="flex items-center gap-2">
+            <div className="flex min-w-0 flex-1 whitespace-nowrap rounded-2xl border-2 border-orange-100 bg-white p-1 text-xs sm:flex-none sm:text-sm">
               <button
                 type="button"
                 onClick={() => setActiveTab("landing")}
-                className="rounded-md px-3 py-1.5 font-medium text-muted-foreground hover:text-foreground transition"
+                className="flex-1 rounded-xl px-2 py-1.5 font-semibold text-muted-foreground transition hover:bg-orange-50 hover:text-foreground sm:flex-none sm:px-3"
               >
-                Giao diện Landing Page
+                <span className="hidden sm:inline">Giao diện </span>Landing<span className="hidden sm:inline"> Page</span>
               </button>
               <button
                 type="button"
                 onClick={() => setActiveTab("react")}
-                className={`rounded-md px-3 py-1.5 font-medium transition ${
+                className={`flex-1 rounded-xl px-2 py-1.5 font-semibold transition sm:flex-none sm:px-3 ${
                   activeTab === "react"
-                    ? "bg-primary text-primary-foreground shadow-sm"
-                    : "text-muted-foreground hover:text-foreground"
+                    ? "bg-indigo-600 text-white shadow-sm"
+                    : "text-muted-foreground hover:bg-orange-50 hover:text-foreground"
                 }`}
               >
-                Luyện đề & Thực học
+                Luyện đề<span className="hidden sm:inline"> & Thực học</span>
               </button>
               <button
                 type="button"
                 onClick={() => setActiveTab("vocab")}
-                className={`rounded-md px-3 py-1.5 font-medium transition ${
+                className={`flex-1 rounded-xl px-2 py-1.5 font-semibold transition sm:flex-none sm:px-3 ${
                   activeTab === "vocab"
-                    ? "bg-primary text-primary-foreground shadow-sm"
-                    : "text-muted-foreground hover:text-foreground"
+                    ? "bg-teal-500 text-white shadow-sm"
+                    : "text-muted-foreground hover:bg-orange-50 hover:text-foreground"
                 }`}
               >
                 📚 Từ vựng ({allVocabCards.length})
@@ -382,10 +414,11 @@ function TopicPage() {
               href={landingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 btn btn-sm btn-white text-indigo-700"
+              className="btn btn-sm btn-white shrink-0 whitespace-nowrap text-indigo-700"
               title="Mở toàn màn hình trong tab mới độc lập"
+              aria-label="Mở toàn màn hình trong tab mới"
             >
-              <span>Toàn màn hình</span>
+              <span className="hidden sm:inline">Toàn màn hình</span>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="13"
@@ -413,7 +446,7 @@ function TopicPage() {
               topic={topic}
               cards={allVocabCards}
               filter={vocabLessonFilter}
-              onChangeFilter={setVocabLessonFilter}
+              onChangeFilter={changeVocabFilter}
               storeQuestions={store.questions}
             />
           ) : (
@@ -425,7 +458,7 @@ function TopicPage() {
               initialLesson={search.lesson}
               highlightTerm={search.highlight}
               onOpenVocabForLesson={(idx) => {
-                setVocabLessonFilter(idx);
+                changeVocabFilter(idx);
                 setActiveTab("vocab");
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
@@ -468,31 +501,49 @@ function TopicVocabTab({
     return cards.filter((c) => c.context?.lessonIdx === filter);
   }, [cards, filter, studiedLessons]);
 
+  // Số từ cần ôn (đến hạn + hay quên) theo từng bài
+  const vocab = useProgress().vocab;
+  const reviewByLesson = useMemo(() => {
+    const m: Record<number, number> = {};
+    for (const c of cards) {
+      if (c.context && isVocabDue(vocab[c.id])) m[c.context.lessonIdx] = (m[c.context.lessonIdx] ?? 0) + 1;
+    }
+    return m;
+  }, [cards, vocab]);
+  const reviewTotal = Object.values(reviewByLesson).reduce((a, b) => a + b, 0);
+
+  const chip = (active: boolean, activeCls: string) =>
+    `inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-xl border-2 px-2.5 py-1 text-xs font-semibold transition ${
+      active ? activeCls : "border-orange-100 bg-white hover:bg-orange-50"
+    }`;
+  const badge = (n: number, active: boolean) =>
+    n > 0 ? (
+      <span
+        className={`rounded-full px-1.5 text-[10px] font-bold leading-4 ${active ? "bg-white/25 text-white" : "bg-orange-500 text-white"}`}
+        title={`${n} từ cần ôn`}
+      >
+        {n}
+      </span>
+    ) : null;
+
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap gap-1.5 card p-3">
+      {/* Dải chọn phạm vi 1 dòng, vuốt ngang; huy hiệu cam = số từ cần ôn của bài */}
+      <div className="card flex gap-1.5 overflow-x-auto p-2.5 [scrollbar-width:none]">
         <button
           type="button"
           onClick={() => onChangeFilter("all")}
-          className={`rounded-xl border-2 px-2.5 py-1 text-xs font-semibold transition ${
-            filter === "all"
-              ? "border-primary bg-primary text-primary-foreground"
-              : "border-border bg-background hover:bg-secondary"
-          }`}
+          className={chip(filter === "all", "border-indigo-700 bg-indigo-600 text-white")}
         >
-          Tất cả ({cards.length})
+          Tất cả ({cards.length}){badge(reviewTotal, filter === "all")}
         </button>
         {studiedLessons.size > 0 ? (
           <button
             type="button"
             onClick={() => onChangeFilter("studied")}
-            className={`rounded-xl border-2 px-2.5 py-1 text-xs font-semibold transition ${
-              filter === "studied"
-                ? "border-emerald-600 bg-emerald-600 text-white"
-                : "border-border bg-background hover:bg-secondary"
-            }`}
+            className={chip(filter === "studied", "border-emerald-700 bg-emerald-600 text-white")}
           >
-            Bài đã làm ({studiedLessons.size} bài)
+            ✓ Bài đã làm ({studiedLessons.size})
           </button>
         ) : null}
         {topic.lessons.map((l, idx) => (
@@ -500,13 +551,11 @@ function TopicVocabTab({
             key={idx}
             type="button"
             onClick={() => onChangeFilter(idx)}
-            className={`rounded-xl border-2 px-2.5 py-1 text-xs font-medium transition ${
-              filter === idx
-                ? "border-primary bg-primary text-primary-foreground"
-                : "border-border bg-background hover:bg-secondary"
-            }`}
+            className={chip(filter === idx, "border-indigo-700 bg-indigo-600 text-white")}
+            title={studiedLessons.has(idx) ? "Đã làm đề bài này" : undefined}
           >
-            Bài {l.n}
+            {studiedLessons.has(idx) ? "✓ " : ""}Bài {l.n}
+            {badge(reviewByLesson[idx] ?? 0, filter === idx)}
           </button>
         ))}
       </div>
@@ -515,6 +564,7 @@ function TopicVocabTab({
         title={`Từ vựng · ${topicName}`}
         cards={filteredCards}
         defaultMode="flashcard"
+        storageKey="topic"
         emptyMessage="Bạn chưa làm bài nào trong chuyên đề này — hãy chọn 'Tất cả' hoặc từng Bài 1..9 để học."
       />
     </div>
