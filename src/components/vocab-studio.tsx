@@ -106,13 +106,24 @@ function writeUiPref(key: string | undefined, val: { mode: Mode; scope: Scope })
 }
 
 /** Mỗi từ bấm "Quên" được chèn lại sau ngần này thẻ, tối đa MAX_REQUEUE lần / buổi. */
+/**
+ * Mở từ điển ở tab mới và chuyển sang tab đó ngay.
+ * Mở trong sự kiện phím có giữ Ctrl thì Chrome coi là "mở tab nền" (giống Ctrl+click),
+ * nên đợi sự kiện phím kết thúc rồi mới mở – lúc này tab mới hiện phía trước.
+ */
+function openDictionaryTab(url: string) {
+  window.setTimeout(() => {
+    window.open(url, "_blank", "noopener");
+  }, 0);
+}
+
 /** Bảng phím tắt hiển thị dưới thẻ (màn hình lớn). */
 const VOCAB_SHORTCUTS: [string, string][] = [
   ["Space", "lật"],
   ["Enter", "đọc"],
   ["⇧ Enter", "đọc chậm"],
-  ["Ctrl Enter", "Longman"],
-  ["Ctrl ⇧ Enter", "Oxford"],
+  ["Ctrl Space", "Longman"],
+  ["Ctrl Enter", "Oxford"],
   ["1–4", "chấm"],
 ];
 
@@ -263,16 +274,21 @@ export function VocabStudio({
   }, [current, cards]);
 
   // Phím tắt (xem VOCAB_SHORTCUTS): Space lật · Enter đọc · Shift+Enter đọc chậm
-  // Ctrl/⌘+Enter tra Longman · Ctrl/⌘+Shift+Enter tra Oxford · 1–4 chấm · ← → chuyển thẻ
+  // Ctrl+Space tra Longman · Ctrl/⌘+Enter tra Oxford · 1–4 chấm · ← → chuyển thẻ
   useEffect(() => {
     if (mode === "table" || contextCard || !current) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (typingTarget(e.target)) return;
 
-      if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && !e.altKey) {
+      const withCtrl = (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey;
+      if (withCtrl && e.code === "Space" && e.ctrlKey) {
         e.preventDefault();
-        const url = e.shiftKey ? oxfordUrl(current.term) : longmanUrl(current.term);
-        window.open(url, "_blank", "noopener,noreferrer");
+        openDictionaryTab(longmanUrl(current.term));
+        return;
+      }
+      if (withCtrl && e.key === "Enter") {
+        e.preventDefault();
+        openDictionaryTab(oxfordUrl(current.term));
         return;
       }
       if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -650,7 +666,7 @@ export function VocabStudio({
               <div className="flex shrink-0 items-center gap-1">
                 <a
                   href={longmanUrl(current.term)}
-                  title="Tra Longman (Ctrl + Enter)"
+                  title="Tra Longman (Ctrl + Space)"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-sm border-2 border-b-[3px] border-indigo-300 bg-indigo-50 px-2 text-indigo-800 hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950/50 dark:text-indigo-200"
@@ -659,7 +675,7 @@ export function VocabStudio({
                 </a>
                 <a
                   href={oxfordUrl(current.term)}
-                  title="Tra Oxford (Ctrl + Shift + Enter)"
+                  title="Tra Oxford (Ctrl + Enter)"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-sm border-2 border-b-[3px] border-blue-300 bg-blue-50 px-2 text-blue-800 hover:bg-blue-100 dark:border-blue-800 dark:bg-blue-950/50 dark:text-blue-200"
@@ -717,7 +733,7 @@ export function VocabStudio({
         <div className="mx-auto max-w-2xl card p-6">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3 text-xs text-muted-foreground">
             <span>
-              Câu {safeIdx + 1}/{queue.length} · 1–4 / A–D chọn · Enter đọc (sau khi chọn: câu tiếp) · Ctrl+Enter Longman
+              Câu {safeIdx + 1}/{queue.length} · 1–4 / A–D chọn · Enter đọc (sau khi chọn: câu tiếp) · Ctrl+Space Longman · Ctrl+Enter Oxford
             </span>
             <div className="flex items-center gap-2">
               <button
