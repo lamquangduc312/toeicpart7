@@ -46,16 +46,16 @@ function Index() {
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-foreground sm:text-sm">
           <span className="inline-block rounded bg-accent px-2.5 py-1">Phương pháp thực học mới</span>
         </p>
-        <div className="mt-5 flex flex-wrap gap-2.5 sm:gap-3">
+        <div className="mt-5 flex flex-nowrap items-center gap-2 sm:gap-3">
           <a
             href="#chuyen-de-section"
-            className="rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition hover:bg-primary/90 sm:px-5 sm:py-3 sm:text-base"
+            className="whitespace-nowrap rounded-md bg-primary px-3.5 py-2 text-xs font-semibold text-primary-foreground shadow-sm transition hover:bg-primary/90 sm:px-5 sm:py-3 sm:text-base"
           >
             Bắt đầu học ngay
           </a>
           <a
             href="#cach-hoc"
-            className="rounded-md border border-border px-4 py-2.5 text-sm font-semibold transition hover:bg-secondary sm:px-5 sm:py-3 sm:text-base"
+            className="whitespace-nowrap rounded-md border border-border px-3.5 py-2 text-xs font-semibold transition hover:bg-secondary sm:px-5 sm:py-3 sm:text-base"
           >
             Cách học hoạt động
           </a>
