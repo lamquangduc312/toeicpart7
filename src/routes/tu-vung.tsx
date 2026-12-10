@@ -90,28 +90,28 @@ function VocabPage() {
     <Page>
       <section className="mx-auto max-w-6xl px-4 py-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex rounded-lg border border-border bg-secondary/60 p-1 text-xs sm:text-sm">
+          <div className="grid w-full grid-cols-2 rounded-lg border border-border bg-secondary/60 p-1 text-xs sm:w-auto sm:text-sm">
             <button
               type="button"
               onClick={() => setTab("groups")}
-              className={`rounded-md px-3 py-1.5 font-semibold transition ${
+              className={`whitespace-nowrap rounded-md px-3 py-1.5 font-semibold transition ${
                 tab === "groups"
                   ? "bg-primary text-primary-foreground shadow-sm"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              Theo Nhóm ngữ nghĩa ({VOCAB_GROUPS.length})
+              Nhóm từ ({VOCAB_GROUPS.length})
             </button>
             <button
               type="button"
               onClick={() => setTab("combined")}
-              className={`rounded-md px-3 py-1.5 font-semibold transition ${
+              className={`whitespace-nowrap rounded-md px-3 py-1.5 font-semibold transition ${
                 tab === "combined"
                   ? "bg-primary text-primary-foreground shadow-sm"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              Ôn kết hợp ({studiedBySlug.size} chuyên đề đã học)
+              Ôn kết hợp ({studiedBySlug.size} chuyên đề)
             </button>
           </div>
         </div>

@@ -212,12 +212,12 @@ export function VocabStudio({
             {onlyDue ? `Đang lọc: Cần ôn (${dueCount})` : `Chỉ ôn từ đến hạn (${dueCount})`}
           </button>
 
-          <div className="flex rounded-lg border border-border bg-secondary/60 p-0.5 text-xs">
+          <div className="grid w-full grid-cols-3 rounded-lg border border-border bg-secondary/60 p-0.5 text-[11px] sm:w-auto sm:text-xs">
             {(
               [
-                ["flashcard", "Flashcard SM-2"],
-                ["quiz", "Trắc nghiệm 5s"],
-                ["table", "Bảng theo dòng"],
+                ["flashcard", "Flashcard"],
+                ["quiz", "Trắc nghiệm"],
+                ["table", "Bảng từ"],
               ] as const
             ).map(([k, label]) => (
               <button
@@ -228,7 +228,7 @@ export function VocabStudio({
                   setFlipped(false);
                   setQuizPicked(null);
                 }}
-                className={`rounded-md px-2.5 py-1 font-semibold transition ${
+                className={`whitespace-nowrap rounded-md px-2.5 py-1.5 font-semibold transition ${
                   mode === k
                     ? "bg-primary text-primary-foreground shadow-sm"
                     : "text-muted-foreground hover:text-foreground"
@@ -394,53 +394,8 @@ export function VocabStudio({
           </div>
 
           {/* Thẻ Flashcard */}
-          <div className="rounded-2xl border-2 border-border bg-card p-6 shadow-md sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => speakEnglish(current.term, 1.0)}
-                  className="rounded-md border border-border bg-secondary/70 px-2.5 py-1 text-xs font-semibold hover:bg-secondary"
-                >
-                  🔊 Đọc 1.0x
-                </button>
-                <button
-                  type="button"
-                  onClick={() => speakEnglish(current.term, 0.8)}
-                  className="rounded-md border border-border bg-secondary/70 px-2.5 py-1 text-xs font-semibold hover:bg-secondary"
-                >
-                  🐢 Chậm 0.8x
-                </button>
-              </div>
-              <div className="flex flex-wrap items-center gap-1.5">
-                <a
-                  href={longmanUrl(current.term)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-md border border-border bg-background px-2.5 py-1 text-xs font-semibold text-primary hover:bg-secondary"
-                >
-                  📖 Longman
-                </a>
-                <a
-                  href={oxfordUrl(current.term)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-md border border-border bg-background px-2.5 py-1 text-xs font-semibold text-primary hover:bg-secondary"
-                >
-                  📘 Oxford
-                </a>
-                {current.context ? (
-                  <button
-                    type="button"
-                    onClick={() => setContextCard(current)}
-                    className="rounded-md border border-primary/40 bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary hover:bg-primary hover:text-primary-foreground"
-                  >
-                    📖 Xem ngữ cảnh
-                  </button>
-                ) : null}
-              </div>
-            </div>
-
+          <div className="overflow-hidden rounded-2xl border-2 border-border bg-card shadow-md">
+            {/* Dải trên: Ngữ âm + Từ loại nổi bật ở trung tâm */}
             <div
               role="button"
               tabIndex={0}
@@ -448,14 +403,22 @@ export function VocabStudio({
               onKeyDown={(e) => {
                 if (e.key === "Enter") setFlipped((f) => !f);
               }}
-              className="mt-6 cursor-pointer select-none text-center"
+              className="cursor-pointer select-none px-5 pb-6 pt-6 text-center transition hover:bg-muted/20 sm:px-8 sm:pt-8"
             >
-              <h4 className="font-display text-2xl font-extrabold text-foreground sm:text-3xl">
+              {current.groupLabel ? (
+                <span className="inline-block rounded-full bg-primary/10 px-3 py-0.5 text-[11px] font-bold text-primary">
+                  {current.groupLabel}
+                </span>
+              ) : null}
+
+              <h4 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
                 {current.term}
               </h4>
               <div className="mt-2 flex flex-wrap items-center justify-center gap-2 text-sm">
                 {current.ipa ? (
-                  <span className="font-mono text-primary">{current.ipa}</span>
+                  <span className="rounded bg-sky-50 px-2 py-0.5 font-mono text-sky-700 dark:bg-sky-950/40 dark:text-sky-300">
+                    {current.ipa}
+                  </span>
                 ) : null}
                 {current.pos ? (
                   <span className="rounded bg-secondary px-2 py-0.5 text-xs font-semibold text-secondary-foreground">
@@ -465,24 +428,26 @@ export function VocabStudio({
               </div>
 
               {!flipped ? (
-                <p className="mt-8 text-xs font-medium text-muted-foreground">
-                  Chạm vào thẻ hoặc bấm <kbd className="rounded border px-1.5 py-0.5">Space</kbd> để xem nghĩa & paraphrase
-                </p>
+                <div className="mt-6">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/5 px-4 py-1.5 text-xs font-semibold text-primary">
+                    👁 Chạm thẻ hoặc bấm Space để xem nghĩa
+                  </span>
+                </div>
               ) : (
-                <div className="mt-6 space-y-3 border-t border-border pt-5 text-left">
-                  <p className="text-base font-semibold text-foreground">{current.meaning}</p>
+                <div className="mt-6 space-y-2.5 border-t border-border pt-5 text-left">
+                  <p className="text-base font-bold text-foreground">{current.meaning}</p>
                   {current.paraphrases ? (
-                    <div className="rounded-lg bg-sky-50/80 p-3 text-sm text-sky-900 dark:bg-sky-950/30 dark:text-sky-200">
+                    <div className="rounded-lg border border-sky-200 bg-sky-50/80 p-3 text-sm text-sky-900 dark:border-sky-900 dark:bg-sky-950/30 dark:text-sky-200">
                       <b>Paraphrase ETS:</b> {current.paraphrases}
                     </div>
                   ) : null}
                   {current.collocations ? (
-                    <div className="rounded-lg bg-muted p-3 text-sm">
+                    <div className="rounded-lg border border-border bg-muted/60 p-3 text-sm">
                       <b>Collocations:</b> <span className="italic">{current.collocations}</span>
                     </div>
                   ) : null}
                   {current.example ? (
-                    <div className="rounded-lg bg-muted/60 p-3 text-sm text-muted-foreground">
+                    <div className="rounded-lg border border-border/70 bg-background p-3 text-sm text-muted-foreground">
                       <b>Ví dụ:</b> {current.example}
                     </div>
                   ) : null}
@@ -490,8 +455,55 @@ export function VocabStudio({
               )}
             </div>
 
+            {/* Thanh công cụ dưới thẻ: Tách rõ cụm Nghe (trái) và Tra cứu (phải) */}
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-muted/35 px-4 py-2.5 sm:px-6">
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => speakEnglish(current.term, 1.0)}
+                  className="whitespace-nowrap rounded-md border border-sky-300 bg-sky-50 px-2.5 py-1 text-xs font-semibold text-sky-800 transition hover:bg-sky-100 dark:border-sky-800 dark:bg-sky-950/50 dark:text-sky-200"
+                >
+                  🔊 Đọc
+                </button>
+                <button
+                  type="button"
+                  onClick={() => speakEnglish(current.term, 0.8)}
+                  className="whitespace-nowrap rounded-md border border-teal-300 bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-800 transition hover:bg-teal-100 dark:border-teal-800 dark:bg-teal-950/50 dark:text-teal-200"
+                >
+                  🐢 Chậm
+                </button>
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <a
+                  href={longmanUrl(current.term)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="whitespace-nowrap rounded-md border border-indigo-300 bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-800 transition hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950/50 dark:text-indigo-200"
+                >
+                  📖 Longman
+                </a>
+                <a
+                  href={oxfordUrl(current.term)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="whitespace-nowrap rounded-md border border-blue-300 bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-800 transition hover:bg-blue-100 dark:border-blue-800 dark:bg-blue-950/50 dark:text-blue-200"
+                >
+                  📘 Oxford
+                </a>
+                {current.context ? (
+                  <button
+                    type="button"
+                    onClick={() => setContextCard(current)}
+                    className="whitespace-nowrap rounded-md border border-amber-400 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-900 transition hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-200"
+                  >
+                    📖 Ngữ cảnh
+                  </button>
+                ) : null}
+              </div>
+            </div>
+
             {flipped ? (
-              <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              <div className="grid grid-cols-2 gap-2 border-t border-border bg-card p-4 sm:grid-cols-4">
                 {(
                   [
                     [1, "1 · Quên", "Ôn lại ngay", "border-rose-400 bg-rose-50 text-rose-800 hover:bg-rose-100 dark:bg-rose-950/40 dark:text-rose-200"],
