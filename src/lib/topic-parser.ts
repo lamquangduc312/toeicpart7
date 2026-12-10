@@ -82,7 +82,7 @@ function buildLesson(items: Item[], idx: number, short?: string): Lesson {
     if (isStr(it)) {
       const pm = it.match(/^PHẦN\s*(\d)\s*:\s*(.*)$/i);
       if (pm) { P = { n: +pm[1], title: pm[2], subs: [], items: [] }; parts.push(P); S = null; continue; }
-      const sm = it.match(/^(\d\.\d)\.\s+(.*)$/);
+      const sm = it.match(/^(\d\.\d)\.?\s+(.*)$/);
       if (sm && P && +sm[1][0] === P.n) { S = { id: sm[1], title: sm[2], items: [] }; P.subs.push(S); continue; }
     }
     if (S) S.items.push(it); else if (P) P.items.push(it);
@@ -120,7 +120,7 @@ function parseAnswers(items: Item[], qs: Question[]): Answer[] {
   for (const s of items) {
     if (!isStr(s)) { a = null; continue; }
     const p = prev; prev = s;
-    if (/^PHẦN\s*\d|^\d\.\d\.\s|^\d\.\s+[A-ZĐ]{2}/.test(s)) { a = null; continue; }
+    if (/^PHẦN\s*\d|^\d\.\d\.?\s|^\d\.\s+[A-ZĐ]{2}/.test(s)) { a = null; continue; }
     let m = s.match(/^(\d{3})\.\s*\(([A-D])\)\s*(.*)$/);
     if (m) { const A = newA(m[1], qs.find((q) => q.no === m![1])?.stem ?? ""); A.k = m[2]; A.t = m[3]; continue; }
     m = s.match(/^(?:Dap an dung|Đáp án đúng)\s*:\s*\(([A-D])\)\s*(.*)$/i);
@@ -165,7 +165,7 @@ function parseQuestions(items: Item[]): Question[] {
   let q: Question | null = null;
   for (const x of items.slice(start + 1)) {
     if (!isStr(x)) break;
-    if (/^\d\.\d\.\s|^PHẦN|^\d\.\s+[A-ZĐ]{2}/.test(x)) break;
+    if (/^\d\.\d\.?\s|^PHẦN|^\d\.\s+[A-ZĐ]{2}/.test(x)) break;
     const m = x.match(/^(?:Question\s*)?(\d{3})\.?(?:\s+(.*))?$/);
     if (m) { q = { no: m[1], stem: m[2] ?? "", options: [] }; qs.push(q); continue; }
     const o = x.match(/^\(([A-D])\)\s*(.*)$/);

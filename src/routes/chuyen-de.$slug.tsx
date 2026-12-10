@@ -1,10 +1,15 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { useMemo, useState, useRef, useEffect } from "react";
 import { Page, SiteHeader } from "@/components/site-chrome";
+import { PracticeWorkspace } from "@/components/practice-workspace";
 import { getTopicMeta, hasTopic, loadTopic } from "@/data/topics";
-import { parseTopic, type Lesson } from "@/lib/topic-parser";
+import { parseTopic } from "@/lib/topic-parser";
 
 export const Route = createFileRoute("/chuyen-de/$slug")({
+  validateSearch: (search: Record<string, unknown>): { tab?: "practice"; mode?: "fix" } => ({
+    ...(search["tab"] === "practice" ? { tab: "practice" as const } : {}),
+    ...(search["mode"] === "fix" ? { mode: "fix" as const } : {}),
+  }),
   loader: async ({ params }) => {
     if (!hasTopic(params.slug)) throw notFound();
     return loadTopic(params.slug);
@@ -44,13 +49,18 @@ export const Route = createFileRoute("/chuyen-de/$slug")({
 
 function TopicPage() {
   const { slug } = Route.useParams();
+  const search = Route.useSearch();
   const data = Route.useLoaderData();
   const meta = getTopicMeta(slug);
   const topic = useMemo(() => parseTopic(data), [data]);
-  const [activeTab, setActiveTab] = useState<"landing" | "react">("landing");
-  const [i, setI] = useState(0);
-  const L = topic.lessons[i];
+  const [activeTab, setActiveTab] = useState<"landing" | "react">(
+    search.tab === "practice" ? "react" : "landing"
+  );
   const landingUrl = meta?.landingUrl || `/landing/${slug}.html`;
+
+  useEffect(() => {
+    if (search.tab === "practice") setActiveTab("react");
+  }, [search.tab]);
 
   // Tự động cuộn và ẩn 2 dòng đầu khi đọc bài, chỉ giữ lại thanh bài học
   const headerRef = useRef<HTMLDivElement>(null);
@@ -186,7 +196,7 @@ function TopicPage() {
               </Link>
               <span className="text-border">/</span>
               <span className="truncate font-bold text-foreground text-sm">
-                {meta?.name ?? topic.title}
+                {meta?.name ?? data.title}
               </span>
               {meta?.enSub && (
                 <span className="hidden md:inline text-[11px] uppercase tracking-wider text-muted-foreground truncate">
@@ -233,7 +243,7 @@ function TopicPage() {
                   onClick={() => setActiveTab("react")}
                   className="rounded px-2.5 py-1 font-medium text-muted-foreground transition hover:text-foreground"
                 >
-                  Tóm tắt React
+                  Luyện đề & Thực học
                 </button>
               </div>
 
@@ -312,7 +322,7 @@ function TopicPage() {
                 onClick={() => setActiveTab("react")}
                 className="rounded-md px-3 py-1.5 font-medium bg-primary text-primary-foreground shadow-sm transition"
               >
-                Chế độ Tóm tắt React
+                Luyện đề & Thực học
               </button>
             </div>
 
@@ -343,152 +353,15 @@ function TopicPage() {
           </div>
         </div>
 
-        <div className="mt-6 max-w-6xl mx-auto">
-          <div className="flex flex-wrap gap-2">
-            {topic.lessons.map((l, k) => (
-              <button
-                key={k}
-                onClick={() => setI(k)}
-                className={`rounded-md border px-3 py-2 text-sm ${
-                  k === i
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-border hover:bg-secondary"
-                }`}
-              >
-                {String(l.n).padStart(2, "0")} · {l.label}
-              </button>
-            ))}
-          </div>
-          {L ? <LessonView key={i} lesson={L} /> : null}
+        <div className="mt-6">
+          <PracticeWorkspace
+            slug={slug}
+            topicName={meta?.name ?? data.title}
+            topic={topic}
+            initialFixMode={search.mode === "fix"}
+          />
         </div>
       </section>
     </Page>
-  );
-}
-
-function Lines({ items }: { items: unknown[] }) {
-  return (
-    <div className="space-y-2">
-      {items.map((x, k) =>
-        typeof x === "string" ? (
-          <p key={k} className="text-sm leading-relaxed">
-            {x}
-          </p>
-        ) : (
-          <div key={k} className="overflow-x-auto">
-            <table className="w-full border-collapse text-sm">
-              <tbody>
-                {(x as { rows: string[][][] }).rows.map((r, a) => (
-                  <tr key={a}>
-                    {r.map((c, b) => (
-                      <td key={b} className="border border-border p-2 align-top">
-                        {c.map((s, z) => (
-                          <div key={z}>{s}</div>
-                        ))}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )
-      )}
-    </div>
-  );
-}
-
-function LessonView({ lesson }: { lesson: Lesson }) {
-  const [picked, setPicked] = useState<Record<string, string>>({});
-  return (
-    <article className="mt-8">
-      <h2 className="font-display text-2xl font-extrabold">{lesson.vi}</h2>
-      <p className="text-sm text-muted-foreground">{lesson.src}</p>
-      {lesson.questions.length ? (
-        <div className="mt-6 rounded-lg border border-border bg-card p-5">
-          <h3 className="font-display text-xl font-extrabold">Luyện đề</h3>
-          {lesson.questions.map((q) => {
-            const ans = lesson.answers.find((a) => a.no === q.no);
-            const p = picked[q.no];
-            return (
-              <div key={q.no} className="mt-5">
-                <p className="font-semibold">
-                  {q.no}. {q.stem}
-                </p>
-                <div className="mt-2 grid gap-2">
-                  {q.options.map((o) => {
-                    const state = p
-                      ? o.k === ans?.k
-                        ? "border-success bg-success/10"
-                        : o.k === p
-                        ? "border-destructive bg-destructive/10"
-                        : "border-border"
-                      : "border-border hover:bg-secondary";
-                    return (
-                      <button
-                        key={o.k}
-                        disabled={!!p}
-                        onClick={() => setPicked({ ...picked, [q.no]: o.k })}
-                        className={`rounded-md border px-3 py-2 text-left text-sm ${state}`}
-                      >
-                        ({o.k}) {o.t}
-                      </button>
-                    );
-                  })}
-                </div>
-                {p && ans ? (
-                  <div className="mt-3 space-y-1 rounded-md bg-muted p-3 text-sm">
-                    <p>
-                      <b>Đáp án: ({ans.k})</b>
-                    </p>
-                    {ans.trace ? (
-                      <p>
-                        <b>Dấu vết:</b> {ans.trace}
-                      </p>
-                    ) : null}
-                    {ans.para.length ? (
-                      <p>
-                        <b>Paraphrase:</b> {ans.para.join(" • ")}
-                      </p>
-                    ) : null}
-                    {ans.expl ? (
-                      <p>
-                        <b>Giải thích:</b> {ans.expl}
-                      </p>
-                    ) : null}
-                    {ans.wrong.map((w) => (
-                      <p key={w.k}>
-                        <b>({w.k})</b> {w.why} {w.trap ? <i>— {w.trap}</i> : null}
-                      </p>
-                    ))}
-                  </div>
-                ) : null}
-              </div>
-            );
-          })}
-        </div>
-      ) : null}
-      {lesson.parts.map((pt, k) => (
-        <details key={k} className="mt-4 rounded-lg border border-border bg-card p-4" open={k === 0}>
-          <summary className="cursor-pointer font-display text-lg font-extrabold">
-            {pt.n ? `Phần ${pt.n}: ` : ""}
-            {pt.title}
-          </summary>
-          <div className="mt-3">
-            <Lines items={pt.items} />
-          </div>
-          {pt.subs.map((s) => (
-            <div key={s.id} className="mt-4">
-              <h4 className="font-semibold">
-                {s.id}. {s.title}
-              </h4>
-              <div className="mt-2">
-                <Lines items={s.items} />
-              </div>
-            </div>
-          ))}
-        </details>
-      ))}
-    </article>
   );
 }
