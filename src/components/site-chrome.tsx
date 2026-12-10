@@ -8,20 +8,22 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur">
-      <div className="mx-auto flex w-full max-w-[1720px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-        <Link to="/" className="flex items-center gap-2">
-          <span className="grid h-9 w-9 place-items-center rounded-md bg-primary font-display text-lg font-extrabold text-primary-foreground">
+      <div className="mx-auto flex w-full max-w-[1720px] items-center justify-between gap-2 px-3 py-2.5 sm:gap-4 sm:px-6 sm:py-3 lg:px-8">
+        <Link to="/" className="flex min-w-0 items-center gap-2">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-primary font-display text-base font-extrabold text-primary-foreground sm:h-9 sm:w-9 sm:text-lg">
             P7
           </span>
-          <span className="leading-tight">
-            <span className="block font-display text-base font-extrabold text-foreground">TOEIC ETS Part 7</span>
-            <span className="block text-xs text-muted-foreground">Thực học theo chuyên đề</span>
+          <span className="min-w-0 leading-tight">
+            <span className="block truncate font-display text-sm font-extrabold text-foreground sm:text-base">
+              TOEIC ETS Part 7
+            </span>
+            <span className="hidden text-xs text-muted-foreground sm:block">Thực học theo chuyên đề</span>
           </span>
         </Link>
-        <nav className="flex items-center gap-1 text-sm font-medium">
+        <nav className="flex shrink-0 items-center gap-1 text-xs font-medium sm:text-sm">
           <Link
             to="/"
-            className="rounded-md px-3 py-2 text-muted-foreground hover:text-foreground"
+            className="whitespace-nowrap rounded-md px-2 py-1.5 text-muted-foreground hover:text-foreground sm:px-3 sm:py-2"
             activeOptions={{ exact: true }}
             activeProps={{ className: "text-foreground font-semibold" }}
           >
@@ -29,17 +31,20 @@ export function SiteHeader() {
           </Link>
           <Link
             to="/tien-do"
-            className="inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-muted-foreground hover:text-foreground"
+            className="inline-flex whitespace-nowrap items-center gap-1 rounded-md px-2 py-1.5 text-muted-foreground hover:text-foreground sm:gap-1.5 sm:px-3 sm:py-2"
             activeProps={{ className: "text-foreground font-semibold" }}
           >
             <span>Tiến độ</span>
             {wrongCount > 0 ? (
-              <span className="rounded-full bg-rose-600 px-1.5 py-0.5 text-[11px] font-bold leading-none text-white">
+              <span className="rounded-full bg-rose-600 px-1.5 py-0.5 text-[10px] font-bold leading-none text-white sm:text-[11px]">
                 {wrongCount}
               </span>
             ) : null}
           </Link>
-          <Link to="/chuyen-de" className="rounded-md bg-primary px-3 py-2 text-primary-foreground hover:bg-primary/90 transition shadow-sm">
+          <Link
+            to="/chuyen-de"
+            className="whitespace-nowrap rounded-md bg-primary px-2.5 py-1.5 text-primary-foreground shadow-sm transition hover:bg-primary/90 sm:px-3 sm:py-2"
+          >
             Chuyên đề
           </Link>
         </nav>

@@ -42,39 +42,44 @@ function Index() {
   const totalLessons = TOPICS.reduce((n, t) => n + t.stats.lessons, 0);
   return (
     <Page>
-      <section className="mx-auto max-w-6xl px-4 pb-12 pt-10 md:pt-14">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent-foreground">
-          <span className="rounded bg-accent px-2 py-1">Phương pháp thực học mới</span>
+      <section className="mx-auto max-w-6xl px-4 pb-10 pt-8 md:pb-12 md:pt-12">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-foreground sm:text-sm">
+          <span className="inline-block rounded bg-accent px-2.5 py-1">Phương pháp thực học mới</span>
         </p>
-        <div className="mt-6 flex flex-wrap gap-3">
+        <div className="mt-5 flex flex-wrap gap-2.5 sm:gap-3">
           <a
             href="#chuyen-de-section"
-            className="rounded-md bg-primary px-5 py-3 font-semibold text-primary-foreground hover:bg-primary/90 transition shadow-sm"
+            className="rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition hover:bg-primary/90 sm:px-5 sm:py-3 sm:text-base"
           >
             Bắt đầu học ngay
           </a>
-          <a href="#cach-hoc" className="rounded-md border border-border px-5 py-3 font-semibold hover:bg-secondary transition">
+          <a
+            href="#cach-hoc"
+            className="rounded-md border border-border px-4 py-2.5 text-sm font-semibold transition hover:bg-secondary sm:px-5 sm:py-3 sm:text-base"
+          >
             Cách học hoạt động
           </a>
         </div>
-        <dl className="mt-12 grid max-w-xl grid-cols-3 gap-6 border-t border-border pt-6">
+        <dl className="mt-8 grid max-w-xl grid-cols-3 gap-4 border-t border-border pt-5 sm:gap-6 sm:pt-6">
           {[
             [TOPICS.length, "chuyên đề"],
             [totalLessons, "bài thực hành"],
             [totalLessons * 5, "câu hỏi ETS"],
           ].map(([n, l]) => (
             <div key={String(l)}>
-              <dt className="font-display text-3xl font-extrabold">{n}</dt>
-              <dd className="text-sm text-muted-foreground">{l}</dd>
+              <dt className="font-display text-2xl font-extrabold leading-none sm:text-3xl">{n}</dt>
+              <dd className="mt-1 text-xs text-muted-foreground sm:text-sm">{l}</dd>
             </div>
           ))}
         </dl>
       </section>
 
-      <section id="cach-hoc" className="bg-primary py-16 text-primary-foreground">
+      <section id="cach-hoc" className="bg-primary py-12 text-primary-foreground md:py-16">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="font-display text-3xl font-extrabold md:text-4xl">4 bước trong mỗi bài học</h2>
-          <ol className="mt-10 grid gap-6 md:grid-cols-4">
+          <h2 className="font-display text-2xl font-extrabold leading-tight sm:text-3xl md:text-4xl">
+            4 bước trong mỗi bài học
+          </h2>
+          <ol className="mt-8 grid gap-6 md:mt-10 md:grid-cols-4">
             {STEPS.map((s, i) => (
               <li key={s.t} className="border-t-2 border-accent pt-4">
                 <span className="font-display text-2xl font-extrabold text-accent">0{i + 1}</span>
