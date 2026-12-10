@@ -216,14 +216,8 @@ function ProgressPage() {
 
   return (
     <Page>
-      <section className="mx-auto max-w-6xl px-4 py-10 space-y-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h1 className="font-display text-3xl font-extrabold md:text-4xl">Tiến độ & Ôn câu sai</h1>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Lưu tự động trên trình duyệt · Làm đúng lại câu sai để xóa khỏi danh sách cần ôn.
-            </p>
-          </div>
+      <section className="mx-auto max-w-6xl px-4 py-6 space-y-6">
+        <div className="flex flex-wrap items-center justify-end gap-2">
           <div className="flex flex-wrap gap-2">
             <Link
               to="/tu-vung"

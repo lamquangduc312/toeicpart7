@@ -88,15 +88,8 @@ function VocabPage() {
 
   return (
     <Page>
-      <section className="mx-auto max-w-6xl px-4 py-8 space-y-6">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h1 className="font-display text-3xl font-extrabold md:text-4xl">Học từ vựng TOEIC Part 7</h1>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Học theo nhóm ngữ nghĩa & collocations, kết hợp ôn tập từ mới trong các bài bạn đã từng làm.
-            </p>
-          </div>
-
+      <section className="mx-auto max-w-6xl px-4 py-6 space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex rounded-lg border border-border bg-secondary/60 p-1 text-xs sm:text-sm">
             <button
               type="button"

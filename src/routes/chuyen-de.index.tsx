@@ -28,13 +28,8 @@ export const Route = createFileRoute("/chuyen-de/")({
 function TopicsPage() {
   return (
     <Page>
-      <section className="mx-auto max-w-6xl px-4 py-12">
-        <h1 className="font-display text-4xl font-extrabold">16 Chuyên đề TOEIC Part 7</h1>
-        <p className="mt-3 max-w-2xl text-muted-foreground">
-          Bao quát 16 lĩnh vực doanh nghiệp thực tế. Mỗi chuyên đề gồm 9–10 bài thực hành theo cụm câu hỏi ETS,
-          kèm bảng thuật ngữ tổng hợp nạp Anki và giao diện Landing Page tương tác chuyên sâu.
-        </p>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="mx-auto max-w-6xl px-4 py-8">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {TOPICS.map((t, i) => (
             <TopicCard key={t.slug} topic={t} index={i} />
           ))}
