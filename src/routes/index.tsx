@@ -42,18 +42,11 @@ function Index() {
   const totalLessons = TOPICS.reduce((n, t) => n + t.stats.lessons, 0);
   return (
     <Page>
-      <section className="mx-auto max-w-6xl px-4 pb-16 pt-14 md:pt-20">
+      <section className="mx-auto max-w-6xl px-4 pb-12 pt-10 md:pt-14">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent-foreground">
           <span className="rounded bg-accent px-2 py-1">Phương pháp thực học mới</span>
         </p>
-        <h1 className="mt-6 max-w-4xl font-display text-4xl font-extrabold leading-[1.05] md:text-6xl">
-          Đọc TOEIC Part 7 như đọc hồ sơ công việc của chính bạn.
-        </h1>
-        <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
-          Mỗi chuyên đề là một lĩnh vực doanh nghiệp. Bạn giải đề ETS gốc, truy vết đáp án ngay trong bài đọc,
-          gọi tên từng bẫy — và mang theo cách xử lý tình huống ra cả phòng họp.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className="mt-6 flex flex-wrap gap-3">
           <a
             href="#chuyen-de-section"
             className="rounded-md bg-primary px-5 py-3 font-semibold text-primary-foreground hover:bg-primary/90 transition shadow-sm"
