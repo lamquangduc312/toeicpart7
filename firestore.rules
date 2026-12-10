@@ -1,0 +1,152 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Shared Firebase project between D:\toanlop5 and D:\toeicpart7.
+//
+// Collection: children/{childId} (D:\toanlop5)
+//   - Publicly readable leaderboard fields (nickname, avatar, className, school, classKey, totalStars, etc.)
+//   - Owner-restricted writes with star-increment anti-tampering and legacy owner support.
+//
+// Collection: attempts/{attemptId} (D:\toanlop5)
+//   - Owner-restricted read/create/delete with child ownership verification and legacy claim update.
+//
+// Collection: toeic_progress/{uid} (D:\toeicpart7)
+// Document ID: Firebase Auth UID (must match request.auth.uid)
+// Fields:
+//   - version: int (required, must equal 1)
+//   - ownerUid: string (required, immutable, must equal request.auth.uid)
+//   - email: string (required, max 120 chars)
+//   - questions: map (required)
+//   - rounds: map (required)
+//   - daily: map (required)
+//   - updatedAt: int (required, >= 0, epoch ms)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Shared / Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // ===============================================================
+    // D:\toanlop5 Helpers (preserved verbatim)
+    // ===============================================================
+
+    // Phụ huynh đăng nhập Google. Mỗi phụ huynh chỉ xem / ghi bài làm và hồ sơ các bé của mình.
+    // Bảng xếp hạng đọc công khai collection children (chỉ có biệt danh, hình đại diện, lớp, sao).
+
+    function signedIn() { return request.auth != null; }
+
+    // Hồ sơ cũ của bé Hà Ngân (trước khi có đăng nhập) thuộc về tài khoản này
+    function isLegacyOwner() {
+      return signedIn()
+        && request.auth.token.email == 'lamquangduc312@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function ownsChild(childId) {
+      return get(/databases/$(database)/documents/children/$(childId)).data.ownerUid == request.auth.uid;
+    }
+
+    function validProfile(d) {
+      return d.nickname is string && d.nickname.size() >= 1 && d.nickname.size() <= 24
+        && d.avatar is string && d.avatar.size() <= 16
+        && d.className is string && d.className.size() >= 1 && d.className.size() <= 12
+        && d.school is string && d.school.size() <= 40
+        && d.classKey is string && d.classKey.size() <= 80
+        && d.totalStars is int && d.totalStars >= 0
+        && d.weeks is map
+        && d.badges is list && d.badges.size() <= 20
+        && d.keys().hasOnly(['ownerUid', 'nickname', 'avatar', 'className', 'school', 'classKey', 'totalStars', 'weeks',
+                             'streak', 'bestStreak', 'badges', 'lastActiveDay', 'consentAt', 'createdAt', 'updatedAt']);
+    }
+
+    // ===============================================================
+    // D:\toeicpart7 Domain Validators
+    // ===============================================================
+
+    function isValidToeicProgress(d) {
+      return d.keys().hasOnly(['version', 'ownerUid', 'email', 'questions', 'rounds', 'daily', 'updatedAt'])
+        && d.ownerUid == request.auth.uid
+        && d.version == 1
+        && d.email is string && d.email.size() <= 120
+        && d.questions is map
+        && d.rounds is map
+        && d.daily is map
+        && d.updatedAt is int && d.updatedAt >= 0;
+    }
+
+    // ===============================================================
+    // D:\toanlop5 Collections (preserved)
+    // ===============================================================
+
+    match /children/{childId} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && validProfile(request.resource.data)
+        && request.resource.data.totalStars == 0
+        && (childId != 'lam-ha-ngan-5a7' || isLegacyOwner());
+      // Chống sửa sao tuỳ tiện: tổng sao không giảm, mỗi lần ghi tăng tối đa 300
+      allow update: if signedIn()
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && validProfile(request.resource.data)
+        && request.resource.data.totalStars >= resource.data.totalStars
+        && request.resource.data.totalStars <= resource.data.totalStars + 300;
+      allow delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+    }
+
+    match /attempts/{attemptId} {
+      allow read: if signedIn()
+        && (resource.data.ownerUid == request.auth.uid
+            || (resource.data.studentId == 'lam-ha-ngan-5a7' && isLegacyOwner()));
+      allow create: if signedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.studentId is string
+        && ownsChild(request.resource.data.studentId)
+        && request.resource.data.score10 is number
+        && request.resource.data.score10 >= 0
+        && request.resource.data.score10 <= 10;
+      // Chỉ dùng một lần: gắn bài làm cũ của Hà Ngân vào tài khoản phụ huynh
+      allow update: if isLegacyOwner()
+        && resource.data.studentId == 'lam-ha-ngan-5a7'
+        && !('ownerUid' in resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ownerUid'])
+        && request.resource.data.ownerUid == request.auth.uid;
+      allow delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+    }
+
+    // ===============================================================
+    // D:\toeicpart7 Collections
+    // ===============================================================
+
+    match /toeic_progress/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && isValidToeicProgress(request.resource.data);
+      allow update: if isOwner(uid)
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && isValidToeicProgress(request.resource.data);
+      allow delete: if isOwner(uid);
+    }
+
+    // Default deny for all other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

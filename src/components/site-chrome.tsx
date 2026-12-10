@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { HeaderAuthButton } from "@/components/auth-button";
 import { getAllWrongItems, useProgress } from "@/lib/progress";
 
 export function SiteHeader() {
@@ -47,6 +48,7 @@ export function SiteHeader() {
           >
             Chuyên đề
           </Link>
+          <HeaderAuthButton />
         </nav>
       </div>
     </header>

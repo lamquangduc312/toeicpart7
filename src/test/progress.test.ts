@@ -5,6 +5,7 @@ import {
   getAllWrongItems,
   getTopicProgress,
   loadProgress,
+  mergeProgressStores,
   recordAnswer,
   recordLessonRound,
 } from "@/lib/progress";
@@ -42,6 +43,45 @@ describe("progress store", () => {
     const store = loadProgress();
     const round = store.rounds["logistics:0"];
     expect(round).toEqual({ best: 10, worst: 6, last: 10, count: 2 });
+  });
+
+  it("merges local and cloud progress keeping newer answers and max wrongCount", () => {
+    const local = {
+      version: 1 as const,
+      questions: {
+        "logistics:0:181": {
+          slug: "logistics",
+          lessonIdx: 0,
+          questionNo: "181",
+          lastAnswer: "A",
+          correct: false,
+          wrongCount: 1,
+          everWrong: true,
+          updatedAt: 100,
+        },
+      },
+      rounds: { "logistics:0": { best: 8, worst: 6, last: 8, count: 2 } },
+      daily: { date: "2026-12-10", count: 3 },
+    };
+    const cloud = {
+      questions: {
+        "logistics:0:181": {
+          slug: "logistics",
+          lessonIdx: 0,
+          questionNo: "181",
+          lastAnswer: "B",
+          correct: true,
+          wrongCount: 2,
+          everWrong: true,
+          updatedAt: 200,
+        },
+      },
+      rounds: { "logistics:0": { best: 10, worst: 8, last: 10, count: 3 } },
+    };
+    const merged = mergeProgressStores(local, cloud);
+    expect(merged.questions["logistics:0:181"]?.correct).toBe(true);
+    expect(merged.questions["logistics:0:181"]?.wrongCount).toBe(2);
+    expect(merged.rounds["logistics:0"]).toEqual({ best: 10, worst: 6, last: 10, count: 3 });
   });
 });
 
