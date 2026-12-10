@@ -76,6 +76,27 @@ function Index() {
         </div>
       </section>
 
+      <section id="chuyen-de-section" className="mx-auto max-w-6xl px-4 pb-12 pt-2">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className="font-display text-2xl font-extrabold sm:text-3xl md:text-4xl">
+              16 Chuyên đề TOEIC Part 7
+            </h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Bao quát toàn bộ các tình huống nghiệp vụ: TMĐT, bảo trì, ESG, hợp đồng, IT, logistics, tài chính, nhân sự.
+            </p>
+          </div>
+          <Link to="/chuyen-de" className="text-sm font-semibold text-primary underline-offset-4 hover:underline">
+            Xem danh sách đầy đủ ({TOPICS.length})
+          </Link>
+        </div>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {TOPICS.map((t, i) => (
+            <TopicCard key={t.slug} topic={t} index={i} />
+          ))}
+        </div>
+      </section>
+
       <section id="cach-hoc" className="bg-primary py-12 text-primary-foreground md:py-16">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="font-display text-2xl font-extrabold leading-tight sm:text-3xl md:text-4xl">
@@ -93,32 +114,13 @@ function Index() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-8 px-4 py-16 md:grid-cols-3">
+      <section className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-3 md:py-16">
         {WHY.map(([t, d]) => (
           <div key={t}>
             <h3 className="font-display text-xl font-extrabold">{t}</h3>
             <p className="mt-2 text-muted-foreground">{d}</p>
           </div>
         ))}
-      </section>
-
-      <section id="chuyen-de-section" className="mx-auto max-w-6xl px-4 py-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2 className="font-display text-3xl font-extrabold md:text-4xl">16 Chuyên đề TOEIC Part 7</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Bao quát toàn bộ các tình huống nghiệp vụ: TMĐT, bảo trì, ESG, hợp đồng, IT, logistics, tài chính, nhân sự.
-            </p>
-          </div>
-          <Link to="/chuyen-de" className="text-sm font-semibold text-primary underline-offset-4 hover:underline">
-            Xem danh sách đầy đủ ({TOPICS.length})
-          </Link>
-        </div>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {TOPICS.map((t, i) => (
-            <TopicCard key={t.slug} topic={t} index={i} />
-          ))}
-        </div>
       </section>
     </Page>
   );

@@ -23,12 +23,10 @@ export function SiteHeader() {
         </Link>
         <nav className="flex min-w-0 items-center gap-1 text-xs font-medium sm:gap-1.5 sm:text-sm">
           <Link
-            to="/"
-            className="whitespace-nowrap rounded-md px-1.5 py-1.5 text-muted-foreground hover:text-foreground sm:px-3 sm:py-2"
-            activeOptions={{ exact: true }}
-            activeProps={{ className: "text-foreground font-semibold" }}
+            to="/chuyen-de"
+            className="whitespace-nowrap rounded-md bg-primary px-2 py-1.5 text-primary-foreground shadow-sm transition hover:bg-primary/90 sm:px-3 sm:py-2"
           >
-            Phương pháp
+            Chuyên đề
           </Link>
           <Link
             to="/tu-vung"
@@ -49,12 +47,12 @@ export function SiteHeader() {
               </span>
             ) : null}
           </Link>
-          <Link
-            to="/chuyen-de"
-            className="whitespace-nowrap rounded-md bg-primary px-2 py-1.5 text-primary-foreground shadow-sm transition hover:bg-primary/90 sm:px-3 sm:py-2"
+          <a
+            href="/#cach-hoc"
+            className="whitespace-nowrap rounded-md px-1.5 py-1.5 text-muted-foreground hover:text-foreground sm:px-3 sm:py-2"
           >
-            Chuyên đề
-          </Link>
+            Phương pháp
+          </a>
           <HeaderAuthButton />
         </nav>
       </div>
