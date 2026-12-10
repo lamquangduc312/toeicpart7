@@ -150,6 +150,8 @@
 
   html {
     -webkit-tap-highlight-color: transparent;
+    /* --header-h do SiteHeader đo: cuộn tới phần tử / focus ô nhập không bị Header che */
+    scroll-padding-top: calc(var(--header-h, 64px) + 1rem);
   }
 
   body {

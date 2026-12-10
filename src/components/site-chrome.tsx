@@ -1,11 +1,28 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { HeaderAuthButton } from "@/components/auth-button";
 import { getAllWrongItems, useProgress } from "@/lib/progress";
 
 export function SiteHeader() {
   const store = useProgress();
   const wrongCount = getAllWrongItems(store).length;
+
+  // Ghi chiều cao Header vào biến CSS --header-h → các thanh dính (làm bài, ôn câu sai) đặt ngay bên dưới,
+  // không bị Header che khi cuộn (Header đổi cao theo màn hình nên phải đo, không cố định).
+  const headerRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    const root = document.documentElement;
+    const set = () => root.style.setProperty("--header-h", `${el.offsetHeight}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      root.style.removeProperty("--header-h");
+    };
+  }, []);
   const location = useRouterState({ select: (s) => s.location });
   const pathname = location.pathname;
   const hash = location.hash;
@@ -34,7 +51,7 @@ export function SiteHeader() {
     }`;
 
   return (
-    <header className="sticky top-0 z-30 border-b-2 border-orange-100 bg-white/90 backdrop-blur">
+    <header ref={headerRef} className="sticky top-0 z-30 border-b-2 border-orange-100 bg-white/90 backdrop-blur">
       <div className="rainbow-bar h-1.5" />
       <div className="mx-auto flex w-full max-w-[1720px] items-center justify-between gap-1.5 px-2.5 py-2 sm:gap-4 sm:px-6 sm:py-2.5 lg:px-8">
         <Link to="/" className="flex shrink-0 items-center gap-2">

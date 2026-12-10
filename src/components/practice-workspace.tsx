@@ -21,6 +21,30 @@ interface PracticeWorkspaceProps {
   onOpenVocabForLesson?: ((lessonIdx: number) => void) | undefined;
 }
 
+/**
+ * Đo chiều cao thanh điều khiển dính (thanh làm bài / thanh ôn câu sai) → biến CSS --practice-bar-h,
+ * để khung bài đọc dính ngay bên dưới thanh thay vì bị thanh che.
+ */
+function usePracticeBarRef() {
+  const roRef = useRef<ResizeObserver | null>(null);
+  useEffect(
+    () => () => {
+      roRef.current?.disconnect();
+      document.documentElement.style.removeProperty("--practice-bar-h");
+    },
+    []
+  );
+  return useCallback((el: HTMLDivElement | null) => {
+    roRef.current?.disconnect();
+    if (!el) return;
+    const set = () =>
+      document.documentElement.style.setProperty("--practice-bar-h", `${el.offsetHeight}px`);
+    set();
+    roRef.current = new ResizeObserver(set);
+    roRef.current.observe(el);
+  }, []);
+}
+
 export function PracticeWorkspace({
   slug,
   topicName,
@@ -40,6 +64,7 @@ export function PracticeWorkspace({
   );
   const [fixMode, setFixMode] = useState(initialFixMode);
   const [showMistakesModal, setShowMistakesModal] = useState(false);
+  const barRef = usePracticeBarRef();
 
   useEffect(() => {
     if (initialLesson !== undefined && initialLesson >= 0 && initialLesson < topic.lessons.length) {
@@ -88,7 +113,7 @@ export function PracticeWorkspace({
 
     return (
       <div className="space-y-4">
-        <div className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-rose-200 bg-rose-50/95 px-4 py-2.5 backdrop-blur dark:border-rose-900 dark:bg-rose-950/80">
+        <div ref={barRef} className="sticky top-[var(--header-h,0px)] z-20 flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-rose-200 bg-rose-50/95 px-4 py-2.5 backdrop-blur dark:border-rose-900 dark:bg-rose-950/80">
           <div className="flex items-center gap-2.5">
             <button
               type="button"
@@ -144,7 +169,7 @@ export function PracticeWorkspace({
   return (
     <div className="space-y-6">
       {/* Thanh điều khiển dính trên cùng kiểu toanlop5 */}
-      <div className="sticky top-0 z-20 rounded-2xl border-2 border-white bg-white/95 p-3 shadow-[0_12px_30px_-18px_rgba(234,88,12,0.45)] backdrop-blur">
+      <div ref={barRef} className="sticky top-[var(--header-h,0px)] z-20 rounded-2xl border-2 border-white bg-white/95 p-3 shadow-[0_12px_30px_-18px_rgba(234,88,12,0.45)] backdrop-blur">
         <div className="flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2">
             <span
@@ -456,7 +481,7 @@ function SplitQuestionSession({
   return (
     <div className="grid gap-5 lg:grid-cols-12 lg:items-start">
       {/* Cột trái: Bài đọc ETS gốc (cuộn độc lập trên màn hình lớn) */}
-      <div className="card overflow-hidden lg:sticky lg:top-28 lg:col-span-7">
+      <div className="card overflow-hidden lg:sticky lg:top-[calc(var(--header-h,0px)+var(--practice-bar-h,0px)+0.75rem)] lg:col-span-7">
         <div className="flex items-center justify-between gap-2 border-b-2 border-orange-100 bg-orange-50/70 px-3 py-2.5 sm:px-4">
           <span className="min-w-0 truncate font-display text-sm font-extrabold text-primary">
             📜 Bài đọc gốc ETS ({lesson.qr || `Bài ${lesson.n}`})
@@ -481,7 +506,7 @@ function SplitQuestionSession({
             </button>
           ) : null}
         </div>
-        <div ref={passageRef} className="max-h-[55vh] overflow-y-auto p-4 lg:max-h-[calc(100vh-14rem)]">
+        <div ref={passageRef} className="max-h-[55vh] overflow-y-auto p-4 lg:max-h-[calc(100vh-var(--header-h,0px)-var(--practice-bar-h,0px)-5rem)]">
           <Lines items={passageRaw} highlightTerm={highlightTerm} />
           {showTranslation && translationRaw.length > 0 ? (
             <div className="mt-5 border-t border-dashed border-border pt-4">

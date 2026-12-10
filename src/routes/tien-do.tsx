@@ -93,7 +93,7 @@ function ProgressPage() {
     return (
       <Page>
         <section className="mx-auto max-w-7xl px-4 py-6 space-y-4">
-          <div className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-rose-200 bg-rose-50/95 px-4 py-2.5 backdrop-blur dark:border-rose-900 dark:bg-rose-950/80">
+          <div className="sticky top-[var(--header-h,0px)] z-20 flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-rose-200 bg-rose-50/95 px-4 py-2.5 backdrop-blur dark:border-rose-900 dark:bg-rose-950/80">
             <div className="flex items-center gap-2.5">
               <button
                 type="button"
