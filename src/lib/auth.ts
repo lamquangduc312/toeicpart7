@@ -40,13 +40,18 @@ export function signOutUser(): Promise<void> {
 }
 
 export function useAuthUser(): { user: User | null; ready: boolean } {
+  // Luôn bắt đầu "chưa sẵn sàng" để lần vẽ trên máy chủ (auth = null) và lần vẽ đầu trên trình duyệt
+  // giống nhau (tránh lỗi hydration ở nút Đăng nhập); chỉ cập nhật sau khi đã chạy trên trình duyệt.
   const [state, setState] = useState<{ user: User | null; ready: boolean }>({
     user: null,
-    ready: !auth,
+    ready: false,
   });
 
   useEffect(() => {
-    if (!auth) return;
+    if (!auth) {
+      setState({ user: null, ready: true });
+      return;
+    }
     return onAuthStateChanged(auth, (user) => setState({ user, ready: true }));
   }, []);
 
