@@ -158,12 +158,10 @@
   var H = ".hero-band ";
   var cssHero =
     H + ".hero{padding-block:14px!important;gap:clamp(14px,2vw,28px)!important;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important}" +
-    H + ".eyebrow," + H + ".en-sub{display:none!important}" +
+    // bỏ dòng "Chuyên đề…", mô tả phương pháp và hàng số liệu (9 bài · 45 câu hỏi · …)
+    H + ".eyebrow," + H + ".en-sub," + H + ".stats{display:none!important}" +
     H + ".hero h1{font-size:clamp(19px,1.8vw,28px)!important;line-height:1.2!important;margin-top:0!important}" +
     H + ".hero h1 br{display:none}" + H + ".hero h1 span::before{content:'\\00a0'}" +
-    H + ".stats{margin-top:8px!important;gap:2px 16px!important}" +
-    H + ".stat{flex-direction:row!important;align-items:baseline;gap:5px}" +
-    H + ".stat b{font-size:18px!important}" + H + ".stat span{font-size:12.5px}" +
     H + ".yard{gap:6px!important;max-width:none!important;width:100%}" +
     H + ".box{min-height:0!important;padding:6px 10px!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important;gap:8px!important;border-radius:9px!important}" +
     H + ".box:hover{transform:translateY(-1px)!important}" +
@@ -713,20 +711,14 @@
       if (p.firstChild && !p.dataset.rx) { p.dataset.rx = "1"; enhancePanel(p); }
     });
   }
-  // nhãn số liệu banner ngắn gọn
-  function shortenStats() {
-    var map = { "bài thực hành": "bài", "câu hỏi ETS gốc": "câu hỏi", "thẻ từ vựng": "từ vựng", "thuật ngữ vàng": "thuật ngữ", "cặp Paraphrase": "paraphrase" };
-    document.querySelectorAll(".hero-band .stat span").forEach(function (s) {
-      var t = s.textContent.trim();
-      if (map[t]) s.textContent = map[t];
-    });
-    // 10 bài → 2 hàng × 5 cột (thay vì 4 hàng × 3 cột)
+  // banner: 10 bài → 2 hàng × 5 cột trên màn rộng (thay vì 4 hàng × 3 cột)
+  function markYard() {
     var yard = document.querySelector(".hero-band .yard");
     if (yard && yard.children.length === 10) yard.classList.add("rx-y10");
   }
 
   function init() {
-    shortenStats();
+    markYard();
     // nút tối/sáng trên thanh tab, cạnh "Song ngữ / Che bản dịch"
     var barIn = document.querySelector(".bar-in");
     if (barIn && !barIn.querySelector(".rx-theme")) barIn.appendChild(themeBtn());
