@@ -103,9 +103,6 @@ function Index() {
             <h2 className="font-display text-2xl font-extrabold sm:text-3xl md:text-4xl">
               16 Chuyên đề TOEIC Part 7
             </h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Bao quát toàn bộ các tình huống nghiệp vụ: TMĐT, bảo trì, ESG, hợp đồng, IT, logistics, tài chính, nhân sự.
-            </p>
           </div>
           <Link to="/chuyen-de" className="btn btn-sm btn-white hidden shrink-0 text-sm sm:inline-flex">
             Xem tất cả ({TOPICS.length}) →
