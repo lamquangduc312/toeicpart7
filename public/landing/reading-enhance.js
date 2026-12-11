@@ -18,7 +18,7 @@
   if (window.__readingEnhance) return;
   window.__readingEnhance = true;
 
-  var FS_KEY = "rx-fs", VIEW_KEY = "rx-view", QUIZ_KEY = "rx-quiz";
+  var FS_KEY = "rx-fs", QFS_KEY = "rx-qfs", VIEW_KEY = "rx-view", QUIZ_KEY = "rx-quiz", SPLIT_KEY = "rx-split", THEME_KEY = "rx-theme";
   var FS_MIN = 14, FS_MAX = 22, FS_DEF = 16;
 
   function get(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }
@@ -32,7 +32,11 @@
     ".paper .ln-kv,.paper .ln-concl,.paper .ln-sub{font-size:calc(var(--rx-fs) - 1px)!important}" +
     ".paper .ln-kv b{font-size:calc(var(--rx-fs) - 3px)!important}" +
     ".paper .ln-caps{font-size:calc(var(--rx-fs) + 4px)!important}" +
-    ".q-stem{font-size:calc(var(--rx-fs) + .5px)}.opt,.rx-qvi-opt{font-size:calc(var(--rx-fs) - .5px)!important}" +
+    ".q-stem{font-size:calc(var(--rx-qfs) + .5px)}.opt,.rx-qvi-opt{font-size:calc(var(--rx-qfs) - .5px)!important}" +
+    ".q-fb{font-size:calc(var(--rx-qfs) - 2px)}" +
+    ".rx-fsl{font-size:11.5px;color:var(--muted);margin-right:2px}" +
+    ".rx-theme{font-size:14px;line-height:1.3;padding:4px 10px}" +
+    ".bar-in .rx-theme{flex:0 0 auto}" +
     /* nút trên tiêu đề mục */
     ".sub-h{flex-wrap:wrap}" +
     ".rx-tools{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-weight:400}" +
@@ -48,31 +52,40 @@
     ".rx-title small{font-family:var(--f-mono);font-weight:400;font-size:11px;color:var(--muted);letter-spacing:.06em;margin-left:8px;text-transform:none}" +
     ".rx-grp{display:flex;align-items:center;gap:4px}" +
     ".rx-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr)}" +
-    ".rx-reader.with-quiz .rx-body{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}" +
+    ".rx-reader.with-quiz .rx-body{grid-template-columns:minmax(0,calc(var(--rx-split,60) * 1%)) 10px minmax(0,1fr)}" +
+    ".rx-split-h{display:none;cursor:col-resize;position:relative;touch-action:none;user-select:none}" +
+    ".rx-reader.with-quiz .rx-split-h{display:block}" +
+    ".rx-split-h::before{content:'';position:absolute;top:0;bottom:0;left:4px;width:2px;background:var(--line)}" +
+    ".rx-split-h::after{content:'⋮';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 1px;font-size:13px;line-height:1;color:var(--muted)}" +
+    ".rx-split-h:hover::before,.rx-split-h.drag::before{background:var(--brand)}" +
+    ".rx-split-h:hover::after,.rx-split-h.drag::after{border-color:var(--brand);color:var(--brand)}" +
+    ".rx-reader.dragging{cursor:col-resize;user-select:none}.rx-reader.dragging iframe{pointer-events:none}" +
     ".rx-docs{min-height:0;display:flex;flex-direction:column}" +
     ".rx-dtabs{display:none;gap:6px;padding:10px 14px 0;flex-wrap:wrap}" +
-    ".rx-reader.tabs .rx-dtabs{display:flex}" +
-    ".rx-cols{flex:1;min-height:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;padding:12px 14px}" +
+    ".rx-reader.tabs .rx-dtabs,.rx-reader.scroll .rx-dtabs{display:flex}" +
+    ".rx-cols{flex:1;min-height:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;padding:12px 14px;position:relative}" +
     ".rx-col{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 4px 16px;border-radius:6px;outline:none}" +
     ".rx-col .paper{min-height:calc(100% - 4px)}" +
     ".rx-col.flash .paper{animation:rxflash 1s ease}" +
     "@keyframes rxflash{0%{box-shadow:0 0 0 3px var(--brand)}100%{box-shadow:var(--shadow)}}" +
     ".rx-reader.tabs .rx-cols{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}" +
     ".rx-reader.tabs .rx-col{display:none}.rx-reader.tabs .rx-col.on{display:block}" +
-    ".rx-reader.tabs .rx-col .paper{max-width:900px;margin:0 auto}" +
-    ".rx-quiz{display:none;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 14px 24px;border-left:1px solid var(--line)}" +
+    /* cuộn liền: 3 văn bản nối tiếp trong một khung cuộn */
+    ".rx-reader.scroll .rx-cols{display:block;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:auto}" +
+    ".rx-reader.scroll .rx-col{overflow:visible;padding:2px 0 14px}" +
+    ".rx-reader.scroll .rx-col .paper{min-height:0}" +
+    ".rx-quiz{display:none;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 14px 24px}" +
     ".rx-reader.with-quiz .rx-quiz{display:block}" +
     ".rx-hint{font-family:var(--f-mono);font-size:11px;color:var(--muted);padding:0 14px 8px}" +
     "@media (max-width:900px){.rx-reader.with-quiz .rx-body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}" +
-    ".rx-quiz{border-left:0;border-top:1px solid var(--line)}.rx-hint{display:none}.rx-title small{display:none}" +
+    ".rx-reader.with-quiz .rx-split-h{display:none}.rx-quiz{border-top:1px solid var(--line)}.rx-hint{display:none}.rx-title small{display:none}" +
     ".rx-top{padding:8px 10px;gap:6px}.rx-title{flex:1 1 100%;font-size:16px}.rx-b{padding:4px 9px}.rx-cols{padding:10px 8px;gap:8px}.rx-dtabs{padding:8px 8px 0}}" +
     /* câu hỏi song ngữ */
     ".quiz{container-type:inline-size}" +
     ".q.rx-bi{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px;align-items:start}" +
     ".rx-qen{display:flex;flex-direction:column;gap:8px;min-width:0}" +
     ".rx-qvi{border-left:1px dashed var(--line);padding-left:16px;display:flex;flex-direction:column;gap:6px;min-width:0;color:var(--vi)}" +
-    ".rx-qvi .lang{display:block}" +
-    ".rx-qvi-stem{font-weight:600;font-size:calc(var(--rx-fs) + .5px);line-height:1.45}" +
+    ".rx-qvi-stem{font-weight:600;font-size:calc(var(--rx-qfs) + .5px);line-height:1.45}" +
     ".rx-qvi-opts{display:grid;gap:6px}" +
     ".rx-qvi-opt{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border:1px solid transparent;border-radius:7px;line-height:1.45}" +
     ".rx-qvi-opt .k{font-family:var(--f-mono);font-weight:500;font-size:13px;color:var(--c);flex:0 0 auto;margin-top:1px}" +
@@ -119,23 +132,60 @@
   document.head.appendChild(st);
 
   /* ---------- cỡ chữ ---------- */
-  var fs = Math.min(FS_MAX, Math.max(FS_MIN, parseFloat(get(FS_KEY, FS_DEF)) || FS_DEF));
-  var fsLabels = [];
+  // hai cỡ chữ riêng: "doc" = văn bản (--rx-fs), "q" = câu hỏi (--rx-qfs)
+  function clampFs(v) { return Math.min(FS_MAX, Math.max(FS_MIN, parseFloat(v) || FS_DEF)); }
+  var FS = {
+    doc: { key: FS_KEY, css: "--rx-fs", v: clampFs(get(FS_KEY, FS_DEF)), labels: [], name: "Văn bản" },
+    q: { key: QFS_KEY, css: "--rx-qfs", v: clampFs(get(QFS_KEY, FS_DEF)), labels: [], name: "Câu hỏi" }
+  };
   function applyFs() {
-    document.documentElement.style.setProperty("--rx-fs", fs + "px");
-    fsLabels.forEach(function (l) { l.textContent = fs + "px"; });
+    ["doc", "q"].forEach(function (k) {
+      var f = FS[k];
+      document.documentElement.style.setProperty(f.css, f.v + "px");
+      f.labels.forEach(function (l) { l.textContent = f.v + "px"; });
+    });
   }
-  function bumpFs(d) { fs = Math.min(FS_MAX, Math.max(FS_MIN, fs + d)); set(FS_KEY, String(fs)); applyFs(); }
-  function fsGroup() {
+  function bumpFs(k, d) { var f = FS[k]; f.v = clampFs(f.v + d); set(f.key, String(f.v)); applyFs(); }
+  function fsGroup(k, withName) {
+    var f = FS[k];
     var g = el("span", "rx-grp");
-    var a = btn("rx-b", "A−", "Giảm cỡ chữ"), v = el("span", "rx-fsv"), b = btn("rx-b", "A+", "Tăng cỡ chữ");
-    a.onclick = function () { bumpFs(-1); };
-    b.onclick = function () { bumpFs(1); };
-    fsLabels.push(v);
+    if (withName) g.appendChild(el("span", "rx-fsl", f.name));
+    var a = btn("rx-b", "A−", "Giảm cỡ chữ " + f.name.toLowerCase()), v = el("span", "rx-fsv"), b = btn("rx-b", "A+", "Tăng cỡ chữ " + f.name.toLowerCase());
+    a.onclick = function () { bumpFs(k, -1); };
+    b.onclick = function () { bumpFs(k, 1); };
+    f.labels.push(v);
     g.appendChild(a); g.appendChild(v); g.appendChild(b);
     return g;
   }
   applyFs();
+
+  /* ---------- tối / sáng ---------- */
+  var themeBtns = [];
+  var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function isDark() {
+    var t = document.documentElement.getAttribute("data-theme");
+    return t ? t === "dark" : !!(mq && mq.matches);
+  }
+  function paintTheme() {
+    var d = isDark();
+    themeBtns.forEach(function (b) {
+      b.textContent = d ? "☀" : "☾";
+      b.title = d ? "Chuyển sang nền sáng" : "Chuyển sang nền tối";
+      b.setAttribute("aria-label", b.title);
+    });
+  }
+  function toggleTheme() {
+    var t = isDark() ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", t);
+    set(THEME_KEY, t);
+    paintTheme();
+  }
+  function themeBtn() { var b = btn("rx-b rx-theme", "☾"); b.onclick = toggleTheme; themeBtns.push(b); paintTheme(); return b; }
+  (function () {
+    var t = get(THEME_KEY, "");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+    if (mq && mq.addEventListener) mq.addEventListener("change", paintTheme);
+  })();
 
   /* ---------- B. bản dịch câu hỏi bên phải ---------- */
   function enhanceQuiz(quiz) {
@@ -152,7 +202,6 @@
       var en = el("div", "rx-qen");
       while (q.firstChild) en.appendChild(q.firstChild);
       var vi = el("div", "rx-qvi");
-      vi.appendChild(el("span", "lang", "TIẾNG VIỆT"));
       if (stemVi) vi.appendChild(el("div", "rx-qvi-stem vi-r", stemVi.textContent));
       extra.forEach(function (p) { vi.appendChild(el("div", "vi-r", p.textContent)); });
       var opts = el("div", "rx-qvi-opts");
@@ -210,17 +259,21 @@
 
     var top = el("div", "rx-top");
     var title = el("div", "rx-title", (n ? "Bài " + n + " · " : "") + (lesson ? lesson.textContent : "Phòng đọc"));
-    title.appendChild(el("small", null, "1/2/3 văn bản · +/− cỡ chữ · Q câu hỏi · T bấm giờ · P tạm dừng · Esc thoát"));
+    title.appendChild(el("small", null, "1/2/3 văn bản · +/− chữ văn bản · Q câu hỏi · T bấm giờ · P tạm dừng · Esc thoát"));
     var view = get(VIEW_KEY, "cols");
+    if (!/^(cols|tabs|scroll)$/.test(view)) view = "cols";
     var seg = el("span", "rx-grp");
     var bCols = btn("rx-b", "▥ Cột song song", "Mỗi văn bản một cột");
     var bTabs = btn("rx-b", "▭ Từng văn bản", "Xem từng văn bản một");
-    seg.appendChild(bCols); seg.appendChild(bTabs);
+    var bScroll = btn("rx-b", "↕ Cuộn liền", "3 văn bản nối tiếp, lăn chuột từ trên xuống");
+    seg.appendChild(bCols); seg.appendChild(bTabs); seg.appendChild(bScroll);
     var bQuiz = btn("rx-b", "☰ Đọc + làm bài", "Hiện câu hỏi bên phải (Q)");
     var bFull = btn("rx-b", "⛶", "Toàn màn hình");
     var bClose = btn("rx-b pri", "✕ Đóng", "Thoát phòng đọc (Esc)");
     var tm = timerUI(quiz);
-    [title, tm.box, seg, fsGroup(), bQuiz, bFull, bClose].forEach(function (x) { top.appendChild(x); });
+    var qfs = fsGroup("q", true);
+    if (!quiz) qfs.hidden = true;
+    [title, tm.box, seg, fsGroup("doc", true), qfs, bQuiz, themeBtn(), bFull, bClose].forEach(function (x) { top.appendChild(x); });
     applyFs();
 
     var body = el("div", "rx-body");
@@ -243,8 +296,37 @@
     docs.appendChild(dtabs);
     docs.appendChild(cols);
     var qbox = el("div", "rx-quiz");
+    var splitter = el("div", "rx-split-h");
+    splitter.title = "Kéo để đổi độ rộng văn bản / câu hỏi (nhấp đúp: về 60/40)";
     body.appendChild(docs);
+    body.appendChild(splitter);
     body.appendChild(qbox);
+    var split = Math.min(80, Math.max(30, parseFloat(get(SPLIT_KEY, "60")) || 60));
+    ov.style.setProperty("--rx-split", String(split));
+    splitter.addEventListener("pointerdown", function (e) {
+      e.preventDefault();
+      splitter.setPointerCapture(e.pointerId);
+      splitter.classList.add("drag");
+      ov.classList.add("dragging");
+      var rect = body.getBoundingClientRect();
+      function move(ev) {
+        split = Math.min(80, Math.max(30, ((ev.clientX - rect.left) / rect.width) * 100));
+        ov.style.setProperty("--rx-split", split.toFixed(1));
+        layout();
+      }
+      function up() {
+        splitter.classList.remove("drag");
+        ov.classList.remove("dragging");
+        splitter.removeEventListener("pointermove", move);
+        splitter.removeEventListener("pointerup", up);
+        splitter.removeEventListener("pointercancel", up);
+        set(SPLIT_KEY, split.toFixed(1));
+      }
+      splitter.addEventListener("pointermove", move);
+      splitter.addEventListener("pointerup", up);
+      splitter.addEventListener("pointercancel", up);
+    });
+    splitter.addEventListener("dblclick", function () { split = 60; ov.style.setProperty("--rx-split", "60"); set(SPLIT_KEY, "60"); layout(); });
     ov.appendChild(top);
     ov.appendChild(body);
 
@@ -253,10 +335,14 @@
 
     var cur = 0;
     function layout() {
-      var tabs = view === "tabs" || (colEls.length > 1 && cols.clientWidth / colEls.length < 380);
+      var scroll = view === "scroll";
+      // cột song song quá hẹp (dưới 380px/cột) thì tạm xem từng văn bản
+      var tabs = view === "tabs" || (view === "cols" && colEls.length > 1 && cols.clientWidth / colEls.length < 380);
       ov.classList.toggle("tabs", tabs);
+      ov.classList.toggle("scroll", scroll);
       bCols.setAttribute("aria-pressed", String(view === "cols"));
       bTabs.setAttribute("aria-pressed", String(view === "tabs"));
+      bScroll.setAttribute("aria-pressed", String(scroll));
       colEls.forEach(function (c, i) { c.classList.toggle("on", i === cur); });
       tabEls.forEach(function (t, i) { t.setAttribute("aria-pressed", String(i === cur)); });
     }
@@ -265,9 +351,18 @@
       cur = i;
       layout();
       var c = colEls[i];
+      if (view === "scroll") cols.scrollTo({ top: c.offsetTop - 10 });
       c.focus({ preventScroll: true });
       c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash");
     }
+    // cuộn liền: sáng nút của văn bản đang đọc
+    cols.addEventListener("scroll", function () {
+      if (view !== "scroll") return;
+      var y = cols.scrollTop + 60, k = 0;
+      colEls.forEach(function (c, i) { if (c.offsetTop <= y) k = i; });
+      if (cols.scrollTop + cols.clientHeight >= cols.scrollHeight - 4) k = colEls.length - 1;
+      if (k !== cur) { cur = k; layout(); }
+    }, { passive: true });
     function setQuiz(on) {
       if (!quiz) on = false;
       ov.classList.toggle("with-quiz", on);
@@ -278,6 +373,7 @@
     }
     bCols.onclick = function () { view = "cols"; set(VIEW_KEY, view); layout(); };
     bTabs.onclick = function () { view = "tabs"; set(VIEW_KEY, view); layout(); };
+    bScroll.onclick = function () { view = "scroll"; set(VIEW_KEY, view); layout(); focusDoc(cur); };
     bQuiz.onclick = function () { setQuiz(!ov.classList.contains("with-quiz")); };
     if (!quiz) bQuiz.hidden = true;
     bFull.onclick = function () {
@@ -317,6 +413,7 @@
       tm.pause.textContent = "⏸ Tạm dừng";
       qbox.scrollTop = 0;
       colEls.forEach(function (c) { c.scrollTop = 0; });
+      cols.scrollTop = 0;
       tick();
       focusDoc(0);
     }
@@ -403,8 +500,8 @@
       else if ((e.key === "p" || e.key === "P") && T.run) { e.preventDefault(); togglePause(); }
       else if ((e.key === "t" || e.key === "T") && !T.run && quiz) { e.preventDefault(); startTimer(); }
       else if (/^[1-9]$/.test(e.key)) { e.preventDefault(); focusDoc(+e.key - 1); }
-      else if (e.key === "+" || e.key === "=") { e.preventDefault(); bumpFs(1); }
-      else if (e.key === "-" || e.key === "_") { e.preventDefault(); bumpFs(-1); }
+      else if (e.key === "+" || e.key === "=") { e.preventDefault(); bumpFs("doc", 1); }
+      else if (e.key === "-" || e.key === "_") { e.preventDefault(); bumpFs("doc", -1); }
       else if (e.key === "q" || e.key === "Q") { e.preventDefault(); setQuiz(!ov.classList.contains("with-quiz")); }
     }
     // "Che bản dịch": bấm để xem từng chỗ, như trên trang
@@ -526,7 +623,7 @@
     var open = btn("rx-b" + (withQuiz ? "" : " pri"), withQuiz ? "☰ Đọc + làm bài (không bấm giờ)" : "⛶ Phòng đọc toàn màn hình");
     open.onclick = function () { openReader(panel, withQuiz); };
     t.appendChild(open);
-    t.appendChild(fsGroup());
+    t.appendChild(fsGroup(withQuiz ? "q" : "doc", true));
     h.appendChild(t);
     applyFs();
     if (withQuiz) updateSummary(panel);
@@ -561,6 +658,9 @@
     });
   }
   function init() {
+    // nút tối/sáng trên thanh tab, cạnh "Song ngữ / Che bản dịch"
+    var barIn = document.querySelector(".bar-in");
+    if (barIn && !barIn.querySelector(".rx-theme")) barIn.appendChild(themeBtn());
     scan();
     var main = document.getElementById("main");
     if (main) new MutationObserver(scan).observe(main, { childList: true, subtree: true });
