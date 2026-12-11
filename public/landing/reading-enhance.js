@@ -1,5 +1,5 @@
 /*
- * Đọc thoải mái cho Landing Page (Phần 1).
+ * Đọc thoải mái cho Landing Page (Phần 1) + banner chuyên đề gọn (bỏ dòng "Chuyên đề…", mô tả phương pháp, nút bài 1 dòng).
  *
  * A. "Phòng đọc" toàn màn hình cho 1.1 Đề gốc:
  *    - mỗi văn bản một cột cuộn riêng (hẹp quá thì tự chuyển sang tab VB1 | VB2 | VB3)
@@ -153,8 +153,30 @@
     D + ".rx-qvi-opt.en{color:#9CA3AF}" +
     D + ".opt.rx-pick{background:color-mix(in srgb,#2563EB 28%,var(--surface))}" + D + ".opt.rx-pick .k{color:#BFD5FF!important}";
 
+  /* banner chuyên đề gọn: bỏ dòng "Chuyên đề…" và dòng mô tả phương pháp, tiêu đề 1 dòng,
+     số liệu 1 hàng, 9 bài thành nút nhỏ 1 dòng (số + tên, bỏ mã câu) */
+  var H = ".hero-band ";
+  var cssHero =
+    H + ".hero{padding-block:14px!important;gap:clamp(14px,2vw,28px)!important;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important}" +
+    H + ".eyebrow," + H + ".en-sub{display:none!important}" +
+    H + ".hero h1{font-size:clamp(19px,1.8vw,28px)!important;line-height:1.2!important;margin-top:0!important}" +
+    H + ".hero h1 br{display:none}" + H + ".hero h1 span::before{content:'\\00a0'}" +
+    H + ".stats{margin-top:8px!important;gap:2px 16px!important}" +
+    H + ".stat{flex-direction:row!important;align-items:baseline;gap:5px}" +
+    H + ".stat b{font-size:18px!important}" + H + ".stat span{font-size:12.5px}" +
+    H + ".yard{gap:6px!important;max-width:none!important;width:100%}" +
+    H + ".box{min-height:0!important;padding:6px 10px!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important;gap:8px!important;border-radius:9px!important}" +
+    H + ".box:hover{transform:translateY(-1px)!important}" +
+    H + ".box .n{font-size:15px!important;order:-1;flex:0 0 auto}" +
+    H + ".box .qr{display:none!important}" +
+    H + ".box .code{display:block!important;-webkit-line-clamp:unset!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px!important;min-width:0}" +
+    // 10 bài: 2 hàng × 5 cột, tên được xuống 2 dòng
+    "@media (min-width:1600px){" + H + ".yard.rx-y10{grid-template-columns:repeat(5,minmax(0,1fr))!important}" +
+    H + ".yard.rx-y10 .code{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2!important;white-space:normal;line-height:1.25}}" +
+    "@media (max-width:1020px){" + H + ".hero{grid-template-columns:minmax(0,1fr)!important}" + H + ".yard{justify-self:stretch!important}}";
+
   var st = document.createElement("style");
-  st.textContent = css + cssDark;
+  st.textContent = css + cssDark + cssHero;
   document.head.appendChild(st);
 
   /* ---------- cỡ chữ ---------- */
@@ -691,7 +713,20 @@
       if (p.firstChild && !p.dataset.rx) { p.dataset.rx = "1"; enhancePanel(p); }
     });
   }
+  // nhãn số liệu banner ngắn gọn
+  function shortenStats() {
+    var map = { "bài thực hành": "bài", "câu hỏi ETS gốc": "câu hỏi", "thẻ từ vựng": "từ vựng", "thuật ngữ vàng": "thuật ngữ", "cặp Paraphrase": "paraphrase" };
+    document.querySelectorAll(".hero-band .stat span").forEach(function (s) {
+      var t = s.textContent.trim();
+      if (map[t]) s.textContent = map[t];
+    });
+    // 10 bài → 2 hàng × 5 cột (thay vì 4 hàng × 3 cột)
+    var yard = document.querySelector(".hero-band .yard");
+    if (yard && yard.children.length === 10) yard.classList.add("rx-y10");
+  }
+
   function init() {
+    shortenStats();
     // nút tối/sáng trên thanh tab, cạnh "Song ngữ / Che bản dịch"
     var barIn = document.querySelector(".bar-in");
     if (barIn && !barIn.querySelector(".rx-theme")) barIn.appendChild(themeBtn());
