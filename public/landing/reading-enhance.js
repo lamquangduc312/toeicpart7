@@ -133,7 +133,7 @@
 
   /* nền tối: giữ navy, nâng mọi chữ lên tối thiểu 4.5:1 (đo trên nền thẻ #111827) */
   var D = ':root[data-theme="dark"] ';
-  var accentText = [".q-no", ".opt .k", ".q-fb a", ".paper-tag", ".strat-t", ".sub-h .sn", ".src b", ".toc a b", ".big-n", ".lesson-head .en-t",
+  var accentText = [".q-no", ".opt .k", ".q-fb a", ".paper-tag", ".strat-t", ".sub-h .sn", ".src b", ".toc a b", ".lesson-head:not(.rx-lh) .big-n", ".lesson-head .en-t",
     ".box .n", ".ln-num b", ".ln-concl b", ".qt-opt .k", ".mx-l .i", ".an-h .no", ".lbl", ".fstep h5 span", ".rx-qvi-opt .k", ".tab .door", ".step .when b", ".bi-doc"];
   var cssDark =
     D + "{--vi:#F3E3B5;--brand:#2563EB;--bad:#FF7A93;--ok:#34D399;--accent-t:#8AB4FF}" +
@@ -173,8 +173,21 @@
     H + ".yard.rx-y10 .code{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2!important;white-space:normal;line-height:1.25}}" +
     "@media (max-width:1020px){" + H + ".hero{grid-template-columns:minmax(0,1fr)!important}" + H + ".yard{justify-self:stretch!important}}";
 
+  /* đầu bài gọn: bỏ "BÀI THỰC HÀNH", số bài thành huy hiệu cùng hàng tiêu đề, bỏ phụ đề tiếng Anh (để ở tooltip),
+     hộp "NGUỒN …" dài thay bằng 2 nhãn ngắn: số văn bản · dải câu (nguồn đầy đủ ở tooltip) */
+  var LH = ".lesson-head.rx-lh";
+  var cssHead =
+    LH + "{display:flex!important;align-items:center!important;gap:12px!important;padding-bottom:12px!important;border-bottom-width:1px!important}" +
+    LH + " .big-n{flex:0 0 auto;font-size:22px!important;line-height:1!important;padding:7px 11px;border-radius:10px;background:var(--brand);color:#fff!important;letter-spacing:0!important}" +
+    LH + " .big-n small," + LH + " .en-t," + LH + " .src{display:none!important}" +
+    LH + ">div:last-child{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;min-width:0}" +
+    LH + " h2{font-size:clamp(18px,1.6vw,24px)!important;line-height:1.2!important;min-width:0}" +
+    ".rx-chips{display:flex;gap:6px;flex-wrap:wrap}" +
+    ".rx-chip{font:500 12px/1.7 var(--f-mono);border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:0 10px;white-space:nowrap;cursor:default}" +
+    ".rx-chip b{color:var(--ink);font-weight:600}";
+
   var st = document.createElement("style");
-  st.textContent = css + cssDark + cssHero;
+  st.textContent = css + cssDark + cssHero + cssHead;
   document.head.appendChild(st);
 
   /* ---------- cỡ chữ ---------- */
@@ -696,7 +709,30 @@
     s.className = "rx-sum " + (x.ms > limit ? "bad" : "good");
   }
 
+  function compactHead(panel) {
+    var head = panel.querySelector(".lesson-head");
+    var nos = [].slice.call(panel.querySelectorAll(".quiz .q-no")).map(function (x) { return parseInt(x.textContent, 10); }).filter(function (v) { return v > 0; });
+    if (!head || !nos.length || head.classList.contains("rx-lh")) return;
+    head.classList.add("rx-lh");
+    var h2 = head.querySelector("h2"), en = head.querySelector(".en-t"), src = head.querySelector(".src span");
+    if (h2 && en) h2.title = en.textContent;
+    var chips = el("span", "rx-chips");
+    var nDocs = panel.querySelectorAll(".papers .paper").length;
+    function chip(label, val) {
+      var c = el("span", "rx-chip");
+      c.appendChild(el("b", null, val));
+      c.appendChild(document.createTextNode(" " + label));
+      if (src) c.title = src.textContent.replace(/^Nguồn:\s*/, "");
+      chips.appendChild(c);
+    }
+    if (nDocs) chip("văn bản", String(nDocs));
+    var lo = Math.min.apply(null, nos), hi = Math.max.apply(null, nos);
+    chip("", "Câu " + lo + (hi > lo ? "–" + hi : ""));
+    if (h2) h2.parentNode.insertBefore(chips, h2.nextSibling);
+  }
+
   function enhancePanel(panel) {
+    compactHead(panel);
     var papers = panel.querySelector(".papers");
     if (papers) addTools(papers.closest(".sub"), panel, false);
     var quiz = panel.querySelector(".quiz");
