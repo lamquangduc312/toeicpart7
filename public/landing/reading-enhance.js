@@ -184,6 +184,9 @@
     LH + " h2{font-size:clamp(18px,1.6vw,24px)!important;line-height:1.25!important;min-width:0}" +
     LH + " h2 .rx-en{font-size:.68em;font-weight:600;letter-spacing:.03em;color:var(--muted);white-space:normal}" +
     LH + " h2 .rx-en::before{content:'— ';color:var(--line)}" +
+    // tiêu đề PHẦN / mục: "Tiếng Việt (ENGLISH)" → "Tiếng Việt — English" nhỏ, nhạt, liền một câu
+    ".part-h h3 .rx-en,.sub-h .rx-en{font-size:.72em;font-weight:600;letter-spacing:.03em;color:var(--muted)}" +
+    ".part-h h3 .rx-en::before,.sub-h .rx-en::before{content:'— ';color:var(--line)}" +
     // trang tổng hợp: bỏ dòng "Bảng tổng hợp N thuật ngữ vàng · Nạp Anki"
     "#panel-paraphrase .lesson-head .en-t{display:none!important}" +
     ".rx-chips{display:flex;gap:6px;flex-wrap:wrap}" +
@@ -740,8 +743,20 @@
     if (h2) h2.parentNode.insertBefore(chips, h2.nextSibling);
   }
 
+  // "Tiếng Việt (ENGLISH)" ở cuối tiêu đề → tách phần tiếng Anh thành <span class="rx-en"> liền sau, bỏ ngoặc
+  function mergeHeadings(panel) {
+    panel.querySelectorAll(".part-h h3, .sub-h > span:nth-child(2)").forEach(function (h) {
+      if (h.querySelector(".rx-en") || h.children.length) return;
+      var m = h.textContent.match(/^(.*\S)\s*\(([^()]+)\)\s*$/);
+      if (!m || /[À-ỹĐđ]/.test(m[2]) || !/[A-Za-z]{3}/.test(m[2])) return;
+      h.textContent = m[1] + " ";
+      h.appendChild(el("span", "rx-en", m[2].trim()));
+    });
+  }
+
   function enhancePanel(panel) {
     compactHead(panel);
+    mergeHeadings(panel);
     var papers = panel.querySelector(".papers");
     if (papers) addTools(papers.closest(".sub"), panel, false);
     var quiz = panel.querySelector(".quiz");
