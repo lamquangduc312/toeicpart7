@@ -19,7 +19,8 @@
   window.__readingEnhance = true;
 
   var FS_KEY = "rx-fs", QFS_KEY = "rx-qfs", VIEW_KEY = "rx-view", QUIZ_KEY = "rx-quiz", SPLIT_KEY = "rx-split", THEME_KEY = "rx-theme";
-  var FS_MIN = 14, FS_MAX = 22, FS_DEF = 16;
+  // mặc định lần đầu mở: nền sáng, chữ văn bản 20, chữ câu hỏi 20, cuộn liền, đọc + làm bài
+  var FS_MIN = 14, FS_MAX = 28, FS_DEF = 20;
 
   function get(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -49,7 +50,10 @@
     ".rx-reader{position:fixed;inset:0;z-index:1000;background:var(--bg);display:flex;flex-direction:column;color:var(--ink)}" +
     ".rx-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--surface)}" +
     ".rx-title{font-family:var(--f-display);font-weight:700;font-size:18px;letter-spacing:.02em;text-transform:uppercase;color:var(--navy-ink);margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
-    ".rx-title small{font-family:var(--f-mono);font-weight:400;font-size:11px;color:var(--muted);letter-spacing:.06em;margin-left:8px;text-transform:none}" +
+    ".rx-title{flex:0 1 auto;cursor:default}" +
+    ".rx-b.rx-ic{min-width:32px;padding:4px 9px;text-align:center}" +
+    ".rx-help{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);padding:6px 14px;border-bottom:1px solid var(--line);background:var(--surface)}" +
+    ".rx-top>.rx-timer{margin-left:auto}" +
     ".rx-grp{display:flex;align-items:center;gap:4px}" +
     ".rx-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr)}" +
     ".rx-reader.with-quiz .rx-body{grid-template-columns:minmax(0,calc(var(--rx-split,60) * 1%)) 10px minmax(0,1fr)}" +
@@ -127,8 +131,30 @@
     ".rx-hrow.now{color:var(--ink);font-weight:600}" +
     "@container (max-width:700px){.q.rx-bi{grid-template-columns:minmax(0,1fr)}.rx-qvi{border-left:0;border-top:1px dashed var(--line);padding:10px 0 0;margin-top:6px}}";
 
+  /* nền tối: giữ navy, nâng mọi chữ lên tối thiểu 4.5:1 (đo trên nền thẻ #111827) */
+  var D = ':root[data-theme="dark"] ';
+  var accentText = [".q-no", ".opt .k", ".q-fb a", ".paper-tag", ".strat-t", ".sub-h .sn", ".src b", ".toc a b", ".big-n", ".lesson-head .en-t",
+    ".box .n", ".ln-num b", ".ln-concl b", ".qt-opt .k", ".mx-l .i", ".an-h .no", ".lbl", ".fstep h5 span", ".rx-qvi-opt .k", ".tab .door", ".step .when b", ".bi-doc"];
+  var cssDark =
+    D + "{--vi:#F3E3B5;--brand:#2563EB;--bad:#FF7A93;--ok:#34D399;--accent-t:#8AB4FF}" +
+    accentText.map(function (s) { return D + s; }).join(",") + "{color:var(--accent-t)!important}" +
+    D + ".paper-tag{border-color:color-mix(in srgb,var(--accent-t) 45%,transparent)!important}" +
+    // nền đặc có chữ trắng: dùng tông đậm để chữ trắng đạt ≥4.5:1
+    D + ".rx-b.pri," + D + ".vx-btn.go{background:#2563EB!important;border-color:#2563EB!important;color:#fff!important}" +
+    D + ".rx-b.rx-go{background:#047857!important;border-color:#047857!important}" +
+    D + ".part-h .pn{background:#C8102E!important}" +
+    D + ".an-h .key," + D + ".qt-opt.correct .k{background:#047857!important;color:#fff!important}" +
+    D + ".tab[aria-selected=\"true\"]{background:#2563EB!important;border-color:#2563EB!important}" +
+    D + ".tab[aria-selected=\"true\"] .door{color:#fff!important;background:rgba(0,0,0,.28)!important}" +
+    D + ".box.on{background:#2563EB!important}" + D + ".box.on .n{color:#fff!important}" +
+    // dịch tiếng Việt: kem ấm, tách bạch với tiếng Anh trắng
+    D + ".rx-qvi," + D + ".vi-t," + D + ".pair .vi," + D + "td.m{color:var(--vi)}" +
+    D + ".pair .vi{background:color-mix(in srgb,var(--vi) 4%,transparent)}" +
+    D + ".rx-qvi-opt.en{color:#9CA3AF}" +
+    D + ".opt.rx-pick{background:color-mix(in srgb,#2563EB 28%,var(--surface))}" + D + ".opt.rx-pick .k{color:#BFD5FF!important}";
+
   var st = document.createElement("style");
-  st.textContent = css;
+  st.textContent = css + cssDark;
   document.head.appendChild(st);
 
   /* ---------- cỡ chữ ---------- */
@@ -182,9 +208,9 @@
   }
   function themeBtn() { var b = btn("rx-b rx-theme", "☾"); b.onclick = toggleTheme; themeBtns.push(b); paintTheme(); return b; }
   (function () {
+    // mặc định nền sáng (không theo cài đặt máy); chỉ tối khi người dùng đã chọn tối
     var t = get(THEME_KEY, "");
-    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
-    if (mq && mq.addEventListener) mq.addEventListener("change", paintTheme);
+    document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
   })();
 
   /* ---------- B. bản dịch câu hỏi bên phải ---------- */
@@ -258,14 +284,20 @@
     ov.style.setProperty("--c", cs.getPropertyValue("--c") || "var(--brand)");
 
     var top = el("div", "rx-top");
-    var title = el("div", "rx-title", (n ? "Bài " + n + " · " : "") + (lesson ? lesson.textContent : "Phòng đọc"));
-    title.appendChild(el("small", null, "1/2/3 văn bản · +/− chữ văn bản · Q câu hỏi · T bấm giờ · P tạm dừng · Esc thoát"));
-    var view = get(VIEW_KEY, "cols");
+    // 1 dòng: tiêu đề ngắn (tên đầy đủ khi di chuột), phím tắt gom vào nút "?"
+    var title = el("div", "rx-title", n ? "Bài " + n : "Phòng đọc");
+    title.title = lesson ? lesson.textContent : "";
+    var HELP = "Phím tắt: 1/2/3 nhảy văn bản · +/− cỡ chữ văn bản · Q bật/tắt câu hỏi · T bấm giờ · P tạm dừng · Esc thoát";
+    var bHelp = btn("rx-b rx-ic", "?", HELP);
+    var help = el("div", "rx-help", HELP);
+    help.hidden = true;
+    bHelp.onclick = function () { help.hidden = !help.hidden; };
+    var view = get(VIEW_KEY, "scroll");
     if (!/^(cols|tabs|scroll)$/.test(view)) view = "cols";
     var seg = el("span", "rx-grp");
-    var bCols = btn("rx-b", "▥ Cột song song", "Mỗi văn bản một cột");
-    var bTabs = btn("rx-b", "▭ Từng văn bản", "Xem từng văn bản một");
-    var bScroll = btn("rx-b", "↕ Cuộn liền", "3 văn bản nối tiếp, lăn chuột từ trên xuống");
+    var bCols = btn("rx-b rx-ic", "▥", "Cột song song: mỗi văn bản một cột");
+    var bTabs = btn("rx-b rx-ic", "▭", "Từng văn bản: xem một văn bản mỗi lần");
+    var bScroll = btn("rx-b rx-ic", "↕", "Cuộn liền: 3 văn bản nối tiếp, lăn chuột từ trên xuống");
     seg.appendChild(bCols); seg.appendChild(bTabs); seg.appendChild(bScroll);
     var bQuiz = btn("rx-b", "☰ Đọc + làm bài", "Hiện câu hỏi bên phải (Q)");
     var bFull = btn("rx-b", "⛶", "Toàn màn hình");
@@ -273,7 +305,7 @@
     var tm = timerUI(quiz);
     var qfs = fsGroup("q", true);
     if (!quiz) qfs.hidden = true;
-    [title, tm.box, seg, fsGroup("doc", true), qfs, bQuiz, themeBtn(), bFull, bClose].forEach(function (x) { top.appendChild(x); });
+    [title, tm.box, seg, fsGroup("doc", true), qfs, bQuiz, themeBtn(), bFull, bHelp, bClose].forEach(function (x) { top.appendChild(x); });
     applyFs();
 
     var body = el("div", "rx-body");
@@ -328,6 +360,7 @@
     });
     splitter.addEventListener("dblclick", function () { split = 60; ov.style.setProperty("--rx-split", "60"); set(SPLIT_KEY, "60"); layout(); });
     ov.appendChild(top);
+    ov.appendChild(help);
     ov.appendChild(body);
 
     var marker = null;
@@ -518,7 +551,7 @@
     document.addEventListener("keydown", onKey);
     window.addEventListener("resize", layout);
     R = { ov: ov, quiz: quiz, marker: marker, onKey: onKey, layout: layout, from: document.activeElement, beforeClose: beforeClose, onSummary: onSummary };
-    setQuiz(withQuiz == null ? get(QUIZ_KEY, "0") === "1" : withQuiz);
+    setQuiz(withQuiz == null ? get(QUIZ_KEY, "1") === "1" : withQuiz);
     layout();
     focusDoc(0);
     if (ov.requestFullscreen && !document.fullscreenElement) ov.requestFullscreen().catch(function () {});
@@ -621,7 +654,8 @@
       t.appendChild(go);
     }
     var open = btn("rx-b" + (withQuiz ? "" : " pri"), withQuiz ? "☰ Đọc + làm bài (không bấm giờ)" : "⛶ Phòng đọc toàn màn hình");
-    open.onclick = function () { openReader(panel, withQuiz); };
+    // 1.1 mở theo lựa chọn đã nhớ (mặc định có câu hỏi); 1.2 luôn mở kèm câu hỏi
+    open.onclick = function () { openReader(panel, withQuiz ? true : null); };
     t.appendChild(open);
     t.appendChild(fsGroup(withQuiz ? "q" : "doc", true));
     h.appendChild(t);
