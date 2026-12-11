@@ -1,4 +1,6 @@
-// Chèn script nâng cấp Phần 5 (vocab-enhance.js) vào các Landing Page trong public/landing.
+// Chèn các script nâng cấp vào các Landing Page trong public/landing:
+//   vocab-enhance.js   → Phần 5 (Từ vựng)
+//   reading-enhance.js → Phần 1 (Phòng đọc toàn màn hình, cỡ chữ, bản dịch cạnh câu hỏi gốc)
 // Chạy lại an toàn: file đã có thẻ script sẽ được bỏ qua.
 //   node scripts/patch-landing.mjs            → vá tất cả
 //   node scripts/patch-landing.mjs <slug>     → vá 1 chuyên đề
@@ -8,14 +10,17 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const LANDING_DIR = path.join(__dirname, "..", "public", "landing");
-export const ENHANCE_TAG = '<script src="vocab-enhance.js" defer></script>';
+export const ENHANCE_SCRIPTS = ["vocab-enhance.js", "reading-enhance.js"];
 
-/** Trả về HTML đã chèn thẻ script (hoặc nguyên bản nếu đã có). */
+/** Trả về HTML đã chèn các thẻ script còn thiếu (hoặc nguyên bản nếu đã đủ). */
 export function injectEnhance(html) {
-  if (html.includes("vocab-enhance.js")) return html;
-  const i = html.toLowerCase().lastIndexOf("</body>");
-  if (i < 0) return html + "\n" + ENHANCE_TAG + "\n";
-  return html.slice(0, i) + ENHANCE_TAG + "\n" + html.slice(i);
+  for (const src of ENHANCE_SCRIPTS) {
+    if (html.includes(src)) continue;
+    const tag = `<script src="${src}" defer></script>`;
+    const i = html.toLowerCase().lastIndexOf("</body>");
+    html = i < 0 ? html + "\n" + tag + "\n" : html.slice(0, i) + tag + "\n" + html.slice(i);
+  }
+  return html;
 }
 
 function main() {
@@ -33,7 +38,7 @@ function main() {
       changed++;
     }
   }
-  console.log(`✅ Đã chèn vocab-enhance.js vào ${changed}/${files.length} landing page.`);
+  console.log(`✅ Đã chèn script nâng cấp vào ${changed}/${files.length} landing page.`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
