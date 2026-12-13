@@ -42,6 +42,7 @@ interface VocabStudioProps {
   title: string;
   cards: VocabCardData[];
   defaultMode?: "flashcard" | "quiz" | "table";
+  defaultScope?: "today" | "all";
   emptyMessage?: string;
   /** Khóa để nhớ chế độ & phạm vi lần trước (localStorage). */
   storageKey?: string;
@@ -260,12 +261,13 @@ export function VocabStudio({
   title,
   cards,
   defaultMode = "flashcard",
+  defaultScope = "today",
   emptyMessage = "Chưa có từ vựng nào trong phạm vi đã chọn.",
   storageKey,
 }: VocabStudioProps) {
   const store = useProgress();
   const [mode, setMode] = useState<Mode>(() => readUiPref(storageKey).mode ?? defaultMode);
-  const [scope, setScope] = useState<Scope>(() => readUiPref(storageKey).scope ?? "today");
+  const [scope, setScope] = useState<Scope>(() => readUiPref(storageKey).scope ?? defaultScope);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [contextCard, setContextCard] = useState<VocabCardData | null>(null);
@@ -817,7 +819,15 @@ export function VocabStudio({
 
               {flipped ? (
                 <div className="animate-pop mt-5 space-y-2.5 border-t-2 border-dashed border-orange-100 pt-4 text-left">
-                  <p className="text-base font-normal text-foreground">{current.meaning}</p>
+                  <div className="space-y-1 text-base font-normal text-foreground">
+                    {current.meaning
+                      .split(/\s*;\s+/)
+                      .map((s) => s.trim())
+                      .filter(Boolean)
+                      .map((part, i) => (
+                        <p key={i}>{i === 0 ? part : `- ${part}`}</p>
+                      ))}
+                  </div>
                   {current.synonyms && current.synonyms.length > 0 ? (
                     <SynonymList synonyms={current.synonyms} />
                   ) : current.paraphrases ? (

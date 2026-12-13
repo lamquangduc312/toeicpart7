@@ -45,8 +45,14 @@
   };
 
   var css =
+    ".vocab .vc{gap:10px!important;padding:18px 20px!important}" +
+    ".vocab .vc-h{display:flex!important;flex-wrap:wrap!important;align-items:baseline!important;gap:6px 10px!important}" +
     ".vocab .vc .chips{display:flex!important;flex-wrap:wrap;gap:6px}" +
-    ".vocab .vc .ex{display:block!important}" +
+    ".vocab .vc .ex{display:flex!important;flex-direction:column!important;gap:6px!important}" +
+    ".vocab .vc .ex i{display:block!important}" +
+    ".vocab .vc .ex .vi-t,.vocab .vc .ex .vx-vi{display:block!important;padding-left:10px;border-left:2px solid rgba(148,163,184,.35);font-style:normal}" +
+    ".vocab .vc .vx-mean-main{display:block}" +
+    ".vocab .vc .vx-mean-list{margin:4px 0 0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:3px}" +
     ".vocab .vc.vx-done{opacity:.88}" +
     ".vx-more{align-self:flex-start;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:2px 10px;font:600 11.5px/1.6 inherit;cursor:pointer}" +
     ".vx-more:hover{color:var(--c,var(--brand));border-color:currentColor}" +
@@ -142,13 +148,56 @@
         "<span style='color:#047857'>🌟 <b>" + c.mastered + "</b> vững</span>";
     }
     var go = bar.querySelector(".vx-btn.go");
-    go.textContent = review > 0 ? "🔥 Ôn " + review + " từ đến hạn →" : c.new > 0 ? "Học " + Math.min(c.new, 10) + " từ mới →" : "Ôn từ của bài này →";
+    go.textContent = review > 0 ? "🔥 Ôn " + review + " từ đến hạn →" : c.new > 0 ? "Học " + c.new + " từ mới →" : "Ôn từ của bài này →";
     go.href = "/chuyen-de/" + slug + "?tab=vocab&lesson=" + info.lessonIdx;
+  }
+
+  function formatCardText(card) {
+    var mean = card.querySelector(".mean");
+    if (mean && !mean.dataset.vxFmt) {
+      mean.dataset.vxFmt = "1";
+      var raw = (mean.textContent || "").trim();
+      var parts = raw.split(/\s*;\s+/).map(function (s) { return s.trim(); }).filter(Boolean);
+      if (parts.length > 1) {
+        mean.textContent = "";
+        var main = document.createElement("span");
+        main.className = "vx-mean-main";
+        main.textContent = parts[0];
+        mean.appendChild(main);
+        var ul = document.createElement("ul");
+        ul.className = "vx-mean-list";
+        for (var i = 1; i < parts.length; i++) {
+          var li = document.createElement("li");
+          li.textContent = "- " + parts[i];
+          ul.appendChild(li);
+        }
+        mean.appendChild(ul);
+      }
+    }
+    var ex = card.querySelector(".ex");
+    if (ex && !ex.dataset.vxFmt) {
+      ex.dataset.vxFmt = "1";
+      var vi = ex.querySelector(".vi-t, span");
+      if (vi) {
+        var vRaw = (vi.textContent || "").trim();
+        var vParts = vRaw.split(/\s*;\s+/).map(function (s) { return s.trim(); }).filter(Boolean);
+        if (vParts.length > 1) {
+          vi.textContent = "";
+          vParts.forEach(function (vp, idx) {
+            var line = document.createElement("div");
+            line.textContent = idx === 0 ? vp : "- " + vp;
+            vi.appendChild(line);
+          });
+        }
+      }
+    }
   }
 
   function enhance(vocabEl) {
     if (vocabEl.dataset.vx) return;
     vocabEl.dataset.vx = "1";
+
+    vocabEl.querySelectorAll(".vc").forEach(formatCardText);
 
     var bar = document.createElement("div");
     bar.className = "vx-bar";

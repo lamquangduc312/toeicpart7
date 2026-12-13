@@ -569,10 +569,12 @@ function TopicVocabTab({
       </div>
 
       <VocabStudio
+        key={filter === "all" ? "all" : "lesson"}
         title={`Từ vựng · ${topicName}`}
         cards={filteredCards}
         defaultMode="flashcard"
-        storageKey="topic"
+        defaultScope={filter === "all" ? "today" : "all"}
+        storageKey={filter === "all" ? "topic" : `topic-lesson-${slug}`}
         emptyMessage="Bạn chưa làm bài nào trong chuyên đề này — hãy chọn 'Tất cả' hoặc từng Bài 1..9 để học."
       />
     </div>

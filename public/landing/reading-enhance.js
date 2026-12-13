@@ -312,9 +312,9 @@
     ".an-h,.fstep h5{font-size:clamp(19px,1.5vw,21px)!important;line-height:1.35!important}" +
     ".lbl{font-size:13px!important;line-height:1.4!important}" +
     ".sub:not(.rx-sub11-hide) .sub-h{font-size:clamp(18px,1.4vw,21px)!important}" +
-    ".vocab .vc .w{font-size:20px!important;line-height:1.35!important}" +
-    ".vocab .vc .m{font-size:18px!important;line-height:1.6!important}" +
-    ".vocab .vc .ex{font-size:18px!important;line-height:1.6!important}" +
+    ".vocab .vc .w,.vocab .vc .vc-h h5{font-size:20px!important;line-height:1.35!important}" +
+    ".vocab .vc .m,.vocab .vc .mean,.vocab .vc .mean li{font-size:18px!important;line-height:1.65!important}" +
+    ".vocab .vc .ex,.vocab .vc .ex i,.vocab .vc .ex span,.vocab .vc .ex div{font-size:18px!important;line-height:1.65!important}" +
     ".vocab .vc .ipa{font-size:16px!important}" +
     ".vocab .vc .chip{font-size:15px!important}" +
     ".rx-step-lead{font-weight:700;margin-bottom:6px}" +
