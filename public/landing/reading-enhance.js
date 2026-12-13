@@ -1471,9 +1471,12 @@
   function mergeHeadings(panel) {
     panel.querySelectorAll(".part-h h3, .sub-h > span:nth-child(2)").forEach(function (h) {
       if (h.querySelector(".rx-en") || h.children.length) return;
-      var m = h.textContent.match(/^(.*\S)\s*\(([^()]+)\)\s*$/);
-      if (!m || /[À-ỹĐđ]/.test(m[2]) || !/[A-Za-z]{3}/.test(m[2])) return;
-      h.textContent = m[1].trim();
+      var txt = h.textContent.replace(/\s*&?\s*BẢNG ÔN TẬP ĐỊNH KỲ ANKI/gi, "").trim();
+      var m = txt.match(/^(.*\S)\s*\(([^()]+)\)\s*$/);
+      if (m && !/[À-ỹĐđ]/.test(m[2]) && /[A-Za-z]{3}/.test(m[2])) {
+        txt = m[1].trim();
+      }
+      h.textContent = txt.replace(/\s*&?\s*BẢNG ÔN TẬP ĐỊNH KỲ ANKI/gi, "").trim();
     });
   }
 
