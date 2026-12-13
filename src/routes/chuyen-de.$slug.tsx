@@ -205,6 +205,105 @@ function TopicPage() {
     };
   }, [activeTab, landingUrl]);
 
+  const renderTopicBar = (inHeader: boolean) => (
+    <>
+    <div className={`flex min-w-0 flex-1 items-center gap-2 text-xs ${inHeader ? "border-l-2 border-orange-100 pl-3" : ""}`}>
+      <Link
+        to="/chuyen-de"
+        className="font-semibold text-muted-foreground transition-colors hover:text-primary whitespace-nowrap"
+      >
+        ← Chuyên đề
+      </Link>
+      <span className="text-border">/</span>
+      <span className="truncate font-bold text-foreground text-sm">
+        {meta?.name ?? data.title}
+      </span>
+      {meta?.enSub && (
+        <span className={`${inHeader ? "hidden 2xl:inline" : "hidden md:inline"} text-[11px] uppercase tracking-wider text-muted-foreground truncate`}>
+          · {meta.enSub}
+        </span>
+      )}
+    </div>
+
+    <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+      {/* Nút thủ công thu gọn 2 dòng đầu */}
+      <button
+        type="button"
+        onClick={() => setIsHeaderHidden(true)}
+        className="btn btn-sm btn-white hidden whitespace-nowrap text-muted-foreground sm:inline-flex"
+        title="Ẩn 2 dòng đầu để tối đa hóa không gian đọc bài học"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="12"
+          height="12"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="m18 15-6-6-6 6" />
+        </svg>
+        <span className={inHeader ? "hidden 2xl:inline" : ""}>Ẩn thanh trên</span>
+      </button>
+
+      {/* Chuyển đổi giao diện */}
+      <div className="flex whitespace-nowrap rounded-xl border-2 border-orange-100 bg-white p-0.5 text-xs">
+        <button
+          type="button"
+          onClick={() => setActiveTab("landing")}
+          className="rounded-lg bg-indigo-600 px-2 py-1 font-semibold text-white shadow-sm transition sm:px-2.5"
+        >
+          Landing<span className={inHeader ? "hidden 2xl:inline" : "hidden lg:inline"}> Page tương tác</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab("react")}
+          className="rounded-lg px-2 py-1 font-medium text-muted-foreground transition hover:bg-orange-50 hover:text-foreground sm:px-2.5"
+        >
+          Luyện đề<span className={inHeader ? "hidden 2xl:inline" : "hidden lg:inline"}> & Thực học</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab("vocab")}
+          className="rounded-lg px-2 py-1 font-medium text-muted-foreground transition hover:bg-orange-50 hover:text-foreground sm:px-2.5"
+        >
+          📚 Từ vựng ({allVocabCards.length})
+        </button>
+      </div>
+
+      {/* Mở toàn màn hình */}
+      <a
+        href={landingUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="btn btn-sm btn-white whitespace-nowrap text-indigo-700"
+        title="Mở toàn màn hình trong tab mới độc lập"
+        aria-label="Mở toàn màn hình trong tab mới"
+      >
+        <span className={inHeader ? "hidden xl:inline" : "hidden sm:inline"}>Toàn màn hình</span>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="12"
+          height="12"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M15 3h6v6" />
+          <path d="M10 14 21 3" />
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+        </svg>
+      </a>
+    </div>
+    </>
+  );
+
   if (activeTab === "landing") {
     return (
       <div className="relative flex h-screen h-[100dvh] w-full flex-col overflow-hidden bg-background font-sans text-foreground">
@@ -242,104 +341,11 @@ function TopicPage() {
           }`}
         >
           {/* Dòng 1: Header điều hướng chính */}
-          <SiteHeader />
+          <SiteHeader slot={renderTopicBar(true)} />
 
           {/* Dòng 2: Thanh điều khiển chuyên đề tinh gọn */}
-          <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b-2 border-orange-100 bg-white/90 px-3 py-1.5 md:flex-nowrap backdrop-blur sm:px-6">
-            <div className="flex min-w-0 flex-1 items-center gap-2 text-xs">
-              <Link
-                to="/chuyen-de"
-                className="font-semibold text-muted-foreground transition-colors hover:text-primary whitespace-nowrap"
-              >
-                ← Chuyên đề
-              </Link>
-              <span className="text-border">/</span>
-              <span className="truncate font-bold text-foreground text-sm">
-                {meta?.name ?? data.title}
-              </span>
-              {meta?.enSub && (
-                <span className="hidden md:inline text-[11px] uppercase tracking-wider text-muted-foreground truncate">
-                  · {meta.enSub}
-                </span>
-              )}
-            </div>
-
-            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-              {/* Nút thủ công thu gọn 2 dòng đầu */}
-              <button
-                type="button"
-                onClick={() => setIsHeaderHidden(true)}
-                className="btn btn-sm btn-white hidden whitespace-nowrap text-muted-foreground sm:inline-flex"
-                title="Ẩn 2 dòng đầu để tối đa hóa không gian đọc bài học"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="12"
-                  height="12"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="m18 15-6-6-6 6" />
-                </svg>
-                <span>Ẩn thanh trên</span>
-              </button>
-
-              {/* Chuyển đổi giao diện */}
-              <div className="flex whitespace-nowrap rounded-xl border-2 border-orange-100 bg-white p-0.5 text-xs">
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("landing")}
-                  className="rounded-lg bg-indigo-600 px-2 py-1 font-semibold text-white shadow-sm transition sm:px-2.5"
-                >
-                  Landing<span className="hidden lg:inline"> Page tương tác</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("react")}
-                  className="rounded-lg px-2 py-1 font-medium text-muted-foreground transition hover:bg-orange-50 hover:text-foreground sm:px-2.5"
-                >
-                  Luyện đề<span className="hidden lg:inline"> & Thực học</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("vocab")}
-                  className="rounded-lg px-2 py-1 font-medium text-muted-foreground transition hover:bg-orange-50 hover:text-foreground sm:px-2.5"
-                >
-                  📚 Từ vựng ({allVocabCards.length})
-                </button>
-              </div>
-
-              {/* Mở toàn màn hình */}
-              <a
-                href={landingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-sm btn-white whitespace-nowrap text-indigo-700"
-                title="Mở toàn màn hình trong tab mới độc lập"
-                aria-label="Mở toàn màn hình trong tab mới"
-              >
-                <span className="hidden sm:inline">Toàn màn hình</span>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="12"
-                  height="12"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M15 3h6v6" />
-                  <path d="M10 14 21 3" />
-                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                </svg>
-              </a>
-            </div>
+          <div className="flex shrink-0 items-center justify-between gap-2 border-b-2 border-orange-100 bg-white/90 px-3 py-1.5 backdrop-blur sm:px-6 lg:hidden">
+            {renderTopicBar(false)}
           </div>
         </div>
 

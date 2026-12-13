@@ -3,7 +3,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { HeaderAuthButton } from "@/components/auth-button";
 import { getAllWrongItems, useProgress } from "@/lib/progress";
 
-export function SiteHeader() {
+export function SiteHeader({ slot }: { slot?: ReactNode } = {}) {
   const store = useProgress();
   const wrongCount = getAllWrongItems(store).length;
 
@@ -59,14 +59,16 @@ export function SiteHeader() {
           <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl border-b-4 border-pink-700 bg-gradient-to-br from-orange-400 to-pink-500 font-display text-base font-extrabold text-white shadow-sm sm:h-10 sm:w-10 sm:text-lg">
             P7
           </span>
-          <span className="hidden min-w-0 leading-tight md:block">
+          <span className={`hidden min-w-0 leading-tight ${slot ? "2xl:block" : "md:block"}`}>
             <span className="block truncate font-display text-lg font-extrabold leading-none text-slate-800">
               TOEIC <span className="text-indigo-600">Part 7</span>
             </span>
             <span className="mt-0.5 block text-xs text-muted-foreground">Thực học theo chuyên đề</span>
           </span>
         </Link>
-        <nav className="flex min-w-0 items-center gap-0 min-[400px]:gap-0.5 sm:gap-1.5">
+        {/* Khe giữa (vd. thanh điều khiển chuyên đề) – gộp vào cùng 1 dòng với Header trên màn hình lớn */}
+        {slot ? <div className="hidden min-w-0 flex-1 items-center gap-2 lg:flex">{slot}</div> : null}
+        <nav className="flex min-w-0 shrink-0 items-center gap-0 min-[400px]:gap-0.5 sm:gap-1.5">
           <Link to="/chuyen-de" className={tabCls("topics")}>
             Chuyên đề
           </Link>
