@@ -678,6 +678,22 @@ function parseEmailSegment(lines: string[]): {
 } | null {
   const headers: { label: string; value: string; isAttachment: boolean }[] = [];
   let idx = 0;
+  if (lines.length > 0 && lines[0]!.includes("|") && EMAIL_HEADER_RE.test(lines[0]!.split("|")[0]!.trim())) {
+    const parts = lines[0]!.split("|").map((s) => s.trim());
+    if (parts.every((part) => EMAIL_HEADER_RE.test(part))) {
+      for (const part of parts) {
+        const m = part.match(EMAIL_HEADER_RE)!;
+        const key = m[1]!;
+        headers.push({
+          label: `${key}:`,
+          value: m[2] ?? "",
+          isAttachment: /^attachments?$/i.test(key),
+        });
+      }
+      if (headers.length >= 2) return { headers, body: lines.slice(1) };
+      headers.length = 0;
+    }
+  }
   while (idx < lines.length) {
     const m = lines[idx]!.trim().match(EMAIL_HEADER_RE);
     if (!m) break;
@@ -760,6 +776,22 @@ function renderDocumentBody(lines: string[], revealedClues: ClueMark[]): ReactNo
       continue;
     }
 
+    const trimmedCur = cur.trim();
+    const bulletColon = trimmedCur.match(/^((?:•\s*)?[^:]{3,65}:)\s+(.+)$/);
+    const isTitleLine =
+      i === 0 && trimmedCur.length <= 80 && !/[.,;]$/.test(trimmedCur) && !EMAIL_HEADER_RE.test(trimmedCur);
+
+    if (bulletColon && !/^https?:/i.test(bulletColon[1]!) && !EMAIL_HEADER_RE.test(trimmedCur)) {
+      blocks.push(
+        <p key={`p-${i}`} className={trimmedCur.startsWith("•") ? "pl-2" : undefined}>
+          <strong className="font-bold text-slate-950">{highlightClues(bulletColon[1]!, revealedClues)}</strong>{" "}
+          {highlightClues(bulletColon[2]!, revealedClues)}
+        </p>,
+      );
+      i++;
+      continue;
+    }
+
     blocks.push(
       <p
         key={`p-${i}`}
@@ -768,7 +800,7 @@ function renderDocumentBody(lines: string[], revealedClues: ClueMark[]): ReactNo
             ? "text-center font-semibold tracking-wide"
             : isBoldSubheading(cur)
             ? "font-bold tracking-wide text-slate-950"
-            : i === 0 && cur.trim().length <= 60 && !/[.,;]$/.test(cur.trim()) && !EMAIL_HEADER_RE.test(cur.trim())
+            : isTitleLine
             ? "font-bold text-slate-950"
             : undefined
         }
@@ -943,6 +975,53 @@ function PassageDocumentSegment({
             );
           })}
         </div>
+      </div>
+    );
+  }
+
+  // Online forum posting frame
+  const forumMetaIdx = lines.findIndex((l) => /Posted on:/i.test(l) && /Posted by:/i.test(l));
+  if (forumMetaIdx >= 0) {
+    const metaParts = lines[forumMetaIdx]!.split("|").map((s) => s.trim());
+    return (
+      <div className="overflow-hidden border border-slate-500 bg-white shadow-xs">
+        <div className="h-2.5 border-b border-slate-500 bg-slate-300" aria-hidden="true" />
+        <div className="space-y-3 p-4 text-[15px] leading-relaxed text-slate-900">
+          {lines.slice(0, forumMetaIdx).map((t, idx) => (
+            <p key={idx} className="font-bold text-slate-950">
+              {highlightClues(t, revealedClues)}
+            </p>
+          ))}
+          <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-slate-900">
+            {metaParts.map((part, pIdx) => {
+              const kv = part.match(/^([^:]+:)\s*(.+)$/);
+              if (!kv) return <span key={pIdx}>{highlightClues(part, revealedClues)}</span>;
+              return (
+                <span key={pIdx}>
+                  <strong className="font-bold">{kv[1]}</strong> {highlightClues(kv[2]!, revealedClues)}
+                </span>
+              );
+            })}
+          </div>
+          {renderDocumentBody(lines.slice(forumMetaIdx + 1), revealedClues)}
+        </div>
+      </div>
+    );
+  }
+
+  // Newspaper / Magazine article with "Title — By Author"
+  const articleMatch = lines.length >= 2 ? lines[0]!.trim().match(/^(.+?)\s+—\s+(By\s+.+)$/i) : null;
+  if (articleMatch) {
+    return (
+      <div className="bg-white p-5 text-[15px] leading-relaxed text-slate-900">
+        <p className="pb-1.5 text-center font-display text-lg font-extrabold text-slate-950">
+          {highlightClues(articleMatch[1]!, revealedClues)}
+        </p>
+        <div className="border-t-2 border-slate-900 pt-1.5">
+          <p className="pb-3 italic text-slate-800">{highlightClues(articleMatch[2]!, revealedClues)}</p>
+          <div className="space-y-3">{renderDocumentBody(lines.slice(1), revealedClues)}</div>
+        </div>
+        <div className="mt-4 border-t-2 border-slate-900" aria-hidden="true" />
       </div>
     );
   }
