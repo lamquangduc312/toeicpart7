@@ -63,7 +63,6 @@ export function SiteHeader({ slot }: { slot?: ReactNode } = {}) {
             <span className="block truncate font-display text-lg font-extrabold leading-none text-slate-800">
               TOEIC <span className="text-indigo-600">Part 7</span>
             </span>
-            <span className="mt-0.5 block text-xs text-muted-foreground">Thực học theo chuyên đề</span>
           </span>
         </Link>
         {/* Khe giữa (vd. thanh điều khiển chuyên đề) – gộp vào cùng 1 dòng với Header trên màn hình lớn */}
