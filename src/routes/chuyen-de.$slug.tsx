@@ -214,8 +214,8 @@ function TopicPage() {
       >
         ← Chuyên đề
       </Link>
-      <span className="text-border">/</span>
-      <span className="truncate font-bold text-foreground text-sm">
+      <span className={inHeader ? "hidden 2xl:inline text-border" : "text-border"}>/</span>
+      <span className={`truncate font-bold text-foreground text-sm ${inHeader ? "hidden 2xl:inline" : ""}`}>
         {meta?.name ?? data.title}
       </span>
       {meta?.enSub && (

@@ -189,23 +189,22 @@
      số liệu 1 hàng, 9 bài thành nút nhỏ 1 dòng (số + tên, bỏ mã câu) */
   var H = ".hero-band ";
   var cssHero =
-    H + ".hero{padding-block:10px!important;gap:clamp(12px,1.8vw,24px)!important;grid-template-columns:minmax(0,.78fr) minmax(0,1.45fr)!important;align-items:center!important}" +
+    H + ".hero{padding-block:8px!important;gap:10px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important}" +
+    H + ".hero>div:first-child{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 auto}" +
     // bỏ dòng "Chuyên đề…", mô tả phương pháp và hàng số liệu (9 bài · 45 câu hỏi · …)
     H + ".eyebrow," + H + ".en-sub," + H + ".stats{display:none!important}" +
-    H + ".hero h1{font-size:clamp(15px,1.18vw,19px)!important;line-height:1.2!important;margin-top:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+    H + ".hero h1{font-size:clamp(14px,1.1vw,17px)!important;line-height:1.2!important;margin-top:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px}" +
     H + ".hero h1 br{display:none}" + H + ".hero h1 span::before{content:'\\00a0'}" +
-    H + ".yard{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important;max-width:none!important;width:100%}" +
-    H + ".box{min-height:0!important;padding:5px 8px!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important;gap:6px!important;border-radius:8px!important}" +
+    H + ".yard{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:5px!important;max-width:none!important;width:auto!important;overflow-x:auto!important}" +
+    H + ".box{min-height:0!important;padding:4px 9px!important;flex:0 0 auto!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:5px!important;border-radius:8px!important}" +
     H + ".box:hover{transform:translateY(-1px)!important}" +
-    H + ".box .n{font-size:14px!important;order:-1;flex:0 0 auto}" +
+    H + ".box .n{font-size:13px!important;order:-1;flex:0 0 auto}" +
     H + ".box .qr{display:none!important}" +
-    H + ".box .code{display:block!important;-webkit-line-clamp:unset!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px!important;min-width:0}" +
-    "@media (max-width:1100px){" + H + ".hero{grid-template-columns:minmax(0,1fr)!important}" + H + ".yard{justify-self:stretch!important}}" +
-    "@media (max-width:760px){" + H + ".yard{grid-template-columns:repeat(3,minmax(0,1fr))!important}}" +
-    "@media (max-width:480px){" + H + ".yard{grid-template-columns:repeat(2,minmax(0,1fr))!important}}" +
+    H + ".box .code{display:none!important}" +
+    H + ".box.on .code{display:block!important;-webkit-line-clamp:unset!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px;font-size:12px!important}" +
     // bỏ thanh tab lặp lại bên dưới banner; gộp Song ngữ / Che bản dịch + Sáng/Tối lên banner
     ".bar{display:none!important}" +
-    ".rx-hero-ctrls{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}" +
+    ".rx-hero-ctrls{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;margin-top:0;flex:0 0 auto}" +
     ".rx-hero-ctrls .mode{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22)}" +
     ".rx-hero-ctrls .mode button{color:rgba(255,255,255,.85);padding:4px 10px;font-size:12px}" +
     ".rx-hero-ctrls .mode button[aria-pressed=\"true\"]{background:#fff;color:var(--navy);font-weight:700}" +
@@ -1482,7 +1481,13 @@
   // banner: 10 bài → 2 hàng × 5 cột trên màn rộng (thay vì 4 hàng × 3 cột)
   function markYard() {
     var yard = document.querySelector(".hero-band .yard");
-    if (yard && yard.children.length === 10) yard.classList.add("rx-y10");
+    if (!yard) return;
+    if (yard.children.length === 10) yard.classList.add("rx-y10");
+    yard.querySelectorAll(".box").forEach(function (bx) {
+      var n = bx.querySelector(".n");
+      var c = bx.querySelector(".code");
+      if (c && !bx.title) bx.title = (n ? n.textContent.trim() + " · " : "") + c.textContent.trim();
+    });
   }
 
   function init() {
