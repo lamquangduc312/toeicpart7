@@ -208,13 +208,18 @@
      sau dấu "—" (nhỏ, nhạt), hộp "NGUỒN …" dài thay bằng 2 nhãn ngắn: số văn bản · dải câu (nguồn đầy đủ ở tooltip) */
   var LH = ".lesson-head.rx-lh";
   var cssHead =
-    LH + "{display:flex!important;align-items:center!important;gap:12px!important;padding-bottom:12px!important;border-bottom-width:1px!important}" +
-    LH + " .big-n{flex:0 0 auto;font-size:22px!important;line-height:1!important;padding:7px 11px;border-radius:10px;background:var(--brand);color:#fff!important;letter-spacing:0!important}" +
+    LH + "{display:flex!important;align-items:center!important;gap:10px!important;padding-bottom:10px!important;border-bottom-width:1px!important}" +
+    LH + " .big-n{flex:0 0 auto;font-size:18px!important;line-height:1!important;padding:6px 10px;border-radius:9px;background:var(--brand);color:#fff!important;letter-spacing:0!important}" +
     LH + " .big-n small," + LH + " .en-t," + LH + " .src{display:none!important}" +
-    LH + ">div:last-child{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;min-width:0}" +
-    LH + " h2{font-size:clamp(18px,1.6vw,24px)!important;line-height:1.25!important;min-width:0}" +
-    LH + " h2 .rx-en{font-size:.68em;font-weight:600;letter-spacing:.03em;color:var(--muted);white-space:normal}" +
+    LH + ">div:last-child{display:flex;flex:1 1 auto;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;min-width:0}" +
+    LH + " h2{font-size:clamp(16px,1.35vw,21px)!important;line-height:1.2!important;min-width:0}" +
+    LH + " h2 .rx-en{font-size:.68em;font-weight:600;letter-spacing:.03em;color:var(--muted)}" +
     LH + " h2 .rx-en::before{content:'— ';color:var(--line)}" +
+    "@media (min-width:768px){" +
+    LH + ">div:last-child{flex-wrap:nowrap!important}" +
+    LH + " h2{flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+    LH + " .rx-chips{flex:0 0 auto;flex-wrap:nowrap}" +
+    "}" +
     // tiêu đề PHẦN / mục: "Tiếng Việt (ENGLISH)" → "Tiếng Việt — English" nhỏ, nhạt, liền một câu
     ".part-h h3 .rx-en,.sub-h .rx-en{font-size:.72em;font-weight:600;letter-spacing:.03em;color:var(--muted)}" +
     ".part-h h3 .rx-en::before,.sub-h .rx-en::before{content:'— ';color:var(--line)}" +
