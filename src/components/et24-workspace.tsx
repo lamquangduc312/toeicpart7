@@ -816,10 +816,12 @@ function renderDocumentBody(lines: string[], revealedClues: ClueMark[]): ReactNo
 function PassageDocumentSegment({
   lines,
   header,
+  passageType,
   revealedClues,
 }: {
   lines: string[];
   header: string;
+  passageType: Et24PassageGroup["passageType"];
   revealedClues: ClueMark[];
 }) {
   const email = parseEmailSegment(lines);
@@ -1026,7 +1028,106 @@ function PassageDocumentSegment({
     );
   }
 
-  const isUnboxed = /\b(notice|product\s+review|review|article|letter|memo)\b/i.test(header);
+  // Invoice frame (e.g. Q196-200)
+  const hasInvoiceSummary = lines.some((l) => /\b(Subtotal|Grand Total)\s+—/i.test(l));
+  if (hasInvoiceSummary) {
+    const headerLine = lines[0] ?? "";
+    const hdrMatch = headerLine.match(/^(.+?)\s+—\s+(.+)$/);
+    const company = hdrMatch ? hdrMatch[1]!.trim() : headerLine;
+    const metaParts = hdrMatch ? hdrMatch[2]!.split("|").map((s) => s.trim()) : [];
+
+    const itemRows: { item: string; price: string }[] = [];
+    const summaryRows: { label: string; amount: string }[] = [];
+    const footerLines: string[] = [];
+
+    for (const line of lines.slice(1)) {
+      const trimmed = line.trim();
+      if (/\b(Subtotal|Grand Total)\s+—/i.test(trimmed)) {
+        for (const part of trimmed.split("|").map((s) => s.trim())) {
+          const m = part.match(PAIR_ROW_RE);
+          if (m) summaryRows.push({ label: m[1]!.trim(), amount: m[2]!.trim() });
+        }
+      } else if (PAIR_ROW_RE.test(trimmed)) {
+        const m = trimmed.match(PAIR_ROW_RE)!;
+        itemRows.push({ item: m[1]!.trim(), price: m[2]!.trim() });
+      } else {
+        footerLines.push(line);
+      }
+    }
+
+    return (
+      <div className="overflow-hidden border border-slate-400 bg-white shadow-xs">
+        <div className="border-b-4 border-slate-300 p-5 text-[15px] text-slate-900">
+          <p className="font-display text-lg font-extrabold text-slate-950">
+            {highlightClues(company, revealedClues)}
+          </p>
+          {metaParts.length > 0 ? (
+            <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+              {metaParts.map((part, idx) => {
+                const kv = part.match(/^([^:]+:)\s*(.+)$/);
+                if (!kv) return <span key={idx}>{highlightClues(part, revealedClues)}</span>;
+                return (
+                  <span key={idx}>
+                    <strong className="font-bold">{kv[1]}</strong> {highlightClues(kv[2]!, revealedClues)}
+                  </span>
+                );
+              })}
+            </div>
+          ) : null}
+
+          <div className="mt-4 w-full max-w-md text-[15px]">
+            <div className="grid grid-cols-[1fr_auto] gap-x-6 pb-1 font-bold text-slate-950">
+              <span>Item</span>
+              <span className="text-right">Price</span>
+            </div>
+            <div className="space-y-1">
+              {itemRows.map((r, idx) => (
+                <div key={idx} className="grid grid-cols-[1fr_auto] gap-x-6">
+                  <span>{highlightClues(r.item, revealedClues)}</span>
+                  <span className="text-right tabular-nums">{highlightClues(r.price, revealedClues)}</span>
+                </div>
+              ))}
+            </div>
+
+            {summaryRows.length > 0 ? (
+              <div className="mt-1.5 space-y-1 border-t border-slate-300 pt-1.5">
+                {summaryRows.map((s, idx) => {
+                  const isGrand = /^grand total$/i.test(s.label);
+                  const isDiscount = /^discount/i.test(s.label);
+                  return (
+                    <div
+                      key={idx}
+                      className={`grid grid-cols-[1fr_auto] gap-x-6 ${
+                        isGrand ? "border-t border-slate-300 pt-1 font-semibold" : ""
+                      } ${isDiscount ? "pt-2" : ""}`}
+                    >
+                      <span className={isDiscount || /^delivery/i.test(s.label) || isGrand ? "pl-10" : ""}>
+                        {highlightClues(s.label, revealedClues)}
+                      </span>
+                      <span className="text-right tabular-nums">{highlightClues(s.amount, revealedClues)}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : null}
+          </div>
+        </div>
+
+        {footerLines.length > 0 ? (
+          <div className="bg-slate-50 px-5 py-2.5 text-sm text-slate-900">
+            {footerLines.map((f, idx) => (
+              <p key={idx} className="border-b border-slate-300 pb-0.5 last:border-b-0 last:pb-0">
+                {highlightClues(f, revealedClues)}
+              </p>
+            ))}
+          </div>
+        ) : null}
+      </div>
+    );
+  }
+
+  const isUnboxed =
+    passageType === "single" && /\b(notice|product\s+review|review|article|letter|memo)\b/i.test(header);
 
   return (
     <div
@@ -1100,7 +1201,13 @@ function PassageGroupView({
         {/* Left: Passage */}
         <div className="space-y-4 self-start">
           {splitPassageSegments(group.enParagraphs).map((seg, sIdx) => (
-            <PassageDocumentSegment key={sIdx} lines={seg} header={group.header} revealedClues={revealedClues} />
+            <PassageDocumentSegment
+              key={sIdx}
+              lines={seg}
+              header={group.header}
+              passageType={group.passageType}
+              revealedClues={revealedClues}
+            />
           ))}
           {displayVi && group.viParagraphs.length > 0 ? (
             <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-600">
