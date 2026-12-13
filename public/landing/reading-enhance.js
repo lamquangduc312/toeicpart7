@@ -274,7 +274,15 @@
     "#panel-paraphrase .lesson-head .en-t{display:none!important}" +
     ".rx-chips{display:flex;gap:6px;flex-wrap:wrap}" +
     ".rx-chip{font:500 12px/1.7 var(--f-mono);border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:0 10px;white-space:nowrap;cursor:default}" +
-    ".rx-chip b{color:var(--ink);font-weight:600}";
+    ".rx-chip b{color:var(--ink);font-weight:600}" +
+    // Cỡ chữ 18–20px cho toàn bộ nội dung từ mục 1.3, 1.4, 2, 3, 4, 5
+    ".step h5,.step p,.pair .en,.pair .vi,.bi-row,.bi-pair,.recall li,.ar-q,.ar-a,.ans,.an-body,.why,.trace,.para,.feyn,.flow,.ba,.sub:not(.rx-sub11-hide) p,.sub:not(.rx-sub11-hide) li,.sub:not(.rx-sub11-hide) td,.sub:not(.rx-sub11-hide) th{font-size:clamp(18px,calc(17px + 0.12vw),20px)!important;line-height:1.65!important}" +
+    ".sub:not(.rx-sub11-hide) .sub-h{font-size:clamp(18px,1.4vw,21px)!important}" +
+    ".vocab .vc .w{font-size:20px!important;line-height:1.35!important}" +
+    ".vocab .vc .m{font-size:18px!important;line-height:1.6!important}" +
+    ".vocab .vc .ex{font-size:18px!important;line-height:1.6!important}" +
+    ".vocab .vc .ipa{font-size:16px!important}" +
+    ".vocab .vc .chip{font-size:15px!important}";
 
   var st = document.createElement("style");
   st.textContent = css + cssDark + cssHero + cssHead;
@@ -331,9 +339,9 @@
   }
   function themeBtn() { var b = btn("rx-b rx-theme", "☾"); b.onclick = toggleTheme; themeBtns.push(b); paintTheme(); return b; }
   (function () {
-    // mặc định nền sáng (không theo cài đặt máy); chỉ tối khi người dùng đã chọn tối
+    // mặc định nền tối; chỉ chuyển sáng khi người dùng đã chọn sáng
     var t = get(THEME_KEY, "");
-    document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
   })();
 
   /* ---------- B. bản dịch câu hỏi bên phải ---------- */
