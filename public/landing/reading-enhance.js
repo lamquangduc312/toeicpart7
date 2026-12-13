@@ -145,7 +145,12 @@
     "mark.rx-pin{background:#fef08a;color:#0f172a;padding:0 3px;border-radius:4px;cursor:pointer}" +
     "[data-theme=dark] mark.rx-pin{background:#eab308;color:#0f172a}" +
     ".rx-sub13-hold{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:10px;border:1px dashed var(--line);background:var(--surface);color:var(--muted);font-size:14px}" +
-    ".rx-sub13-masked>*:not(.sub-h):not(.rx-sub13-hold){display:none!important}";
+    ".rx-sub13-masked>*:not(.sub-h):not(.rx-sub13-hold){display:none!important}" +
+    ".rx-plan{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:7px 10px;margin-bottom:8px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:12.5px}" +
+    ".rx-plan-lbl{font-weight:700;color:var(--ink);margin-right:2px}" +
+    ".rx-plan-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:999px;padding:2px 9px;font-size:12px;cursor:pointer}" +
+    ".rx-plan-chip:hover{border-color:var(--brand);color:var(--brand)}" +
+    ".rx-plan-chip.done{opacity:.5;text-decoration:line-through}";
     /* bấm giờ */
     ".rx-b.rx-go{background:var(--emerald);border-color:var(--emerald);color:#fff}.rx-b.rx-go:hover{color:#fff;filter:brightness(1.08)}" +
     ".rx-sum{font-family:var(--f-mono);font-size:11.5px}.rx-sum.bad{color:var(--bad)}.rx-sum.good{color:var(--ok)}" +
@@ -374,6 +379,18 @@
     cross:  { label: "Liên kết chéo", time: "60–75s", pri: 7, cls: "",   tip: "Tìm mẩu tin gốc ở Văn bản 2–3 rồi bắc cầu ngược lên bảng/lịch ở Văn bản 1." }
   };
 
+  function guessPassageHint(stem, qt, idx, total, nDocs) {
+    var s = (stem || "").toLowerCase();
+    var m = s.match(/\b(?:document|passage|text)\s*([1-3])\b/i);
+    if (m) return "Văn bản " + m[1];
+    if (qt.pri === 1) return "Văn bản 1";
+    if (qt.pri === 7) return nDocs >= 3 ? "Văn bản 3 + đối chiếu 1–2" : "Văn bản 2 + đối chiếu 1";
+    if (idx <= 1) return "Văn bản 1";
+    if (nDocs >= 3 && idx === 2) return "Văn bản 2";
+    if (nDocs >= 3 && idx >= 3) return "Văn bản 2–3";
+    return nDocs >= 2 && idx >= 2 ? "Văn bản 2" : "Văn bản 1";
+  }
+
   function classifyQuestion(stem, idx, total) {
     var s = (stem || "").toLowerCase();
     if (/closest in meaning|the word\s+["'“]|the phrase\s+["'“]/.test(s)) return Q_TYPES.vocab;
@@ -451,6 +468,12 @@
       var no = noEl ? noEl.textContent.trim() : "";
       var stemText = (q.querySelector(".q-stem") ? q.querySelector(".q-stem").textContent : "");
       var qt = classifyQuestion(stemText, qIdx, qList.length);
+      var nDocs = panel.querySelectorAll(".papers .paper").length || 1;
+      var pHint = guessPassageHint(stemText, qt, qIdx, qList.length, nDocs);
+      q.dataset.rxPri = String(qt.pri);
+      q.dataset.rxType = qt.label;
+      q.dataset.rxTime = qt.time;
+      q.dataset.rxDoc = pHint;
       var card = no && panel.querySelector('.qt-card[data-no="' + no + '"]');
       if (!card) return;
       var stemVi = card.querySelector(".stem .vi-t");
@@ -482,7 +505,7 @@
       q.classList.add("rx-bi");
       var qHead = en.querySelector(".q-head");
       if (qHead) {
-        var qtPill = el("span", "rx-qtype " + qt.cls, qt.label + " · " + qt.time);
+        var qtPill = el("span", "rx-qtype " + qt.cls, qt.label + " · " + qt.time + " · " + pHint);
         qtPill.title = qt.tip;
         qHead.insertBefore(qtPill, qHead.querySelector(".rx-qpeek") || null);
         var pk = btn("rx-qpeek", "💡", "Xem nhanh bản dịch câu hỏi");
@@ -1618,10 +1641,43 @@
     qBar.appendChild(bTimer);
     qBar.appendChild(tClock);
 
+    // Lộ trình làm bài theo thứ tự ưu tiên: Mục đích -> Chi tiết -> Từ vựng -> ...
+    var planBar = el("div", "rx-plan");
+    planBar.appendChild(el("span", "rx-plan-lbl", "🎯 Thứ tự làm bài:"));
+    var planItems = Array.prototype.map.call(quiz.querySelectorAll(".q"), function (qEl, idx) {
+      var noEl = qEl.querySelector(".q-no");
+      return {
+        qEl: qEl,
+        idx: idx,
+        no: noEl ? noEl.textContent.trim() : String(idx + 1),
+        pri: Number(qEl.dataset.rxPri || 4),
+        type: qEl.dataset.rxType || "Chi tiết",
+        time: qEl.dataset.rxTime || "35–50s",
+        doc: qEl.dataset.rxDoc || "Văn bản 1"
+      };
+    }).sort(function (a, b) { return a.pri - b.pri || a.idx - b.idx; });
+    var planChips = planItems.map(function (it) {
+      var chip = btn("rx-plan-chip", "Câu " + it.no + " (" + it.type + " → " + it.doc.replace(" + đối chiếu ", "+") + ")", "Đọc " + it.doc + " · Định mức " + it.time);
+      chip.onclick = function () {
+        it.qEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      };
+      planBar.appendChild(chip);
+      return { qEl: it.qEl, chip: chip };
+    });
+    quiz.addEventListener("click", function () {
+      setTimeout(function () {
+        planChips.forEach(function (pc) {
+          var answered = pc.qEl.classList.contains("rx-answered") || !!pc.qEl.querySelector(".opt.rx-pick, .opt.selected");
+          pc.chip.classList.toggle("done", answered);
+        });
+      }, 40);
+    });
+
     left.appendChild(iSelBar);
     left.appendChild(papers);
     right.appendChild(qBar);
     right.appendChild(paceBar);
+    right.appendChild(planBar);
     right.appendChild(quiz);
 
     // Ẩn tóm tắt 1.3 lúc đang làm bài → tự mở khi làm xong hết câu hỏi (hoặc bấm Mở xem ngay)
