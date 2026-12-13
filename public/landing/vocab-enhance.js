@@ -45,10 +45,9 @@
   };
 
   var css =
-    ".vocab .vc .chips,.vocab .vc .ex{display:none!important}" +
-    ".vocab .vc.vx-open .chips,.vocab .vc.vx-open .ex{display:flex!important}" +
-    ".vocab .vc .vc-h{cursor:pointer}" +
-    ".vocab .vc.vx-done{opacity:.72}" +
+    ".vocab .vc .chips{display:flex!important;flex-wrap:wrap;gap:6px}" +
+    ".vocab .vc .ex{display:block!important}" +
+    ".vocab .vc.vx-done{opacity:.88}" +
     ".vx-more{align-self:flex-start;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:2px 10px;font:600 11.5px/1.6 inherit;cursor:pointer}" +
     ".vx-more:hover{color:var(--c,var(--brand));border-color:currentColor}" +
     ".vx-st{display:inline-block;border-radius:999px;padding:1px 8px;font:700 10.5px/1.6 system-ui,sans-serif;white-space:nowrap;margin-left:auto}" +
@@ -151,42 +150,12 @@
     if (vocabEl.dataset.vx) return;
     vocabEl.dataset.vx = "1";
 
-    vocabEl.querySelectorAll(".vc").forEach(function (card) {
-      if (!card.querySelector(".chips") && !card.querySelector(".ex")) return;
-      var more = document.createElement("button");
-      more.type = "button";
-      more.className = "vx-more";
-      more.textContent = "≈ Đồng nghĩa & ví dụ ▾";
-      card.appendChild(more);
-      var toggle = function () {
-        var open = card.classList.toggle("vx-open");
-        more.textContent = open ? "Thu gọn ▴" : "≈ Đồng nghĩa & ví dụ ▾";
-      };
-      more.addEventListener("click", toggle);
-      var h = card.querySelector(".vc-h");
-      if (h) h.addEventListener("click", toggle);
-    });
-
     var bar = document.createElement("div");
     bar.className = "vx-bar";
     bar.innerHTML =
       "<div class='vx-sum'></div><div class='vx-act'>" +
-      "<button type='button' class='vx-btn vx-all'>Mở tất cả</button>" +
       "<a class='vx-btn go' target='_top'></a></div>";
     vocabEl.parentNode.insertBefore(bar, vocabEl);
-    var allBtn = bar.querySelector(".vx-all");
-    allBtn.addEventListener("click", function () {
-      var cards = vocabEl.querySelectorAll(".vc");
-      var anyClosed = Array.prototype.some.call(cards, function (x) {
-        return !x.classList.contains("vx-open");
-      });
-      cards.forEach(function (x) {
-        x.classList.toggle("vx-open", anyClosed);
-        var b = x.querySelector(".vx-more");
-        if (b) b.textContent = anyClosed ? "Thu gọn ▴" : "≈ Đồng nghĩa & ví dụ ▾";
-      });
-      allBtn.textContent = anyClosed ? "Thu gọn tất cả" : "Mở tất cả";
-    });
 
     paint(vocabEl);
   }
