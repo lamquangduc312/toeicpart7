@@ -282,7 +282,10 @@
     ".vocab .vc .m{font-size:18px!important;line-height:1.6!important}" +
     ".vocab .vc .ex{font-size:18px!important;line-height:1.6!important}" +
     ".vocab .vc .ipa{font-size:16px!important}" +
-    ".vocab .vc .chip{font-size:15px!important}";
+    ".vocab .vc .chip{font-size:15px!important}" +
+    ".rx-step-lead{font-weight:700;margin-bottom:6px}" +
+    ".rx-step-list{margin:4px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px}" +
+    ".rx-step-list li{font-size:clamp(18px,calc(17px + 0.12vw),20px);line-height:1.65}";
 
   var st = document.createElement("style");
   st.textContent = css + cssDark + cssHero + cssHead;
@@ -1455,11 +1458,56 @@
     resizer.addEventListener("pointercancel", endDrag);
   }
 
+  function formatStepParagraphs(panel) {
+    panel.querySelectorAll(".step p").forEach(function (p) {
+      if (p.dataset.rxFmt) return;
+      var txt = (p.textContent || "").trim();
+      if (!txt || txt.length < 60) return;
+
+      var lead = "";
+      var body = txt;
+      var colonIdx = txt.indexOf(":");
+      if (colonIdx > 0 && colonIdx < 80) {
+        lead = txt.slice(0, colonIdx + 1).trim();
+        body = txt.slice(colonIdx + 1).trim();
+      }
+
+      var items = [];
+      if (/\s*→\s*/.test(body)) {
+        items = body.split(/\s*→\s*/).map(function (s) { return s.trim(); }).filter(Boolean);
+      } else if (/;\s*(?:Văn bản|Đoạn|Tài liệu)\s*\d+/i.test(body)) {
+        items = body.split(/;\s*(?=(?:Văn bản|Đoạn|Tài liệu)\s*\d+)/i).map(function (s) { return s.replace(/;\s*$/, "").trim(); }).filter(Boolean);
+      } else if ((body.match(/;/g) || []).length >= 2) {
+        items = body.split(/\s*;\s*/).map(function (s) { return s.trim(); }).filter(Boolean);
+      }
+      if (items.length < 2) return;
+
+      p.dataset.rxFmt = "1";
+      p.textContent = "";
+      if (lead) p.appendChild(el("div", "rx-step-lead", lead));
+      var ul = el("ul", "rx-step-list");
+      items.forEach(function (it) {
+        var li = document.createElement("li");
+        var m = it.match(/^((?:Văn bản|Đoạn|Tài liệu)\s*\d+\b(?:\s*(?:là|—|-|:))?)\s*(.*)$/i);
+        if (m) {
+          var label = m[1].replace(/\s+là$/i, "").trim();
+          li.appendChild(el("strong", null, label + ": "));
+          li.appendChild(document.createTextNode(m[2]));
+        } else {
+          li.textContent = it;
+        }
+        ul.appendChild(li);
+      });
+      p.appendChild(ul);
+    });
+  }
+
   function enhancePanel(panel) {
     compactHead(panel);
     mergeHeadings(panel);
     stripDocMarkers(panel);
     enhanceToc(panel);
+    formatStepParagraphs(panel);
     var papers = panel.querySelector(".papers");
     if (papers) addTools(papers.closest(".sub"), panel, false);
     var quiz = panel.querySelector(".quiz");
