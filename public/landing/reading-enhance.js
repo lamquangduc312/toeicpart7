@@ -365,10 +365,10 @@
 
   /* ---------- Phân loại 7 dạng câu hỏi & Cẩm nang chiến thuật ---------- */
   var Q_TYPES = {
-    vocab:  { label: "Từ vựng",       time: "20–30s", pri: 1, cls: "p1", tip: "Ưu tiên #1: Đọc 1 câu chứa từ, che từ tự đoán nghĩa rồi lắp 4 đáp án." },
-    purpose:{ label: "Mục đích",      time: "25–35s", pri: 2, cls: "p1", tip: "Ưu tiên #2: Thường nằm ở 3–5 dòng đầu Văn bản 1 (tiêu đề, SUBJECT, mở đầu)." },
-    insert: { label: "Điền câu",      time: "35–45s", pri: 3, cls: "p2", tip: "Ưu tiên #3: Bắt đại từ (this, these, such) và từ nối, đọc kẹp câu trước & sau." },
-    detail: { label: "Chi tiết",      time: "35–50s", pri: 4, cls: "p2", tip: "Ưu tiên #4: Gạch từ khóa câu hỏi, nhảy thẳng tới đoạn chứa từ khóa & đối chiếu paraphrase." },
+    purpose:{ label: "Mục đích",      time: "25–35s", pri: 1, cls: "p1", tip: "Ưu tiên #1: Thường nằm ở 3–5 dòng đầu Văn bản 1 (tiêu đề, SUBJECT, mở đầu)." },
+    detail: { label: "Chi tiết",      time: "35–50s", pri: 2, cls: "p1", tip: "Ưu tiên #2: Gạch từ khóa câu hỏi, nhảy thẳng tới đoạn chứa từ khóa & đối chiếu paraphrase." },
+    vocab:  { label: "Từ vựng",       time: "20–30s", pri: 3, cls: "p2", tip: "Ưu tiên #3: Đọc 1 câu chứa từ, che từ tự đoán nghĩa rồi lắp 4 đáp án." },
+    insert: { label: "Điền câu",      time: "35–45s", pri: 4, cls: "p2", tip: "Ưu tiên #4: Bắt đại từ (this, these, such) và từ nối, đọc kẹp câu trước & sau." },
     not:    { label: "NOT TRUE",      time: "55–65s", pri: 5, cls: "p3", tip: "Ưu tiên #5: Kiểm tra số liệu/tên riêng trước, gạch bỏ 3 phương án đúng." },
     infer:  { label: "Suy luận",      time: "60–70s", pri: 6, cls: "",   tip: "Suy luận 1 bước từ dữ kiện; tránh đáp án cực đoan (all, always, never, only)." },
     cross:  { label: "Liên kết chéo", time: "60–75s", pri: 7, cls: "",   tip: "Tìm mẩu tin gốc ở Văn bản 2–3 rồi bắc cầu ngược lên bảng/lịch ở Văn bản 1." }
@@ -404,10 +404,10 @@
       "</ul>" +
       "<p style='font-weight:700;margin-bottom:6px'>Thứ tự ưu tiên 7 dạng câu hỏi</p>" +
       "<ul style='margin:0;padding-left:18px;display:grid;gap:5px'>" +
-      "<li><b>#1 Từ vựng (20–30s):</b> Đọc 1 câu chứa từ, che từ tự đoán nghĩa rồi thay 4 đáp án.</li>" +
-      "<li><b>#2 Mục đích / Ý chính (25–35s):</b> Xem 3–5 dòng đầu Văn bản 1 (SUBJECT, mở đầu).</li>" +
-      "<li><b>#3 Điền câu [1]–[4] (35–45s):</b> Bắt đại từ/từ nối, đọc kẹp câu trước & câu sau.</li>" +
-      "<li><b>#4 Chi tiết trực tiếp (35–50s):</b> Bắt từ khóa, nhảy thẳng tới câu chứa tin & paraphrase.</li>" +
+      "<li><b>#1 Mục đích / Ý chính (25–35s):</b> Xem 3–5 dòng đầu Văn bản 1 (SUBJECT, mở đầu).</li>" +
+      "<li><b>#2 Chi tiết trực tiếp (35–50s):</b> Bắt từ khóa, nhảy thẳng tới câu chứa tin & paraphrase.</li>" +
+      "<li><b>#3 Từ vựng (20–30s):</b> Đọc 1 câu chứa từ, che từ tự đoán nghĩa rồi thay 4 đáp án.</li>" +
+      "<li><b>#4 Điền câu [1]–[4] (35–45s):</b> Bắt đại từ/từ nối, đọc kẹp câu trước & câu sau.</li>" +
       "<li><b>#5 NOT TRUE (55–65s):</b> Kiểm tra số liệu/tên riêng trước, gạch bỏ 3 phương án đúng.</li>" +
       "<li><b>#6 Suy luận (60–70s):</b> Suy luận 1 bước trực tiếp; loại bỏ từ cực đoan (all, always, never).</li>" +
       "<li><b>#7 Liên kết chéo (60–75s):</b> Tìm tin ở Văn bản 2–3 rồi bắc cầu ngược lên bảng/lịch Văn bản 1.</li>" +
