@@ -883,8 +883,16 @@ function PassageDocumentSegment({
     );
   }
 
+  const isUnboxed = /\b(notice|product\s+review|review|article|letter|memo|press\s+release)\b/i.test(header);
+
   return (
-    <div className="space-y-3 border border-slate-400 bg-white p-5 text-[15px] leading-relaxed text-slate-900 shadow-xs">
+    <div
+      className={
+        isUnboxed
+          ? "space-y-3 bg-white p-5 text-[15px] leading-relaxed text-slate-900"
+          : "space-y-3 border border-slate-400 bg-white p-5 text-[15px] leading-relaxed text-slate-900 shadow-xs"
+      }
+    >
       {renderDocumentBody(lines, revealedClues)}
     </div>
   );
