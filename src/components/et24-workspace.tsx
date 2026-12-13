@@ -625,10 +625,17 @@ export function Et24Workspace({
   );
 }
 
-function isCenteredPassageHeading(p: string): boolean {
+function isCenteredPassageHeading(p: string, idx: number): boolean {
   const trimmed = p.trim();
   if (!trimmed || trimmed.length > 60) return false;
   if (/^(To|From|Date|Subject|Attachment):/i.test(trimmed)) return false;
+  if (idx !== 0) return false;
+  return /[A-Z]/.test(trimmed) && !/[a-z]/.test(trimmed);
+}
+
+function isBoldSubheading(p: string): boolean {
+  const trimmed = p.trim();
+  if (!trimmed || trimmed.length > 60) return false;
   return /[A-Z]/.test(trimmed) && !/[a-z]/.test(trimmed);
 }
 
@@ -646,6 +653,7 @@ function renderPassageHeader(header: string): ReactNode {
 const EMAIL_HEADER_RE = /^(To|From|Date|Sent|Subject|Re|Cc|Bcc|Attachments?):\s*(.*)$/i;
 const CHAT_LINE_RE = /^([^:()[\]]+?)\s+([(\[]?\d{1,2}:\d{2}(?:\s*(?:A\.?M\.?|P\.?M\.?))?[)\]]?)\s*:\s*(.+)$/i;
 const PAIR_ROW_RE = /^(.+?)\s+—\s+(.+)$/;
+const WEB_URL_RE = /^(?:https?:\/\/|www\.)\S+$/i;
 
 function splitPassageSegments(paragraphs: string[]): string[][] {
   const segments: string[][] = [];
@@ -745,7 +753,7 @@ function renderDocumentBody(lines: string[], revealedClues: ClueMark[]): ReactNo
       }
       // Single row only -> render normally
       blocks.push(
-        <p key={`p-${i - 1}`} className={isCenteredPassageHeading(cur) ? "text-center font-semibold tracking-wide" : undefined}>
+        <p key={`p-${i - 1}`} className={isCenteredPassageHeading(cur, i - 1) ? "text-center font-semibold tracking-wide" : undefined}>
           {highlightClues(cur, revealedClues)}
         </p>,
       );
@@ -756,8 +764,10 @@ function renderDocumentBody(lines: string[], revealedClues: ClueMark[]): ReactNo
       <p
         key={`p-${i}`}
         className={
-          isCenteredPassageHeading(cur)
+          isCenteredPassageHeading(cur, i)
             ? "text-center font-semibold tracking-wide"
+            : isBoldSubheading(cur)
+            ? "font-bold tracking-wide text-slate-950"
             : i === 0 && cur.trim().length <= 60 && !/[.,;]$/.test(cur.trim()) && !EMAIL_HEADER_RE.test(cur.trim())
             ? "font-bold text-slate-950"
             : undefined
@@ -883,7 +893,61 @@ function PassageDocumentSegment({
     );
   }
 
-  const isUnboxed = /\b(notice|product\s+review|review|article|letter|memo|press\s+release)\b/i.test(header);
+  // Web page browser frame (starts with URL)
+  if (lines.length >= 2 && WEB_URL_RE.test(lines[0]!.trim())) {
+    const url = lines[0]!.trim();
+    return (
+      <div className="overflow-hidden border border-slate-500 bg-slate-200/85 shadow-xs">
+        <div className="border-b border-slate-400 bg-slate-200/90 px-3 py-2">
+          <div className="rounded-md border border-slate-400 bg-white px-3 py-1 text-sm text-slate-900">
+            {highlightClues(url, revealedClues)}
+          </div>
+        </div>
+        <div className="m-2 space-y-3 border border-slate-400 bg-white p-4 text-[15px] leading-relaxed text-slate-900">
+          {renderDocumentBody(lines.slice(1), revealedClues)}
+        </div>
+      </div>
+    );
+  }
+
+  // Ticket / Pass frame
+  const isTicket =
+    /\bticket\b/i.test(header) ||
+    lines.some((l) => /^(Date of Issuance|Passenger Name|Boarding Pass|Departing|Ticket No)/i.test(l.trim()));
+  if (isTicket) {
+    return (
+      <div className="mx-auto max-w-lg rounded-2xl border-[4px] border-slate-900 bg-white p-5 text-[15px] leading-relaxed text-slate-900 shadow-xs">
+        <div className="space-y-2.5">
+          {lines.map((line, idx) => {
+            const trimmed = line.trim();
+            if (idx === 0 && trimmed.length <= 60 && !trimmed.includes(":")) {
+              return (
+                <p key={idx} className="pb-1 text-center font-display text-lg font-extrabold text-slate-950">
+                  {highlightClues(line, revealedClues)}
+                </p>
+              );
+            }
+            const kv = trimmed.match(/^([^:]{2,32}:)\s+(.+)$/);
+            if (kv) {
+              return (
+                <div key={idx} className="grid grid-cols-[auto_1fr] gap-x-3">
+                  <span className="font-medium text-slate-800">{highlightClues(kv[1]!, revealedClues)}</span>
+                  <span className="text-slate-900">{highlightClues(kv[2]!, revealedClues)}</span>
+                </div>
+              );
+            }
+            return (
+              <p key={idx} className="pt-1 text-slate-900">
+                {highlightClues(line, revealedClues)}
+              </p>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
+
+  const isUnboxed = /\b(notice|product\s+review|review|article|letter|memo)\b/i.test(header);
 
   return (
     <div
@@ -966,7 +1030,7 @@ function PassageGroupView({
                 /^─+$/.test(p.trim()) ? (
                   <hr key={idx} className="my-3 border-slate-200" />
                 ) : (
-                  <p key={idx} className={isCenteredPassageHeading(p) ? "text-center font-semibold" : undefined}>
+                  <p key={idx} className={isCenteredPassageHeading(p, idx) ? "text-center font-semibold" : undefined}>
                     {p}
                   </p>
                 ),
