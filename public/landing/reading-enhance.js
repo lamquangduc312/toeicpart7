@@ -199,7 +199,7 @@
     D + ".an-h .key," + D + ".qt-opt.correct .k{background:#047857!important;color:#fff!important}" +
     D + ".tab[aria-selected=\"true\"]{background:#2563EB!important;border-color:#2563EB!important}" +
     D + ".tab[aria-selected=\"true\"] .door{color:#fff!important;background:rgba(0,0,0,.28)!important}" +
-    D + ".box.on{background:#2563EB!important}" + D + ".box.on .n{color:#fff!important}" +
+    D + ".box.on{background:#fff!important;border-color:#fff!important;color:#0f172a!important}" + D + ".box.on .n{color:#2563EB!important}" + D + ".box.on .code{color:#0f172a!important}";
     // dịch tiếng Việt: kem ấm, tách bạch với tiếng Anh trắng
     D + ".rx-qvi," + D + ".vi-t," + D + ".pair .vi," + D + "td.m{color:var(--vi)}" +
     D + ".pair .vi{background:color-mix(in srgb,var(--vi) 4%,transparent)}" +
@@ -214,13 +214,15 @@
     H + ".hero>div:first-child{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 auto}" +
     // bỏ dòng "Chuyên đề…", mô tả phương pháp và hàng số liệu (9 bài · 45 câu hỏi · …)
     H + ".eyebrow," + H + ".en-sub," + H + ".stats," + H + ".hero h1{display:none!important}" +
-    H + ".yard{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:5px!important;max-width:none!important;width:auto!important;overflow-x:auto!important}" +
-    H + ".box{min-height:0!important;padding:4px 9px!important;flex:0 0 auto!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:5px!important;border-radius:8px!important}" +
-    H + ".box:hover{transform:translateY(-1px)!important}" +
-    H + ".box .n{font-size:13px!important;order:-1;flex:0 0 auto}" +
+    H + ".yard{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:4px!important;padding:3px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);max-width:none!important;width:auto!important;overflow-x:auto!important}" +
+    H + ".box{min-height:0!important;height:28px;padding:0 10px!important;flex:0 0 auto!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:6px!important;border-radius:999px!important;background:transparent!important;border:1px solid transparent!important;color:rgba(255,255,255,.85)!important;transition:all .15s ease}" +
+    H + ".box:hover{transform:none!important;background:rgba(255,255,255,.16)!important;color:#fff!important}" +
+    H + ".box .n{font-size:13px!important;font-weight:700;color:inherit!important;order:-1;flex:0 0 auto}" +
+    H + ".box.on{background:#fff!important;color:#0f172a!important;box-shadow:0 2px 8px rgba(0,0,0,.22)}" +
+    H + ".box.on .n{color:#2563EB!important}" +
     H + ".box .qr{display:none!important}" +
     H + ".box .code{display:none!important}" +
-    H + ".box.on .code{display:block!important;-webkit-line-clamp:unset!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px;font-size:12px!important}" +
+    H + ".box.on .code{display:block!important;-webkit-line-clamp:unset!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px;font-size:12.5px!important;font-weight:700!important;color:#0f172a!important}" +
     // bỏ thanh tab lặp lại bên dưới banner; gộp Song ngữ / Che bản dịch + Sáng/Tối lên banner
     ".bar{display:none!important}" +
     ".rx-hero-ctrls{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;margin-top:0;flex:0 0 auto}" +
