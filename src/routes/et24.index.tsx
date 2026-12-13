@@ -26,55 +26,57 @@ function Et24IndexPage() {
   return (
     <Page>
       <Et24GmailGate>
-        <div className="mx-auto w-full max-w-[1440px] space-y-8 px-3 pb-16 pt-6 sm:px-6 lg:px-8">
-          {/* Roadmap & RC KPIs */}
-          <section className="rounded-3xl border-2 border-amber-200 bg-gradient-to-br from-amber-50 via-white to-indigo-50/70 p-5 shadow-sm">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap gap-3">
-                <div className="rounded-2xl border border-indigo-200 bg-white px-4 py-2.5 text-center">
-                  <p className="text-[11px] font-bold uppercase text-slate-500">Điểm RC cao nhất</p>
-                  <p className="mt-0.5 font-display text-2xl font-extrabold text-indigo-700">
-                    {analytics.bestRcScore > 0 ? analytics.bestRcScore : "—"}
-                    <span className="text-xs font-semibold text-slate-400"> /495</span>
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-emerald-200 bg-white px-4 py-2.5 text-center">
-                  <p className="text-[11px] font-bold uppercase text-slate-500">Mục tiêu 750</p>
-                  <p className="mt-0.5 font-display text-2xl font-extrabold text-emerald-700">380+</p>
-                </div>
+        <div className="mx-auto w-full max-w-[1720px] space-y-7 px-3 pb-16 pt-5 sm:px-6 lg:px-8 xl:px-10">
+          {/* Compact KPI & Pace Bar */}
+          <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="card flex items-center justify-between border-indigo-200 bg-indigo-50/40 px-4 py-3">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-wide text-slate-500">Điểm RC cao nhất</p>
+                <p className="mt-0.5 font-display text-2xl font-extrabold text-indigo-700">
+                  {analytics.bestRcScore > 0 ? analytics.bestRcScore : "—"}
+                  <span className="text-xs font-semibold text-slate-400"> /495</span>
+                </p>
               </div>
-              <Link to="/tien-do" className="text-xs font-bold text-indigo-600 hover:underline">
-                Xem phân tích điểm yếu trên Tiến độ →
-              </Link>
+              <div className="text-right">
+                <p className="text-[11px] font-bold uppercase tracking-wide text-slate-500">Mục tiêu 750</p>
+                <p className="mt-0.5 font-display text-xl font-extrabold text-emerald-600">380+ RC</p>
+              </div>
             </div>
 
-            <div className="mt-4 grid gap-3 sm:grid-cols-3">
-              <div className="rounded-2xl border border-amber-100 bg-white/90 p-3.5 text-xs">
-                <p className="font-extrabold text-slate-900">1. Part 5 (30 câu) — ≤ 10 phút</p>
-                <p className="mt-1 text-slate-600">Tốc độ mục tiêu ≤ 22s/câu, đúng ≥ 24/30 để tiết kiệm giờ cho Part 7.</p>
-              </div>
-              <div className="rounded-2xl border border-amber-100 bg-white/90 p-3.5 text-xs">
-                <p className="font-extrabold text-slate-900">2. Part 6 (16 câu) — ≤ 8 phút</p>
-                <p className="mt-1 text-slate-600">Tốc độ ≤ 30s/câu, chú ý câu điền cả câu dựa vào từ nối & đại từ.</p>
-              </div>
-              <div className="rounded-2xl border border-amber-100 bg-white/90 p-3.5 text-xs">
-                <p className="font-extrabold text-slate-900">3. Part 7 (54 câu) — ~55 phút</p>
-                <p className="mt-1 text-slate-600">Làm chắc đoạn đơn & kép, nhận diện paraphrase và bẫy NOT/TRUE.</p>
-              </div>
+            <div className="card border-slate-200 px-4 py-3 text-xs">
+              <p className="font-extrabold text-slate-900">Part 5 (30 câu) · ≤ 10 phút</p>
+              <p className="mt-1 text-slate-600">Tốc độ ≤ 22s/câu, đúng ≥ 24/30.</p>
             </div>
+
+            <div className="card border-slate-200 px-4 py-3 text-xs">
+              <p className="font-extrabold text-slate-900">Part 6 (16 câu) · ≤ 8 phút</p>
+              <p className="mt-1 text-slate-600">Tốc độ ≤ 30s/câu, chú ý câu điền câu.</p>
+            </div>
+
+            <div className="card border-slate-200 px-4 py-3 text-xs">
+              <p className="font-extrabold text-slate-900">Part 7 (54 câu) · ~55 phút</p>
+              <p className="mt-1 text-slate-600">Chắc đoạn đơn/kép, bẫy paraphrase & NOT.</p>
+            </div>
+
+            <Link
+              to="/tien-do"
+              className="card flex items-center justify-between border-amber-200 bg-amber-50/50 px-4 py-3 text-xs font-bold text-amber-900 transition hover:border-amber-300 hover:bg-amber-50"
+            >
+              <span>
+                <span className="block text-[11px] font-bold uppercase text-amber-700">Phân tích điểm yếu</span>
+                <span className="mt-0.5 block text-sm font-extrabold text-slate-900">Xem trên Tiến độ →</span>
+              </span>
+            </Link>
           </section>
 
           {/* 10 Test Cards */}
           <section>
-            <div className="mb-4 flex items-center justify-between">
+            <div className="mb-3 flex items-center justify-between">
               <h2 className="font-display text-xl font-extrabold text-slate-900">
                 Danh sách 10 đề ET24 Reading
               </h2>
-              <Link to="/tien-do" className="text-xs font-bold text-indigo-600 hover:underline">
-                Xem phân tích điểm yếu trên Tiến độ →
-              </Link>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
               {ET24_TESTS.map((t) => {
                 const round = analytics.et24Rounds
                   .filter((r) => r.key.startsWith(`et24:${t.id}:`))
