@@ -1394,9 +1394,14 @@
 
     // Gộp tất cả nút điều khiển (Dịch bài, Dịch câu hỏi, Phòng đọc toàn màn hình, A-/A+) vào 1 dòng duy nhất
     var sub11 = papers.closest(".sub");
+    var sub12 = quiz.closest(".sub");
     var part1 = papers.closest(".part");
     if (part1) part1.classList.add("rx-part1-hide");
     if (sub11) sub11.classList.add("rx-sub11-hide");
+    if (sub12 && sub12 !== sub11) sub12.style.display = "none";
+    panel.querySelectorAll(".toc a").forEach(function (a) {
+      if (/^1\.2\b/.test((a.textContent || "").trim())) a.style.display = "none";
+    });
 
     var toolbar = el("div", "rx-inline-toolbar");
     if (pairs.length) {
