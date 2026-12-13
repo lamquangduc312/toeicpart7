@@ -308,7 +308,7 @@
     ".rx-chip{font:500 12px/1.7 var(--f-mono);border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:0 10px;white-space:nowrap;cursor:default}" +
     ".rx-chip b{color:var(--ink);font-weight:600}" +
     // Cỡ chữ 18–20px cho toàn bộ nội dung từ mục 1.3, 1.4, 2, 3, 4, 5
-    ".step h5,.step p,.pair .en,.pair .vi,.bi-row,.bi-pair,.qt-card .stem,.qt-card .vi-t,.qt-opt,.qt-opt>div,.recall li,.ar-q,.ar-a,.ans,.an-body,.an-body p,.an-body div:not(.lbl),.an-w,.an-w div,.why,.trace,.para,.mx-l,.mx-r,.mx-r div,.fstep,.fstep p,.fstep div:not(.lbl),.feyn,.flow,.ba,.sub:not(.rx-sub11-hide) p,.sub:not(.rx-sub11-hide) li,.sub:not(.rx-sub11-hide) td,.sub:not(.rx-sub11-hide) th{font-size:clamp(18px,calc(17px + 0.12vw),20px)!important;line-height:1.65!important}" +
+    ".step h5,.step p,.pair .en,.pair .vi,.bi-row,.bi-pair,.qt-card .stem,.qt-card .vi-t,.qt-opt,.qt-opt>div,.recall li,.ar-q,.ar-a,.ans,.an-body,.an-body p,.an-body div:not(.lbl),.an-w,.an-w div,.why,.trace,.para,.mx-l,.mx-r,.mx-r div,.fstep,.fstep p,.fstep div:not(.lbl),.feyn,.flow,.ba,.part:not(.rx-part1-hide) p,.part:not(.rx-part1-hide) li,.part:not(.rx-part1-hide) td,.part:not(.rx-part1-hide) th,.sub:not(.rx-sub11-hide) p,.sub:not(.rx-sub11-hide) li,.sub:not(.rx-sub11-hide) td,.sub:not(.rx-sub11-hide) th{font-size:clamp(18px,calc(17px + 0.12vw),20px)!important;line-height:1.65!important}" +
     ".an-h,.fstep h5{font-size:clamp(19px,1.5vw,21px)!important;line-height:1.35!important}" +
     ".lbl{font-size:13px!important;line-height:1.4!important}" +
     ".sub:not(.rx-sub11-hide) .sub-h{font-size:clamp(18px,1.4vw,21px)!important}" +
