@@ -222,7 +222,11 @@
     H + ".box.on .n{color:#2563EB!important}" +
     H + ".box .qr{display:none!important}" +
     H + ".box .code{display:none!important}" +
-    H + ".box.on .code{display:block!important;-webkit-line-clamp:unset!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px;font-size:12.5px!important;font-weight:700!important;color:#0f172a!important}" +
+    H + ".box.on .code{display:block!important;-webkit-line-clamp:unset!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:175px;font-size:12.5px!important;font-weight:700!important;color:#0f172a!important}" +
+    H + ".box.rx-adj{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.22)!important}" +
+    H + ".box.rx-adj .code{display:block!important;-webkit-line-clamp:unset!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:125px;font-size:12px!important;color:rgba(255,255,255,.9)!important}" +
+    // căn lề 2 bên gọn tối đa để bài đọc và 2 cột câu hỏi rộng rãi hơn
+    ".wrap{max-width:100%!important;padding-left:12px!important;padding-right:12px!important}" +
     // bỏ thanh tab lặp lại bên dưới banner; gộp Song ngữ / Che bản dịch + Sáng/Tối lên banner
     ".bar{display:none!important}" +
     ".rx-hero-ctrls{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;margin-top:0;flex:0 0 auto}" +
@@ -238,8 +242,9 @@
     H + ".hero .rx-tools .rx-b.pri{background:#2563EB;border-color:#60A5FA;color:#fff}" +
     H + ".hero .rx-tools .rx-fsl," + H + ".hero .rx-tools .rx-fsv{color:rgba(255,255,255,.85)}" +
     // mục lục trái: thu gọn chiều ngang còn 46px (chỉ hiện số 1..5) để mở rộng không gian đọc
-    ".layout{transition:grid-template-columns .18s ease,gap .18s ease;margin-top:8px!important}" +
+    ".layout{transition:grid-template-columns .18s ease,gap .18s ease;margin-top:8px!important;gap:12px!important}" +
     "main{padding-top:8px!important}" +
+    ".rx-inline-left .paper{max-width:none!important;padding:16px 18px!important}" +
     ".toc{top:16px!important}" +
     ".rx-toc-btn{align-self:flex-start;margin-bottom:6px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:8px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}" +
     ".rx-toc-btn:hover{border-color:var(--brand);color:var(--brand)}" +
@@ -1808,6 +1813,16 @@
     });
   }
   // banner: 10 bài → 2 hàng × 5 cột trên màn rộng (thay vì 4 hàng × 3 cột)
+  function syncAdjacentYard() {
+    var yard = document.querySelector(".hero-band .yard");
+    if (!yard) return;
+    var boxes = Array.prototype.slice.call(yard.querySelectorAll(".box"));
+    var onIdx = boxes.findIndex(function (bx) { return bx.classList.contains("on"); });
+    boxes.forEach(function (bx, i) {
+      bx.classList.toggle("rx-adj", onIdx >= 0 && (i === onIdx - 1 || i === onIdx + 1));
+    });
+  }
+
   function markYard() {
     var yard = document.querySelector(".hero-band .yard");
     if (!yard) return;
@@ -1817,6 +1832,8 @@
       var c = bx.querySelector(".code");
       if (c && !bx.title) bx.title = (n ? n.textContent.trim() + " · " : "") + c.textContent.trim();
     });
+    syncAdjacentYard();
+    new MutationObserver(syncAdjacentYard).observe(yard, { attributes: true, subtree: true, attributeFilter: ["class"] });
   }
 
   function init() {
