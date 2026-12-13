@@ -1689,8 +1689,8 @@
       }
 
       var items = [];
-      if (/\s*→\s*/.test(body)) {
-        items = body.split(/\s*→\s*/).map(function (s) { return s.trim(); }).filter(Boolean);
+      if (/\s*[→➔➜➡]\s*/.test(body)) {
+        items = body.split(/\s*[→➔➜➡]\s*/).map(function (s) { return s.trim(); }).filter(Boolean);
       } else if (/;\s*(?:Văn bản|Đoạn|Tài liệu)\s*\d+/i.test(body)) {
         items = body.split(/;\s*(?=(?:Văn bản|Đoạn|Tài liệu)\s*\d+)/i).map(function (s) { return s.replace(/;\s*$/, "").trim(); }).filter(Boolean);
       } else if ((body.match(/;/g) || []).length >= 2) {
