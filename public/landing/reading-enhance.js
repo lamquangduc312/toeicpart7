@@ -1297,20 +1297,40 @@
     if (h2) h2.parentNode.insertBefore(chips, h2.nextSibling);
   }
 
-  // "Tiếng Việt (ENGLISH)" ở cuối tiêu đề → tách phần tiếng Anh thành <span class="rx-en"> liền sau, bỏ ngoặc
+  // "Tiếng Việt (ENGLISH)" ở cuối tiêu đề → bỏ phần tiếng Anh trong ngoặc cho gọn
   function mergeHeadings(panel) {
     panel.querySelectorAll(".part-h h3, .sub-h > span:nth-child(2)").forEach(function (h) {
       if (h.querySelector(".rx-en") || h.children.length) return;
       var m = h.textContent.match(/^(.*\S)\s*\(([^()]+)\)\s*$/);
       if (!m || /[À-ỹĐđ]/.test(m[2]) || !/[A-Za-z]{3}/.test(m[2])) return;
-      h.textContent = m[1] + " ";
-      h.appendChild(el("span", "rx-en", m[2].trim()));
+      h.textContent = m[1].trim();
     });
   }
 
   function stripDocMarkers(panel) {
+    var rmStrat = /Original ETS Passages|Original ETS Questions|Đề thi tiếng Anh gốc|Bấm chọn đáp án để tự kiểm tra|CHIẾN THUẬT 5 PHÚT/i;
     panel.querySelectorAll(".strat-t").forEach(function (t) {
-      if (/Original ETS Passages|Đề thi tiếng Anh gốc/i.test(t.textContent || "")) t.remove();
+      if (rmStrat.test(t.textContent || "")) t.remove();
+    });
+    var rmExact = /^(?:CHIẾN THUẬT 5 PHÚT TỐI ƯU:.*|FEYNMAN MULTI-PERSPECTIVE ANALYSIS|BA PERSPECTIVE|FIRE EVACUATION WORKFLOW|So do Quy trinh Luan chuyen Nghiep vu\s*\(Ban Tieng Viet\)|\(English Translation\)|ENGLISH|TIẾNG VIỆT)$/i;
+    panel.querySelectorAll("p, h4, h5, div, span, th").forEach(function (elNode) {
+      if (elNode.children.length) return;
+      var txt = (elNode.textContent || "").trim();
+      if (!txt) return;
+      if (rmExact.test(txt) || /^CHIẾN THUẬT 5 PHÚT TỐI ƯU:/i.test(txt)) {
+        elNode.remove();
+      } else if (/\(English Translation\)/i.test(txt)) {
+        elNode.textContent = txt.replace(/\s*\(English Translation\)/gi, "").trim();
+      }
+    });
+    // Ẩn hàng tiêu đề bảng chỉ có ENGLISH | TIẾNG VIỆT
+    panel.querySelectorAll("tr").forEach(function (tr) {
+      var cells = tr.querySelectorAll("th, td");
+      if (cells.length === 2) {
+        var a = (cells[0].textContent || "").trim();
+        var b = (cells[1].textContent || "").trim();
+        if ((/^ENGLISH$/i.test(a) && /^TIẾNG VIỆT$/i.test(b)) || (!a && !b)) tr.remove();
+      }
     });
     panel.querySelectorAll(".papers .paper").forEach(function (paper) {
       var w = document.createTreeWalker(paper, NodeFilter.SHOW_TEXT, null);
