@@ -212,7 +212,8 @@
     ".rx-hero-ctrls .rx-para-btn{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer}" +
     ".rx-hero-ctrls .rx-para-btn:hover{background:rgba(255,255,255,.22)}" +
     // mục lục trái: thu gọn chiều ngang còn 46px (chỉ hiện số 1..5) để mở rộng không gian đọc
-    ".layout{transition:grid-template-columns .18s ease,gap .18s ease}" +
+    ".layout{transition:grid-template-columns .18s ease,gap .18s ease;margin-top:8px!important}" +
+    "main{padding-top:8px!important}" +
     ".toc{top:16px!important}" +
     ".rx-toc-btn{align-self:flex-start;margin-bottom:6px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:8px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}" +
     ".rx-toc-btn:hover{border-color:var(--brand);color:var(--brand)}" +
@@ -236,8 +237,9 @@
     ".rx-inline-resizer:hover::before,.rx-inline-resizer.drag::before{background:var(--brand)}" +
     ".rx-inline-resizer:hover::after,.rx-inline-resizer.drag::after{border-color:var(--brand);color:var(--brand)}" +
     ".rx-inline-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}" +
-    ".rx-inline-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0 10px;border-bottom:1px solid var(--line);margin-bottom:8px}" +
+    ".rx-inline-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:2px 0 8px;border-bottom:1px solid var(--line);margin-bottom:6px}" +
     ".rx-inline-toolbar .rx-tools{margin-left:auto}" +
+    ".rx-part1-hide,.rx-sub11-hide{gap:6px!important}" +
     ".rx-part1-hide .part-h,.rx-sub11-hide .sub-h{display:none!important}" +
     "@media (min-width:768px){.rx-in-iframe " + LH + "{padding-right:104px!important}}" +
     ".rx-inline-bi{display:none;margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);font-size:clamp(15px,calc(14px + 0.15625vw),16px);line-height:1.6}" +
