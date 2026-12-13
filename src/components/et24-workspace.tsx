@@ -10,6 +10,8 @@ import {
   Paperclip,
   RotateCcw,
   Target,
+  User,
+  Users,
   XCircle,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -642,7 +644,7 @@ function renderPassageHeader(header: string): ReactNode {
 }
 
 const EMAIL_HEADER_RE = /^(To|From|Date|Sent|Subject|Re|Cc|Bcc|Attachments?):\s*(.*)$/i;
-const CHAT_LINE_RE = /^([^:()[\]]+?)\s*([(\[]\d{1,2}:\d{2}(?:\s*(?:A\.?M\.?|P\.?M\.?))?[)\]])\s*:\s*(.+)$/i;
+const CHAT_LINE_RE = /^([^:()[\]]+?)\s+([(\[]?\d{1,2}:\d{2}(?:\s*(?:A\.?M\.?|P\.?M\.?))?[)\]]?)\s*:\s*(.+)$/i;
 const PAIR_ROW_RE = /^(.+?)\s+—\s+(.+)$/;
 
 function splitPassageSegments(paragraphs: string[]): string[][] {
@@ -751,7 +753,16 @@ function renderDocumentBody(lines: string[], revealedClues: ClueMark[]): ReactNo
     }
 
     blocks.push(
-      <p key={`p-${i}`} className={isCenteredPassageHeading(cur) ? "text-center font-semibold tracking-wide" : undefined}>
+      <p
+        key={`p-${i}`}
+        className={
+          isCenteredPassageHeading(cur)
+            ? "text-center font-semibold tracking-wide"
+            : i === 0 && cur.trim().length <= 60 && !/[.,;]$/.test(cur.trim()) && !EMAIL_HEADER_RE.test(cur.trim())
+            ? "font-bold text-slate-950"
+            : undefined
+        }
+      >
         {highlightClues(cur, revealedClues)}
       </p>,
     );
@@ -762,9 +773,11 @@ function renderDocumentBody(lines: string[], revealedClues: ClueMark[]): ReactNo
 
 function PassageDocumentSegment({
   lines,
+  header,
   revealedClues,
 }: {
   lines: string[];
+  header: string;
   revealedClues: ClueMark[];
 }) {
   const email = parseEmailSegment(lines);
@@ -798,6 +811,49 @@ function PassageDocumentSegment({
 
   const chat = parseChatSegment(lines);
   if (chat) {
+    const isOnlineChat =
+      /online\s+chat|chat\s+discussion/i.test(header) ||
+      chat.some((m) => m.time && !/^[(\[]/.test(m.time));
+
+    if (isOnlineChat) {
+      return (
+        <div className="overflow-hidden border border-slate-500 bg-white shadow-xs">
+          <div className="flex items-center gap-0 border-b border-slate-500 bg-white px-4 py-2" aria-hidden="true">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-900 text-white">
+              <User className="h-3.5 w-3.5" />
+            </span>
+            <span className="h-0.5 w-3 bg-slate-900" />
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-900 text-white">
+              <Users className="h-3.5 w-3.5" />
+            </span>
+            <span className="h-0.5 w-3 bg-slate-900" />
+            <span className="flex h-6 w-6 items-center justify-center rounded-full border border-slate-900 bg-white text-slate-900">
+              <Users className="h-3.5 w-3.5" />
+            </span>
+          </div>
+
+          <div className="grid grid-cols-[1fr_14px]">
+            <div className="space-y-3 p-4 text-[15px] leading-relaxed text-slate-900">
+              {chat.map((msg, idx) => (
+                <div key={idx}>
+                  {msg.sender ? (
+                    <div className="font-bold text-slate-900">
+                      {msg.sender} {msg.time}
+                    </div>
+                  ) : null}
+                  <div>{highlightClues(msg.text, revealedClues)}</div>
+                </div>
+              ))}
+            </div>
+            <div className="flex flex-col justify-between border-l border-slate-500 bg-slate-50" aria-hidden="true">
+              <span className="h-3.5 border-b border-slate-400" />
+              <span className="h-3.5 border-t border-slate-400" />
+            </div>
+          </div>
+        </div>
+      );
+    }
+
     return (
       <div className="mx-auto max-w-md rounded-[2rem] border-[3px] border-slate-800 bg-white px-3.5 py-3 shadow-sm">
         <div className="mb-2.5 flex flex-col items-center gap-1.5" aria-hidden="true">
@@ -893,7 +949,7 @@ function PassageGroupView({
         {/* Left: Passage */}
         <div className="space-y-4 self-start">
           {splitPassageSegments(group.enParagraphs).map((seg, sIdx) => (
-            <PassageDocumentSegment key={sIdx} lines={seg} revealedClues={revealedClues} />
+            <PassageDocumentSegment key={sIdx} lines={seg} header={group.header} revealedClues={revealedClues} />
           ))}
           {displayVi && group.viParagraphs.length > 0 ? (
             <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-600">
