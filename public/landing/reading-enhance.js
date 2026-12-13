@@ -249,7 +249,7 @@
      sau dấu "—" (nhỏ, nhạt), hộp "NGUỒN …" dài thay bằng 2 nhãn ngắn: số văn bản · dải câu (nguồn đầy đủ ở tooltip) */
   var LH = ".lesson-head.rx-lh";
   var cssHead =
-    LH + "{display:flex!important;align-items:center!important;gap:10px!important;padding-bottom:10px!important;border-bottom-width:1px!important}" +
+    LH + "{display:none!important}" +
     LH + " .big-n{flex:0 0 auto;font-size:18px!important;line-height:1!important;padding:6px 10px;border-radius:9px;background:var(--brand);color:#fff!important;letter-spacing:0!important}" +
     LH + " .big-n small," + LH + " .en-t," + LH + " .src{display:none!important}" +
     LH + ">div:last-child{display:flex;flex:1 1 auto;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;min-width:0}" +
