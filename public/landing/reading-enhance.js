@@ -211,7 +211,21 @@
     ".rx-hero-ctrls .mode button[aria-pressed=\"true\"]{background:#fff;color:var(--navy);font-weight:700}" +
     ".rx-hero-ctrls .rx-theme{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#fff;padding:4px 10px;font-size:12px}" +
     ".rx-hero-ctrls .rx-para-btn{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer}" +
-    ".rx-hero-ctrls .rx-para-btn:hover{background:rgba(255,255,255,.22)}";
+    ".rx-hero-ctrls .rx-para-btn:hover{background:rgba(255,255,255,.22)}" +
+    // mục lục trái: thu gọn chiều ngang còn 46px (chỉ hiện số 1..5) để mở rộng không gian đọc
+    ".layout{transition:grid-template-columns .18s ease,gap .18s ease}" +
+    ".toc{top:16px!important}" +
+    ".rx-toc-btn{align-self:flex-start;margin-bottom:6px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:8px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}" +
+    ".rx-toc-btn:hover{border-color:var(--brand);color:var(--brand)}" +
+    "@media (min-width:961px){" +
+    "html.rx-toc-mini .layout{grid-template-columns:46px minmax(0,1fr)!important;gap:16px!important}" +
+    "html.rx-toc-mini .toc{align-items:center}" +
+    "html.rx-toc-mini .toc .rx-toc-btn{padding:4px 0;width:36px;text-align:center}" +
+    "html.rx-toc-mini .toc .toc-sub{display:none!important}" +
+    "html.rx-toc-mini .toc a{width:36px;height:34px;padding:0!important;justify-content:center;align-items:center!important;overflow:hidden;font-size:0!important;gap:0!important}" +
+    "html.rx-toc-mini .toc a b{min-width:0;font-size:16px;line-height:1}" +
+    "}" +
+    "@media (max-width:960px){.rx-toc-btn{display:none!important}}";
 
   /* đầu bài gọn: bỏ "BÀI THỰC HÀNH", số bài thành huy hiệu cùng hàng tiêu đề, tiêu đề tiếng Anh ghép vào cùng câu
      sau dấu "—" (nhỏ, nhạt), hộp "NGUỒN …" dài thay bằng 2 nhãn ngắn: số văn bản · dải câu (nguồn đầy đủ ở tooltip) */
@@ -1299,10 +1313,37 @@
     });
   }
 
+  function enhanceToc(panel) {
+    var toc = panel.querySelector(".toc");
+    if (!toc || toc.querySelector(".rx-toc-btn")) return;
+    toc.querySelectorAll("a").forEach(function (a) {
+      if (!a.title) a.title = (a.textContent || "").replace(/\s+/g, " ").trim();
+    });
+    var b = btn("rx-toc-btn", "", "Thu gọn / mở rộng mục lục");
+    function paint() {
+      var mini = document.documentElement.classList.contains("rx-toc-mini");
+      b.textContent = mini ? "»" : "« Thu gọn";
+      b.title = mini ? "Mở rộng mục lục" : "Thu gọn mục lục";
+    }
+    b.onclick = function () {
+      var mini = !document.documentElement.classList.contains("rx-toc-mini");
+      document.documentElement.classList.toggle("rx-toc-mini", mini);
+      set("rx-toc", mini ? "1" : "0");
+      document.querySelectorAll(".rx-toc-btn").forEach(function (x) {
+        x.textContent = mini ? "»" : "« Thu gọn";
+        x.title = mini ? "Mở rộng mục lục" : "Thu gọn mục lục";
+      });
+    };
+    if (get("rx-toc", "0") === "1") document.documentElement.classList.add("rx-toc-mini");
+    paint();
+    toc.insertBefore(b, toc.firstChild);
+  }
+
   function enhancePanel(panel) {
     compactHead(panel);
     mergeHeadings(panel);
     stripDocMarkers(panel);
+    enhanceToc(panel);
     var papers = panel.querySelector(".papers");
     if (papers) addTools(papers.closest(".sub"), panel, false);
     var quiz = panel.querySelector(".quiz");
