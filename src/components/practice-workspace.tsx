@@ -5,6 +5,7 @@ import { ScoreRange, TONES, TOPIC_TONE } from "@/components/score-level";
 import { HighlightText } from "@/components/vocab-studio";
 import { speakEnglish } from "@/lib/dictionary";
 import { optionKey, typingTarget } from "@/lib/keys";
+import { ReadSizeControl } from "@/lib/read-size";
 import {
   getTopicProgress,
   recordAnswer,
@@ -336,7 +337,7 @@ function LessonPracticeView({
               {pt.title}
             </summary>
             <div className="mt-3">
-              <Lines items={pt.items} />
+              <Lines items={pt.items} variant="body" />
             </div>
             {pt.subs.map((s) => (
               <div key={s.id} className="mt-4 border-t border-border/60 pt-3">
@@ -344,7 +345,7 @@ function LessonPracticeView({
                   {s.id}. {s.title}
                 </h4>
                 <div className="mt-2">
-                  <Lines items={s.items} />
+                  <Lines items={s.items} variant="body" />
                 </div>
               </div>
             ))}
@@ -503,29 +504,32 @@ function SplitQuestionSession({
     <div className="grid gap-5 lg:grid-cols-12 lg:items-start">
       {/* Cột trái: Bài đọc ETS gốc (cuộn độc lập trên màn hình lớn) */}
       <div className="card overflow-hidden lg:sticky lg:top-[calc(var(--header-h,0px)+var(--practice-bar-h,0px)+0.75rem)] lg:col-span-7">
-        <div className="flex items-center justify-between gap-2 border-b-2 border-orange-100 bg-orange-50/70 px-3 py-2.5 sm:px-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-orange-100 bg-orange-50/70 px-3 py-2.5 sm:px-4">
           <span className="min-w-0 truncate font-display text-sm font-extrabold text-primary">
             📜 Bài đọc gốc ETS ({lesson.qr || `Bài ${lesson.n}`})
           </span>
-          {translationRaw.length > 0 ? (
-            <button
-              type="button"
-              onClick={() => setShowTranslation((v) => !v)}
-              className={`btn btn-sm ${
-                showTranslation
-                  ? "btn-indigo"
-                  : "btn-white"
-              }`}
-            >
-              {showTranslation ? (
-                "Ẩn bản dịch"
-              ) : (
-                <>
-                  🌐<span className="hidden sm:inline"> Xem</span> dịch<span className="hidden sm:inline"> song ngữ</span>
-                </>
-              )}
-            </button>
-          ) : null}
+          <div className="flex shrink-0 items-center gap-1.5">
+            <ReadSizeControl />
+            {translationRaw.length > 0 ? (
+              <button
+                type="button"
+                onClick={() => setShowTranslation((v) => !v)}
+                className={`btn btn-sm ${
+                  showTranslation
+                    ? "btn-indigo"
+                    : "btn-white"
+                }`}
+              >
+                {showTranslation ? (
+                  "Ẩn bản dịch"
+                ) : (
+                  <>
+                    🌐<span className="hidden sm:inline"> Xem</span> dịch<span className="hidden sm:inline"> song ngữ</span>
+                  </>
+                )}
+              </button>
+            ) : null}
+          </div>
         </div>
         {selectedText ? (
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-orange-100 bg-amber-50/80 px-3 py-1.5 text-xs sm:px-4">
@@ -576,13 +580,13 @@ function SplitQuestionSession({
           onTouchEnd={handlePassageSelect}
           className="max-h-[55vh] overflow-y-auto p-4 lg:max-h-[calc(100vh-var(--header-h,0px)-var(--practice-bar-h,0px)-5rem)]"
         >
-          <Lines items={passageRaw} highlightTerm={highlightTerm} />
+          <Lines items={passageRaw} highlightTerm={highlightTerm} variant="passage" />
           {showTranslation && translationRaw.length > 0 ? (
             <div className="mt-5 border-t border-dashed border-border pt-4">
               <p className="mb-2 text-xs font-bold uppercase tracking-wider text-primary">
                 Bản dịch song ngữ (1.3)
               </p>
-              <Lines items={translationRaw} />
+              <Lines items={translationRaw} variant="vi" />
             </div>
           ) : null}
         </div>
@@ -596,7 +600,7 @@ function SplitQuestionSession({
               <h3 className="font-display text-base font-extrabold">
                 Luyện đề ({answeredCount}/{questions.length})
               </h3>
-              <p className="hidden text-[11px] text-muted-foreground sm:block">
+              <p className="hidden text-xs text-muted-foreground sm:block">
                 Phím tắt: 1–4 hoặc A–D chọn · ← → chuyển câu · Enter câu tiếp
               </p>
             </div>
@@ -668,10 +672,10 @@ function SplitQuestionSession({
             const isRight = p && ans && p === ans.k;
             return (
               <div key={q.no} className="mt-4">
-                <p className="font-semibold leading-snug text-foreground">
+                <p className="read-q font-semibold text-foreground">
                   {q.no}. {q.stem}
                 </p>
-                <div className="mt-2.5 grid gap-2">
+                <div className="mt-3 grid gap-2.5">
                   {q.options.map((o) => {
                     const state = p
                       ? o.k === ans?.k
@@ -686,12 +690,12 @@ function SplitQuestionSession({
                         type="button"
                         disabled={!!p}
                         onClick={() => handlePick(q, o.k)}
-                        className={`group/opt flex items-start gap-2.5 rounded-2xl border-2 border-b-4 px-3 py-2.5 text-left text-sm transition enabled:active:translate-y-[2px] enabled:active:border-b-2 ${state}`}
+                        className={`group/opt flex min-h-[44px] items-start gap-2.5 rounded-2xl border-2 border-b-4 px-3.5 py-2.5 text-left read-opt transition enabled:active:translate-y-[2px] enabled:active:border-b-2 ${state}`}
                       >
-                        <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-indigo-100 font-display text-sm font-bold text-indigo-700">
+                        <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-indigo-100 font-display text-sm font-bold text-indigo-700">
                           {o.k}
                         </span>
-                        <span className="pt-0.5">{o.t}</span>
+                        <span>{o.t}</span>
                       </button>
                     );
                   })}
@@ -700,7 +704,7 @@ function SplitQuestionSession({
                 {p && ans ? (
                   <div
                     ref={feedbackRef}
-                    className={`animate-pop mt-3 space-y-1.5 rounded-2xl border-2 p-3 text-sm ${
+                    className={`animate-pop mt-3 space-y-1.5 rounded-2xl border-2 p-3.5 read-body ${
                       isRight
                         ? "border-emerald-300 bg-emerald-50/70 dark:border-emerald-900 dark:bg-emerald-950/25"
                         : "border-rose-300 bg-rose-50/70 dark:border-rose-900 dark:bg-rose-950/25"
@@ -819,17 +823,26 @@ function SplitQuestionSession({
   );
 }
 
-function Lines({ items, highlightTerm }: { items: unknown[]; highlightTerm?: string | undefined }) {
+function Lines({
+  items,
+  highlightTerm,
+  variant = "body",
+}: {
+  items: unknown[];
+  highlightTerm?: string | undefined;
+  variant?: "passage" | "vi" | "body";
+}) {
+  const cls = variant === "passage" ? "read-passage" : variant === "vi" ? "read-vi" : "read-body space-y-2";
   return (
-    <div className="space-y-2">
+    <div className={cls}>
       {items.map((x, k) =>
         typeof x === "string" ? (
-          <p key={k} className="text-sm leading-relaxed">
+          <p key={k}>
             {highlightTerm ? <HighlightText text={x} query={highlightTerm} /> : x}
           </p>
         ) : (
           <div key={k} className="overflow-x-auto">
-            <table className="w-full border-collapse text-sm">
+            <table className="w-full border-collapse text-[0.92em]">
               <tbody>
                 {(x as { rows: string[][][] }).rows.map((r, a) => (
                   <tr key={a}>

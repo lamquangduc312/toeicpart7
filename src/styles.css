@@ -43,8 +43,8 @@
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
   /* Lexend: dễ đọc khi đọc bài dài; Baloo 2: tròn, thân thiện cho tiêu đề – đều hỗ trợ tiếng Việt */
-  --font-sans: "Lexend", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Baloo 2", "Lexend", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Baloo 2", "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
@@ -161,6 +161,55 @@
     background-image: radial-gradient(circle at 1px 1px, rgba(251, 146, 60, 0.14) 1.2px, transparent 0);
     background-size: 24px 24px;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* iPhone Safari tự phóng to trang khi bấm vào ô nhập có chữ < 16px → giữ 16px trên màn hình nhỏ */
+  @media (max-width: 767px) {
+    input,
+    textarea,
+    select {
+      font-size: 16px !important;
+    }
+  }
+}
+
+/* ===== Cỡ chữ đọc bài – phương án A (Be Vietnam Pro) =====
+   Co giãn mượt: iPhone (<640px) → máy tính bàn (≥1280px).
+   --read-fs / --read-qfs / --read-vi do nút A−/A+ ghi đè (src/lib/read-size.tsx, dùng chung với Phòng đọc). */
+@layer components {
+  /* Bài đọc ETS: 17 → 19px, dòng 1.7, đoạn cách 0.8em, tối đa ~72 ký tự/dòng */
+  .read-passage {
+    font-size: var(--read-fs, clamp(17px, calc(15px + 0.3125vw), 19px));
+    line-height: 1.7;
+    max-width: 72ch;
+  }
+  .read-passage > * + * {
+    margin-top: 0.8em;
+  }
+  /* Bản dịch tiếng Việt: 15 → 16px, dòng 1.6 */
+  .read-vi {
+    font-size: var(--read-vi, clamp(15px, calc(14px + 0.15625vw), 16px));
+    line-height: 1.6;
+    max-width: 72ch;
+  }
+  .read-vi > * + * {
+    margin-top: 0.7em;
+  }
+  /* Câu hỏi: 17 → 18px, dòng 1.5 */
+  .read-q {
+    font-size: var(--read-qfs, clamp(17px, calc(16px + 0.15625vw), 18px));
+    line-height: 1.5;
+  }
+  /* Đáp án: 16 → 17px (nhỏ hơn câu hỏi 1px), dòng 1.5 */
+  .read-opt {
+    font-size: calc(var(--read-qfs, clamp(17px, calc(16px + 0.15625vw), 18px)) - 1px);
+    line-height: 1.5;
+  }
+  /* Chữ thân phần giải thích / phản hồi: 15 → 16px, dòng 1.65 */
+  .read-body {
+    font-size: clamp(15px, calc(14px + 0.15625vw), 16px);
+    line-height: 1.65;
   }
 }
 

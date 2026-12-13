@@ -19,8 +19,14 @@
   window.__readingEnhance = true;
 
   var FS_KEY = "rx-fs", QFS_KEY = "rx-qfs", VIEW_KEY = "rx-view", QUIZ_KEY = "rx-quiz", SPLIT_KEY = "rx-split", THEME_KEY = "rx-theme";
-  // mặc định lần đầu mở: nền sáng, chữ văn bản 20, chữ câu hỏi 20, cuộn liền, đọc + làm bài
-  var FS_MIN = 14, FS_MAX = 28, FS_DEF = 20;
+  // mặc định theo màn hình (phương án A): iPhone 17/17, iPad·Laptop 18/17, Desktop 19/18
+  var FS_MIN = 14, FS_MAX = 28;
+  function defFsFor(k) {
+    var w = window.innerWidth || 1280;
+    if (w < 640) return 17;
+    if (w < 1280) return k === "q" ? 17 : 18;
+    return k === "q" ? 18 : 19;
+  }
 
   function get(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -28,14 +34,14 @@
   function btn(cls, text, title) { var b = el("button", cls, text); b.type = "button"; if (title) { b.title = title; b.setAttribute("aria-label", title); } return b; }
 
   var css =
-    /* cỡ chữ dùng chung */
-    ".paper{font-size:var(--rx-fs)!important;line-height:1.65}" +
+    /* cỡ chữ dùng chung – phương án A */
+    ".paper{font-size:var(--rx-fs)!important;line-height:1.7;max-width:72ch}" +
     ".paper .ln-kv,.paper .ln-concl,.paper .ln-sub{font-size:calc(var(--rx-fs) - 1px)!important}" +
-    ".paper .ln-kv b{font-size:calc(var(--rx-fs) - 3px)!important}" +
+    ".paper .ln-kv b{font-size:calc(var(--rx-fs) - 2px)!important}" +
     ".paper .ln-caps{font-size:calc(var(--rx-fs) + 4px)!important}" +
-    ".q-stem{font-size:calc(var(--rx-qfs) + .5px)}.opt,.rx-qvi-opt{font-size:calc(var(--rx-qfs) - .5px)!important}" +
-    ".q-fb{font-size:calc(var(--rx-qfs) - 2px)}" +
-    ".rx-fsl{font-size:11.5px;color:var(--muted);margin-right:2px}" +
+    ".q-stem{font-size:var(--rx-qfs);line-height:1.5}.opt,.rx-qvi-opt{font-size:calc(var(--rx-qfs) - 1px)!important;line-height:1.5;min-height:44px}" +
+    ".q-fb{font-size:clamp(15px,calc(14px + 0.15625vw),16px);line-height:1.6}" +
+    ".rx-fsl{font-size:12px;color:var(--muted);margin-right:2px}" +
     ".rx-theme{font-size:14px;line-height:1.3;padding:4px 10px}" +
     ".bar-in .rx-theme{flex:0 0 auto}" +
     /* nút trên tiêu đề mục */
@@ -45,14 +51,14 @@
     ".rx-b:hover{border-color:var(--brand);color:var(--brand)}" +
     ".rx-b.pri{background:var(--brand);border-color:var(--brand);color:#fff}.rx-b.pri:hover{color:#fff;filter:brightness(1.08)}" +
     ".rx-b[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}" +
-    ".rx-fsv{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);min-width:34px;text-align:center}" +
+    ".rx-fsv{font-family:var(--f-mono);font-size:12px;color:var(--muted);min-width:34px;text-align:center}" +
     /* phòng đọc */
     ".rx-reader{position:fixed;inset:0;z-index:1000;background:var(--bg);display:flex;flex-direction:column;color:var(--ink)}" +
     ".rx-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--surface)}" +
     ".rx-title{font-family:var(--f-display);font-weight:700;font-size:18px;letter-spacing:.02em;text-transform:uppercase;color:var(--navy-ink);margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
     ".rx-title{flex:0 1 auto;cursor:default}" +
     ".rx-b.rx-ic{min-width:32px;padding:4px 9px;text-align:center}" +
-    ".rx-help{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);padding:6px 14px;border-bottom:1px solid var(--line);background:var(--surface)}" +
+    ".rx-help{font-family:var(--f-mono);font-size:12px;color:var(--muted);padding:6px 14px;border-bottom:1px solid var(--line);background:var(--surface)}" +
     ".rx-top>.rx-timer{margin-left:auto}" +
     ".rx-grp{display:flex;align-items:center;gap:4px}" +
     ".rx-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr)}" +
@@ -80,7 +86,7 @@
     ".rx-reader.scroll .rx-col .paper{min-height:0}" +
     ".rx-quiz{display:none;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 14px 24px}" +
     ".rx-reader.with-quiz .rx-quiz{display:block}" +
-    ".rx-hint{font-family:var(--f-mono);font-size:11px;color:var(--muted);padding:0 14px 8px}" +
+    ".rx-hint{font-family:var(--f-mono);font-size:12px;color:var(--muted);padding:0 14px 8px}" +
     "@media (max-width:900px){.rx-reader.with-quiz .rx-body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}" +
     ".rx-reader.with-quiz .rx-split-h{display:none}.rx-quiz{border-top:1px solid var(--line)}.rx-hint{display:none}.rx-title small{display:none}" +
     ".rx-top{padding:8px 10px;gap:6px}.rx-title{flex:1 1 100%;font-size:16px}.rx-b{padding:4px 9px}.rx-cols{padding:10px 8px;gap:8px}.rx-dtabs{padding:8px 8px 0}}" +
@@ -89,9 +95,9 @@
     ".q.rx-bi{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px;align-items:start}" +
     ".rx-qen{display:flex;flex-direction:column;gap:8px;min-width:0}" +
     ".rx-qvi{border-left:1px dashed var(--line);padding-left:16px;display:flex;flex-direction:column;gap:6px;min-width:0;color:var(--vi)}" +
-    ".rx-qvi-stem{font-weight:600;font-size:calc(var(--rx-qfs) + .5px);line-height:1.45}" +
+    ".rx-qvi-stem{font-weight:600;font-size:var(--rx-qfs);line-height:1.5}" +
     ".rx-qvi-opts{display:grid;gap:6px}" +
-    ".rx-qvi-opt{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border:1px solid transparent;border-radius:7px;line-height:1.45}" +
+    ".rx-qvi-opt{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border:1px solid transparent;border-radius:7px;line-height:1.5;min-height:44px}" +
     ".rx-qvi-opt .k{font-family:var(--f-mono);font-weight:500;font-size:13px;color:var(--c);flex:0 0 auto;margin-top:1px}" +
     ".rx-qvi-opt.en{color:var(--muted);font-style:italic}" +
     ".q.rx-answered .rx-qvi-opt.correct{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}" +
@@ -99,13 +105,13 @@
     ".rx-qvi-hold{font-size:12.5px;color:var(--muted);font-style:italic}" +
     ".q.rx-hold:not(.rx-answered) .rx-qvi-opts{display:none}.q.rx-answered .rx-qvi-hold{display:none}" +
     /* gợi ý dịch hover + song ngữ + selection bar + tra từ + chẩn đoán */
-    ".rx-tip{position:sticky;bottom:8px;margin:0 14px 8px;padding:10px 14px;border-radius:12px;border:1px solid var(--brand);background:var(--surface);box-shadow:var(--shadow);font-size:14px;line-height:1.5;color:var(--vi);z-index:5;display:none}" +
+    ".rx-tip{position:sticky;bottom:8px;margin:0 14px 8px;padding:10px 14px;border-radius:12px;border:1px solid var(--brand);background:var(--surface);box-shadow:var(--shadow);font-size:clamp(15px,calc(14px + 0.15625vw),16px);line-height:1.6;color:var(--vi);z-index:5;display:none}" +
     ".rx-tip.on{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}" +
-    ".rx-bi-pane{display:none;max-height:36%;overflow-y:auto;border-top:1px solid var(--line);background:var(--surface-2);padding:12px 16px;font-size:14px;line-height:1.55}" +
+    ".rx-bi-pane{display:none;max-height:36%;overflow-y:auto;border-top:1px solid var(--line);background:var(--surface-2);padding:12px 16px;font-size:clamp(15px,calc(14px + 0.15625vw),16px);line-height:1.6}" +
     ".rx-bi-pane.on{display:block}" +
     ".rx-bi-item{padding:6px 0;border-bottom:1px dashed var(--line)}.rx-bi-item:last-child{border-bottom:0}" +
     ".rx-bi-item .en{color:var(--ink);font-weight:500}.rx-bi-item .vi{color:var(--vi);margin-top:2px}" +
-    ".rx-qpeek{margin-left:auto;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:1px 8px;font-size:11.5px;cursor:pointer}" +
+    ".rx-qpeek{margin-left:auto;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 9px;font-size:12px;cursor:pointer}" +
     ".rx-qpeek:hover,.rx-q.peek-vi .rx-qpeek{border-color:var(--brand);color:var(--brand)}" +
     ".q.peek-vi .rx-qvi{display:flex!important}" +
     ".rx-selbar{display:none;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 14px;border-bottom:1px solid var(--line);background:var(--ochre-soft);font-size:12.5px}" +
@@ -114,7 +120,8 @@
     ".rx-modal-bg{position:fixed;inset:0;z-index:1100;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:14px}" +
     ".rx-modal{width:100%;max-width:620px;max-height:88vh;display:flex;flex-direction:column;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}" +
     ".rx-modal-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surface-2)}" +
-    ".rx-modal-b{flex:1;overflow-y:auto;padding:16px;font-size:14px;line-height:1.55}" +
+    ".rx-modal-b{flex:1;overflow-y:auto;padding:16px;font-size:15px;line-height:1.6}" +
+    "@media (max-width:767px){.rx-modal input,.rx-modal textarea,.rx-modal select{font-size:16px!important}}" +
     ".rx-modal-f{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;border-top:1px solid var(--line);background:var(--surface-2)}" +
     ".rx-tag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--surface);margin:2px;cursor:pointer}" +
     ".rx-tag.syn{border-color:#c7d2fe;color:#3730a3;background:#eef2ff}" +
@@ -224,10 +231,10 @@
 
   /* ---------- cỡ chữ ---------- */
   // hai cỡ chữ riêng: "doc" = văn bản (--rx-fs), "q" = câu hỏi (--rx-qfs)
-  function clampFs(v) { return Math.min(FS_MAX, Math.max(FS_MIN, parseFloat(v) || FS_DEF)); }
+  function clampFs(v, k) { var d = defFsFor(k); var n = parseFloat(v); return Math.min(FS_MAX, Math.max(FS_MIN, isFinite(n) ? n : d)); }
   var FS = {
-    doc: { key: FS_KEY, css: "--rx-fs", v: clampFs(get(FS_KEY, FS_DEF)), labels: [], name: "Văn bản" },
-    q: { key: QFS_KEY, css: "--rx-qfs", v: clampFs(get(QFS_KEY, FS_DEF)), labels: [], name: "Câu hỏi" }
+    doc: { key: FS_KEY, css: "--rx-fs", v: clampFs(get(FS_KEY, null), "doc"), labels: [], name: "Văn bản" },
+    q: { key: QFS_KEY, css: "--rx-qfs", v: clampFs(get(QFS_KEY, null), "q"), labels: [], name: "Câu hỏi" }
   };
   function applyFs() {
     ["doc", "q"].forEach(function (k) {
@@ -236,7 +243,7 @@
       f.labels.forEach(function (l) { l.textContent = f.v + "px"; });
     });
   }
-  function bumpFs(k, d) { var f = FS[k]; f.v = clampFs(f.v + d); set(f.key, String(f.v)); applyFs(); }
+  function bumpFs(k, d) { var f = FS[k]; f.v = clampFs(f.v + d, k); set(f.key, String(f.v)); applyFs(); }
   function fsGroup(k, withName) {
     var f = FS[k];
     var g = el("span", "rx-grp");
