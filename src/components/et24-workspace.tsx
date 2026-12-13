@@ -1,0 +1,777 @@
+import { Link } from "@tanstack/react-router";
+import {
+  AlertTriangle,
+  ArrowLeft,
+  BookOpen,
+  CheckCircle2,
+  Clock,
+  Eye,
+  Gauge,
+  RotateCcw,
+  Target,
+  XCircle,
+} from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  ET24_CATEGORIES,
+  PACE_BENCHMARKS,
+  estimateRcScore,
+  type Et24CategoryId,
+  type Et24PassageGroup,
+  type Et24Question,
+  type Et24Test,
+} from "@/lib/et24";
+import { recordEt24AnswersBatch, recordEt24Round, useProgress } from "@/lib/progress";
+
+export type Et24Mode = "full" | "part5" | "part6" | "part7" | "wrong" | "category";
+
+interface Et24WorkspaceProps {
+  test: Et24Test;
+  initialMode?: Et24Mode | undefined;
+  initialCategory?: Et24CategoryId | undefined;
+}
+
+function formatClock(sec: number): string {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+}
+
+export function Et24Workspace({
+  test,
+  initialMode,
+  initialCategory,
+}: Et24WorkspaceProps) {
+  const store = useProgress();
+
+  const defaultMode: Et24Mode = useMemo(() => {
+    if (initialCategory) return "category";
+    if (initialMode) return initialMode;
+    if (test.part5.length > 0 && test.part6.length > 0 && test.part7.length > 0) return "full";
+    if (test.part5.length > 0) return "part5";
+    if (test.part6.length > 0) return "part6";
+    return "part7";
+  }, [initialCategory, initialMode, test]);
+
+  const [mode, setMode] = useState<Et24Mode>(defaultMode);
+  const [selectedCategory, setSelectedCategory] = useState<Et24CategoryId>(
+    initialCategory ?? "word-form"
+  );
+  const [answers, setAnswers] = useState<Record<number, "A" | "B" | "C" | "D">>({});
+  const [questionTimes, setQuestionTimes] = useState<Record<number, number>>({});
+  const [submitted, setSubmitted] = useState(false);
+  const [showVi, setShowVi] = useState(false);
+  const [instantExplain, setInstantExplain] = useState(false);
+  const [elapsedSec, setElapsedSec] = useState(0);
+  const lastPickTimeRef = useRef(0);
+
+  const fullDurationSec = 75 * 60;
+
+  // All questions in test
+  const allQuestions = useMemo<Et24Question[]>(() => {
+    return [
+      ...test.part5,
+      ...test.part6.flatMap((g) => g.questions),
+      ...test.part7.flatMap((g) => g.questions),
+    ];
+  }, [test]);
+
+  const wrongSet = useMemo(() => {
+    const slug = `et24:${test.id}`;
+    const s = new Set<number>();
+    for (const rec of Object.values(store.questions)) {
+      if (rec.slug === slug && !rec.correct) s.add(Number(rec.questionNo));
+    }
+    return s;
+  }, [store.questions, test.id]);
+
+  // Visible questions based on mode
+  const activeQuestions = useMemo<Et24Question[]>(() => {
+    if (mode === "part5") return test.part5;
+    if (mode === "part6") return test.part6.flatMap((g) => g.questions);
+    if (mode === "part7") return test.part7.flatMap((g) => g.questions);
+    if (mode === "wrong") return allQuestions.filter((q) => wrongSet.has(q.no));
+    if (mode === "category") return allQuestions.filter((q) => q.category === selectedCategory);
+    return allQuestions;
+  }, [allQuestions, mode, selectedCategory, test, wrongSet]);
+
+  const activeNoSet = useMemo(() => new Set(activeQuestions.map((q) => q.no)), [activeQuestions]);
+
+  // Timer tick
+  useEffect(() => {
+    if (submitted || activeQuestions.length === 0) return;
+    const id = window.setInterval(() => {
+      setElapsedSec((s) => s + 1);
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [submitted, activeQuestions.length]);
+
+  const resetSession = (newMode?: Et24Mode) => {
+    if (newMode) setMode(newMode);
+    setAnswers({});
+    setQuestionTimes({});
+    setSubmitted(false);
+    setElapsedSec(0);
+    lastPickTimeRef.current = 0;
+  };
+
+  const handlePick = (qNo: number, opt: "A" | "B" | "C" | "D") => {
+    if (submitted) return;
+    const delta = Math.max(1, elapsedSec - lastPickTimeRef.current);
+    lastPickTimeRef.current = elapsedSec;
+    setAnswers((prev) => ({ ...prev, [qNo]: opt }));
+    setQuestionTimes((prev) => ({
+      ...prev,
+      [qNo]: (prev[qNo] ?? 0) + Math.min(delta, 300),
+    }));
+  };
+
+  const handleSubmit = () => {
+    if (activeQuestions.length === 0 || submitted) return;
+    const entries = activeQuestions.map((q) => {
+      const picked = answers[q.no] ?? "";
+      return {
+        questionNo: q.no,
+        part: q.part,
+        category: q.category,
+        userAnswer: picked,
+        correct: picked === q.answer,
+        timeSec: questionTimes[q.no],
+      };
+    });
+    const correctCount = entries.filter((e) => e.correct).length;
+    const rcScore = estimateRcScore(correctCount, activeQuestions.length);
+    recordEt24AnswersBatch(test.id, entries);
+    recordEt24Round(test.id, mode, correctCount, activeQuestions.length, rcScore, elapsedSec);
+    setSubmitted(true);
+    setShowVi(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  // Auto-submit on full 75m timeout
+  useEffect(() => {
+    if (mode === "full" && !submitted && elapsedSec >= fullDurationSec && activeQuestions.length > 0) {
+      handleSubmit();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [elapsedSec, mode, submitted]);
+
+  const answeredCount = activeQuestions.filter((q) => Boolean(answers[q.no])).length;
+  const correctCount = activeQuestions.filter((q) => answers[q.no] === q.answer).length;
+  const estimatedRc = estimateRcScore(correctCount, activeQuestions.length);
+
+  // Live pace
+  const avgSecPerQ = answeredCount > 0 ? Math.round(elapsedSec / answeredCount) : 0;
+  const targetSec =
+    mode === "part5"
+      ? PACE_BENCHMARKS[5].targetSec
+      : mode === "part6"
+      ? PACE_BENCHMARKS[6].targetSec
+      : mode === "part7"
+      ? PACE_BENCHMARKS[7].targetSec
+      : 45;
+
+  // Post-submit breakdown by category & part
+  const summaryBreakdown = useMemo(() => {
+    if (!submitted) return null;
+    const byPart: Record<5 | 6 | 7, { total: number; correct: number; time: number; timed: number }> = {
+      5: { total: 0, correct: 0, time: 0, timed: 0 },
+      6: { total: 0, correct: 0, time: 0, timed: 0 },
+      7: { total: 0, correct: 0, time: 0, timed: 0 },
+    };
+    const byCat = new Map<Et24CategoryId, { total: number; wrong: number }>();
+
+    for (const q of activeQuestions) {
+      const ok = answers[q.no] === q.answer;
+      byPart[q.part].total += 1;
+      if (ok) byPart[q.part].correct += 1;
+      const t = questionTimes[q.no];
+      if (t && t > 0) {
+        byPart[q.part].time += t;
+        byPart[q.part].timed += 1;
+      }
+      const c = byCat.get(q.category) ?? { total: 0, wrong: 0 };
+      c.total += 1;
+      if (!ok) c.wrong += 1;
+      byCat.set(q.category, c);
+    }
+
+    const weakCats = [...byCat.entries()]
+      .filter(([, v]) => v.wrong > 0)
+      .sort((a, b) => b[1].wrong - a[1].wrong)
+      .slice(0, 4);
+
+    return { byPart, weakCats };
+  }, [submitted, activeQuestions, answers, questionTimes]);
+
+  const showPart5 = mode === "full" || mode === "part5" || mode === "wrong" || mode === "category";
+  const showPart6 = mode === "full" || mode === "part6" || mode === "wrong" || mode === "category";
+  const showPart7 = mode === "full" || mode === "part7" || mode === "wrong" || mode === "category";
+
+  const visiblePart5 = showPart5 ? test.part5.filter((q) => activeNoSet.has(q.no)) : [];
+  const visiblePart6 = showPart6
+    ? test.part6.filter((g) => g.questions.some((q) => activeNoSet.has(q.no)))
+    : [];
+  const visiblePart7 = showPart7
+    ? test.part7.filter((g) => g.questions.some((q) => activeNoSet.has(q.no)))
+    : [];
+
+  return (
+    <div className="mx-auto w-full max-w-[1440px] px-3 pb-16 pt-4 sm:px-6 lg:px-8">
+      {/* Top sticky control bar */}
+      <div className="sticky top-[var(--header-h,0px)] z-20 mb-6 rounded-2xl border-2 border-amber-200 bg-white/95 p-3 shadow-sm backdrop-blur">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <Link
+              to="/et24"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+              title="Quay lại danh sách đề ET24"
+            >
+              <ArrowLeft className="h-4 w-4" />
+            </Link>
+            <div>
+              <h1 className="font-display text-base font-extrabold text-slate-900 sm:text-lg">
+                {test.title}
+              </h1>
+              <p className="text-xs text-slate-500">
+                Đã chọn {answeredCount}/{activeQuestions.length} câu
+              </p>
+            </div>
+          </div>
+
+          {/* Mode pills */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            {test.part5.length > 0 && test.part6.length > 0 && test.part7.length > 0 ? (
+              <button
+                type="button"
+                onClick={() => resetSession("full")}
+                className={`rounded-xl px-2.5 py-1.5 text-xs font-bold transition ${
+                  mode === "full"
+                    ? "bg-amber-500 text-white"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                }`}
+              >
+                Full 75p
+              </button>
+            ) : null}
+            {test.part5.length > 0 ? (
+              <button
+                type="button"
+                onClick={() => resetSession("part5")}
+                className={`rounded-xl px-2.5 py-1.5 text-xs font-bold transition ${
+                  mode === "part5"
+                    ? "bg-indigo-600 text-white"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                }`}
+              >
+                Part 5 ({test.part5.length})
+              </button>
+            ) : null}
+            {test.part6.length > 0 ? (
+              <button
+                type="button"
+                onClick={() => resetSession("part6")}
+                className={`rounded-xl px-2.5 py-1.5 text-xs font-bold transition ${
+                  mode === "part6"
+                    ? "bg-indigo-600 text-white"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                }`}
+              >
+                Part 6 ({test.part6.reduce((s, g) => s + g.questions.length, 0)})
+              </button>
+            ) : null}
+            {test.part7.length > 0 ? (
+              <button
+                type="button"
+                onClick={() => resetSession("part7")}
+                className={`rounded-xl px-2.5 py-1.5 text-xs font-bold transition ${
+                  mode === "part7"
+                    ? "bg-indigo-600 text-white"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                }`}
+              >
+                Part 7 ({test.part7.reduce((s, g) => s + g.questions.length, 0)})
+              </button>
+            ) : null}
+            {wrongSet.size > 0 ? (
+              <button
+                type="button"
+                onClick={() => resetSession("wrong")}
+                className={`rounded-xl px-2.5 py-1.5 text-xs font-bold transition ${
+                  mode === "wrong"
+                    ? "bg-rose-600 text-white"
+                    : "bg-rose-50 text-rose-700 hover:bg-rose-100"
+                }`}
+              >
+                Câu sai ({wrongSet.size})
+              </button>
+            ) : null}
+            <button
+              type="button"
+              onClick={() => resetSession("category")}
+              className={`rounded-xl px-2.5 py-1.5 text-xs font-bold transition ${
+                mode === "category"
+                  ? "bg-teal-600 text-white"
+                  : "bg-teal-50 text-teal-700 hover:bg-teal-100"
+              }`}
+            >
+              Theo chủ điểm
+            </button>
+          </div>
+
+          {/* Timer + Pace + Submit */}
+          <div className="flex flex-wrap items-center gap-2">
+            <div
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold ${
+                mode === "full" && fullDurationSec - elapsedSec < 300
+                  ? "border-rose-300 bg-rose-50 text-rose-700"
+                  : "border-slate-200 bg-slate-50 text-slate-700"
+              }`}
+              title="Thời gian làm bài"
+            >
+              <Clock className="h-3.5 w-3.5" />
+              <span>
+                {mode === "full"
+                  ? formatClock(fullDurationSec - elapsedSec)
+                  : formatClock(elapsedSec)}
+              </span>
+            </div>
+
+            {answeredCount > 0 ? (
+              <div
+                className={`hidden items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold sm:inline-flex ${
+                  avgSecPerQ <= targetSec
+                    ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                    : "border-amber-200 bg-amber-50 text-amber-800"
+                }`}
+                title={`Mục tiêu tốc độ: ≤ ${targetSec}s/câu`}
+              >
+                <Gauge className="h-3.5 w-3.5" />
+                <span>
+                  {avgSecPerQ}s/câu (mục tiêu ≤{targetSec}s)
+                </span>
+              </div>
+            ) : null}
+
+            {mode !== "full" ? (
+              <button
+                type="button"
+                onClick={() => setInstantExplain((v) => !v)}
+                className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-semibold ${
+                  instantExplain
+                    ? "border-indigo-300 bg-indigo-50 text-indigo-700"
+                    : "border-slate-200 bg-white text-slate-600"
+                }`}
+              >
+                <Eye className="h-3.5 w-3.5" />
+                <span>Đáp án ngay</span>
+              </button>
+            ) : null}
+
+            {!submitted ? (
+              <button
+                type="button"
+                onClick={handleSubmit}
+                disabled={activeQuestions.length === 0}
+                className="btn btn-indigo px-4 py-1.5 text-xs font-bold"
+              >
+                Nộp bài & Chấm điểm
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => resetSession()}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-200"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                <span>Làm lại</span>
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Category selector when in category mode */}
+        {mode === "category" ? (
+          <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2.5">
+            <span className="text-xs font-bold text-slate-600">Chọn chủ điểm:</span>
+            {(Object.keys(ET24_CATEGORIES) as Et24CategoryId[]).map((cid) => {
+              const count = allQuestions.filter((q) => q.category === cid).length;
+              if (count === 0) return null;
+              return (
+                <button
+                  key={cid}
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory(cid);
+                    resetSession("category");
+                  }}
+                  className={`rounded-lg px-2 py-1 text-[11px] font-semibold transition ${
+                    selectedCategory === cid
+                      ? "bg-teal-600 text-white"
+                      : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  }`}
+                >
+                  {ET24_CATEGORIES[cid].name} ({count})
+                </button>
+              );
+            })}
+          </div>
+        ) : null}
+      </div>
+
+      {/* Post-submit Result Summary */}
+      {submitted && summaryBreakdown ? (
+        <div className="mb-8 rounded-3xl border-2 border-emerald-200 bg-gradient-to-br from-emerald-50/70 via-white to-indigo-50/50 p-5 shadow-sm sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
+                <Target className="h-3.5 w-3.5" />
+                Kết quả {test.title}
+              </span>
+              <h2 className="mt-2 font-display text-2xl font-extrabold text-slate-900">
+                Đúng {correctCount}/{activeQuestions.length} câu ({Math.round((correctCount / Math.max(1, activeQuestions.length)) * 100)}%)
+              </h2>
+              <p className="mt-1 text-sm text-slate-600">
+                Thời gian làm bài: <strong>{formatClock(elapsedSec)}</strong> · Điểm Reading quy đổi ước tính:{" "}
+                <strong className="text-indigo-700">{estimatedRc} / 495</strong>{" "}
+                <span className="text-xs text-slate-500">(Mục tiêu 750 tổng cần ~380+ RC)</span>
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setShowVi((v) => !v)}
+                className="rounded-xl border border-indigo-200 bg-white px-3.5 py-2 text-xs font-bold text-indigo-700 hover:bg-indigo-50"
+              >
+                {showVi ? "Ẩn dịch tiếng Việt" : "Hiện dịch song ngữ Anh–Việt"}
+              </button>
+              <Link
+                to="/tien-do"
+                className="btn btn-indigo px-4 py-2 text-xs font-bold"
+              >
+                Xem Dashboard 620 → 750
+              </Link>
+            </div>
+          </div>
+
+          {/* Part accuracy + pace */}
+          <div className="mt-5 grid gap-3 sm:grid-cols-3">
+            {([5, 6, 7] as const).map((p) => {
+              const st = summaryBreakdown.byPart[p];
+              if (st.total === 0) return null;
+              const acc = Math.round((st.correct / st.total) * 100);
+              const avg = st.timed > 0 ? Math.round(st.time / st.timed) : null;
+              const bench = PACE_BENCHMARKS[p];
+              return (
+                <div key={p} className="rounded-2xl border border-slate-200 bg-white p-3.5">
+                  <div className="flex items-center justify-between">
+                    <span className="font-display text-sm font-extrabold text-slate-800">Part {p}</span>
+                    <span className="text-xs font-bold text-indigo-600">
+                      {st.correct}/{st.total} ({acc}%)
+                    </span>
+                  </div>
+                  <p className="mt-1 text-xs text-slate-500">
+                    Tốc độ TB:{" "}
+                    {avg !== null ? (
+                      <span className={avg <= bench.targetSec ? "font-bold text-emerald-600" : "font-bold text-amber-600"}>
+                        {avg}s/câu (mục tiêu ≤{bench.targetSec}s)
+                      </span>
+                    ) : (
+                      "Chưa đo"
+                    )}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Weak categories in this test */}
+          {summaryBreakdown.weakCats.length > 0 ? (
+            <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50/70 p-4">
+              <h3 className="flex items-center gap-1.5 text-sm font-extrabold text-amber-900">
+                <AlertTriangle className="h-4 w-4 text-amber-600" />
+                Chủ điểm sai nhiều cần ôn ngay
+              </h3>
+              <div className="mt-3 grid gap-3 md:grid-cols-2">
+                {summaryBreakdown.weakCats.map(([cid, stats]) => {
+                  const meta = ET24_CATEGORIES[cid];
+                  return (
+                    <div key={cid} className="rounded-xl border border-amber-200 bg-white p-3">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-extrabold text-slate-900">{meta.name}</span>
+                        <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[11px] font-bold text-rose-700">
+                          Sai {stats.wrong}/{stats.total}
+                        </span>
+                      </div>
+                      <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-slate-600">
+                        {meta.studyTips.slice(0, 2).map((tip) => (
+                          <li key={tip}>{tip}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+
+      {activeQuestions.length === 0 ? (
+        <div className="card p-8 text-center text-sm text-slate-600">
+          Không có câu hỏi nào trong chế độ lọc hiện tại. Hãy chọn Part khác hoặc bỏ lọc.
+        </div>
+      ) : null}
+
+      {/* PART 5 */}
+      {visiblePart5.length > 0 ? (
+        <section className="mb-10 space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="font-display text-xl font-extrabold text-slate-900">
+              Part 5 — Hoàn thành câu ({visiblePart5.length} câu)
+            </h2>
+            <span className="text-xs font-semibold text-slate-500">Mục tiêu: ≤ 22 giây/câu</span>
+          </div>
+          <div className="grid gap-4 lg:grid-cols-2">
+            {visiblePart5.map((q) => (
+              <QuestionCard
+                key={q.no}
+                q={q}
+                picked={answers[q.no]}
+                reveal={submitted || (instantExplain && Boolean(answers[q.no]))}
+                showVi={showVi || submitted || (instantExplain && Boolean(answers[q.no]))}
+                onPick={(opt) => handlePick(q.no, opt)}
+              />
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {/* PART 6 */}
+      {visiblePart6.length > 0 ? (
+        <section className="mb-10 space-y-6">
+          <div className="flex items-center justify-between">
+            <h2 className="font-display text-xl font-extrabold text-slate-900">
+              Part 6 — Hoàn thành đoạn văn ({visiblePart6.reduce((s, g) => s + g.questions.filter((q) => activeNoSet.has(q.no)).length, 0)} câu)
+            </h2>
+            <span className="text-xs font-semibold text-slate-500">Mục tiêu: ≤ 2 phút/đoạn</span>
+          </div>
+          {visiblePart6.map((g) => (
+            <PassageGroupView
+              key={g.id}
+              group={g}
+              activeNoSet={activeNoSet}
+              answers={answers}
+              submitted={submitted}
+              instantExplain={instantExplain}
+              showVi={showVi}
+              onPick={handlePick}
+            />
+          ))}
+        </section>
+      ) : null}
+
+      {/* PART 7 */}
+      {visiblePart7.length > 0 ? (
+        <section className="space-y-6">
+          <div className="flex items-center justify-between">
+            <h2 className="font-display text-xl font-extrabold text-slate-900">
+              Part 7 — Đọc hiểu ({visiblePart7.reduce((s, g) => s + g.questions.filter((q) => activeNoSet.has(q.no)).length, 0)} câu)
+            </h2>
+            <span className="text-xs font-semibold text-slate-500">Mục tiêu: ≤ 60 giây/câu</span>
+          </div>
+          {visiblePart7.map((g) => (
+            <PassageGroupView
+              key={g.id}
+              group={g}
+              activeNoSet={activeNoSet}
+              answers={answers}
+              submitted={submitted}
+              instantExplain={instantExplain}
+              showVi={showVi}
+              onPick={handlePick}
+            />
+          ))}
+        </section>
+      ) : null}
+    </div>
+  );
+}
+
+function PassageGroupView({
+  group,
+  activeNoSet,
+  answers,
+  submitted,
+  instantExplain,
+  showVi,
+  onPick,
+}: {
+  group: Et24PassageGroup;
+  activeNoSet: Set<number>;
+  answers: Record<number, "A" | "B" | "C" | "D">;
+  submitted: boolean;
+  instantExplain: boolean;
+  showVi: boolean;
+  onPick: (qNo: number, opt: "A" | "B" | "C" | "D") => void;
+}) {
+  const [localVi, setLocalVi] = useState(false);
+  const displayVi = showVi || localVi;
+  const qs = group.questions.filter((q) => activeNoSet.has(q.no));
+
+  const badgeLabel =
+    group.passageType === "part6"
+      ? "Part 6"
+      : group.passageType === "triple"
+      ? "Đoạn ba (Triple)"
+      : group.passageType === "double"
+      ? "Đoạn kép (Double)"
+      : "Đoạn đơn (Single)";
+
+  return (
+    <div className="rounded-3xl border-2 border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+        <div className="flex items-center gap-2">
+          <span className="rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-bold text-indigo-700">
+            {badgeLabel}
+          </span>
+          <span className="text-xs font-bold text-slate-700">{group.header}</span>
+        </div>
+        {group.viParagraphs.length > 0 ? (
+          <button
+            type="button"
+            onClick={() => setLocalVi((v) => !v)}
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+          >
+            <BookOpen className="h-3.5 w-3.5" />
+            <span>{displayVi ? "Ẩn bản dịch" : "Xem bản dịch"}</span>
+          </button>
+        ) : null}
+      </div>
+
+      <div className="grid gap-5 lg:grid-cols-2">
+        {/* Left: Passage */}
+        <div className="space-y-3 rounded-2xl border border-slate-100 bg-slate-50/70 p-4 text-sm leading-relaxed text-slate-800 lg:max-h-[72vh] lg:overflow-y-auto">
+          {group.enParagraphs.map((p, idx) => (
+            <p key={idx}>{p}</p>
+          ))}
+          {displayVi && group.viParagraphs.length > 0 ? (
+            <div className="mt-4 space-y-2 border-t border-slate-200 pt-3 text-xs leading-relaxed text-slate-600">
+              <p className="font-bold uppercase tracking-wide text-indigo-600">Bản dịch tiếng Việt</p>
+              {group.viParagraphs.map((p, idx) => (
+                <p key={idx}>{p}</p>
+              ))}
+            </div>
+          ) : null}
+        </div>
+
+        {/* Right: Questions */}
+        <div className="space-y-4">
+          {qs.map((q) => (
+            <QuestionCard
+              key={q.no}
+              q={q}
+              picked={answers[q.no]}
+              reveal={submitted || (instantExplain && Boolean(answers[q.no]))}
+              showVi={displayVi || submitted || (instantExplain && Boolean(answers[q.no]))}
+              onPick={(opt) => onPick(q.no, opt)}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function QuestionCard({
+  q,
+  picked,
+  reveal,
+  showVi,
+  onPick,
+}: {
+  q: Et24Question;
+  picked?: "A" | "B" | "C" | "D" | undefined;
+  reveal: boolean;
+  showVi: boolean;
+  onPick: (opt: "A" | "B" | "C" | "D") => void;
+}) {
+  const isCorrect = picked === q.answer;
+  const catMeta = ET24_CATEGORIES[q.category];
+
+  return (
+    <div
+      className={`rounded-2xl border-2 p-4 transition ${
+        reveal
+          ? isCorrect
+            ? "border-emerald-300 bg-emerald-50/30"
+            : "border-rose-300 bg-rose-50/30"
+          : "border-slate-200 bg-white"
+      }`}
+    >
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <p className="text-sm font-semibold leading-snug text-slate-900">
+          <span className="mr-1.5 inline-block rounded-md bg-slate-900 px-1.5 py-0.5 text-xs font-extrabold text-white">
+            {q.no}
+          </span>
+          {q.stem}
+        </p>
+        <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600">
+          {catMeta.name}
+        </span>
+      </div>
+
+      {showVi && q.stemVi ? (
+        <p className="mt-1.5 text-xs italic text-slate-500">{q.stemVi}</p>
+      ) : null}
+
+      <div className="mt-3 grid gap-2 sm:grid-cols-2">
+        {q.options.map((opt) => {
+          const selected = picked === opt.k;
+          const isAns = opt.k === q.answer;
+          let cls = "border-slate-200 bg-slate-50/60 text-slate-800 hover:bg-slate-100";
+          if (reveal) {
+            if (isAns) cls = "border-emerald-500 bg-emerald-100/80 text-emerald-950 font-semibold";
+            else if (selected && !isAns) cls = "border-rose-400 bg-rose-100/80 text-rose-900";
+          } else if (selected) {
+            cls = "border-indigo-500 bg-indigo-50 text-indigo-950 font-semibold";
+          }
+
+          return (
+            <button
+              key={opt.k}
+              type="button"
+              disabled={reveal}
+              onClick={() => onPick(opt.k)}
+              className={`flex items-start gap-2 rounded-xl border px-3 py-2 text-left text-xs transition ${cls}`}
+            >
+              <span className="font-extrabold">({opt.k})</span>
+              <span className="flex-1">
+                <span>{opt.text}</span>
+                {showVi && opt.textVi ? (
+                  <span className="mt-0.5 block text-[11px] font-normal text-slate-500">
+                    {opt.textVi}
+                  </span>
+                ) : null}
+              </span>
+              {reveal && isAns ? <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" /> : null}
+              {reveal && selected && !isAns ? <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rose-600" /> : null}
+            </button>
+          );
+        })}
+      </div>
+
+      {reveal ? (
+        <div className="mt-3 rounded-xl border border-slate-200 bg-white/90 p-3 text-xs text-slate-700">
+          <p className="font-bold text-slate-900">
+            Đáp án đúng: <span className="text-emerald-700">({q.answer})</span>
+          </p>
+          {q.explanation ? (
+            <p className="mt-1 whitespace-pre-line leading-relaxed text-slate-600">{q.explanation}</p>
+          ) : null}
+        </div>
+      ) : null}
+    </div>
+  );
+}

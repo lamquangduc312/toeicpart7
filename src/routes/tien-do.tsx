@@ -3,10 +3,13 @@ import { useMemo, useState } from "react";
 import { Page } from "@/components/site-chrome";
 import { TONES, TOPIC_TONE, TopicLegend } from "@/components/score-level";
 import { getTopicMeta, loadTopic, TOPICS } from "@/data/topics";
+import { isGmailUser, useAuthUser } from "@/lib/auth";
+import { ET24_CATEGORIES, PACE_BENCHMARKS, type Et24CategoryId } from "@/lib/et24";
 import {
   clearProgress,
   DAILY_GOAL,
   getAllWrongItems,
+  getEt24Analytics,
   getTopicProgress,
   recordAnswer,
   useProgress,
@@ -34,6 +37,9 @@ interface LoadedWrongItem {
 
 function ProgressPage() {
   const store = useProgress();
+  const { user, ready } = useAuthUser();
+  const gmailOk = ready && isGmailUser(user);
+  const et24 = useMemo(() => getEt24Analytics(store), [store]);
   const allWrong = useMemo(() => getAllWrongItems(store), [store]);
   const allAnswered = Object.values(store.questions);
   const totalAnswered = allAnswered.length;
@@ -284,6 +290,113 @@ function ProgressPage() {
               <span className="text-base font-normal text-muted-foreground">/{DAILY_GOAL} câu</span>
             </p>
           </div>
+        </div>
+
+        {/* ET24 Reading (620 -> 750) */}
+        <div className="rounded-3xl border-2 border-amber-200 bg-gradient-to-br from-amber-50/60 via-white to-indigo-50/40 p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="font-display text-lg font-extrabold text-slate-900 sm:text-xl">
+                🎯 Tiến độ Luyện đề ET24 Reading (620 → 750)
+              </h2>
+              <p className="text-xs text-slate-600">
+                Theo dõi điểm RC quy đổi (5–495), tốc độ từng Part và chủ điểm sai nhiều (dành riêng cho tài khoản Gmail).
+              </p>
+            </div>
+            <Link to="/et24" className="btn btn-sm btn-indigo">
+              Vào luyện đề ET24 →
+            </Link>
+          </div>
+
+          {!gmailOk ? (
+            <div className="rounded-2xl border border-amber-200 bg-white p-4 text-xs text-slate-600">
+              Bạn chưa đăng nhập bằng tài khoản <strong>@gmail.com</strong>. Hãy vào mục{" "}
+              <Link to="/et24" className="font-bold text-indigo-600 underline">
+                ET24
+              </Link>{" "}
+              và đăng nhập Gmail để mở khóa luyện đề và phân tích điểm yếu.
+            </div>
+          ) : et24.totalAnswered === 0 ? (
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 text-xs text-slate-600">
+              Bạn chưa làm câu nào trong bộ đề ET24. Hãy bắt đầu với{" "}
+              <Link to="/et24/$testId" params={{ testId: "test-04" }} className="font-bold text-indigo-600 underline">
+                ET24 Reading — Test 04 (100 câu)
+              </Link>{" "}
+              để hệ thống đo điểm RC và tốc độ ban đầu!
+            </div>
+          ) : (
+            <div className="space-y-4">
+              <div className="grid gap-3 sm:grid-cols-4">
+                <div className="rounded-2xl border border-indigo-200 bg-white p-3.5">
+                  <p className="text-[11px] font-bold uppercase text-slate-500">Điểm RC cao nhất</p>
+                  <p className="mt-1 font-display text-2xl font-extrabold text-indigo-700">
+                    {et24.bestRcScore > 0 ? et24.bestRcScore : "—"}
+                    <span className="text-xs font-normal text-slate-400"> /495</span>
+                  </p>
+                </div>
+                {([5, 6, 7] as const).map((p) => {
+                  const ps = et24.partStats[p];
+                  const bench = PACE_BENCHMARKS[p];
+                  return (
+                    <div key={p} className="rounded-2xl border border-slate-200 bg-white p-3.5">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-extrabold text-slate-800">Part {p}</span>
+                        <span className="text-xs font-bold text-indigo-600">
+                          {ps.answered > 0 ? `${ps.accuracy}%` : "—"}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-[11px] text-slate-500">
+                        {ps.answered} câu · Tốc độ:{" "}
+                        {ps.avgTimeSec !== null ? (
+                          <strong className={ps.avgTimeSec <= bench.targetSec ? "text-emerald-600" : "text-amber-600"}>
+                            {ps.avgTimeSec}s/câu
+                          </strong>
+                        ) : (
+                          "—"
+                        )}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {et24.categoryStats.filter((c) => c.wrong > 0).length > 0 ? (
+                <div className="rounded-2xl border border-rose-200 bg-white p-4">
+                  <h3 className="text-xs font-extrabold uppercase tracking-wide text-rose-700">
+                    Chủ điểm hay sai cần ôn tập
+                  </h3>
+                  <div className="mt-3 grid gap-3 md:grid-cols-2">
+                    {et24.categoryStats
+                      .filter((c) => c.wrong > 0)
+                      .slice(0, 4)
+                      .map((c) => {
+                        const meta = ET24_CATEGORIES[c.category as Et24CategoryId];
+                        if (!meta) return null;
+                        return (
+                          <div key={c.category} className="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-xs font-extrabold text-slate-900">{meta.name}</span>
+                              <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-700">
+                                Sai {c.wrong}/{c.answered} ({c.accuracy}%)
+                              </span>
+                            </div>
+                            <p className="mt-1 text-[11px] text-slate-600">{meta.studyTips[0]}</p>
+                            <Link
+                              to="/et24/$testId"
+                              params={{ testId: "test-04" }}
+                              search={{ cat: meta.id }}
+                              className="mt-2 inline-block text-[11px] font-bold text-indigo-600 hover:underline"
+                            >
+                              Ôn ngay chủ điểm này →
+                            </Link>
+                          </div>
+                        );
+                      })}
+                  </div>
+                </div>
+              ) : null}
+            </div>
+          )}
         </div>
 
         <div className="space-y-4">

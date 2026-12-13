@@ -1,0 +1,225 @@
+export type Et24CategoryId =
+  | "word-form"
+  | "verb-tense-voice"
+  | "pronouns-determiners"
+  | "prep-conj"
+  | "vocab-collocation"
+  | "p6-sentence"
+  | "p7-main-idea"
+  | "p7-detail-paraphrase"
+  | "p7-not-true"
+  | "p7-inference"
+  | "p7-vocab-insert"
+  | "p7-cross-ref";
+
+export interface Et24Option {
+  k: "A" | "B" | "C" | "D";
+  text: string;
+  textVi?: string;
+}
+
+export interface Et24Question {
+  no: number;
+  part: 5 | 6 | 7;
+  stem: string;
+  stemVi: string;
+  options: Et24Option[];
+  answer: "A" | "B" | "C" | "D";
+  explanation: string;
+  category: Et24CategoryId;
+}
+
+export interface Et24PassageGroup {
+  id: string;
+  startNo: number;
+  endNo: number;
+  part: 6 | 7;
+  passageType: "part6" | "single" | "double" | "triple";
+  header: string;
+  enParagraphs: string[];
+  viParagraphs: string[];
+  questions: Et24Question[];
+}
+
+export interface Et24Test {
+  id: string;
+  title: string;
+  testNumber: number;
+  part5: Et24Question[];
+  part6: Et24PassageGroup[];
+  part7: Et24PassageGroup[];
+}
+
+export interface Et24CategoryMeta {
+  id: Et24CategoryId;
+  name: string;
+  partGroup: "Part 5–6" | "Part 7";
+  targetTimeSec: number;
+  description: string;
+  studyTips: string[];
+}
+
+export const ET24_CATEGORIES: Record<Et24CategoryId, Et24CategoryMeta> = {
+  "word-form": {
+    id: "word-form",
+    name: "Từ loại (N / V / Adj / Adv)",
+    partGroup: "Part 5–6",
+    targetTimeSec: 15,
+    description: "Chọn đúng danh từ, động từ, tính từ hoặc trạng từ dựa vào vị trí trong câu.",
+    studyTips: [
+      "Nhìn ngay 2 từ đứng trước và sau chỗ trống — 80% câu từ loại không cần dịch hết câu.",
+      "Nhớ cụm cố định: a/the + (Adv) + Adj + N; Adv bổ nghĩa cho V, Adj hoặc cả câu.",
+      "Cẩn thận bẫy danh từ ghép (N + N) và tính từ đuôi -ed / -ing.",
+    ],
+  },
+  "verb-tense-voice": {
+    id: "verb-tense-voice",
+    name: "Thì, Thể & Dạng động từ",
+    partGroup: "Part 5–6",
+    targetTimeSec: 20,
+    description: "Chia thì, câu bị động, rút gọn mệnh đề quan hệ, To-V và V-ing.",
+    studyTips: [
+      "Xác định xem câu đã có động từ chia thì chính chưa; nếu rồi thì chỗ trống thường là To-V / V-ing / V3.",
+      "Kiểm tra tân ngữ sau chỗ trống: thiếu tân ngữ trực tiếp thường là bị động (be + V3).",
+      "Thuộc dấu hiệu mệnh đề thời gian (until, once, when + hiện tại đơn/HTHT).",
+    ],
+  },
+  "pronouns-determiners": {
+    id: "pronouns-determiners",
+    name: "Đại từ & Hạn định từ",
+    partGroup: "Part 5–6",
+    targetTimeSec: 15,
+    description: "Phân biệt đại từ nhân xưng, tân ngữ, tính từ sở hữu, đại từ sở hữu/phản thân và lượng từ.",
+    studyTips: [
+      "Trước danh từ dùng tính từ sở hữu (his/their); đứng một mình làm chủ/tân ngữ dùng đại từ sở hữu (his/theirs).",
+      "Đại từ phản thân (-self/-selves) chỉ dùng khi chủ ngữ và tân ngữ là cùng một đối tượng hoặc để nhấn mạnh.",
+      "Chú ý sự hòa hợp số ít/số nhiều với some of, any, those, each.",
+    ],
+  },
+  "prep-conj": {
+    id: "prep-conj",
+    name: "Giới từ & Liên từ",
+    partGroup: "Part 5–6",
+    targetTimeSec: 22,
+    description: "Phân biệt giới từ (+ cụm N/V-ing) với liên từ (+ mệnh đề S + V) và trạng từ liên kết.",
+    studyTips: [
+      "Tách nhanh cấu trúc sau chỗ trống: nếu là cụm danh từ -> loại ngay liên từ (Although, Because, While).",
+      "Nhóm hay nhầm: Despite/In spite of (+ N) vs Although/Even though (+ S+V); Due to/Owing to (+ N) vs Because (+ S+V).",
+      "Học kỹ cặp giới từ thời gian/nơi chốn: within, until, by, throughout, prior to.",
+    ],
+  },
+  "vocab-collocation": {
+    id: "vocab-collocation",
+    name: "Từ vựng & Collocations",
+    partGroup: "Part 5–6",
+    targetTimeSec: 25,
+    description: "Chọn từ đúng nghĩa theo ngữ cảnh công sở và cụm từ kết hợp tự nhiên.",
+    studyTips: [
+      "Học theo cụm (make deliveries, extended warranty, tentative schedule) thay vì học từ đơn lẻ.",
+      "Nếu không chắc nghĩa 1 từ, hãy loại trừ trước các đáp án bạn biết chắc sai ngữ cảnh.",
+      "Ghi các từ hay sai vào mục Từ vựng của app để ôn lặp lại mỗi ngày.",
+    ],
+  },
+  "p6-sentence": {
+    id: "p6-sentence",
+    name: "Điền câu vào đoạn văn (Part 6)",
+    partGroup: "Part 5–6",
+    targetTimeSec: 40,
+    description: "Chọn câu hoàn chỉnh phù hợp với mạch logic giữa câu trước và câu sau.",
+    studyTips: [
+      "Đọc kỹ 1 câu trước và 1 câu sau chỗ trống để tìm từ nối (However, Therefore, This, Such...).",
+      "Kiểm tra đại từ thay thế (it, they, these, he/she) trong 4 đáp án xem có khớp danh từ câu trước không.",
+      "Chú ý thì động từ của câu cần điền phải nhất quán với mạch thời gian của đoạn.",
+    ],
+  },
+  "p7-main-idea": {
+    id: "p7-main-idea",
+    name: "Ý chính & Mục đích văn bản",
+    partGroup: "Part 7",
+    targetTimeSec: 45,
+    description: "Xác định mục đích email, thông báo, bài báo (Main purpose / Why written).",
+    studyTips: [
+      "Đọc tiêu đề (Subject/Title) và 2–3 câu đầu tiên của văn bản trước.",
+      "Cảnh giác với bẫy: đáp án đúng thường paraphrase động từ mục đích (inform -> announce, request -> ask for).",
+      "Tránh chọn đáp án chỉ nhắc đến một chi tiết nhỏ ở cuối bài.",
+    ],
+  },
+  "p7-detail-paraphrase": {
+    id: "p7-detail-paraphrase",
+    name: "Tìm chi tiết & Paraphrase",
+    partGroup: "Part 7",
+    targetTimeSec: 55,
+    description: "Tìm thông tin cụ thể trong đoạn đơn bằng kỹ năng quét từ khóa và nhận diện cách diễn đạt tương đương.",
+    studyTips: [
+      "Gạch chân từ khóa khó thay thế trong câu hỏi (tên riêng, ngày tháng, số tiền, địa điểm) để định vị nhanh.",
+      "Đáp án đúng hiếm khi chép nguyên văn từ trong bài mà thường dùng từ đồng nghĩa (paraphrase).",
+      "Đọc trọn vẹn cả câu chứa từ khóa và câu kế tiếp để tránh bẫy đổi ý ở vế sau.",
+    ],
+  },
+  "p7-not-true": {
+    id: "p7-not-true",
+    name: "Câu hỏi phủ định (NOT / TRUE)",
+    partGroup: "Part 7",
+    targetTimeSec: 70,
+    description: "Tìm phương án KHÔNG được nhắc đến hoặc SAI so với nội dung bài đọc.",
+    studyTips: [
+      "Dùng phương pháp loại trừ ngược: gạch nhanh 3 phương án ĐÚNG có xuất hiện trong bài.",
+      "Nếu thiếu thời gian ở cuối giờ, có thể đánh dấu làm sau cùng vì câu này tốn nhiều thời gian nhất.",
+      "Chú ý các từ cực đoan (only, all, never, free) — đây thường là dấu hiệu bẫy sai sự thật.",
+    ],
+  },
+  "p7-inference": {
+    id: "p7-inference",
+    name: "Suy luận & Ngụ ý (Inference)",
+    partGroup: "Part 7",
+    targetTimeSec: 65,
+    description: "Suy ra thông tin được gợi ý (suggested, implied, most likely) từ dữ kiện bài đọc.",
+    studyTips: [
+      "Suy luận trong TOEIC luôn bám sát dữ kiện thực tế trong bài, không suy diễn theo kiến thức ngoài.",
+      "Kiểm tra chức danh người gửi/nhận, ngày tháng và lý do viết thư để suy ra bối cảnh.",
+      "Loại ngay phương án chứa thông tin trái ngược hoặc quá đà so với đoạn văn.",
+    ],
+  },
+  "p7-vocab-insert": {
+    id: "p7-vocab-insert",
+    name: "Từ vựng ngữ cảnh & Chèn câu [1]-[4]",
+    partGroup: "Part 7",
+    targetTimeSec: 50,
+    description: "Tìm từ đồng nghĩa gần nhất trong ngữ cảnh hoặc chọn vị trí [1]–[4] để chèn câu.",
+    studyTips: [
+      "Với câu đồng nghĩa: thay thử từng đáp án vào đúng vị trí trong câu gốc để kiểm tra nghĩa.",
+      "Với câu chèn [1]–[4]: tìm từ nối, đại từ (it, they, this, such) trong câu cần chèn để khớp câu trước đó.",
+    ],
+  },
+  "p7-cross-ref": {
+    id: "p7-cross-ref",
+    name: "Liên kết đa văn bản (Double / Triple)",
+    partGroup: "Part 7",
+    targetTimeSec: 75,
+    description: "Tổng hợp thông tin từ 2 hoặc 3 văn bản liên quan (email + hóa đơn + lịch trình).",
+    studyTips: [
+      "Đọc lướt tiêu đề và mối quan hệ giữa các văn bản (ai gửi cho ai, bảng biểu nói về gì).",
+      "Khi câu hỏi có tên riêng hoặc mã đơn hàng ở văn bản 1, hãy tra đối chiếu sang bảng/lịch ở văn bản 2–3.",
+      "Ghi chú nhanh các mốc thay đổi (ví dụ: dời lịch, giảm giá mới, lỗi giao hàng) giữa các văn bản.",
+    ],
+  },
+};
+
+export const PACE_BENCHMARKS: Record<5 | 6 | 7, { targetSec: number; warnSec: number; targetMinutes: number }> = {
+  5: { targetSec: 22, warnSec: 30, targetMinutes: 10 },
+  6: { targetSec: 30, warnSec: 45, targetMinutes: 8 },
+  7: { targetSec: 60, warnSec: 80, targetMinutes: 55 },
+};
+
+/**
+ * Quy đổi số câu đúng Reading (trên thang 100 câu) sang điểm TOEIC RC (5 - 495).
+ */
+export function estimateRcScore(correctCount: number, totalCount = 100): number {
+  if (totalCount <= 0) return 5;
+  const scaled100 = Math.round((correctCount / totalCount) * 100);
+  if (scaled100 <= 10) return 5;
+  if (scaled100 >= 97) return 495;
+  // Bảng quy đổi sát chuẩn ETS: ~50 câu ≈ 225, ~65 câu ≈ 315, ~78 câu ≈ 385, ~85 câu ≈ 425
+  const raw = Math.round((scaled100 * 5.2 - 30) / 5) * 5;
+  return Math.max(5, Math.min(495, raw));
+}

@@ -27,7 +27,9 @@ export function SiteHeader({ slot }: { slot?: ReactNode } = {}) {
   const pathname = location.pathname;
   const hash = location.hash;
 
-  const activeTab = pathname.startsWith("/tu-vung")
+  const activeTab = pathname.startsWith("/et24")
+    ? "et24"
+    : pathname.startsWith("/tu-vung")
     ? "vocab"
     : pathname.startsWith("/tien-do")
     ? "progress"
@@ -39,6 +41,7 @@ export function SiteHeader({ slot }: { slot?: ReactNode } = {}) {
   // Mỗi tab một màu riêng khi đang chọn (giống toanlop5), dạng nút "bấm lún"
   const TAB_ACTIVE = {
     topics: "border-pink-700 bg-pink-500 text-white",
+    et24: "border-amber-700 bg-amber-500 text-white",
     vocab: "border-teal-700 bg-teal-500 text-white",
     progress: "border-emerald-700 bg-emerald-500 text-white",
     method: "border-indigo-800 bg-indigo-600 text-white",
@@ -70,6 +73,9 @@ export function SiteHeader({ slot }: { slot?: ReactNode } = {}) {
         <nav className="flex min-w-0 shrink-0 items-center gap-0 min-[400px]:gap-0.5 sm:gap-1.5">
           <Link to="/chuyen-de" className={tabCls("topics")}>
             Chuyên đề
+          </Link>
+          <Link to="/et24" className={tabCls("et24")}>
+            ET24
           </Link>
           <Link to="/tu-vung" className={tabCls("vocab")}>
             Từ vựng

@@ -35,6 +35,12 @@ export async function signInWithGoogle(): Promise<void> {
   }
 }
 
+export function isGmailUser(user: User | null | undefined): boolean {
+  if (!user) return false;
+  const email = (user.email ?? "").trim().toLowerCase();
+  return email.endsWith("@gmail.com");
+}
+
 export function signOutUser(): Promise<void> {
   return auth ? signOut(auth) : Promise.resolve();
 }

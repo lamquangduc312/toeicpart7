@@ -11,6 +11,9 @@ export interface QuestionRecord {
   wrongCount: number;
   everWrong: boolean;
   updatedAt: number;
+  part?: 5 | 6 | 7;
+  category?: string;
+  timeSec?: number | undefined;
 }
 
 export interface RoundSummary {
@@ -18,6 +21,8 @@ export interface RoundSummary {
   worst: number;
   last: number;
   count: number;
+  rcScore?: number;
+  durationSec?: number;
 }
 
 export interface VocabRecord {
@@ -553,13 +558,170 @@ export function getTopicProgress(store: ProgressStore, slug: string): TopicProgr
 
 export function getAllWrongItems(store: ProgressStore): QuestionRecord[] {
   return Object.values(store.questions)
-    .filter((q) => !q.correct)
+    .filter((q) => !q.correct && !q.slug.startsWith("et24:"))
     .sort(
       (a, b) =>
         a.slug.localeCompare(b.slug) ||
         a.lessonIdx - b.lessonIdx ||
         Number(a.questionNo) - Number(b.questionNo)
     );
+}
+
+export interface Et24AnswerEntry {
+  questionNo: number;
+  part: 5 | 6 | 7;
+  category: string;
+  userAnswer: string;
+  correct: boolean;
+  timeSec?: number | undefined;
+}
+
+export function recordEt24AnswersBatch(testId: string, entries: Et24AnswerEntry[]): ProgressStore {
+  const store = loadProgress();
+  const slug = `et24:${testId}`;
+  const now = Date.now();
+  for (const e of entries) {
+    const qStr = String(e.questionNo);
+    const key = questionKey(slug, e.part, qStr);
+    const prev = store.questions[key];
+    store.questions[key] = {
+      slug,
+      lessonIdx: e.part,
+      questionNo: qStr,
+      lastAnswer: e.userAnswer,
+      correct: e.correct,
+      wrongCount: (prev?.wrongCount ?? 0) + (e.correct ? 0 : 1),
+      everWrong: (prev?.everWrong ?? false) || !e.correct,
+      updatedAt: now,
+      part: e.part,
+      category: e.category,
+      ...(e.timeSec !== undefined ? { timeSec: e.timeSec } : {}),
+    };
+  }
+  const today = todayKey();
+  if (store.daily.date !== today) {
+    store.daily = { date: today, count: entries.length };
+  } else {
+    store.daily = { date: today, count: store.daily.count + entries.length };
+  }
+  saveProgress(store);
+  return store;
+}
+
+export function recordEt24Round(
+  testId: string,
+  mode: string,
+  correctCount: number,
+  totalCount: number,
+  rcScore: number,
+  durationSec: number
+): ProgressStore {
+  if (totalCount <= 0) return loadProgress();
+  const store = loadProgress();
+  const key = `et24:${testId}:${mode}`;
+  const score10 = Math.round((correctCount / totalCount) * 100) / 10;
+  const prev = store.rounds[key];
+  store.rounds[key] = prev
+    ? {
+        best: Math.max(prev.best, score10),
+        worst: Math.min(prev.worst, score10),
+        last: score10,
+        count: prev.count + 1,
+        rcScore: Math.max(prev.rcScore ?? 0, rcScore),
+        durationSec,
+      }
+    : { best: score10, worst: score10, last: score10, count: 1, rcScore, durationSec };
+  saveProgress(store);
+  return store;
+}
+
+export interface Et24CategoryStat {
+  category: string;
+  answered: number;
+  correct: number;
+  wrong: number;
+  accuracy: number;
+}
+
+export interface Et24PartStat {
+  part: 5 | 6 | 7;
+  answered: number;
+  correct: number;
+  accuracy: number;
+  avgTimeSec: number | null;
+}
+
+export function getEt24Analytics(store: ProgressStore) {
+  const records = Object.values(store.questions).filter((q) => q.slug.startsWith("et24:"));
+  const wrongItems = records
+    .filter((q) => !q.correct)
+    .sort((a, b) => b.wrongCount - a.wrongCount || b.updatedAt - a.updatedAt);
+
+  const partStats: Record<5 | 6 | 7, Et24PartStat> = {
+    5: { part: 5, answered: 0, correct: 0, accuracy: 0, avgTimeSec: null },
+    6: { part: 6, answered: 0, correct: 0, accuracy: 0, avgTimeSec: null },
+    7: { part: 7, answered: 0, correct: 0, accuracy: 0, avgTimeSec: null },
+  };
+  const timeSums: Record<5 | 6 | 7, { total: number; count: number }> = {
+    5: { total: 0, count: 0 },
+    6: { total: 0, count: 0 },
+    7: { total: 0, count: 0 },
+  };
+
+  const catMap = new Map<string, { answered: number; correct: number; wrong: number }>();
+
+  for (const r of records) {
+    const p = (r.part ?? (r.lessonIdx === 5 || r.lessonIdx === 6 || r.lessonIdx === 7 ? r.lessonIdx : 7)) as 5 | 6 | 7;
+    partStats[p].answered += 1;
+    if (r.correct) partStats[p].correct += 1;
+    if (typeof r.timeSec === "number" && r.timeSec > 0) {
+      timeSums[p].total += r.timeSec;
+      timeSums[p].count += 1;
+    }
+
+    if (r.category) {
+      const c = catMap.get(r.category) ?? { answered: 0, correct: 0, wrong: 0 };
+      c.answered += 1;
+      if (r.correct) c.correct += 1;
+      else c.wrong += 1;
+      catMap.set(r.category, c);
+    }
+  }
+
+  for (const p of [5, 6, 7] as const) {
+    if (partStats[p].answered > 0) {
+      partStats[p].accuracy = Math.round((partStats[p].correct / partStats[p].answered) * 100);
+    }
+    if (timeSums[p].count > 0) {
+      partStats[p].avgTimeSec = Math.round(timeSums[p].total / timeSums[p].count);
+    }
+  }
+
+  const categoryStats: Et24CategoryStat[] = [...catMap.entries()]
+    .map(([category, v]) => ({
+      category,
+      answered: v.answered,
+      correct: v.correct,
+      wrong: v.wrong,
+      accuracy: v.answered > 0 ? Math.round((v.correct / v.answered) * 100) : 0,
+    }))
+    .sort((a, b) => b.wrong - a.wrong || a.accuracy - b.accuracy);
+
+  const et24Rounds = Object.entries(store.rounds)
+    .filter(([k]) => k.startsWith("et24:"))
+    .map(([key, summary]) => ({ key, ...summary }));
+
+  const bestRcScore = et24Rounds.reduce((mx, r) => Math.max(mx, r.rcScore ?? 0), 0);
+
+  return {
+    totalAnswered: records.length,
+    totalCorrect: records.filter((r) => r.correct).length,
+    wrongItems,
+    partStats,
+    categoryStats,
+    et24Rounds,
+    bestRcScore,
+  };
 }
 
 export function useProgress(): ProgressStore {

@@ -14,6 +14,8 @@ import { Route as TienDoRouteImport } from './routes/tien-do'
 import { Route as TuVungRouteImport } from './routes/tu-vung'
 import { Route as ChuyenDeIndexRouteImport } from './routes/chuyen-de.index'
 import { Route as ChuyenDeSlugRouteImport } from './routes/chuyen-de.$slug'
+import { Route as Et24IndexRouteImport } from './routes/et24.index'
+import { Route as Et24TestIdRouteImport } from './routes/et24.$testId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,20 +42,34 @@ const ChuyenDeSlugRoute = ChuyenDeSlugRouteImport.update({
   path: '/chuyen-de/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Et24IndexRoute = Et24IndexRouteImport.update({
+  id: '/et24/',
+  path: '/et24/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Et24TestIdRoute = Et24TestIdRouteImport.update({
+  id: '/et24/$testId',
+  path: '/et24/$testId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/tien-do': typeof TienDoRoute
   '/tu-vung': typeof TuVungRoute
   '/chuyen-de/$slug': typeof ChuyenDeSlugRoute
+  '/et24/$testId': typeof Et24TestIdRoute
   '/chuyen-de/': typeof ChuyenDeIndexRoute
+  '/et24/': typeof Et24IndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/tien-do': typeof TienDoRoute
   '/tu-vung': typeof TuVungRoute
   '/chuyen-de/$slug': typeof ChuyenDeSlugRoute
+  '/et24/$testId': typeof Et24TestIdRoute
   '/chuyen-de': typeof ChuyenDeIndexRoute
+  '/et24': typeof Et24IndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -61,20 +77,38 @@ export interface FileRoutesById {
   '/tien-do': typeof TienDoRoute
   '/tu-vung': typeof TuVungRoute
   '/chuyen-de/$slug': typeof ChuyenDeSlugRoute
+  '/et24/$testId': typeof Et24TestIdRoute
   '/chuyen-de/': typeof ChuyenDeIndexRoute
+  '/et24/': typeof Et24IndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/tien-do' | '/tu-vung' | '/chuyen-de/$slug' | '/chuyen-de/'
+  fullPaths:
+    | '/'
+    | '/tien-do'
+    | '/tu-vung'
+    | '/chuyen-de/$slug'
+    | '/et24/$testId'
+    | '/chuyen-de/'
+    | '/et24/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/tien-do' | '/tu-vung' | '/chuyen-de/$slug' | '/chuyen-de'
+  to:
+    | '/'
+    | '/tien-do'
+    | '/tu-vung'
+    | '/chuyen-de/$slug'
+    | '/et24/$testId'
+    | '/chuyen-de'
+    | '/et24'
   id:
     | '__root__'
     | '/'
     | '/tien-do'
     | '/tu-vung'
     | '/chuyen-de/$slug'
+    | '/et24/$testId'
     | '/chuyen-de/'
+    | '/et24/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -82,7 +116,9 @@ export interface RootRouteChildren {
   TienDoRoute: typeof TienDoRoute
   TuVungRoute: typeof TuVungRoute
   ChuyenDeSlugRoute: typeof ChuyenDeSlugRoute
+  Et24TestIdRoute: typeof Et24TestIdRoute
   ChuyenDeIndexRoute: typeof ChuyenDeIndexRoute
+  Et24IndexRoute: typeof Et24IndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -122,6 +158,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChuyenDeSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/et24/': {
+      id: '/et24/'
+      path: '/et24'
+      fullPath: '/et24/'
+      preLoaderRoute: typeof Et24IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/et24/$testId': {
+      id: '/et24/$testId'
+      path: '/et24/$testId'
+      fullPath: '/et24/$testId'
+      preLoaderRoute: typeof Et24TestIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -130,7 +180,9 @@ const rootRouteChildren: RootRouteChildren = {
   TienDoRoute: TienDoRoute,
   TuVungRoute: TuVungRoute,
   ChuyenDeSlugRoute: ChuyenDeSlugRoute,
+  Et24TestIdRoute: Et24TestIdRoute,
   ChuyenDeIndexRoute: ChuyenDeIndexRoute,
+  Et24IndexRoute: Et24IndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

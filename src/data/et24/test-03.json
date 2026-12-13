@@ -1,0 +1,3592 @@
+{
+  "id": "test-03",
+  "title": "ET24 Reading — Test 03",
+  "testNumber": 3,
+  "part5": [
+    {
+      "no": 101,
+      "part": 5,
+      "stem": "------- your order is being processed, please call customer service with any questions.",
+      "stemVi": "Trong khi đơn hàng của bạn đang được xử lý, vui lòng gọi cho bộ phận dịch vụ khách hàng nếu có bất kỳ câu hỏi nào.",
+      "options": [
+        {
+          "k": "A",
+          "text": "Still"
+        },
+        {
+          "k": "B",
+          "text": "Either"
+        },
+        {
+          "k": "C",
+          "text": "While"
+        },
+        {
+          "k": "D",
+          "text": "Also"
+        }
+      ],
+      "answer": "C",
+      "explanation": "• Chọn (C) có nghĩa là trong khi\n• Loại trừ: (A) vẫn",
+      "category": "prep-conj"
+    },
+    {
+      "no": 102,
+      "part": 5,
+      "stem": "ABC Truck Supplies has the ------- selection of mufflers in the state.",
+      "stemVi": "ABC Truck Supplies có nhiều lựa chọn về bộ giảm thanh nhất trong tiểu bang.",
+      "options": [
+        {
+          "k": "A",
+          "text": "natural"
+        },
+        {
+          "k": "B",
+          "text": "widest"
+        },
+        {
+          "k": "C",
+          "text": "overall"
+        },
+        {
+          "k": "D",
+          "text": "positive"
+        }
+      ],
+      "answer": "B",
+      "explanation": "• Chọn (B) có nghĩa là rộng\n• Loại trừ: (A) tự nhiên",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 103,
+      "part": 5,
+      "stem": "Sharswood Landscaping has received dozens of five- star ------- for its work.",
+      "stemVi": "Sharswood Landscaping đã nhận được hàng chục đánh giá năm sao cho công việc của mình.",
+      "options": [
+        {
+          "k": "A",
+          "text": "reviews"
+        },
+        {
+          "k": "B",
+          "text": "reviewer"
+        },
+        {
+          "k": "C",
+          "text": "reviewed"
+        },
+        {
+          "k": "D",
+          "text": "reviewing"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) do phía trước có tính từ ghép (five-star) cần điền một danh từ. Hơn nữa dozen of + danh\ntừ số nhiều: nhiều … à chọn (A) reviews\n• Loại trừ: (B) NOUN (số ít)",
+      "category": "word-form"
+    },
+    {
+      "no": 104,
+      "part": 5,
+      "stem": "Dr. Cho will visit the Teledarr Lab during the annual open house, since ------- may not have another chance to see it.",
+      "stemVi": "Tiến sĩ Cho sẽ đến thăm Teledarr Lab trong buổi mở cửa hàng năm vì cô ấy có thể không có cơ hội khác để xem nó.",
+      "options": [
+        {
+          "k": "A",
+          "text": "hers"
+        },
+        {
+          "k": "B",
+          "text": "she"
+        },
+        {
+          "k": "C",
+          "text": "her"
+        },
+        {
+          "k": "D",
+          "text": "herself"
+        }
+      ],
+      "answer": "B",
+      "explanation": "• Chọn (B) do khoảng trống nằm giữa liên từ (since) và động từ (may not have) à cần điền chủ ngữ\n• Loại trừ: (A) đại từ sở hữu\nTEST 03 Anhle English",
+      "category": "pronouns-determiners"
+    },
+    {
+      "no": 105,
+      "part": 5,
+      "stem": "Dorn Department Store decided to ------- its already large selection of housewares.",
+      "stemVi": "Dorn Department Store quyết định mở rộng phạm vi lựa chọn đồ gia dụng vốn đã rất phong phú của mình.",
+      "options": [
+        {
+          "k": "A",
+          "text": "create"
+        },
+        {
+          "k": "B",
+          "text": "enforce"
+        },
+        {
+          "k": "C",
+          "text": "apply"
+        },
+        {
+          "k": "D",
+          "text": "expand"
+        }
+      ],
+      "answer": "D",
+      "explanation": "• Chọn (D) có nghĩa là mở rộng\n• Loại trừ: (A) tạo ra",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 106,
+      "part": 5,
+      "stem": "We ------- that you bring a portfolio of work samples to the interview.",
+      "stemVi": "Chúng tôi yêu cầu bạn mang theo danh mục mẫu công việc đến buổi phỏng vấn.",
+      "options": [
+        {
+          "k": "A",
+          "text": "was asking"
+        },
+        {
+          "k": "B",
+          "text": "having asked"
+        },
+        {
+          "k": "C",
+          "text": "ask"
+        },
+        {
+          "k": "D",
+          "text": "asks"
+        }
+      ],
+      "answer": "C",
+      "explanation": "• Chọn (C) do khoảng trống đang nằm sau chủ ngữ số nhiều (We)\n• Loại trừ: (A) be Ving (was đi sau chủ ngữ số ít)",
+      "category": "pronouns-determiners"
+    },
+    {
+      "no": 107,
+      "part": 5,
+      "stem": "Members of the Bold Stone Farm Store receive ------ - discounts on all purchases.",
+      "stemVi": "Các thành viên của Bold Stone Farm Store được giảm giá sâu khi mua hàng.",
+      "options": [
+        {
+          "k": "A",
+          "text": "depth"
+        },
+        {
+          "k": "B",
+          "text": "deepen"
+        },
+        {
+          "k": "C",
+          "text": "deep"
+        },
+        {
+          "k": "D",
+          "text": "deeply"
+        }
+      ],
+      "answer": "C",
+      "explanation": "• Chọn (C) là tính từ để bổ nghĩa cho danh từ phía sau (discounts)\n• Loại trừ: (A) NOUN",
+      "category": "word-form"
+    },
+    {
+      "no": 108,
+      "part": 5,
+      "stem": "If your plans change, please contact us at least 24 hours before the time of your -------.",
+      "stemVi": "Nếu kế hoạch của bạn thay đổi, vui lòng liên hệ với chúng tôi ít nhất 24 giờ trước thời điểm đặt chỗ.",
+      "options": [
+        {
+          "k": "A",
+          "text": "reserved"
+        },
+        {
+          "k": "B",
+          "text": "reservation"
+        },
+        {
+          "k": "C",
+          "text": "reservable"
+        },
+        {
+          "k": "D",
+          "text": "reserve"
+        }
+      ],
+      "answer": "B",
+      "explanation": "• Chọn (B) do khoảng trống nằm sau tính từ sở hữu (your) à cần điền danh từ\n• Loại trừ: (A) Ved\nTEST 03 Anhle English",
+      "category": "pronouns-determiners"
+    },
+    {
+      "no": 109,
+      "part": 5,
+      "stem": "Hold the tomato seedling gently by the stem in order to avoid harming ------- roots.",
+      "stemVi": "Giữ cây cà chua nhẹ nhàng bằng thân cây để tránh làm tổn thương rễ cây.",
+      "options": [
+        {
+          "k": "A",
+          "text": "its"
+        },
+        {
+          "k": "B",
+          "text": "at"
+        },
+        {
+          "k": "C",
+          "text": "that"
+        },
+        {
+          "k": "D",
+          "text": "in"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) có nghĩa là nó\n• Loại trừ: (B) tại",
+      "category": "pronouns-determiners"
+    },
+    {
+      "no": 110,
+      "part": 5,
+      "stem": "At the registration table, be sure to collect your name tag ------- entering the conference.",
+      "stemVi": "Tại bàn đăng ký, hãy nhớ lấy bảng tên của mình trước khi vào hội nghị.",
+      "options": [
+        {
+          "k": "A",
+          "text": "very"
+        },
+        {
+          "k": "B",
+          "text": "often"
+        },
+        {
+          "k": "C",
+          "text": "always"
+        },
+        {
+          "k": "D",
+          "text": "before"
+        }
+      ],
+      "answer": "D",
+      "explanation": "• Chọn (D) có nghĩa là trước\n• Loại trừ: (A) rất",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 111,
+      "part": 5,
+      "stem": "Maihama vehicles include an extended ------- to cover engine repairs.",
+      "stemVi": "Xe Maihama bao gồm bảo hành mở rộng đủ để trả phí sửa chữa động cơ.",
+      "options": [
+        {
+          "k": "A",
+          "text": "record"
+        },
+        {
+          "k": "B",
+          "text": "operation"
+        },
+        {
+          "k": "C",
+          "text": "budget"
+        },
+        {
+          "k": "D",
+          "text": "warranty"
+        }
+      ],
+      "answer": "D",
+      "explanation": "• Chọn (D) có nghĩa là bảo hành\n• Loại trừ: (A) bản ghi âm",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 112,
+      "part": 5,
+      "stem": "The hotel's new Web site features an ------- collection of high-quality images.",
+      "stemVi": "Trang web mới của khách sạn có một bộ sưu tập hình ảnh chất lượng cao đầy ấn tượng.",
+      "options": [
+        {
+          "k": "A",
+          "text": "absolute"
+        },
+        {
+          "k": "B",
+          "text": "efficient"
+        },
+        {
+          "k": "C",
+          "text": "impressive"
+        },
+        {
+          "k": "D",
+          "text": "undefeated"
+        }
+      ],
+      "answer": "C",
+      "explanation": "• Chọn (C) có nghĩa là ấn tượng\n• Loại trừ: (A) tuyệt đối\nTEST 03 Anhle English",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 113,
+      "part": 5,
+      "stem": "On behalf of everyone at Uniontown Bank, we ------- thank you for your continued patronage.",
+      "stemVi": "Thay mặt tất cả mọi người tại Ngân hàng Uniontown, chúng tôi chân thành cảm ơn sự ủng hộ liên tục của các bạn.",
+      "options": [
+        {
+          "k": "A",
+          "text": "deservedly"
+        },
+        {
+          "k": "B",
+          "text": "commonly"
+        },
+        {
+          "k": "C",
+          "text": "sincerely"
+        },
+        {
+          "k": "D",
+          "text": "perfectly"
+        }
+      ],
+      "answer": "C",
+      "explanation": "• Chọn (C) có nghĩa là chân thành\n• Loại trừ: (A) xứng đáng",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 114,
+      "part": 5,
+      "stem": "Fragile equipment must be stored in a secure location so that nothing is ------- damaged.",
+      "stemVi": "Thiết bị dễ vỡ phải được cất giữ ở nơi an toàn để không bị hư hỏng do vô tình.",
+      "options": [
+        {
+          "k": "A",
+          "text": "accident"
+        },
+        {
+          "k": "B",
+          "text": "accidents"
+        },
+        {
+          "k": "C",
+          "text": "accidental"
+        },
+        {
+          "k": "D",
+          "text": "accidentally"
+        }
+      ],
+      "answer": "D",
+      "explanation": "• Chọn (D) là một trạng từ để bổ nghĩa cho động từ phía sau (damaged)\n• Loại trừ: (A) NOUN",
+      "category": "word-form"
+    },
+    {
+      "no": 115,
+      "part": 5,
+      "stem": "Ms. Sampson will not arrive at the convention ------- after our team’s presentation.",
+      "stemVi": "Cô Sampson sẽ không đến hội nghị cho đến sau phần trình bày của nhóm chúng tôi.",
+      "options": [
+        {
+          "k": "A",
+          "text": "until"
+        },
+        {
+          "k": "B",
+          "text": "lately"
+        },
+        {
+          "k": "C",
+          "text": "from"
+        },
+        {
+          "k": "D",
+          "text": "when"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) có nghĩa là cho đến khi\n• Loại trừ: (B) gần đây",
+      "category": "prep-conj"
+    },
+    {
+      "no": 116,
+      "part": 5,
+      "stem": "The community picnic will be held ------- the park behind the Seltzer Public Library.",
+      "stemVi": "Buổi dã ngoại cộng đồng sẽ được tổ chức tại công viên phía sau Seltzer Public Library.",
+      "options": [
+        {
+          "k": "A",
+          "text": "in"
+        },
+        {
+          "k": "B",
+          "text": "all"
+        },
+        {
+          "k": "C",
+          "text": "for"
+        },
+        {
+          "k": "D",
+          "text": "here"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) có nghĩa là trong\n• Loại trừ: (B) tất cả\nTEST 03 Anhle English",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 117,
+      "part": 5,
+      "stem": "The new hires ------- for an orientation on May 10 at 9:00 a.m.",
+      "stemVi": "Những người mới được tuyển dụng sẽ tập trung để định hướng vào ngày 10/5 lúc 9 giờ sáng.",
+      "options": [
+        {
+          "k": "A",
+          "text": "to be gathering"
+        },
+        {
+          "k": "B",
+          "text": "will gather"
+        },
+        {
+          "k": "C",
+          "text": "gathering"
+        },
+        {
+          "k": "D",
+          "text": "to gather"
+        }
+      ],
+      "answer": "B",
+      "explanation": "• Chọn (B) do khoảng trống nằm sau chủ ngữ (new hires) nên cần chia động từ theo chủ ngữ\n• Loại trừ: (A) to be Ving (không nằm ngay sau chủ ngữ)",
+      "category": "pronouns-determiners"
+    },
+    {
+      "no": 118,
+      "part": 5,
+      "stem": "When Mr. Young approached the desk, the receptionist ------- offered him a seat in the waiting room.",
+      "stemVi": "Khi anh Young đến gần bàn, nhân viên lễ tân đã lịch sự mời anh ngồi vào phòng chờ.",
+      "options": [
+        {
+          "k": "A",
+          "text": "politely"
+        },
+        {
+          "k": "B",
+          "text": "polite"
+        },
+        {
+          "k": "C",
+          "text": "politeness"
+        },
+        {
+          "k": "D",
+          "text": "politest"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) là trạng từ để bổ nghĩa cho động từ nằm ở sau (offered)\n• Loại trừ: (B) ADJ",
+      "category": "word-form"
+    },
+    {
+      "no": 119,
+      "part": 5,
+      "stem": "Members of the Marvale marketing team claimed that ------- was the best design for the new corporate logo.",
+      "stemVi": "Các thành viên của nhóm tiếp thị Marvale tuyên bố rằng logo của họ là thiết kế tốt nhất cho logo mới của công ty.",
+      "options": [
+        {
+          "k": "A",
+          "text": "they"
+        },
+        {
+          "k": "B",
+          "text": "them"
+        },
+        {
+          "k": "C",
+          "text": "theirs"
+        },
+        {
+          "k": "D",
+          "text": "their"
+        }
+      ],
+      "answer": "C",
+      "explanation": "• Chọn (C) do khoảng trống nằm giữa liên từ (that) và động từ (was), cần điền một từ có thể đóng\nvai trò chủ ngữ à (A) hoặc (C). Động từ sau khoảng trống là was nên không thể dùng (A) à đáp\nán (C)\n• Loại trừ: (A) chủ ngữ",
+      "category": "pronouns-determiners"
+    },
+    {
+      "no": 120,
+      "part": 5,
+      "stem": "The new Kitsuna video camera is currently on sale for $375, not ------- tax.",
+      "stemVi": "Máy quay video Kitsuna mới hiện đang được bán với giá 375 USD, chưa bao gồm thuế.",
+      "options": [
+        {
+          "k": "A",
+          "text": "excepting"
+        },
+        {
+          "k": "B",
+          "text": "alongside"
+        },
+        {
+          "k": "C",
+          "text": "within"
+        },
+        {
+          "k": "D",
+          "text": "including"
+        }
+      ],
+      "answer": "D",
+      "explanation": "• Chọn (D) có nghĩa là bao gồm\n• Loại trừ: (A) ngoại trừ\nTEST 03 Anhle English",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 121,
+      "part": 5,
+      "stem": "All associates are ------- to follow the standard operating procedures outlined in the handbook.",
+      "stemVi": "Tất cả các cộng sự phải tuân theo các quy trình vận hành tiêu chuẩn được nêu trong sổ tay.",
+      "options": [
+        {
+          "k": "A",
+          "text": "concerned"
+        },
+        {
+          "k": "B",
+          "text": "tended"
+        },
+        {
+          "k": "C",
+          "text": "maintained"
+        },
+        {
+          "k": "D",
+          "text": "expected"
+        }
+      ],
+      "answer": "D",
+      "explanation": "• Chọn (D) theo cụm be expected + to V : được mong đợi làm gì\n• Loại trừ: (A) lo lắng",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 122,
+      "part": 5,
+      "stem": "This month Framley Publishing House is embarking on its ------- expansion so far.",
+      "stemVi": "Tháng này, nhà xuất bản Framley đang bắt tay vào việc mở rộng đầy tham vọng nhất cho đến nay.",
+      "options": [
+        {
+          "k": "A",
+          "text": "ambitiously"
+        },
+        {
+          "k": "B",
+          "text": "most ambitiously"
+        },
+        {
+          "k": "C",
+          "text": "ambition"
+        },
+        {
+          "k": "D",
+          "text": "most ambitious"
+        }
+      ],
+      "answer": "D",
+      "explanation": "• Chọn (D) là một tính từ để bổ nghĩa cho danh từ (expansion)\n• Loại trừ: (A) ADV",
+      "category": "word-form"
+    },
+    {
+      "no": 123,
+      "part": 5,
+      "stem": "After months of collaboration, Matricks Technology’s software developers ------- released a top- quality product.",
+      "stemVi": "Sau nhiều tháng hợp tác, các nhà phát triển phần mềm của Matricks Technology cuối cùng đã cho ra đời một sản phẩm chất lượng hàng đầu.",
+      "options": [
+        {
+          "k": "A",
+          "text": "profoundly"
+        },
+        {
+          "k": "B",
+          "text": "overly"
+        },
+        {
+          "k": "C",
+          "text": "finally"
+        },
+        {
+          "k": "D",
+          "text": "intensely"
+        }
+      ],
+      "answer": "C",
+      "explanation": "• Chọn (C) có nghĩa là cuối cùng\n• Loại trừ: (A) hết sức",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 124,
+      "part": 5,
+      "stem": "Tickets are valid for one-time access and do not allow for ------- into the venue.",
+      "stemVi": "Vé có giá trị vào cửa một lần và không cho phép vào lại địa điểm.",
+      "options": [
+        {
+          "k": "A",
+          "text": "duplication"
+        },
+        {
+          "k": "B",
+          "text": "reentry"
+        },
+        {
+          "k": "C",
+          "text": "permission"
+        },
+        {
+          "k": "D",
+          "text": "turnover"
+        }
+      ],
+      "answer": "B",
+      "explanation": "• Chọn (B) có nghĩa là việc vào lại\n• Loại trừ: (A) sự nhân bản\nTEST 03 Anhle English",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 125,
+      "part": 5,
+      "stem": "We hired Okafor Construction to do the renovation - ------ it was not the lowest bidder on the project.",
+      "stemVi": "Chúng tôi đã thuê Okafor Construction thực hiện việc cải tạo mặc dù đây không phải là người trả giá thấp nhất cho dự án.",
+      "options": [
+        {
+          "k": "A",
+          "text": "if only"
+        },
+        {
+          "k": "B",
+          "text": "alternatively"
+        },
+        {
+          "k": "C",
+          "text": "whereas"
+        },
+        {
+          "k": "D",
+          "text": "even though"
+        }
+      ],
+      "answer": "D",
+      "explanation": "• Chọn (D) có nghĩa là mặc dù\n• Loại trừ: (A) chỉ nếu",
+      "category": "prep-conj"
+    },
+    {
+      "no": 126,
+      "part": 5,
+      "stem": "The first ------- of the training will introduce staff to certain workplace responsibilities.",
+      "stemVi": "Phần đầu tiên của khóa đào tạo sẽ giới thiệu cho nhân viên một số trách nhiệm nhất định tại nơi làm việc.",
+      "options": [
+        {
+          "k": "A",
+          "text": "part"
+        },
+        {
+          "k": "B",
+          "text": "parted"
+        },
+        {
+          "k": "C",
+          "text": "parting"
+        },
+        {
+          "k": "D",
+          "text": "partial"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) do khoảng trống nằm giữa tính từ (first) và giới từ (of) à cần điền một danh từ\n• Loại trừ: (B) Ved",
+      "category": "word-form"
+    },
+    {
+      "no": 127,
+      "part": 5,
+      "stem": "According to industry -------, Ghira Company plans to relocate its headquarters to Australia.",
+      "stemVi": "Theo báo cáo của ngành, công ty Ghira có kế hoạch chuyển trụ sở chính sang Úc.",
+      "options": [
+        {
+          "k": "A",
+          "text": "reported"
+        },
+        {
+          "k": "B",
+          "text": "reportedly"
+        },
+        {
+          "k": "C",
+          "text": "reporter"
+        },
+        {
+          "k": "D",
+          "text": "reports"
+        }
+      ],
+      "answer": "D",
+      "explanation": "• Chọn (D) là một danh từ để kết hợp với danh từ phía trước tạo thành cụm industry reports: báo cáo\nngành\n• Loại trừ: (A) Ved",
+      "category": "word-form"
+    },
+    {
+      "no": 128,
+      "part": 5,
+      "stem": "Next month, the Kneath House will host an exhibition of ------- furniture and clothing from the eighteenth century.",
+      "stemVi": "Tháng tới, Kneath House sẽ tổ chức một cuộc triển lãm đồ nội thất và quần áo đích thực từ thế kỷ thứ mười tám.",
+      "options": [
+        {
+          "k": "A",
+          "text": "authentic"
+        },
+        {
+          "k": "B",
+          "text": "authentically"
+        },
+        {
+          "k": "C",
+          "text": "authenticate"
+        },
+        {
+          "k": "D",
+          "text": "authenticity"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) là tính từ để bổ nghĩa cho danh từ (furniture) phía sau\n• Loại trừ: (B) ADV\nTEST 03 Anhle English",
+      "category": "word-form"
+    },
+    {
+      "no": 129,
+      "part": 5,
+      "stem": "PKTM's regional managers serve ------- the direction of the vice president.",
+      "stemVi": "Các nhà quản lý khu vực của PKTM làm việc dưới sự chỉ đạo của phó chủ tịch.",
+      "options": [
+        {
+          "k": "A",
+          "text": "among"
+        },
+        {
+          "k": "B",
+          "text": "under"
+        },
+        {
+          "k": "C",
+          "text": "behind"
+        },
+        {
+          "k": "D",
+          "text": "opposite"
+        }
+      ],
+      "answer": "B",
+      "explanation": "• Chọn (B) có nghĩa là dưới\n• Loại trừ: (A) giữa",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 130,
+      "part": 5,
+      "stem": "------- a recent surge in demand, Vanita's Catering is hiring four additional servers.",
+      "stemVi": "Do nhu cầu tăng cao gần đây, Vanita's Catering đang thuê thêm bốn máy chủ.",
+      "options": [
+        {
+          "k": "A",
+          "text": "Everywhere"
+        },
+        {
+          "k": "B",
+          "text": "Possibly"
+        },
+        {
+          "k": "C",
+          "text": "In total"
+        },
+        {
+          "k": "D",
+          "text": "Owing to"
+        }
+      ],
+      "answer": "D",
+      "explanation": "• Chọn (D) có nghĩa là do, bởi vì\n• Loại trừ: (A) mọi nơi",
+      "category": "prep-conj"
+    }
+  ],
+  "part6": [
+    {
+      "id": "test-03-q131-134",
+      "startNo": 131,
+      "endNo": 134,
+      "part": 6,
+      "passageType": "part6",
+      "header": "Questions 131 -134 refer to the following e -mail",
+      "enParagraphs": [
+        "To: All Staff",
+        "From: Yoreli Costa",
+        "Date: February 15",
+        "Subject: Florence Shawn",
+        "Hi Everyone,",
+        "I have news to share about ---131 ---in the human",
+        "resources department. After nearly twenty years",
+        "with Cometti Creative, Florence Shawn has",
+        "decided to retire from the position of director of",
+        "human resources.",
+        "Our current senior manager of human resources,",
+        "Makoto Ichise, will replace Ms. Shawn when she",
+        "retires. Ms. Shawn ---132 ---Mr. Ichise since he",
+        "joined the company five years ago.",
+        "Ms. Shawn's ---133 ---day will be February 22.",
+        "A retirement party will be held for her on that",
+        "day at 4:00 p.m. in the Terey Lobby. ---134 ---.",
+        "Best,",
+        "Yoreli Costa",
+        "Director of Operations, Cometti Creative"
+      ],
+      "viParagraphs": [
+        "Tới: Toàn thể nhân viên",
+        "Từ: Yoreli Costa",
+        "Ngày: 15 /2",
+        "Ch ủ đề: Florence Shawn",
+        "Chào m ọingư ời,",
+        "Tôi có tin mu ốn chia sẻ về sự thay đổi trong bộ ph ận nhân",
+        "sự. Sau gần hai mươi năm g ắn bó v ới Cometti Creative,",
+        "Florence Shawn đã quy ết định thôi giữ chức vụ giám đ ốc",
+        "nhân s ự.",
+        "Qu ản lý nhân s ự cấp cao hi ện tại của chúng t a, Makoto",
+        "Ichise, sẽ thay thế bà Shawn khi bà ngh ỉhưu. Bà Shawn",
+        "đã cố vấn cho ông Ichise k ể từ khi ông gia nh ập công ty",
+        "cách đây 5 năm.",
+        "Ngày cu ối cùng của bà Shawn s ẽ là ngày 22 /2. M ột bữa",
+        "tiệc ngh ỉhưu s ẽ đư ợc tổ ch ức cho bà vào lúc 4 gi ờ chiều",
+        "ngày hôm đó ở Terey Lobby . Rất mong t ất cả các bạn có",
+        "thể đến dự để chúc bà ấy m ọi điều tốt lành.",
+        "Best ,",
+        "Yoreli Costa",
+        "Giám đ ốc Điều hành, Cometti Creative",
+        "➢ Ch ọn (C )có nghĩa là sự thay đổi"
+      ],
+      "questions": [
+        {
+          "no": 131,
+          "part": 6,
+          "stem": "Blank 131",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "difference"
+            },
+            {
+              "k": "B",
+              "text": "strategy"
+            },
+            {
+              "k": "C",
+              "text": "change"
+            },
+            {
+              "k": "D",
+              "text": "practice"
+            }
+          ],
+          "answer": "C",
+          "explanation": "• Lo ại trừ:(A )sự khác bi ệt\n(B )chiến lược\n(D )sự luyện tập\n• Ch ọn (D) do phía sau có m ệnh đ ề since … →",
+          "category": "vocab-collocation"
+        },
+        {
+          "no": 132,
+          "part": 6,
+          "stem": "Blank 132",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "mentors"
+            },
+            {
+              "k": "B",
+              "text": "is mentoring"
+            },
+            {
+              "k": "C",
+              "text": "will mentor"
+            },
+            {
+              "k": "D",
+              "text": "has been mentoring"
+            }
+          ],
+          "answer": "D",
+          "explanation": "m ệnh đ ề chính dùng thì hi ện tại hoàn thành.\n• Lo ại trừ:(A) Vs (hi ện tại đơn)\n(B) be Ving (hi ện tại tiếp diễn)\n(C) will V0 (tương lai đơn)\n• Ch ọn (A )có nghĩa là cu ối cùng",
+          "category": "verb-tense-voice"
+        },
+        {
+          "no": 133,
+          "part": 6,
+          "stem": "Blank 133",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "last"
+            },
+            {
+              "k": "B",
+              "text": "original"
+            },
+            {
+              "k": "C",
+              "text": "flexible"
+            },
+            {
+              "k": "D",
+              "text": "alternate"
+            }
+          ],
+          "answer": "A",
+          "explanation": "• Lo ại trừ:(B )nguyên b ản\n(C )linh hoạt\n(D )luân phiên\n• Ch ọn (B) Chúng tôi hi v ọng b ạn có thể tham gia\nđể chúc bà ấy m ọi điều tốt lành.",
+          "category": "vocab-collocation"
+        },
+        {
+          "no": 134,
+          "part": 6,
+          "stem": "Blank 134",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "Cometti Creative will hire a replacement soon."
+            },
+            {
+              "k": "B",
+              "text": "We hope that you can all attend to wish her well."
+            },
+            {
+              "k": "C",
+              "text": "Ms. Shawn was the first director of human resources at Cometti Creative."
+            },
+            {
+              "k": "D",
+              "text": "The first project will be the creation of a talent development program."
+            }
+          ],
+          "answer": "B",
+          "explanation": "Do câu trư ớc có đề cập đến bữa tiệc ngh ỉhưu\ncủa bà Shawn.\n• Lo ại trừ:(A) Cometti Creative s ẽ sớm tìm\nngư ời thay thế.\n(C )Bà Shawn là giám đ ốc nhân s ự đầu\ntiên tại Cometti Creative .\n(D )D ự án đầu tiên là tạo ra chương\ntrình phát triển tài năng .",
+          "category": "p6-sentence"
+        }
+      ]
+    },
+    {
+      "id": "test-03-q135-138",
+      "startNo": 135,
+      "endNo": 138,
+      "part": 6,
+      "passageType": "part6",
+      "header": "Questions 135 -138 refer to the following advertisement.",
+      "enParagraphs": [
+        "Lovitt Real Estate",
+        "Helping Manitoba Families Find their Dream",
+        "Homes",
+        "Manuel Lovitt, ---135 --- of Lovitt Real Estate,",
+        "has been selling real estate for over 17 years. Mr.",
+        "Lovitt and his award -winning team ---136 ---in",
+        "homes for families in the Winnipeg, Brandon,",
+        "and Dauphin areas. They know about the",
+        "schools, parks, services, transportation, and",
+        "activities that enhance family life in the area",
+        "where you want to reside. ---137 ---.",
+        "Contact Lovitt Real Estate today and let the team",
+        "guide you ---138 --- the home of your dreams.",
+        "They will listen to your needs, negotiate on your",
+        "behalf, and get you the best home for your hard -",
+        "earned money.",
+        "Call 431 -555 -0168 to speak to an agent or visit",
+        "www.lovittrealestate.ca for more information."
+      ],
+      "viParagraphs": [
+        "Lovitt Real Estate",
+        "Giúp các gia đình Manitoba tìm ngôi nhà mơ ư ớc của",
+        "họ",
+        "Manuel Lovitt, ch ủ sở hữu của Lovitt Real Estate, đã bán",
+        "bất động sản hơn 17 năm. Ông Lovitt và nhóm t ừng đo ạt",
+        "giải thưởng c ủa ông chuyên v ề nhà ở cho các gia đình ở",
+        "khu v ực Winnipeg, Brandon và Dauphin. H ọ biết về",
+        "trường h ọc, công viên, d ịch v ụ, phương tiện đi lại và các",
+        "ho ạt động nâng cao đ ời sống gia đình ở khu v ực bạn",
+        "mu ốn cư trú. Đó là bởi vì họ sống trong c ộng đ ồng mà h ọ",
+        "ph ục vụ.",
+        "Hãy liên h ệ với Lovitt Real Estate ngay hôm nay và đ ể",
+        "nhóm hư ớng d ẫn bạn đến ngôi nhà mơ ư ớc của mình. H ọ",
+        "sẽlắng nghe nhu c ầu của bạn, thay m ặt bạn thương lư ợng",
+        "và giúp b ạn có đư ợc ngôi nhà t ốt nhất với số tiền khó",
+        "kiếm đư ợc của bạn.",
+        "G ọi 431-555 -0168 đ ể nói chuy ện với đại lý hoặc truy cập",
+        "www.lovittrealestate.ca đ ể biết thêm thông tin.",
+        "➢ Ch ọn (C )do kho ảng trống là rút gọn của m ệnh"
+      ],
+      "questions": [
+        {
+          "no": 135,
+          "part": 6,
+          "stem": "Blank 135",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "own"
+            },
+            {
+              "k": "B",
+              "text": "owned"
+            },
+            {
+              "k": "C",
+              "text": "owner"
+            },
+            {
+              "k": "D",
+              "text": "owning"
+            }
+          ],
+          "answer": "C",
+          "explanation": "đề quan h ệ. Đầy đủ là Manuel Lovitt, who is the\nowner of Lovitt … → (C) owner\n• Lo ại trừ:(A )V0\n(B )Ved\n(D )Ving",
+          "category": "verb-tense-voice"
+        },
+        {
+          "no": 136,
+          "part": 6,
+          "stem": "Blank 136",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "practice"
+            },
+            {
+              "k": "B",
+              "text": "specialize"
+            },
+            {
+              "k": "C",
+              "text": "report"
+            },
+            {
+              "k": "D",
+              "text": "purchase"
+            }
+          ],
+          "answer": "B",
+          "explanation": "• Ch ọn (B )theo cụm specialize in: chuyên v ề\n• Lo ại trừ:(A )luyện tập\n(C )báo cáo\n(D )mua\n• Ch ọn (B )Đó là b ởi vì họ sống trong c ộng đ ồng",
+          "category": "vocab-collocation"
+        },
+        {
+          "no": 137,
+          "part": 6,
+          "stem": "Blank 137",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "They can arrange transportation for your local elementary school."
+            },
+            {
+              "k": "B",
+              "text": "That is because they live in the communities they serve."
+            },
+            {
+              "k": "C",
+              "text": "They will be closed for the summer but will be back soon."
+            },
+            {
+              "k": "D",
+              "text": "Therefore, they can help you with all your banking needs."
+            }
+          ],
+          "answer": "B",
+          "explanation": "mà h ọ ph ục vụ.\nDo câu trư ớc đề cập về việc họ biết về trường\nhọc, công viên, dịch v ụ, phương tiện đi lại và các\nho ạt động nâng cao đ ời sống gia đình ở khu v ực\ncư trú.\n• Lo ại trừ:(A )H ọ có thể sắp xếp phương ti ện di\nchuy ển cho trư ờng tiểu học địa\nphương c ủa bạn.\n(C )H ọ sẽ đóng c ửa vào mùa hè nhưng\nsẽ sớm quay tr ở lại.\n(D )Vì v ậy, họ có thể giúp b ạn với tất\ncả các nhu c ầu về ngân hàng c ủa bạn.\n• Ch ọn (A )theo cụm guide … towards …: hư ớng",
+          "category": "p6-sentence"
+        },
+        {
+          "no": 138,
+          "part": 6,
+          "stem": "Blank 138",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "toward"
+            },
+            {
+              "k": "B",
+              "text": "fixing"
+            },
+            {
+              "k": "C",
+              "text": "because"
+            },
+            {
+              "k": "D",
+              "text": "along"
+            }
+          ],
+          "answer": "A",
+          "explanation": "dẫn ai đi về hư ớng …\n• Lo ại trừ:(B )sửa chữa\n(C )bởi vì\n(D )dọc theo",
+          "category": "prep-conj"
+        }
+      ]
+    },
+    {
+      "id": "test-03-q139-142",
+      "startNo": 139,
+      "endNo": 142,
+      "part": 6,
+      "passageType": "part6",
+      "header": "Questions 139 -142 refer to the following introduction.",
+      "enParagraphs": [
+        "Welcome to “Distributing Your Savings.” This",
+        "slide ---139 ---is the third of a twelve -segment",
+        "educational series called “Preparing for",
+        "Retirement.” ---140 ---.",
+        "This series provides only ---141 --- advice. It",
+        "should not replace the guidance of your",
+        "investment planner. The series has been",
+        "developed as background material to help you",
+        "ask key questions when ---142 --- with your",
+        "investment planner. We hope you find this",
+        "information helpful.",
+        "Swainson -Gray Investments"
+      ],
+      "viParagraphs": [
+        "Chào m ừng b ạn đ ến với “Phân ph ối tiền tiết kiệm c ủa",
+        "bạn”. Bài slide thuy ết trình này là phần thứ ba trong loạt",
+        "bài giáo dục gồm 12 ph ần có tên “Chu ẩn bịcho việc ngh ỉ",
+        "hưu”. Lo ạt bài này được thiết kế để giúp b ạn đưa ra quy ết",
+        "định tài chính sáng su ốt.",
+        "Lo ạt bài này chỉcung c ấp lời khuyên b ổ sung. Nó không",
+        "thể thay thế hư ớng dẫn của ngư ời lập kế ho ạch đầu tư của",
+        "bạn. Lo ạt bài này đã đư ợc phát triển làm tài liệu cơ b ản",
+        "để giúp b ạn đặt những câu h ỏi quan trọng khi tham kh ảo",
+        "ý kiến của ngư ời lập kế ho ạch đầu tư. Chúng tôi hy v ọng",
+        "bạn thấy thông tin này h ữu ích.",
+        "Swainson -Gray Investments",
+        "➢ Ch ọn (C )NOUN, đ ể tạo thành c ụm danh t ừ slide"
+      ],
+      "questions": [
+        {
+          "no": 139,
+          "part": 6,
+          "stem": "Blank 139",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "presenting"
+            },
+            {
+              "k": "B",
+              "text": "presents"
+            },
+            {
+              "k": "C",
+              "text": "presentation"
+            },
+            {
+              "k": "D",
+              "text": "presented"
+            }
+          ],
+          "answer": "C",
+          "explanation": "presentation: bài thuy ết trình trình chiếu\n• Lo ại trừ:(A )Ving\n(B )Vs\n(D )Ved\n• Ch ọn (B )Chu ỗi bài này đư ợc thiết kế nh ằm giúp",
+          "category": "verb-tense-voice"
+        },
+        {
+          "no": 140,
+          "part": 6,
+          "stem": "Blank 140",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "You are encouraged to visit our office for a free portfolio review."
+            },
+            {
+              "k": "B",
+              "text": "The series is designed to help you make informed financial decisions."
+            },
+            {
+              "k": "C",
+              "text": "Please fill out the paperwork before your appointment."
+            },
+            {
+              "k": "D",
+              "text": "Y our responses will help us serve you better in the future."
+            }
+          ],
+          "answer": "B",
+          "explanation": "bạn đưa ra sự lựa chọn tài chính sáng su ốt.\nDo câu trư ớc có đề cập về m ột chuỗi bài giáo\ndục gồm 12 ph ần.\n• Lo ại trừ:(A )B ạn đư ợc khuy ến khích ghé qua\nvăn phòng c ủa chúng tôi đ ể xem các\ndanh m ục đầu tư mi ễn phí.\n(C )Vui lòng đi ền vào gi ấy tờ trước\ncuộc hẹn của bạn.\n(D )Ph ản hồi của bạn sẽ giúp chúng tôi\nph ục vụ bạn tốt hơn trong tương lai .",
+          "category": "p6-sentence"
+        },
+        {
+          "no": 141,
+          "part": 6,
+          "stem": "Blank 141",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "regional"
+            },
+            {
+              "k": "B",
+              "text": "expensive"
+            },
+            {
+              "k": "C",
+              "text": "supplemental"
+            },
+            {
+              "k": "D",
+              "text": "playful"
+            }
+          ],
+          "answer": "C",
+          "explanation": "• Ch ọn (C )có nghĩa là bổ sung\n• Lo ại trừ:(A )khu v ực\n(B )đắt\n(D )khôi hài\n• Ch ọn (A )có nghĩa là tham kh ảo ý kiến",
+          "category": "vocab-collocation"
+        },
+        {
+          "no": 142,
+          "part": 6,
+          "stem": "Blank 142",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "consulting"
+            },
+            {
+              "k": "B",
+              "text": "prescribing"
+            },
+            {
+              "k": "C",
+              "text": "listing"
+            },
+            {
+              "k": "D",
+              "text": "following"
+            }
+          ],
+          "answer": "A",
+          "explanation": "• Lo ại trừ:(B )kê đơn\n(C )ghi danh sách\n(D )theo dõi",
+          "category": "vocab-collocation"
+        }
+      ]
+    },
+    {
+      "id": "test-03-q143-146",
+      "startNo": 143,
+      "endNo": 146,
+      "part": 6,
+      "passageType": "part6",
+      "header": "Questions 143 -146 refer to the following e -mail.",
+      "enParagraphs": [
+        "To: Dana Paulwell",
+        "From: Silas Laveau",
+        "Date: August 22",
+        "Subject: My input",
+        "Attachment: Article",
+        "Dear Dr. Paulwell,",
+        "This message is in response to yesterday's staff",
+        "meeting, particularly the discussion on how",
+        "certain aspects of the clinic may affect our work",
+        "and mission. ---143 ---.",
+        "Currently, the vending machines in the hall",
+        "outside our waiting room are stocked with",
+        "sugary and salty products such as soft drinks and",
+        "chips. As a health care provider, we ---144 ---",
+        "beverages and snacks that show our commitment",
+        "to wellness. ---145 ---,our mission is focused on",
+        "good health.",
+        "I have attached an article about actions that",
+        "medical centers like ours are taking to improve",
+        "their hospitality stations. I hope you find it ---",
+        "146 ---. It details some easy and cost -effective",
+        "changes we could consider.",
+        "Kind regards,",
+        "Silas Laveau"
+      ],
+      "viParagraphs": [
+        "Tới: Dana Paulwell",
+        "Từ: Silas Laveau",
+        "Ngày: 22 /8",
+        "Ch ủ đề: Ý kiến của tôi",
+        "Đính kèm: Bài báo",
+        "Kính g ửi Tiến sĩ Paulwell,",
+        "Tin nh ắn này nh ằm ph ản hồi lạicuộc họp nhân viên ngày",
+        "hôm qua, đ ặc biệt là cuộc thảo luận về việc m ột số khía",
+        "cạnh c ủa phòng khám có th ể ảnh hư ởng như th ế nào đ ến",
+        "công vi ệc và sứ m ệnh của chúng t a. Tôi mu ốn đưa ra m ột",
+        "gợi ý về chủ đề này.",
+        "Hi ện tại, các máy bán hàng t ự động ở sảnh bên ngoài",
+        "phòng ch ờ của chúng ta ch ứa đầy các sản phẩm có đư ờng",
+        "và m ặn như nư ớc ng ọt và khoai tây chiên. V ới tư cách là",
+        "nhà cung c ấp dịch v ụ chăm sóc s ức kh ỏe, chúng ta nên",
+        "cung c ấp đồ uống và đ ồ ăn nh ẹ thể hiện cam k ết của",
+        "chúng ta đ ối với sức kh ỏe. Suy cho cùng, s ứ m ệnh c ủa",
+        "chúng t a là tập trung vào s ức khỏe tốt.",
+        "Tôi đã đính kèm m ột bài viết về nh ững hành đ ộng mà các",
+        "trung tâm y t ế như chúng t a đang th ực hiện để cải thiện",
+        "trạm tiếp đón c ủa họ. Tôi hy vọng bạn thấy nó h ữu dụng.",
+        "Nó nêu chi ti ết một số thay đ ổi dễ dàng và ti ết kiệm chi",
+        "phí mà chúng t a có thể xem xét.",
+        "Trân trọng,",
+        "Silas Laveau",
+        "➢ Ch ọn (C) Tôi mu ốn đưa ra đ ề xu ất cho chủ đề"
+      ],
+      "questions": [
+        {
+          "no": 143,
+          "part": 6,
+          "stem": "Blank 143",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "I thought it went on longer than was necessary."
+            },
+            {
+              "k": "B",
+              "text": "I wish we had been informed about it sooner."
+            },
+            {
+              "k": "C",
+              "text": "I would like to make a suggestion on this topic."
+            },
+            {
+              "k": "D",
+              "text": "I would be honored to lead a follow -up session."
+            }
+          ],
+          "answer": "C",
+          "explanation": "này.\nDo câu phía trư ớc có nh ắc m ột chủ đề đư ợc thảo\nluận trong bu ổi họp, và đo ạn sau có đ ề cập đến\nm ột đề xu ất.\n• Lo ại trừ:(A) Tôi nghĩ nó di ễn ra lâu hơn c ần\nthiết.\n(B) Tôi ư ớc gì chúng ta đã đư ợc thông\nbáo v ề điều đó sớm hơn.\n(D) Tôi rất vinh dự đư ợc dẫn dắt buổi\ntiếp theo .\n• Ch ọn (D ) cấu trúc should be Ving có thể đư ợc",
+          "category": "p6-sentence"
+        },
+        {
+          "no": 144,
+          "part": 6,
+          "stem": "Blank 144",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "will offer"
+            },
+            {
+              "k": "B",
+              "text": "have offered"
+            },
+            {
+              "k": "C",
+              "text": "were offering"
+            },
+            {
+              "k": "D",
+              "text": "should be offering"
+            }
+          ],
+          "answer": "D",
+          "explanation": "dùng đ ể ám ch ỉchủ ng ữ đang không hoàn thành\nnghĩa v ụ của họ ho ặc đang hành đ ộng không h ợp\nlý.\nNg ữ cảnh trong đ ề bài là phòng khám này đang\ncó các máy bán hàng t ự động, bán các th ực phẩm\nng ọt và m ặn (không t ốt cho sức kho ẻ) → ngư ời\nviết chỉra đáng nh ẽ phòng khám nên t ập trung vào\ncác sản ph ẩm lành m ạnh hơn.\n• Lo ại trừ:(A )will V1\n(B )have Ved\n(C )be Ving",
+          "category": "verb-tense-voice"
+        },
+        {
+          "no": 145,
+          "part": 6,
+          "stem": "Blank 145",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "After all"
+            },
+            {
+              "k": "B",
+              "text": "By the way"
+            },
+            {
+              "k": "C",
+              "text": "In the meantime"
+            },
+            {
+              "k": "D",
+              "text": "On the other hand"
+            }
+          ],
+          "answer": "A",
+          "explanation": "• Ch ọn (A )có nghĩa là sau tất cả\n• Lo ại trừ:(B )nhân tiện\n(C )trong lúc đó\n(D )m ặt khác\n• Ch ọn (A )có nghĩa là h ữu ích",
+          "category": "vocab-collocation"
+        },
+        {
+          "no": 146,
+          "part": 6,
+          "stem": "Blank 146",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "useful"
+            },
+            {
+              "k": "B",
+              "text": "eventful"
+            },
+            {
+              "k": "C",
+              "text": "profitable"
+            },
+            {
+              "k": "D",
+              "text": "comfortable"
+            }
+          ],
+          "answer": "A",
+          "explanation": "• Lo ại trừ:(B )có nhi ều sự kiện quan trọng\n(C )sinh lãi\n(D )thoải mái",
+          "category": "vocab-collocation"
+        }
+      ]
+    }
+  ],
+  "part7": [
+    {
+      "id": "test-03-q147-148",
+      "startNo": 147,
+      "endNo": 148,
+      "part": 7,
+      "passageType": "single",
+      "header": "Questions 147 -148 refer to thefollowing advertisement",
+      "enParagraphs": [
+        "Medillo Shoes Celebrates Twenty Years in Cape",
+        "Town!",
+        "246 Breda Place, Wynberg, Cape Town 7800",
+        "021 555 0149 | www.medilloshoes.co.za",
+        "Does your job require you to stand all day long? Get",
+        "the support you need ! At Medillo Shoes,",
+        "specialise in comfortable, supportive footwear that",
+        "stylish and suitable for any business or medical",
+        "setting.",
+        "147",
+        "Visit us on 10 May to receive 20 percent off",
+        "your purchase of one or more pairs of shoes",
+        "during this anniversary event. Should you need",
+        "assistance finding the best shoes for your",
+        "professional needs, our footwear specialists will be",
+        "148",
+        "on hand to help. Schedule a free consultation at",
+        "www.medilloshoes.co.za to avoid a long wait."
+      ],
+      "viParagraphs": [
+        "Medillo Shoes kỷ niệm 20 năm ở Cape Town!",
+        "246 Breda Place, Wynberg, Cape Town 7800",
+        "021 555 0149 | www.medilloshoes.co.za",
+        "Công vi ệc của bạn có yêu c ầu bạn ph ải đứng cả ngày",
+        "không? Hãy n hận đư ợc sự hỗ trợ bạn c ần! T ại",
+        "we Medillo Shoes, chúng tôi chuyên v ề giày dép tho ải",
+        "is mái, đem l ại sự hỗ trợ, có phong cách và phù h ợp với",
+        "bất kỳ cơ sở kinh doanh ho ặc y tế nào .",
+        "Hãy ghé thăm chúng tôi vào ngày 10 /5 để nh ận giảm",
+        "giá 20% khi mua m ột hoặc nhiều đôi giày trong s ự",
+        "kiện kỷ niệm này. N ếu b ạn cần trợ giúp đ ể tìm đôi",
+        "giày tốt nhất cho nhu c ầu ngh ề nghi ệp của mình, các",
+        "chuyên gia v ề giày dép c ủa chúng tôi sẽ sẵn sàng trợ",
+        "giúp. Lên lịch tư vấn mi ễn phí tại",
+        "www.medilloshoes.co.za đ ể tránh ph ải chờ đợi lâu.",
+        "147. Đi ều gì sẽ xảy ra tại Medillo Shoes vào ngày"
+      ],
+      "questions": [
+        {
+          "no": 147,
+          "part": 7,
+          "stem": "What will happen at Medillo Shoes on May 10?",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "All shoes will be discounted."
+            },
+            {
+              "k": "B",
+              "text": "Shop assistants will be hired."
+            },
+            {
+              "k": "C",
+              "text": "A shoe style will be discontinued."
+            },
+            {
+              "k": "D",
+              "text": "Operational hours will be extended."
+            }
+          ],
+          "answer": "A",
+          "explanation": "",
+          "category": "p7-detail-paraphrase"
+        },
+        {
+          "no": 148,
+          "part": 7,
+          "stem": "What is indicated about Medillo Shoes?",
+          "stemVi": "Đi ều gì được chỉra về Medillo Shoes ?",
+          "options": [
+            {
+              "k": "A",
+              "text": "It has been in business for ten years.",
+              "textVi": "Đ ể đăng ký m ột hội nghị"
+            },
+            {
+              "k": "B",
+              "text": "Itspecializes in athletic footwear.",
+              "textVi": "Đ ể thông báo m ột tài khoản m ới"
+            },
+            {
+              "k": "C",
+              "text": "It is located next to a medical center.",
+              "textVi": "Đ ể lên lịch m ột cuộc họp"
+            },
+            {
+              "k": "D",
+              "text": "It allows customers to make appointments.",
+              "textVi": "Đ ể thông báo cho đ ồng nghi ệp về sự vắng m ặt"
+            }
+          ],
+          "answer": "D",
+          "explanation": "",
+          "category": "p7-detail-paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "test-03-q149-150",
+      "startNo": 149,
+      "endNo": 150,
+      "part": 7,
+      "passageType": "single",
+      "header": "Questions 149 -150 refer to the following e-mail .",
+      "enParagraphs": [
+        "To: Sales Team",
+        "From: Neil Cullen",
+        "Date: 10 April",
+        "Sub ject: My schedule next week",
+        "Dear Team,",
+        "149",
+        "I will be out of the office next week, from 15 to",
+        "19 April, attending the conference of the National",
+        "Technology Alliance in Glasgow . While away, I",
+        "w illcheck e -mail and voice mail infrequently. For",
+        "any urgent matters, please contact my assistant,",
+        "150",
+        "Christina Choo. If you have a specific question",
+        "about the Ezenx Industries account, please e -mail",
+        "Mya Soroka. Iwill be back in the office on 22 April",
+        "and will see all of you then.",
+        "Best,",
+        "Neil Cullen, Director of Sales and Marketing",
+        "Shallok Technology"
+      ],
+      "viParagraphs": [
+        "Kính gửi: Đội ngũ bán hàng",
+        "Từ: Neil Cullen",
+        "Ngày: 10 tháng 4",
+        "Chủ đề: Lịch trình của tôi vào tuần tới",
+        "Kính gửi nhóm,",
+        "Tôi sẽ không có mặt ở văn phòng vào tuần tới, từ ngày",
+        "15 đến ngày 19/4 để tham dự hội nghị của National",
+        "Technology Alliance ở Glasgow. Trong thời gian",
+        "vắng mặt, tôi sẽ không thường xuyên kiểm tra e-mail",
+        "và thư thoại. Nếu có vấn đề khẩn cấp, vui lòng liên hệ",
+        "với trợ lý của tôi, Christina Choo. Nếu bạn có câu hỏi",
+        "cụ thể về khách hàng Ezenx Industries, vui lòng gửi",
+        "email cho Mya Soroka. Tôi sẽ trở lại văn phòng vào",
+        "ngày 22/4 và sẽ gặp tất cả các bạn sau đó.",
+        "Trân trọng,",
+        "Neil Cullen, Giám đốc Kinh doanh và Tiếp thị",
+        "Shallok Technology",
+        "149 . M ục đích của e-mail là gì?"
+      ],
+      "questions": [
+        {
+          "no": 149,
+          "part": 7,
+          "stem": "What is the purpose of the e -mail?",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "To register for a conference"
+            },
+            {
+              "k": "B",
+              "text": "To announce a new account"
+            },
+            {
+              "k": "C",
+              "text": "To schedule a meeting"
+            },
+            {
+              "k": "D",
+              "text": "To inform colleagues of an absence"
+            }
+          ],
+          "answer": "D",
+          "explanation": "",
+          "category": "p7-main-idea"
+        },
+        {
+          "no": 150,
+          "part": 7,
+          "stem": "What is most likely true about Ms. Soroka?",
+          "stemVi": "Điều gì có thể đúng nh ất về cô Soroka?",
+          "options": [
+            {
+              "k": "A",
+              "text": "She will be traveling with Mr. Cullen.",
+              "textVi": "Nó đang di chuy ển đến m ột địa điểm m ới."
+            },
+            {
+              "k": "B",
+              "text": "She works on the Ezenx lndustries account.",
+              "textVi": "Nó đang đơn gi ản hóa quá trình xin gi ấy phép."
+            },
+            {
+              "k": "C",
+              "text": "She is Ms. Choo ’s supervisor.",
+              "textVi": "H ọ đang gi ảm s ố ngày ti ếp nh ận đơn xin gi ấy"
+            },
+            {
+              "k": "D",
+              "text": "She will be out of the office until April 22.",
+              "textVi": "Nó đang tăng th ời gian x ử lý cho các đơn xin phép."
+            }
+          ],
+          "answer": "B",
+          "explanation": "",
+          "category": "p7-inference"
+        }
+      ]
+    },
+    {
+      "id": "test-03-q151-152",
+      "startNo": 151,
+      "endNo": 152,
+      "part": 7,
+      "passageType": "single",
+      "header": "Questions 151 -152 refer to the following notice.",
+      "enParagraphs": [
+        "CITY OF BRYANTON",
+        "Building Permit Office",
+        "Notice for residents and contractors working in",
+        "Bryanton",
+        "151",
+        "Beginning on Monday, July 1, the City",
+        "Bryanton’s Building Permit Office, located at 912",
+        "Fir Avenue, will be open from Monday",
+        "Thursday, 9:00 A.M. to 5:00 P .M. Applications",
+        "for permits will no longer be accepted on Fridays",
+        "or Saturdays. The average processing time for",
+        "permit applications will remain three business days.",
+        "152 With this change, the city will lower",
+        "operating costs while maintaining its high standards",
+        "of service for residents."
+      ],
+      "viParagraphs": [
+        "THÀNH PH Ố BRYANTON",
+        "Văn phòng c ấp phép xây d ựng",
+        "Thông báo dành cho cư dân và nhà th ầu làm vi ệc",
+        "tại Bryanton",
+        "of B ắt đầu từ thứ 2, ngày 1 /7, Văn phòng cấp phép xây",
+        "dựng c ủa thành ph ố Bryanton, t ọa lạc tại 912 Fir",
+        "to Avenue, s ẽ m ở cửa từ thứ 2 đến thứ 5, 9giờ sáng đ ến",
+        "5 giờ chiều. Đơn xin gi ấy phép s ẽ không còn đư ợc",
+        "chấp nhận vào thứ 6 ho ặc thứ 7. Thời gian xử lý trung",
+        "bình cho các đơn xin gi ấy phép s ẽ vẫn là ba ngày làm",
+        "việc. Với sự thay đ ổi này, thành ph ố sẽ giảm chi phí",
+        "its vận hành trong khi v ẫn duy trì tiêu chuẩn dịch vụ cao",
+        "cho ngư ời dân.",
+        "151 . Văn phòng c ấp phép xây d ựng có nh ững thay đổi"
+      ],
+      "questions": [
+        {
+          "no": 151,
+          "part": 7,
+          "stem": "What change is the Building Permit Office making?",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "It is moving to a new location."
+            },
+            {
+              "k": "B",
+              "text": "Itis simplifying the permit application process."
+            },
+            {
+              "k": "C",
+              "text": "It is reducing the number of days it will accept permit applications."
+            },
+            {
+              "k": "D",
+              "text": "It is increasing the processing time for permit applications."
+            }
+          ],
+          "answer": "C",
+          "explanation": "",
+          "category": "p7-detail-paraphrase"
+        },
+        {
+          "no": 152,
+          "part": 7,
+          "stem": "According to the notice, why is the change being made?",
+          "stemVi": "Theo thông báo, t ại sao lại có sự thay đ ổiđang đư ợc thực hiện?",
+          "options": [
+            {
+              "k": "A",
+              "text": "To save the city money",
+              "textVi": "Nó dài m ột giờ."
+            },
+            {
+              "k": "B",
+              "text": "To attract more residents",
+              "textVi": "Nó đi kèm v ới m ột bữa ăn."
+            },
+            {
+              "k": "C",
+              "text": "To improve the quality of service",
+              "textVi": "Nó có th ể đư ợc lên lịch lại."
+            },
+            {
+              "k": "D",
+              "text": "To decrease the number of new permit applications",
+              "textVi": "Nó bán h ết nhanh chóng"
+            }
+          ],
+          "answer": "A",
+          "explanation": "",
+          "category": "p7-main-idea"
+        }
+      ]
+    },
+    {
+      "id": "test-03-q153-155",
+      "startNo": 153,
+      "endNo": 155,
+      "part": 7,
+      "passageType": "single",
+      "header": "Questions 153 -155 refer to the following receipt.",
+      "enParagraphs": [
+        "https://www.riverthamestours .uk/orde r/confirmati o",
+        "River Thames Tours",
+        "Thank you for reserving a River Thames tour with us.",
+        "We are eager to welcome you aboard. Each tour lasts",
+        "153",
+        "3 hours. Your tour includes a luncheon served",
+        "at 1:00 p.m. Please consult our Web site for a menu.",
+        "Should you have any dietary restrictions and like to",
+        "request a special meal, p lease contact our customer",
+        "experience manager, Martin Torma, at least 48 hours",
+        "prior to your tour.",
+        "155",
+        "This reservation also entitles you to a 10 percent",
+        "discount on a walking tour by Edgerton Walking",
+        "Tours -just provide your confirmation code when",
+        "booking.",
+        "Name : Lewis Califf",
+        "Purchase Date : 18 April",
+        "Confirmation Code : H102057",
+        "Tour Start : 1 May, 11:30 a.m.",
+        "154",
+        "Quantity : 4",
+        "Total : £180.00",
+        "Payment : Credit card ending",
+        "in 1037",
+        "Please note: Boarding ends 10 minutes before",
+        "departure time.",
+        "Tours cannot be rescheduled."
+      ],
+      "viParagraphs": [
+        "n https://www.riverthamestours .uk/orde r/confirmation",
+        "Du l ịch sông Thames",
+        "C ảm ơn b ạn đã đ ặtchuy ến tham quan sông Thames",
+        "với chúng tôi. Chúng tôi r ất vui đư ợc chào đón b ạn",
+        "trên tàu. Mỗi chuyến tham quan kéo dài 3 gi ờ. Chuy ến",
+        "tham quan c ủa bạn bao g ồm b ữa trưa đư ợc ph ục vụ",
+        "lúc 1 gi ờ chiều. Vui lòng tham kh ảo thực đơn trên",
+        "trang web chúng tôi .N ếu bạn có b ất kỳ hạn ch ế nào",
+        "về chế độ ăn u ống và mu ốn yêu c ầu m ột bữa ăn đ ặc",
+        "biệt, vui lòng liên hệ với ngư ời quản lý trải nghiệm",
+        "khách hàng c ủa chúng tôi, Martin Torma, ít nh ất 48",
+        "giờ trước chuy ến tham quan c ủa bạn.",
+        "Vi ệc đặt chỗ này giúp b ạn đủ điều kiện đư ợc giảm giá",
+        "10% cho chuy ến tham quan đi b ộ của Edgerton",
+        "Walking Tours - ch ỉcần cung c ấp mã xác nh ận của",
+        "bạn khi đặt chỗ.",
+        "Tên : Lewis Califf",
+        "Ngày mua : 18 /4",
+        "Mã xác nh ận: H102057",
+        "Th ời gian bắt đầu: 1/5, 11:30 sáng",
+        "Số lượng : 4",
+        "T ổng c ộng : £180,00",
+        "Thanh toán : Th ẻ tín dụng có số",
+        "cuối 1037",
+        "Xin lưu ý: Th ời gian lêntàu kết thúc 10 phút trước giờ",
+        "kh ởi hành.",
+        "Chuy ến tham quan không th ể đư ợc lên lịch lại.",
+        "153 .Đ iều gì được chỉra về chuy ến du lịch trên sông ?"
+      ],
+      "questions": [
+        {
+          "no": 153,
+          "part": 7,
+          "stem": "What is indicated about the river tour?",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "It is one hour long."
+            },
+            {
+              "k": "B",
+              "text": "It comes with a meal."
+            },
+            {
+              "k": "C",
+              "text": "It can be rescheduled."
+            },
+            {
+              "k": "D",
+              "text": "It sells out quickly"
+            }
+          ],
+          "answer": "B",
+          "explanation": "",
+          "category": "p7-detail-paraphrase"
+        },
+        {
+          "no": 154,
+          "part": 7,
+          "stem": "How many tickets did Mr. Califf purchase?",
+          "stemVi": "Ông Califf đã mua bao nhiêu vé?",
+          "options": [
+            {
+              "k": "A",
+              "text": "1",
+              "textVi": "1"
+            },
+            {
+              "k": "B",
+              "text": "3",
+              "textVi": "3"
+            },
+            {
+              "k": "C",
+              "text": "4",
+              "textVi": "4"
+            },
+            {
+              "k": "D",
+              "text": "7",
+              "textVi": "7"
+            }
+          ],
+          "answer": "C",
+          "explanation": "",
+          "category": "p7-detail-paraphrase"
+        },
+        {
+          "no": 155,
+          "part": 7,
+          "stem": "How can customers receive a discount on a walking tour?",
+          "stemVi": "Làm th ế nào khách hàng có th ể đư ợc giảm giá khi đi tour đi bộ?",
+          "options": [
+            {
+              "k": "A",
+              "text": "By making a reservation online",
+              "textVi": "Chúng có nhi ều màu s ắc khác nhau."
+            },
+            {
+              "k": "B",
+              "text": "By paying with a credit card",
+              "textVi": "Chúng yêu c ầu m ột khoản phí hàng năm."
+            },
+            {
+              "k": "C",
+              "text": "By requesting a coupon from the captain",
+              "textVi": "Chúng bao g ồm gi ảm giá cho nh ững đơn hàng"
+            },
+            {
+              "k": "D",
+              "text": "By mentioning a confirmation code",
+              "textVi": "Chúng có th ể đư ợc sử dụng đ ể mua nh ững m ặt hàng cá nhân."
+            }
+          ],
+          "answer": "D",
+          "explanation": "",
+          "category": "p7-detail-paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "test-03-q158-160",
+      "startNo": 158,
+      "endNo": 160,
+      "part": 7,
+      "passageType": "single",
+      "header": "Questions 158-160 refer to the following letter.",
+      "enParagraphs": [
+        "Kipbank Business Services",
+        "548 Sycamore Lake Road",
+        "Green Bay, WI 54301",
+        "Apri l2",
+        "Madeline Omar",
+        "Passionf lower Interior Design",
+        "1556 Deer Run Road",
+        "Green Bay, WI 54301",
+        "Dear Ms. Omar,",
+        "160",
+        "A business owner's days are filled with juggling",
+        "the wants, needs, and demands of customers, staff,",
+        "and suppliers. ---[1] ---.",
+        "158",
+        "Let Kipbank find the right solutions for your",
+        "small business so that you can focus on your",
+        "products and people. Kipbank offers checking",
+        "accounts, corporate credit cards, business loans, and",
+        "payroll and bookkeeping services. --- [2] ---. This",
+        "fall, we will also add financial planners to our team",
+        "to help you and your employees plan for your futures.",
+        "159",
+        "With our corporate credit cards, Kipbank",
+        "customers can take advantage of money -saving",
+        "offers from selected hotel, office supply, and air",
+        "travel partners. --- [3] ---. These deals",
+        "automatically applied to qualifed purchases. And the",
+        "business owner can p lace spending limits on each",
+        "card. ---[4] ---.",
+        "Please call us at 920 -555 -0122 to set up",
+        "appointment or just stop by when it isconvenient. We",
+        "look forward to meeting you and providing your",
+        "enterprise with superior service.",
+        "Sincerely,",
+        "Thomas Piskorksi, Kipbank Customer Concierge",
+        "15 8.What is suggested about Ms. Omar?",
+        "(A) She is an accountant.",
+        "(B) She works for Mr. Piskorksi.",
+        "(C) She operates a small company.",
+        "(D) She is a Kipbank customer."
+      ],
+      "viParagraphs": [
+        "Kipbank Business Services",
+        "548 Sycamore Lake Road",
+        "Green Bay, WI 54301",
+        "2/4",
+        "Madeline Omar",
+        "Passionf lower Interior Design",
+        "1556 Deer Run Road",
+        "Green Bay, WI 54301",
+        "Thưa cô Omar,",
+        "M ỗi ngày của m ộtch ủ doanh nghi ệp luôn tràn ngập",
+        "nh ững mong mu ốn, nhu c ầu và đòi h ỏi của khách",
+        "hàng, nhân viên và nhà cung c ấp. ---[1] ---.",
+        "Hãy đ ể Kipbank tìm ra gi ải pháp phù h ợp cho doanh",
+        "nghi ệp nh ỏ của bạn để bạn có thể tập trung vào s ản",
+        "ph ẩm và con ngư ời của mình. Kipbank cung c ấp tài",
+        "kho ản séc, thẻ tín dụng doanh nghi ệp, kho ản vay kinh",
+        "doanh, d ịch vụ tính lương và k ế toán. ---[2] ---. Mùa",
+        "thu này, chúng tôi cũng s ẽ bổ sung thêm nh ững ngư ời",
+        "lập kế ho ạch tài chính vào nhóm c ủa mình đ ể giúp",
+        "bạn và nhân viên c ủa bạn lập kế ho ạch cho tương lai.",
+        "V ới thẻ tín dụng doanh nghi ệp của chúng tôi, khách",
+        "hàng Kipbank có th ể tận dụng các ưu đãi ti ết kiệm",
+        "are tiền từ các đ ối tác khách s ạn, văn phòng và du l ịch",
+        "hàng không đư ợc chọn. ---[3]---. Các ưu đãi này đư ợc",
+        "tự động áp d ụng cho các giao d ịch mua đ ủ điều kiện.",
+        "Và ch ủ doanh nghi ệp có thể đặt giới hạn chi tiêu cho",
+        "m ỗi thẻ.---[4] ---.",
+        "an",
+        "Vui lòng g ọi cho chúng tôi theo s ố 920 -555 -0122 đ ể",
+        "đặt lịch h ẹn ho ặc ghé qua khi thu ận tiện. Chúng tôi",
+        "mong đư ợc gặp bạn và cung c ấp cho doanh nghi ệp",
+        "của bạn dịch v ụ ưu việt.",
+        "Trân trọng,",
+        "Thomas Piskorksi, Nhân viên h ỗ trợ khách hàng c ủa",
+        "Kipbank",
+        "15 8. Điều gì được gợi ý về cô Omar?",
+        "(A) Cô ấy là m ột kế toán viên.",
+        "(B) Cô ấy làm vi ệc cho ông Piskorksi.",
+        "(C) Cô ấy điều hành m ột công ty nh ỏ.",
+        "(D) Cô ấy là khách hàng c ủa Kipbank.",
+        "159 . Điều gì được chỉra về thẻ tín dụng?"
+      ],
+      "questions": [
+        {
+          "no": 159,
+          "part": 7,
+          "stem": "What is stated about the credit cards?",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "They come in a variety of colors."
+            },
+            {
+              "k": "B",
+              "text": "They require an annual fee."
+            },
+            {
+              "k": "C",
+              "text": "They include discounts on certain purchases."
+            },
+            {
+              "k": "D",
+              "text": "They can be used to buy personal items."
+            }
+          ],
+          "answer": "C",
+          "explanation": "",
+          "category": "p7-detail-paraphrase"
+        },
+        {
+          "no": 160,
+          "part": 7,
+          "stem": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? “Everyday financial details only add more distractions.”",
+          "stemVi": "Trong các v ịtrí được đánh d ấu [1], [2],[3], và [4] thì câu dư ới đây điền vào v ịtrí nào là phù hợp nh ất “Thông tin c hi tiếtvề tài chính hàng ngày ch ỉbổ sung thêm sự phiền nhiễu.”",
+          "options": [
+            {
+              "k": "A",
+              "text": "[1]",
+              "textVi": "$10,00"
+            },
+            {
+              "k": "B",
+              "text": "[2]",
+              "textVi": "$20,00"
+            },
+            {
+              "k": "C",
+              "text": "[3]",
+              "textVi": "$45,00"
+            },
+            {
+              "k": "D",
+              "text": "[4]",
+              "textVi": "$60,00"
+            }
+          ],
+          "answer": "A",
+          "explanation": "",
+          "category": "p7-vocab-insert"
+        }
+      ]
+    },
+    {
+      "id": "test-03-q164-167",
+      "startNo": 164,
+      "endNo": 167,
+      "part": 7,
+      "passageType": "single",
+      "header": "Questions 164-167 refer to the following advertisement.",
+      "enParagraphs": [
+        "Commbolt is for Everyone!",
+        "164",
+        "As a Commbolt customer, you ’ve come",
+        "expect the best in reliable high -speed Internet,",
+        "straightforward pricing options, and top -notch",
+        "customer service from friendly professionals who",
+        "are responsive to your every need. ---[1]",
+        "U nlike the competition, we promise to never lock",
+        "you into inflexible contracts or suddenly raise your",
+        "monthly bill without notice.",
+        "At Commbolt, we know you have options when",
+        "comes to choosing an Internet service provider.",
+        "--[2] ---. To show our gratitude for your loyalty, we",
+        "are offering a special limited-time referral bonus.",
+        "167",
+        "The way it works is simple .---[3] ---. You can",
+        "use e-mail, social media, or even text messages to tell",
+        "166",
+        "everyone about Commbolt. When a new user",
+        "signs up using your code, each of you will receive",
+        "165",
+        "a monetary credit. Receive $10 when new",
+        "referrals sign up for a monthly plan at $45, and",
+        "receive $20 for a plan costing $60 per month. The",
+        "best news? ---[4] ---. There is no limit to the credits;",
+        "the more people you sign up, the more money you",
+        "get.",
+        "Your unique code is XA4R177 .",
+        "16 4.What Commbolt benefit does the advertisement",
+        "mention?",
+        "(A) Its low prices",
+        "(B) Its excellent customer service",
+        "(C) Its lifetime contracts",
+        "(D) Its convenient installation schedule"
+      ],
+      "viParagraphs": [
+        "Commbolt dành cho t ất cả m ọi ngư ời!",
+        "to Là khách hàng c ủa Commbolt, b ạn luôn mong đ ợi",
+        "nh ững điều tốt nhất về Internet tốc độ cao đáng tin",
+        "cậy, các tùy ch ọn giá cả đơn gi ản và d ịch v ụ khách",
+        "hàng hàng đ ầu từ các chuyên gia thân thi ện đáp ứng",
+        "---. m ọi nhu cầu của bạn. ---[1] ---. Không gi ống như đ ối",
+        "thủ cạnh tranh, chúng tôi h ứa sẽ không bao gi ờ ràng",
+        "bu ộc bạn vào nh ững h ợp đồng không linh ho ạt hoặc",
+        "đột ngột tăng hóa đơn hàng tháng c ủa bạn mà không",
+        "cần thông báo trư ớc.",
+        "it",
+        "- Tại Commbolt, chúng tôi bi ết bạn có các lựa chọn khi",
+        "chọn nhà cung c ấp dịch vụ Internet.---[2] ---. Để thể",
+        "hiện lòng bi ết ơn của chúng tôi đối với lòng trung",
+        "thành của bạn, chúng tôi đang đưa ra ph ần thưởng giới",
+        "thiệu đặc biệt trong thời gian giới hạn.",
+        "Cách nó ho ạt động rất đơn giản.---[3] ---. Bạn có thể",
+        "sử dụng e-mail, m ạng xã hội hoặc thậm chí là tin nhắn",
+        "văn b ản để thông báo cho m ọi người về Commbolt.",
+        "Khi m ột ngư ời dùng m ới đăng ký b ằng mã c ủa bạn,",
+        "m ỗi ngư ời trong số các b ạn sẽ nh ận đư ợc m ột khoản",
+        "tín dụng b ằng tiền. Nh ận 10 đô la khi nh ững ngư ời",
+        "giới thiệu m ới đăng ký gói hàng tháng ở m ức 45 đô la",
+        "và nh ận 20 đô la cho gói có giá 60 đô la m ỗi tháng.",
+        "Tin tốt nhấtrồi đúng không ?---[4] ---.Không có gi ới",
+        "hạn v ề số tín dụng ; càng nhi ều ngư ời đăng ký, bạn",
+        "càng nh ận đư ợc nhiều tiền.",
+        "Mã duy nh ất của bạn là XA4R177.",
+        "164. Lợi ích nào của Commbolt mà qu ảng cáo đ ề cập",
+        "đến?",
+        "(A) G iá thấp",
+        "(B) D ịch v ụ khách hàng tuy ệt vời",
+        "(C) H ợp đồng trọn đời",
+        "(D) L ịch trình cài đặt thuận tiện",
+        "165 . Số tiền tối đa mà m ột khách hàng có th ể kiếm"
+      ],
+      "questions": [
+        {
+          "no": 165,
+          "part": 7,
+          "stem": "What is the maximum amount a customer can earn when one referred person signs up for service?",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "$10.00"
+            },
+            {
+              "k": "B",
+              "text": "$20.00"
+            },
+            {
+              "k": "C",
+              "text": "$45.00"
+            },
+            {
+              "k": "D",
+              "text": "$60.00"
+            }
+          ],
+          "answer": "B",
+          "explanation": "",
+          "category": "p7-detail-paraphrase"
+        },
+        {
+          "no": 166,
+          "part": 7,
+          "stem": "What is true about the Commbolt promotion?",
+          "stemVi": "Điều gì là đúng v ề khuy ến mãi của Commbolt ?",
+          "options": [
+            {
+              "k": "A",
+              "text": "It may not be posted on social media.",
+              "textVi": "Nó có th ể không đư ợc đăng trên phương ti ện truyền thông xã h ội."
+            },
+            {
+              "k": "B",
+              "text": "It does not provide credit for more than three referrals.",
+              "textVi": "Nó không cung c ấp tín dụng cho nhi ều hơn ba lượt giới thiệu."
+            },
+            {
+              "k": "C",
+              "text": "It is expected to run for a full year.",
+              "textVi": "Nó d ự kiến sẽ ho ạt động trong c ả năm."
+            },
+            {
+              "k": "D",
+              "text": "It rewards both new and existing customers.",
+              "textVi": "Nó mang l ại lợi ích cho cả khách hàng m ới và khách hàng hi ện tại."
+            }
+          ],
+          "answer": "D",
+          "explanation": "",
+          "category": "p7-detail-paraphrase"
+        },
+        {
+          "no": 167,
+          "part": 7,
+          "stem": "In which of the positions marked [1], [2], [3]. or [4] does the following sentence best belong? “Just share your unique referral code with friends and family.”",
+          "stemVi": "Trong các v ịtrí được đánh d ấu [1], [2], [3]ho ặc [4]thìcâu dư ới đây điền vào vịtrí nào là phù hợp nh ất “Ch ỉcần chia sẻ mã gi ới thiệu duy nh ất của bạn với nh ững ngư ời bạn và gia đình.\"",
+          "options": [
+            {
+              "k": "A",
+              "text": "[1]",
+              "textVi": "Đ ể cung c ấp thông tin chi tiết về chính sách quy ền"
+            },
+            {
+              "k": "B",
+              "text": "[2]",
+              "textVi": "Đ ể đề xu ất m ột cuộc kh ảo sát về thói quen ngân"
+            },
+            {
+              "k": "C",
+              "text": "[3]",
+              "textVi": "Đ ể yêu cầu nhân viên ngân hàng th ử nghi ệm m ột"
+            },
+            {
+              "k": "D",
+              "text": "[4] 168. What is indicated about Sarah ’s Catering ?",
+              "textVi": "Đ ể thông báo cho ngư ời quản lý về m ột vấn đề của công ty"
+            },
+            {
+              "k": "A",
+              "text": "It uses locally sourced products.",
+              "textVi": "Đ ể cung c ấp thông tin chi tiết về chính sách quy ền"
+            },
+            {
+              "k": "B",
+              "text": "It is twenty years old.",
+              "textVi": "Đ ể đề xu ất m ột cuộc kh ảo sát về thói quen ngân"
+            },
+            {
+              "k": "C",
+              "text": "It specializes mainly in weddings.",
+              "textVi": "Đ ể yêu cầu nhân viên ngân hàng th ử nghi ệm m ột"
+            },
+            {
+              "k": "D",
+              "text": "It has an on-site dining room. 169 . The word “taste ” in paragraph 1, line 4, is closest in meaning to",
+              "textVi": "Đ ể thông báo cho ngư ời quản lý về m ột vấn đề của công ty"
+            },
+            {
+              "k": "A",
+              "text": "preference",
+              "textVi": "Đ ể cung c ấp thông tin chi tiết về chính sách quy ền"
+            },
+            {
+              "k": "B",
+              "text": "sample",
+              "textVi": "Đ ể đề xu ất m ột cuộc kh ảo sát về thói quen ngân"
+            },
+            {
+              "k": "C",
+              "text": "experience",
+              "textVi": "Đ ể yêu cầu nhân viên ngân hàng th ử nghi ệm m ột"
+            },
+            {
+              "k": "D",
+              "text": "flavor 170 . What is mentioned as a service provided by Sarah ’s Catering?",
+              "textVi": "Đ ể thông báo cho ngư ời quản lý về m ột vấn đề của công ty"
+            },
+            {
+              "k": "A",
+              "text": "Entertainment planning",
+              "textVi": "Đ ể cung c ấp thông tin chi tiết về chính sách quy ền"
+            },
+            {
+              "k": "B",
+              "text": "Cooking demonstrations",
+              "textVi": "Đ ể đề xu ất m ột cuộc kh ảo sát về thói quen ngân"
+            },
+            {
+              "k": "C",
+              "text": "Cleanup after meals",
+              "textVi": "Đ ể yêu cầu nhân viên ngân hàng th ử nghi ệm m ột"
+            },
+            {
+              "k": "D",
+              "text": "Rentals of tables and chairs 171 . Who most likely is Mr. Liu?",
+              "textVi": "Đ ể thông báo cho ngư ời quản lý về m ột vấn đề của công ty"
+            },
+            {
+              "k": "A",
+              "text": "An employee of Sarah ’s Catering",
+              "textVi": "Đ ể cung c ấp thông tin chi tiết về chính sách quy ền"
+            },
+            {
+              "k": "B",
+              "text": "A professional event manager",
+              "textVi": "Đ ể đề xu ất m ột cuộc kh ảo sát về thói quen ngân"
+            },
+            {
+              "k": "C",
+              "text": "A customer of Sarah ’s Catering",
+              "textVi": "Đ ể yêu cầu nhân viên ngân hàng th ử nghi ệm m ột"
+            },
+            {
+              "k": "D",
+              "text": "An assistant at a marketing firm 172. Why does Mr. Steuber write to Ms.Rajan?",
+              "textVi": "Đ ể thông báo cho ngư ời quản lý về m ột vấn đề của công ty"
+            },
+            {
+              "k": "A",
+              "text": "To invite her to a professional event",
+              "textVi": "Đ ể cung c ấp thông tin chi tiết về chính sách quy ền"
+            },
+            {
+              "k": "B",
+              "text": "To check on the status of a meeting",
+              "textVi": "Đ ể đề xu ất m ột cuộc kh ảo sát về thói quen ngân"
+            },
+            {
+              "k": "C",
+              "text": "To make travel plans for a business trip",
+              "textVi": "Đ ể yêu cầu nhân viên ngân hàng th ử nghi ệm m ột"
+            },
+            {
+              "k": "D",
+              "text": "To ask about an assistan t’sperformance 173 . At 10:45 A. M ., what does Mr. Steuber most likely mean when he writes, “Let me check with my supervisor”?",
+              "textVi": "Đ ể thông báo cho ngư ời quản lý về m ột vấn đề của công ty"
+            },
+            {
+              "k": "A",
+              "text": "He needs final approval on a book design.",
+              "textVi": "Đ ể cung c ấp thông tin chi tiết về chính sách quy ền"
+            },
+            {
+              "k": "B",
+              "text": "He would like advice on changing appointment.",
+              "textVi": "Đ ể đề xu ất m ột cuộc kh ảo sát về thói quen ngân"
+            },
+            {
+              "k": "C",
+              "text": "He requires access to the corporate calendar.",
+              "textVi": "Đ ể yêu cầu nhân viên ngân hàng th ử nghi ệm m ột"
+            },
+            {
+              "k": "D",
+              "text": "He is uncertain how to add team members to the chat. 174 . Who most likely is Ms. Benoit?",
+              "textVi": "Đ ể thông báo cho ngư ời quản lý về m ột vấn đề của công ty"
+            },
+            {
+              "k": "A",
+              "text": "A writer",
+              "textVi": "Đ ể cung c ấp thông tin chi tiết về chính sách quy ền"
+            },
+            {
+              "k": "B",
+              "text": "A designer",
+              "textVi": "Đ ể đề xu ất m ột cuộc kh ảo sát về thói quen ngân"
+            },
+            {
+              "k": "C",
+              "text": "A production editor",
+              "textVi": "Đ ể yêu cầu nhân viên ngân hàng th ử nghi ệm m ột"
+            },
+            {
+              "k": "D",
+              "text": "A printing plant supervisor 175 . What will Ms. Rajan probably do next?",
+              "textVi": "Đ ể thông báo cho ngư ời quản lý về m ột vấn đề của công ty"
+            },
+            {
+              "k": "A",
+              "text": "Suggest solutions to a printing issue",
+              "textVi": "Đ ể cung c ấp thông tin chi tiết về chính sách quy ền"
+            },
+            {
+              "k": "B",
+              "text": "Arrange to visit the Singapore plant",
+              "textVi": "Đ ể đề xu ất m ột cuộc kh ảo sát về thói quen ngân"
+            },
+            {
+              "k": "C",
+              "text": "Attend a meeting with Ms. Luong",
+              "textVi": "Đ ể yêu cầu nhân viên ngân hàng th ử nghi ệm m ột"
+            },
+            {
+              "k": "D",
+              "text": "Reschedule a video conference 176. Who was originally scheduled to perform at Bramley Theater?",
+              "textVi": "Đ ể thông báo cho ngư ời quản lý về m ột vấn đề của công ty"
+            },
+            {
+              "k": "A",
+              "text": "Johanna Greenblatt",
+              "textVi": "Đ ể cung c ấp thông tin chi tiết về chính sách quy ền"
+            },
+            {
+              "k": "B",
+              "text": "The Blass Brothers Band",
+              "textVi": "Đ ể đề xu ất m ột cuộc kh ảo sát về thói quen ngân"
+            },
+            {
+              "k": "C",
+              "text": "The Rolling Dozen",
+              "textVi": "Đ ể yêu cầu nhân viên ngân hàng th ử nghi ệm m ột"
+            },
+            {
+              "k": "D",
+              "text": "Jefferson Cage 177 . What does the schedule suggest about Rambling River Festival?",
+              "textVi": "Đ ể thông báo cho ngư ời quản lý về m ột vấn đề của công ty"
+            },
+            {
+              "k": "A",
+              "text": "It takes place annually.",
+              "textVi": "Đ ể cung c ấp thông tin chi tiết về chính sách quy ền"
+            },
+            {
+              "k": "B",
+              "text": "It requires a ticket for entry.",
+              "textVi": "Đ ể đề xu ất m ột cuộc kh ảo sát về thói quen ngân"
+            },
+            {
+              "k": "C",
+              "text": "Itfeatures local food vendors.",
+              "textVi": "Đ ể yêu cầu nhân viên ngân hàng th ử nghi ệm m ột"
+            },
+            {
+              "k": "D",
+              "text": "It is mainly an outdoor event. 178 . According to the text message, what audience members do at Cole Hall?",
+              "textVi": "Đ ể thông báo cho ngư ời quản lý về m ột vấn đề của công ty"
+            },
+            {
+              "k": "A",
+              "text": "Check coats",
+              "textVi": "Đ ể cung c ấp thông tin chi tiết về chính sách quy ền"
+            },
+            {
+              "k": "B",
+              "text": "Store bulky items",
+              "textVi": "Đ ể đề xu ất m ột cuộc kh ảo sát về thói quen ngân"
+            },
+            {
+              "k": "C",
+              "text": "Buy concert tickets",
+              "textVi": "Đ ể yêu cầu nhân viên ngân hàng th ử nghi ệm m ột"
+            },
+            {
+              "k": "D",
+              "text": "Pick up a schedule of events 179 . In the text message, the word “pushed” in paragraph 2, line 1, is closest in meaning to",
+              "textVi": "Đ ể thông báo cho ngư ời quản lý về m ột vấn đề của công ty"
+            },
+            {
+              "k": "A",
+              "text": "moved",
+              "textVi": "Đ ể cung c ấp thông tin chi tiết về chính sách quy ền"
+            },
+            {
+              "k": "B",
+              "text": "extended",
+              "textVi": "Đ ể đề xu ất m ột cuộc kh ảo sát về thói quen ngân"
+            },
+            {
+              "k": "C",
+              "text": "managed",
+              "textVi": "Đ ể yêu cầu nhân viên ngân hàng th ử nghi ệm m ột"
+            },
+            {
+              "k": "D",
+              "text": "pressured 180 . When will Kirschau perform?",
+              "textVi": "Đ ể thông báo cho ngư ời quản lý về m ột vấn đề của công ty"
+            },
+            {
+              "k": "A",
+              "text": "At 3:30 P.M . on Friday",
+              "textVi": "Đ ể cung c ấp thông tin chi tiết về chính sách quy ền"
+            },
+            {
+              "k": "B",
+              "text": "At 8:00 P.M. on Friday",
+              "textVi": "Đ ể đề xu ất m ột cuộc kh ảo sát về thói quen ngân"
+            },
+            {
+              "k": "C",
+              "text": "At 2:30 P.M . on Saturday",
+              "textVi": "Đ ể yêu cầu nhân viên ngân hàng th ử nghi ệm m ột"
+            },
+            {
+              "k": "D",
+              "text": "At 6:30 P.M . on Saturday",
+              "textVi": "Đ ể thông báo cho ngư ời quản lý về m ột vấn đề của công ty"
+            }
+          ],
+          "answer": "C",
+          "explanation": "",
+          "category": "p7-vocab-insert"
+        }
+      ]
+    },
+    {
+      "id": "test-03-q181-185",
+      "startNo": 181,
+      "endNo": 185,
+      "part": 7,
+      "passageType": "double",
+      "header": "Questions 181 -185 refer to the following e-mail and article.",
+      "enParagraphs": [
+        "181",
+        "To: All Branch Managers",
+        "From: Fran Corliss",
+        "181",
+        "Subject: Survey results on mobile banking",
+        "Date: April 7",
+        "Hello all,",
+        "Ogden Bank recently conducted a survey o f its",
+        "customers concerning mobile banking. Here are",
+        "some key takeaways.",
+        "Over 95 percent of our customers own a mobile",
+        "device. However, although interest in mobile",
+        "182",
+        "banking is high , only 39 percent of our",
+        "customers use our application. Some customers",
+        "cite security concerns (23 percen t), but a majority",
+        "(78 percent) say that they simply do not think the",
+        "app works well.",
+        "184",
+        "A mandatory meeting for all branch",
+        "managers will be held at our headquarters on",
+        "April 12 at 4:00 PM. to brainstorm strategies for",
+        "responding to this challenge.",
+        "Be st,",
+        "Fran Corliss",
+        "Director of Mobile Banking, Ogden Bank"
+      ],
+      "viParagraphs": [
+        "Kính g ửi:tất cả qu ản lý chi nhánh",
+        "T ừ: Fran Corliss",
+        "Ch ủ đề: Kết quả kh ảo sát về ngân hàng đi ện tử",
+        "Ngày: 7 tháng 4",
+        "Chào m ọi người,",
+        "Ngân hàng Ogden g ần đây đã tiến hành m ột cuộc khảo",
+        "sát khách hàng liên quan đ ến dịch v ụ ngân hàng điện",
+        "tử. Dư ới đây là một số điểm chính.",
+        "Hơn 95 ph ần trăm khách hàng c ủa chúng tôi s ở hữu",
+        "m ột thiết bịdi động. Tuy nhiên, m ặc dù sự quan tâm",
+        "đến ngân hàng điện tử rất cao nhưng ch ỉcó 39% khách",
+        "hàng s ử dụng ứng d ụng c ủa chúng tôi. M ột số khách",
+        "hàng nêu ra m ối lo ngại về bảo m ật (23%), nhưng đa",
+        "số (78%) nói r ằng h ọ đơn gi ản không nghĩ ứng d ụng",
+        "này ho ạt động tốt.",
+        "M ột cuộc họp bắt buộc đối với tất cả các qu ản lý chi",
+        "nhánh s ẽ đư ợc tổ chức tại trụ sở chính c ủa chúng tôi",
+        "vào lúc 4 gi ờ chiều ngày 12 tháng 4. đ ể suy nghĩ các",
+        "chiến lược để đáp lạithách th ức này.",
+        "Trân trọng ,",
+        "Fran Corliss",
+        "Giám đ ốc ngân hàng đi ện tử, Ogden Bank",
+        "181 . M ục đích của e-mail là gì?"
+      ],
+      "questions": [
+        {
+          "no": 181,
+          "part": 7,
+          "stem": "What is one purpose of the e -mail?",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "To provide details on a new privacy policy"
+            },
+            {
+              "k": "B",
+              "text": "To propose a survey of banking habits"
+            },
+            {
+              "k": "C",
+              "text": "To ask bank staff to test a mobile app"
+            },
+            {
+              "k": "D",
+              "text": "To infor m managers of a company problem"
+            }
+          ],
+          "answer": "D",
+          "explanation": "",
+          "category": "p7-main-idea"
+        },
+        {
+          "no": 182,
+          "part": 7,
+          "stem": "According to the e -mail, what percentage of the bank ’s customers use the mobile app?",
+          "stemVi": "Theo e -mail, bao nhiêu ph ần trăm khách hàng c ủa ngân hàng s ử dụng ứng d ụng di động?",
+          "options": [
+            {
+              "k": "A",
+              "text": "23 percent",
+              "textVi": "xem xét"
+            },
+            {
+              "k": "B",
+              "text": "39 percent",
+              "textVi": "ch ờ đợi"
+            },
+            {
+              "k": "C",
+              "text": "78 percent",
+              "textVi": "chu ẩn bịcho"
+            },
+            {
+              "k": "D",
+              "text": "95 percent",
+              "textVi": "dự kiến"
+            }
+          ],
+          "answer": "B",
+          "explanation": "",
+          "category": "p7-cross-ref"
+        },
+        {
+          "no": 183,
+          "part": 7,
+          "stem": "In the article, the word “anticipates” paragraph 3, line 5, is closest in meaning to",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "considers"
+            },
+            {
+              "k": "B",
+              "text": "waits for"
+            },
+            {
+              "k": "C",
+              "text": "prepares for"
+            },
+            {
+              "k": "D",
+              "text": "expects"
+            }
+          ],
+          "answer": "D",
+          "explanation": "",
+          "category": "p7-vocab-insert"
+        },
+        {
+          "no": 184,
+          "part": 7,
+          "stem": "Who most likely attended a meeting at Ogden Bank headquarters on April 12 ?",
+          "stemVi": "Ai có nhiều kh ả năng tham d ự cuộc họp tạitrụ sở chính c ủa Ngân hàng Ogden vào ngày 12 /4?",
+          "options": [
+            {
+              "k": "A",
+              "text": "Mr. Panzius",
+              "textVi": "Đ ể đánh d ấu m ột số cuốn sách trong thư vi ện"
+            },
+            {
+              "k": "B",
+              "text": "Ms. DeFreese",
+              "textVi": "Đ ể thông báo thay đ ổi giờ ho ạt động của thư viện"
+            },
+            {
+              "k": "C",
+              "text": "Mr. Baum",
+              "textVi": "Đ ể qu ảng cáo m ột hoạt động tại thư viện"
+            },
+            {
+              "k": "D",
+              "text": "Ms. Reed",
+              "textVi": "Đ ể giới thiệu m ột thủ thư m ới"
+            }
+          ],
+          "answer": "B",
+          "explanation": "",
+          "category": "p7-inference"
+        },
+        {
+          "no": 185,
+          "part": 7,
+          "stem": "What is suggested about Ogden Bank management?",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "It prefers that account holders do their banking in person."
+            },
+            {
+              "k": "B",
+              "text": "It is considering offering free checking to new account holders."
+            },
+            {
+              "k": "C",
+              "text": "It is in the process of hiring more staff."
+            },
+            {
+              "k": "D",
+              "text": "It prioritizes improvements in customer experience."
+            }
+          ],
+          "answer": "D",
+          "explanation": "",
+          "category": "p7-inference"
+        }
+      ]
+    },
+    {
+      "id": "test-03-q186-190",
+      "startNo": 186,
+      "endNo": 190,
+      "part": 7,
+      "passageType": "triple",
+      "header": "Questions 186 -190 refer to the following notice, Web page and e",
+      "enParagraphs": [
+        "Attention, Library Members",
+        "186",
+        "The Westwood Library is excited to announce",
+        "the start of a book club, which is open to all",
+        "189",
+        "library members . The club will meet on the last",
+        "Thursday of each month, from 7:00 to 9:00 P .",
+        "in the Harrison Meeting Room, to discuss a book",
+        "187",
+        "chosen by one of our professional staff . From",
+        "January to June, we will read recently published",
+        "nonfiction works ,and from July to December, we",
+        "will focus on contemporary fiction titles. For more",
+        "information, visit www.westwoodlibrary.org",
+        "speak with the staff at the circulation desk.",
+        "https://www.westwoodlibrary.org/bookclub",
+        "We hope you will join us for the book club on the",
+        "last Thursday of each month at 7:00 P.M.! Below are",
+        "the titles selected for the firsthalf of the year.",
+        "187",
+        "January: Wild Open Range by Jaxon",
+        "McDonald",
+        "February: The Journey of a Song by Lucy Xi",
+        "March: Due North: Adventures in Alaska’s Northern",
+        "Territory by Isabel Beck",
+        "April: The Art of Mindful Carpentry by Peter",
+        "Landers",
+        "188",
+        "May: Mary Swan: A Legend Before Her Time",
+        "by Kai Noble",
+        "June: To Be Announced",
+        "To: Lisa Calle <lcalle@worldmail.com>",
+        "From: Gail Frey <gfrey@myemail.com>",
+        "Date :March 27",
+        "Sub ject: Book club",
+        "189",
+        "Dear Ms. Calle,",
+        "It was delightful to see you leading the book club",
+        "yesterday evening. Ms. Beck’s Due North",
+        "lengthy, and it was a challenge to finish it before",
+        "190",
+        "the meeting .However, I have to thank you for",
+        "choosing that book because it revived my",
+        "childhood interest in traveling to Alaska. In fact,",
+        "I’ve already looked up some tours!",
+        "The club meeting was packed, and I hardly g ot to",
+        "talk to you. We should catch up sometime soon.",
+        "Perhaps we might try the new French restaurant on",
+        "Looper Street. I hear it is amazing and reasonably",
+        "priced.",
+        "Sincerely,",
+        "Gai lFrey"
+      ],
+      "viParagraphs": [
+        "Lưu ý, Thành viên thư vi ện",
+        "Thư vi ện Westwood vui m ừng thông báo v ề việc",
+        "thành lập câu lạc bộ sách dành cho t ất cả thành viên",
+        "thư viện. Câu l ạc bộ sẽ họp vào th ứ Năm cu ối cùng",
+        "M. của m ỗi tháng, từ 7 giờ đến 9 giờ tối trong phòng h ọp",
+        "Harrison, đ ể thảo luận về cuốn sách đư ợc ch ọn b ởi",
+        "m ột trong những nhân viên chuyên nghi ệp của chúng",
+        "tôi. Từ tháng 1 đ ến tháng 6, chúng tôi s ẽ đọc các tác",
+        "ph ẩm phi hư c ấu đư ợc xuất bản gần đây và từ tháng 7",
+        "đến tháng 12, chúng tôi s ẽ tập trung vào các t ựa sách",
+        "or tiểu thuy ết đương đ ại. Để biết thêm thông tin, hãy truy",
+        "cập www.westwoodlibrary.org ho ặc nói chuy ện v ới",
+        "nhân viên t ạibàn lưu thông.",
+        "https://www.westwoodlibrary.org/bookclub",
+        "Chúng tôi hy v ọng b ạn sẽ tham gia câu l ạc bộ sách v ới",
+        "chúng tôi vào th ứ Năm cu ối cùng của m ỗi tháng lúc 7",
+        "giờ tối! Dư ới đây là nh ững tựa sách đư ợc ch ọn cho",
+        "nửa đầu năm.",
+        "Tháng 1: Wild Open Range của Jaxon McDonald",
+        "Tháng 2: The Journey of a Song của Lucy Xi",
+        "Tháng 3: Due North: Adventures in Alaska’s Northern",
+        "Territory của Isabel Beck",
+        "Tháng 4: The Art of Mindful Carpentry của Peter",
+        "Landers",
+        "Tháng 5: Mary Swan: A Legend Before Her Time của",
+        "Kai Noble",
+        "Tháng 6: S ẽ đư ợc công b ố",
+        "Kính g ửi: Lisa Calle <lcalle@worldmail.com>",
+        "Từ: Gail Frey <gfrey@myemail.com>",
+        "Ngày: 27 tháng 3",
+        "Ch ủ đề: Câu lạc bộ sách",
+        "Kính g ửi cô Calle,",
+        "Th ật vui khi thấy bạn dẫn dắt câu lạc bộ sách tối hôm",
+        "is qua. Due North của cô Beck r ất dài và việc hoàn thành",
+        "nó trư ớc cu ộc họp là m ột thách thức. Tuy nhiên, tôi",
+        "ph ải cảm ơn b ạn vì đã chọn cu ốn sách đó vì nó đã làm",
+        "sống lại niềm đam mê du l ịch đ ến Alaska th ời thơấu",
+        "của tôi. Trên th ực tế, tôi đã tra cứu m ột số chuy ến",
+        "tham quan!",
+        "Cu ộc họp câu l ạc bộ đã ch ật cứng và tôi h ầu như",
+        "không có cơ hộinói chuy ện với bạn. Chúng ta nên g ặp",
+        "lại nhau sớm thôi. Có lẽ chúng ta nên th ử đến nhà hàng",
+        "Pháp m ới trên phố Looper. Tôi nghe nói nó th ật tuyệt",
+        "vời và giá cả hợp lý.",
+        "Trân trọng,",
+        "Gail Frey",
+        "186 . M ục đích của thông báo là gì?"
+      ],
+      "questions": [
+        {
+          "no": 186,
+          "part": 7,
+          "stem": "What is the purpose of the notice?",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "To highlight some books in the library"
+            },
+            {
+              "k": "B",
+              "text": "To announce a change in library hours"
+            },
+            {
+              "k": "C",
+              "text": "To promote an activity at the library"
+            },
+            {
+              "k": "D",
+              "text": "To introduce a new librarian"
+            }
+          ],
+          "answer": "C",
+          "explanation": "",
+          "category": "p7-main-idea"
+        },
+        {
+          "no": 187,
+          "part": 7,
+          "stem": "What is suggested about the book Wild Open Range?",
+          "stemVi": "Đi ều gì đư ợc gợi ý về cuốn sách Wild Open Range ?",
+          "options": [
+            {
+              "k": "A",
+              "text": "Itis a best-selling title.",
+              "textVi": "Đây là t ựa sách bán ch ạy nh ất."
+            },
+            {
+              "k": "B",
+              "text": "It is a work of nonfiction.",
+              "textVi": "Đây là m ột tác ph ẩm phi hư c ấu."
+            },
+            {
+              "k": "C",
+              "text": "It was published ten years ago.",
+              "textVi": "Nó đã đư ợc xuất bản cách đây mư ời năm."
+            },
+            {
+              "k": "D",
+              "text": "It is available at a discount for librarymembers.",
+              "textVi": "Nó đư ợc giảm giá cho các thành viên thư vi ện."
+            }
+          ],
+          "answer": "B",
+          "explanation": "",
+          "category": "p7-inference"
+        },
+        {
+          "no": 188,
+          "part": 7,
+          "stem": "What author most likely wrote about a famous person?",
+          "stemVi": "Tác giả nào có th ể viết về m ột người nổi tiếng?",
+          "options": [
+            {
+              "k": "A",
+              "text": "Jaxon McDonald",
+              "textVi": "Jaxon McDonald"
+            },
+            {
+              "k": "B",
+              "text": "Lu cy Xi",
+              "textVi": "Lu cy Xi"
+            },
+            {
+              "k": "C",
+              "text": "Peter Landers",
+              "textVi": "Peter Landers"
+            },
+            {
+              "k": "D",
+              "text": "Kai Noble",
+              "textVi": "Kai Noble"
+            }
+          ],
+          "answer": "D",
+          "explanation": "",
+          "category": "p7-inference"
+        },
+        {
+          "no": 189,
+          "part": 7,
+          "stem": "What can be concluded about Ms. Calle?",
+          "stemVi": "Có thể kết luận gì về bà Calle?",
+          "options": [
+            {
+              "k": "A",
+              "text": "She is a library staff member.",
+              "textVi": "Cô ấy là nhân viên thư vi ện."
+            },
+            {
+              "k": "B",
+              "text": "She has written book reviews.",
+              "textVi": "Cô ấy đã viết bàiđánh giá sách ."
+            },
+            {
+              "k": "C",
+              "text": "She is Ms. Frey ’s supervisor.",
+              "textVi": "Cô ấy là ngư ời giám sát của cô Frey."
+            },
+            {
+              "k": "D",
+              "text": "She favors historical fiction.",
+              "textVi": "Cô ấy thích tiểu thuy ết lịch sử."
+            }
+          ],
+          "answer": "A",
+          "explanation": "",
+          "category": "p7-cross-ref"
+        },
+        {
+          "no": 190,
+          "part": 7,
+          "stem": "What does Ms. Frey indicate about the book she read?",
+          "stemVi": "Cô Frey chỉra gì về cuốn sách cô ấy đọc?",
+          "options": [
+            {
+              "k": "A",
+              "text": "It discussed a topic that was unfamiliar to her.",
+              "textVi": "Đơn đ ặt hàng không th ể thay đổi."
+            },
+            {
+              "k": "B",
+              "text": "It had parts that she thought were inaccurate.",
+              "textVi": "Đ ơn đặthàng đư ợc đặt ít hơn 48 gi ờ trước khi"
+            },
+            {
+              "k": "C",
+              "text": "It was easy to read in the time available.",
+              "textVi": "Đơn đ ặt hàng ph ải đư ợc thanh toán khi chúng"
+            },
+            {
+              "k": "D",
+              "text": "It inspired her to explore an old interest.",
+              "textVi": "Đơn hàng không th ể đư ợc hoàn ti ền trong vòng 24 gi ờ kể từ khi nh ận hàng."
+            }
+          ],
+          "answer": "D",
+          "explanation": "",
+          "category": "p7-cross-ref"
+        }
+      ]
+    },
+    {
+      "id": "test-03-q191-195",
+      "startNo": 191,
+      "endNo": 195,
+      "part": 7,
+      "passageType": "triple",
+      "header": "Questions 191 -195 refer to the following e-mails and receipt.",
+      "enParagraphs": [
+        "From: Ta tiana Schwartz",
+        "<orders @georgestreetsweets.co.uk>",
+        "To: Alejandro Ordaz",
+        "<aordaz@brooksidestationery.co.uk>",
+        "Date: 28 April",
+        "Sub ject: Conf irmation of order number 47892",
+        "Attachment: Order receip t",
+        "Dear Mr. Ordaz ,",
+        "Thank you for placing an order with George Street",
+        "Sweets. Th is e-mail is to confirm that we have",
+        "received your request. Your receipt has been attached",
+        "to this e-mail.",
+        "If you have any questions or n eed to make any",
+        "changes to your order, p lease reply to thismessage or",
+        "phone us at (091) 498 0172. Note that we are unable",
+        "to accommodate order changes that are submitted",
+        "less than 48 hours before your scheduled pickup t i",
+        "Ifpicking up your order, we are located at 29 George",
+        "Street. Parking is available next door, directly behind",
+        "192",
+        "Spike ’s Cycle Shop. We offer delivery",
+        "customers within 10 kilometres of our shop for a",
+        "191",
+        "fee of £2.50. Please note that cancellations",
+        "within 24 hours of your pickup or delivery time",
+        "will not be refunded.",
+        "Sincerely,",
+        "Tatiana Schwartz",
+        "George Street Sweets",
+        "Order : 47892",
+        "Date of Order : 28 April",
+        "Pickup Date and Time : N/A",
+        "Delivery Date and Time : 2 May, 11:30 AM.",
+        "Delivery Location : 2 Spen Lane, Business Suite 202",
+        "Payment Method : Credit Card -Alejandro Ordaz",
+        "Customisation Instructions : None",
+        "Item Cost",
+        "18 – inch round cake £32.00",
+        "(chocolate with vanilla icing)",
+        "1 set of candles £5.00",
+        "192",
+        "Delivery £2.50",
+        "Total £39.50",
+        "From: Alejandro Ordaz",
+        "<aordaz@brooksidestationery.co.uk>",
+        "To :Tatiana Schwartz",
+        "<orders@ georgestrectsweets.co.uk>",
+        "Date: 29 April",
+        "Subiect: RE: Confirmation of order number 47892",
+        "Dear Ms. Schwart z,",
+        "Ireceived my order confirmation e -mail and receipt,",
+        "193",
+        "and Inoticed an error. It seems that the person to",
+        "whom I spoke on the phone while placing my",
+        "order did not copy down the message I requested",
+        "The customisation I specified was that “H appy",
+        "Retirement” be written on top.",
+        "I hope it will still be possible to include this message",
+        "194",
+        "despite the timing. Please respond to this e -mail",
+        "195",
+        "to confirm. Also, there will be more guests than",
+        "I originally expected, so I might contact your",
+        "business again to place an additional order.",
+        "Best,",
+        "Alejandro Ordaz"
+      ],
+      "viParagraphs": [
+        "T ừ:Ta tiana Schwartz",
+        "<orders @georgestreetsweets.co.uk>",
+        "Đ ến: Alejandro Ordaz",
+        "<aordaz@brooksidestationery.co.uk>",
+        "Ngày: 28 tháng 4",
+        "Ch ủ đề: Xác nh ận đơn hàng s ố 47892",
+        "T ệp đính kèm: Biên nh ận đặt hàng",
+        "Thưa ông Ordaz ,",
+        "C ảm ơn b ạn đã đ ặt hàng v ới George Street Sweets.",
+        "Email này nh ằm xác nh ận rằng chúng tôi đã nh ận",
+        "đư ợc yêu c ầu của bạn. Biên nh ận của bạn đã đư ợc",
+        "đính kèm vào e -mail này.",
+        "N ếu bạn có bất kỳ câu h ỏi nào hoặc cần thực hiện bất",
+        "kỳ thay đ ổi nào đối với đơn hàng c ủa mình, vui lòng",
+        "trả lời tin nhắn này ho ặc gọi điện cho chúng tôi theo",
+        "số (091) 498 0172. Lưu ý r ằng chúng tôi không th ể",
+        "me. đáp ứng các thay đ ổi đơn hàng đư ợc gửi ít hơn 48 giờ",
+        "trước thời điểm nh ận hàng theo l ịch trình của bạn.",
+        "N ếu mu ốn lấy đơn đ ặt hàng của bạn, chúng tôi có trụ",
+        "to sở tại 29 George Street. Bãi đ ậu xe có s ẵn bên c ạnh,",
+        "ngay phía sau cửa hàng Spike's Cycle. Chúng tôi",
+        "cung c ấp dịch v ụ giao hàng cho khách hàng trong",
+        "ph ạm vi 10 km tính t ừ cửa hàng c ủa chúng tôi v ới",
+        "m ức phí £2,50. Xin lưu ý r ằng việc hủy trong vòng",
+        "24 giờ kể từ thời điểm lấy hàng ho ặc giao hàng c ủa",
+        "bạn sẽ không đư ợc hoàn l ại tiền.",
+        "Trân trọng,",
+        "Tatiana Schwartz",
+        "George Street Sweets",
+        "Đơn hàng : 47892",
+        "Ngày đ ặt hàng : 28 tháng 4",
+        "Ngày gi ờ nh ận hàng : Không áp d ụng",
+        "Ngày và gi ờ giao hàng : 2 tháng 5, 11:30 sáng.",
+        "Nơi giao hàng : 2 Spen Lane, Business Suite 202",
+        "Phương th ứ c thanh toán : Thẻ tíndụng -Alejandro",
+        "Ordaz",
+        "Hư ớng d ẫn tùy ch ỉnh : Không có",
+        "M ặt hàng Giá",
+        "Bánh tròn 18 inch (sô cô la £32.00",
+        "với kem vani)",
+        "1 bộ nến £5.00",
+        "V ận chuy ển £2.50",
+        "T ổng cộng £39.50",
+        "T ừ:Alejandro Ordaz",
+        "<aordaz@brooksidestationery.co.uk>",
+        "Đ ến: Tatiana Schwartz",
+        "<orders@ georgestrectsweets.co.uk>",
+        "Ngày: 29 tháng 4",
+        "Tiêu đ ề:trả lời: Xác nh ận đơn hàng s ố 47892",
+        "Kính g ửi cô Schwart z,",
+        "Tôi đã nh ận đư ợc email và biên nh ận xác nh ận đơn",
+        "hàng c ủa mình và tôi nh ận thấy có l ỗi. Có v ẻ như",
+        "ngư ời mà tôi đã nói chuy ện qua đi ện tho ại khi đặt",
+        ". hàng đã không sao chép tin nh ắn mà tôi yêu c ầu. Tùy",
+        "ch ỉnh mà tôi đã ch ỉ định là dòng ch ữ “Happy",
+        "Retirement” đư ợc viết lên trên.",
+        "Tôi hy v ọng v ẫn có thể đưa thông đi ệp này vào b ất",
+        "ch ấp thời gian. Vui lòng tr ả lời email này đ ể xác",
+        "nh ận. Ngoài ra, sẽ có nhiều khách hơn tôi d ự kiến ban",
+        "đầu, vì vậy tôi có thể liên hệ lại với doanh nghi ệp của",
+        "bạn để đặt thêm đơn hàng.",
+        "Trân trọng ,",
+        "Alejandro Ordaz",
+        "191 . Chính sách c ủa George Street Sweets là gì?"
+      ],
+      "questions": [
+        {
+          "no": 191,
+          "part": 7,
+          "stem": "What is a policy of George Street Sweets?",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "Orders cannot be changed."
+            },
+            {
+              "k": "B",
+              "text": "Orders placed less than 48 hours before pickup incur an extra fee."
+            },
+            {
+              "k": "C",
+              "text": "Orders must be paid for when they are placed."
+            },
+            {
+              "k": "D",
+              "text": "Orders cannot be refunded within 24 hours of pickup."
+            }
+          ],
+          "answer": "D",
+          "explanation": "",
+          "category": "p7-cross-ref"
+        },
+        {
+          "no": 192,
+          "part": 7,
+          "stem": "What is suggested about the building at 2 Spen Lane?",
+          "stemVi": "Có gợi ý gì về tòa nhà ở số 2 Spen Lane?",
+          "options": [
+            {
+              "k": "A",
+              "text": "It has parking spaces behind a bicycle shop.",
+              "textVi": "Nó có ch ỗ đậu xe phía sau m ột cửa hàng xe đ ạp."
+            },
+            {
+              "k": "B",
+              "text": "It is located within 10 kilometers of George Street Sweets.",
+              "textVi": "Nó n ằm cách George Street Sweets trong vòng 10 km."
+            },
+            {
+              "k": "C",
+              "text": "Itis a residential apartment building.",
+              "textVi": "Đó là m ột tòa nhà chung cư dân cư."
+            },
+            {
+              "k": "D",
+              "text": "It is owned by Ms. Schwartz.",
+              "textVi": "Nó thu ộc sở hữu của bà Schwartz."
+            }
+          ],
+          "answer": "B",
+          "explanation": "",
+          "category": "p7-inference"
+        },
+        {
+          "no": 193,
+          "part": 7,
+          "stem": "What can be concluded about the cake?",
+          "stemVi": "Có thể kết luận gì về chiếc bánh?",
+          "options": [
+            {
+              "k": "A",
+              "text": "It has not been paid for yet.",
+              "textVi": "Nó v ẫn chưa đư ợc thanh toán."
+            },
+            {
+              "k": "B",
+              "text": "It will have only chocolate icing.",
+              "textVi": "Nó s ẽ chỉcó kem sô cô la."
+            },
+            {
+              "k": "C",
+              "text": "It was ordered over the phone.",
+              "textVi": "Nó đư ợc đặt hàng qua đi ện tho ại."
+            },
+            {
+              "k": "D",
+              "text": "It contains ice cream.",
+              "textVi": "Nó ch ứa kem."
+            }
+          ],
+          "answer": "C",
+          "explanation": "",
+          "category": "p7-cross-ref"
+        },
+        {
+          "no": 194,
+          "part": 7,
+          "stem": "In the second e -mail, what does Mr. Ordaz request? (A )A full refund",
+          "stemVi": "Trong email th ứ hai, ông Ordaz yêu c ầu gì?",
+          "options": [
+            {
+              "k": "B",
+              "text": "A different flavor",
+              "textVi": "M ột hương v ịkhác"
+            },
+            {
+              "k": "C",
+              "text": "A response to an e -mail",
+              "textVi": "Ph ản hồi cho m ột e-mail"
+            },
+            {
+              "k": "D",
+              "text": "An additional candle",
+              "textVi": "M ột cây nến bổ sung"
+            }
+          ],
+          "answer": "C",
+          "explanation": "",
+          "category": "p7-cross-ref"
+        },
+        {
+          "no": 195,
+          "part": 7,
+          "stem": "What does Mr. Ordaz mention about the event in his e-mail?",
+          "stemVi": "Ông Ordaz đ ề cập gì về sự kiện này trong email của mình?",
+          "options": [
+            {
+              "k": "A",
+              "text": "It will take place on April 29.",
+              "textVi": "Nó không có ngày k ết thúc."
+            },
+            {
+              "k": "B",
+              "text": "Itis an anniversary party.",
+              "textVi": "Nó yêu c ầu sử dụng m ật khẩu."
+            },
+            {
+              "k": "C",
+              "text": "Itsstart time has changed.",
+              "textVi": "Nó có th ể đư ợc hoàn thành trên gi ấy."
+            },
+            {
+              "k": "D",
+              "text": "It will be larger than expected.",
+              "textVi": "Nó không nên đư ợc chia sẻ với ngư ời khác."
+            }
+          ],
+          "answer": "D",
+          "explanation": "",
+          "category": "p7-cross-ref"
+        }
+      ]
+    },
+    {
+      "id": "test-03-q196-200",
+      "startNo": 196,
+      "endNo": 200,
+      "part": 7,
+      "passageType": "triple",
+      "header": "Questions 196 -200 refer to the following e-mail, survey and report.",
+      "enParagraphs": [
+        "To :Undisclosed Recipients",
+        "From: iqbal _ grewal@woolfflooring .com.au",
+        "Date:12 June",
+        "Subject: Cost -savin gs survey",
+        "Dear Colleagues,",
+        "At Woolf Flooring we are looking for ways to reduce",
+        "day -to-day costs without sacrificing product quality,",
+        "customer service, or staff morale. To this end, we are",
+        "seeking input from select staff members in a variety",
+        "of departments via an online survey that can be",
+        "found at ww w .surveyquest.com.au/109820.",
+        "198",
+        "Everyone who has been chosen to take part in",
+        "the survey has been with the company for at least",
+        "ten years and, therefore, is very familiar with our",
+        "processes.",
+        "The deadline for completing the survey is 19 June.",
+        "196",
+        "Note that this survey is for recipients of this e",
+        "mail only. Please do not forward this e -mail to",
+        "others or post the link to the survey elsewhere.",
+        "197",
+        "We also plan to hire outside consultants to",
+        "review our operations and write a report of their",
+        "findings. We understand that some colleagues",
+        "disagree with this approach to cutting costs",
+        "however, we have determined that getting an outside",
+        "perspective is a worthwhile investment that will be",
+        "likely to save us money in the long run.",
+        "Best,",
+        "Iqbal Grewal, Director of Business Transformation",
+        "Woolf Flooring",
+        "https://www.surveyquest.com.au/109820",
+        "Woolf Flooring Cost -Savings Survey",
+        "Based on your experience as an employee of Woolf",
+        "Flooring, please provide one idea fo r a change that",
+        "could be implemented to improve productivity and",
+        "cut costs. Thank you.",
+        "Date :18 June",
+        "198",
+        "Name and role: Beth Mair, sales manager",
+        "Ihave noticed tha tsome employees gr ab a new pair",
+        "of dispos able gloves every time they re turn from a",
+        "break. They could be using the same ones",
+        "throughout the whole day. By limi ting the use of",
+        "gloves to one pair per day, Woolf Flooring would",
+        "save thous ands of dollars per year. Doing so would",
+        "199",
+        "also reduce w aste. A new policy regarding the",
+        "use of personal protective items would be easy to",
+        "implement immediately and would simply",
+        "require sending a company -wide e-mail",
+        "explain it.",
+        "Miyoko Consulting",
+        "Woolf Flooring Report Summary",
+        "Thank you for allowing us to spend the last few",
+        "weeks reviewing your operations. You will find a",
+        "detailed expense -redu ction report with projected",
+        "savings in the pages that follow. Here is a list of our",
+        "main recommendations.",
+        "1. Employees do not always use wood stains and",
+        "other materials as efficiently as possible. More",
+        "training time could be dedicated to this.",
+        "2. Employees could be more mindful of electricity",
+        "costs - for instance, turning off all lights and",
+        "machines when not in use.",
+        "3. Several Internet service providers are offering",
+        "special pricing right now. Switching to one of these",
+        "providers could save a considerable amount",
+        "money in the long run.",
+        "200",
+        "4. More effort could be made to reuse supplies",
+        "- for example, some basic personal protective",
+        "equipmen tcould be used more than once."
+      ],
+      "viParagraphs": [
+        "Đ ến: Ngư ời nhận không đư ợc tiết lộ",
+        "Từ:iqbal_ grewal@woolfflooring .com.au",
+        "Ngày: 12 tháng 6",
+        "Ch ủ đề: Kh ảo sát tiết kiệm chi phí",
+        "Kính g ửi các đồng nghi ệp,",
+        "Tại Woolf Flooring, chúng tôi đang tìm cách gi ảm chi",
+        "phí hàng ngày mà không ảnh hư ởng đ ến ch ất lượng",
+        "sản ph ẩm, d ịch v ụ khách hàng ho ặc tinh thần nhân",
+        "viên. Đ ể đạt được m ục tiêu này, chúng tôi đang tìm",
+        "kiếm ý ki ến đóng góp t ừ các nhân viên đư ợc ch ọn ở",
+        "nhiều phòng ban khác nhau thông qua m ột cuộc khảo",
+        "sát trực tuyến có thể tìm thấy tại",
+        "www.surveyquest.com.au/109820. Tất cả nh ững",
+        "ngư ời được chọn tham gia cu ộc kh ảo sát đều đã làm",
+        "việc cho công ty ít nh ất mư ời năm và do đó, r ất quen",
+        "thuộc với các quy trình của chúng tôi.",
+        "- H ạn chót đ ể hoàn thành cu ộc kh ảo sát là ngày 19 /6.",
+        "Lưu ý r ằng cu ộc kh ảo sát này ch ỉ dành cho nh ững",
+        "ngư ời nhận email này. Vui lòng không chuy ển tiếp e-",
+        "mail này cho ngư ời khác ho ặc đăng liên k ết tới cuộc",
+        "kh ảo sátở nơi khác.",
+        "Chúng tôi cũng có k ế ho ạch thuê nh ững ngư ời cố vấn",
+        "; bên ngoài đ ể xem xét ho ạt động c ủa chúng tôi và vi ết",
+        "báo cáo v ề nh ững phát hi ện của họ. Chúng tôi hi ểu",
+        "rằng m ột số đồng nghi ệp không đ ồng ý v ới cách tiếp",
+        "cận cắt giảm chi phí này, tuy nhiên, chúng tôi đã xác",
+        "định rằng việc có đư ợc góc nhìn t ừ bên ngoài là m ột",
+        "kho ản đầu tư đáng giá và có kh ả năng giúp chúng tôi",
+        "tiết kiệm tiền về lâu dài.",
+        "Trân trọng ,",
+        "Iqbal Grewal, Giám đ ốc Chuy ển đổi Kinh doanh",
+        "Woolf Flooring",
+        "https://www.surveyquest.com.au/109820",
+        "Kh ảo sát tiết kiệm chi phí Woolf Flooring",
+        "D ựa trên kinh nghiệm c ủa bạn với tư cách là nhân viên",
+        "của Woolf Flooring, vui lòng đưa ra m ột ý tưởng v ề",
+        "m ột thay đổi có thể đư ợc thực hiện để cải thiện năng",
+        "suất và cắt giảm chi phí. C ảm ơn.",
+        "Ngày :18 tháng 6",
+        "Tên và vai trò : Beth Mair, qu ản lý bán hàng",
+        "Tôi nh ận thấy rằng m ột số nhân viên l ấy m ột đôi găng",
+        "tay dùng m ột lần m ới mỗi khi họ trở về sau giờ ngh ỉ.",
+        "H ọ có thể sử dụng cùng m ộtcái suốt cả ngày. B ằng",
+        "cách gi ới hạn việc sử dụng găng tay ở m ức m ột đôi",
+        "m ỗi ngày, Woolf Flooring sẽ tiết kiệm đư ợc hàng",
+        "nghìn đô la m ỗi năm. Làm như v ậy cũng s ẽ làm gi ảm",
+        "chất thải. Chính sách m ới liên quan đến việc sử dụng",
+        "các đồ bảo hộ cá nhân s ẽ dễ dàng th ực hiện ngay l ập",
+        "tức và ch ỉ cần g ửi e-mail cho toàn công ty đ ể giải",
+        "to thích.",
+        "Miyoko Consulting",
+        "Tóm t ắt báo cáo Woolf Flooring",
+        "C ảm ơn b ạn đã cho phép chúng tôi dành vài tu ần qua",
+        "để xem xét ho ạt động c ủa bạn. B ạn sẽ tìm th ấy m ột",
+        "báo cáo chi tiết về việc giảm chi phí v ới mức tiết kiệm",
+        "dự kiến ở các trang tiếp theo. Dư ới đây là danh sách",
+        "các khuy ến ngh ịchính c ủa chúng tôi.",
+        "1. Nhân viên không ph ải lúc nào cũng s ử dụng sơn g ỗ",
+        "và các vật liệu khác m ột cách hiệu qu ả nh ất có thể. Có",
+        "thể dành nhi ều thời gian đào tạo hơn cho vi ệc này.",
+        "2. Nhân viên có th ể quan tâm hơn đ ến chi phí đi ện -",
+        "ví dụ như t ắt tất cả đèn và máy móc khi không s ử",
+        "dụng.",
+        "3. Hiện nay m ột số nhà cung c ấp dịch vụ Internet đang",
+        "đưa ra m ức giá đ ặc biệt. Chuy ển sang m ột trong",
+        "of nh ững nhà cung c ấp này có th ể tiết kiệm m ột khoản",
+        "tiền đáng k ể về lâu dài.",
+        "4. Có th ể thực hiện nhiều nỗ lực hơn đ ể tái sử dụng",
+        "vật tư -ví dụ: m ột số thiết bịbảo hộ cá nhân cơ b ản",
+        "có thể đư ợc sử dụng nhi ều lần.",
+        "196 . Trong e -mail c ủa mình, ông Grewal chỉra điều"
+      ],
+      "questions": [
+        {
+          "no": 196,
+          "part": 7,
+          "stem": "In his e-mail, what does Mr. Grewal indicate about the survey?",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "Itdoes not have an end date."
+            },
+            {
+              "k": "B",
+              "text": "Itrequires the use of a password."
+            },
+            {
+              "k": "C",
+              "text": "Itcan be completed on paper."
+            },
+            {
+              "k": "D",
+              "text": "It should not be shared with others."
+            }
+          ],
+          "answer": "D",
+          "explanation": "",
+          "category": "p7-cross-ref"
+        },
+        {
+          "no": 197,
+          "part": 7,
+          "stem": "According to the e -mail, what do some Woolf Flooring employees disagree with?",
+          "stemVi": "Theo email, m ột số nhân viên của Woolf Flooring không đ ồng ý v ới điều gì?",
+          "options": [
+            {
+              "k": "A",
+              "text": "The plan to hire consultants",
+              "textVi": "K ế ho ạch thuê ngư ời cố vấn"
+            },
+            {
+              "k": "B",
+              "text": "The way a survey is structured",
+              "textVi": "C ấu trúc m ột cuộc khảo sát"
+            },
+            {
+              "k": "C",
+              "text": "The way a budget report is presented",
+              "textVi": "Cách trình bày báo cáo ngân sách"
+            },
+            {
+              "k": "D",
+              "text": "The departments selected to provide feedback",
+              "textVi": "Các b ộ ph ận đư ợc lựa chọn để cung c ấp ph ản hồi"
+            }
+          ],
+          "answer": "A",
+          "explanation": "",
+          "category": "p7-cross-ref"
+        },
+        {
+          "no": 198,
+          "part": 7,
+          "stem": "What can be concluded about Ms. Mair?",
+          "stemVi": "Có thể kết luận gì về bà Mair?",
+          "options": [
+            {
+              "k": "A",
+              "text": "She regularly provides ideas for change.",
+              "textVi": "Cô ấy thường xuyên đưa ra nh ững ý tưởng để thay đổi."
+            },
+            {
+              "k": "B",
+              "text": "She has worked at Woolf Flooring for many years.",
+              "textVi": "Cô ấy đã làm vi ệc tại Woolf Flooring trong nhi ều năm."
+            },
+            {
+              "k": "C",
+              "text": "She will be helping to collect feedback.",
+              "textVi": "Cô ấy sẽ giúp thu thập ph ản hồi."
+            },
+            {
+              "k": "D",
+              "text": "She works in the production department.",
+              "textVi": "Cô ấy làm vi ệc ở bộ ph ận sản xu ất."
+            }
+          ],
+          "answer": "B",
+          "explanation": "",
+          "category": "p7-cross-ref"
+        },
+        {
+          "no": 199,
+          "part": 7,
+          "stem": "In the survey, what does Ms. Mair note about her suggestion?",
+          "stemVi": "Trong kh ảo sát, bà Mair lưu ý đi ều gì về đề xu ất của mình?",
+          "options": [
+            {
+              "k": "A",
+              "text": "It may require some new equipment.",
+              "textVi": "Nó có th ể yêu c ầu m ột số thiết bịm ới."
+            },
+            {
+              "k": "B",
+              "text": "It has worked well at other companies.",
+              "textVi": "Nó đã ho ạt động tốtở các công ty khác."
+            },
+            {
+              "k": "C",
+              "text": "It could be implemented right away.",
+              "textVi": "Nó có th ể đư ợc thực hiện ngay l ập tức."
+            },
+            {
+              "k": "D",
+              "text": "It has been suggested to management before.",
+              "textVi": "Nó đã đư ợc đề xu ất với ban qu ản lý trước đây."
+            }
+          ],
+          "answer": "C",
+          "explanation": "",
+          "category": "p7-inference"
+        },
+        {
+          "no": 200,
+          "part": 7,
+          "stem": "What recommendation made by Miyoko Consulting corresponds with Ms. Mair Suggestion?",
+          "stemVi": "Đ ề xu ấtnào của Miyoko Consulting phù h ợp với ’s đề xu ất của bà Mair?",
+          "options": [
+            {
+              "k": "A",
+              "text": "Recommendation 1",
+              "textVi": "Đ ề xu ất1"
+            },
+            {
+              "k": "B",
+              "text": "Recommendation 2",
+              "textVi": "Đ ề xu ất2"
+            },
+            {
+              "k": "C",
+              "text": "Recommendation 3",
+              "textVi": "Đ ề xu ất3"
+            },
+            {
+              "k": "D",
+              "text": "Recommendation 4",
+              "textVi": "Đ ề xu ất4"
+            }
+          ],
+          "answer": "D",
+          "explanation": "",
+          "category": "p7-inference"
+        }
+      ]
+    }
+  ]
+}

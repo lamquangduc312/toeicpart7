@@ -1,0 +1,3390 @@
+{
+  "id": "test-08",
+  "title": "ET24 Reading — Test 08",
+  "testNumber": 8,
+  "part5": [],
+  "part6": [
+    {
+      "id": "test-08-q131-134",
+      "startNo": 131,
+      "endNo": 134,
+      "part": 6,
+      "passageType": "part6",
+      "header": "Questions 131-134 refer to the following e-mail.",
+      "enParagraphs": [
+        "To: mnandy@gmantcs.com",
+        "From: jblaire@blaireaccounting.ca",
+        "Re: AUTOMATIC REPLY Date: 9 January,",
+        "10:34 AM",
+        "Hello, and thank you for contacting Blaire",
+        "Accounting. I will be out of the office until",
+        "January. I will respond to your message when I",
+        "---131---. If you need ---132--- assistance,",
+        "please contact Susan Lewis, my administrative",
+        "assistant, at slewis@blaireaccounting.ca. You",
+        "can ---133--- call her directly 133. at 416-555-",
+        "0193. ---134---",
+        "Jean Blaire, President"
+      ],
+      "viParagraphs": [
+        "Tới: mnandy@gmantcs.com",
+        "Từ: jblaire@blaireaccounting.ca",
+        "Re: TRẢ LỜI TỰ ĐỘNG Ngày: 9 tháng 1,",
+        "10:34 sáng",
+        "Xin chào và cảm ơn bạn đã liên hệ với Blaire",
+        "Accounting. Tôi sẽ rời khỏi văn phòng cho đến",
+        "tháng Giêng. Tôi sẽ trả lời tin nhắn của bạn khi",
+        "tôi trở lại. Nếu bạn cần hỗ trợ ngay lập tức, vui",
+        "lòng liên hệ với Susan Lewis, trợ lý hành chính",
+        "của tôi, theo địa chỉ",
+        "xoayis@blaireaccounting.ca. Bạn cũng có thể",
+        "gọi trực tiếp cho cô ấy theo số 133. theo số 416-",
+        "555-0193. Cô Lewis có mặt tại văn phòng vào",
+        "các ngày trong tuần từ 9 giờ sáng. đến 5 giờ",
+        "chiều",
+        "Jean Blaire, Chủ tịch"
+      ],
+      "questions": [
+        {
+          "no": 131,
+          "part": 6,
+          "stem": "Blank 131",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "recover"
+            },
+            {
+              "k": "B",
+              "text": "return"
+            },
+            {
+              "k": "C",
+              "text": "begin"
+            },
+            {
+              "k": "D",
+              "text": "finish"
+            }
+          ],
+          "answer": "B",
+          "explanation": "• Chọn (B) có nghĩa là trở về\n• Loại trừ: (A) hồi phục\n(C )bắt đầu\n(D )hoàn thành\n• Chọn (A) do sau khoảng trống là Danh",
+          "category": "vocab-collocation"
+        },
+        {
+          "no": 132,
+          "part": 6,
+          "stem": "Blank 132",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "immediate"
+            },
+            {
+              "k": "B",
+              "text": "immediately"
+            },
+            {
+              "k": "C",
+              "text": "immediacy"
+            },
+            {
+              "k": "D",
+              "text": "immediacies"
+            }
+          ],
+          "answer": "A",
+          "explanation": "từ (assistance) => ta cần Tính từ\n• Loại trừ: (B) ADV\n(C) N\n(D) Ns\n• Chọn (A) có nghĩa là cũng",
+          "category": "word-form"
+        },
+        {
+          "no": 133,
+          "part": 6,
+          "stem": "Blank 133",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "also"
+            },
+            {
+              "k": "B",
+              "text": "lightly"
+            },
+            {
+              "k": "C",
+              "text": "similarly"
+            },
+            {
+              "k": "D",
+              "text": "again"
+            }
+          ],
+          "answer": "A",
+          "explanation": "• Loại trừ: (B) nhẹ\n(C) tương tự\n(D) một lần nữa\n(A) Cô Blaire sẽ trở lại văn phòng sớm hơn dự\nkiến.",
+          "category": "vocab-collocation"
+        },
+        {
+          "no": 134,
+          "part": 6,
+          "stem": "Blank 134",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "Ms. Blaire will be back in the office earlier than expected."
+            },
+            {
+              "k": "B",
+              "text": "Please come and see us if you ever find yourself in Toronto."
+            },
+            {
+              "k": "C",
+              "text": "It is essential to hire a competent payroll and tax accountant."
+            },
+            {
+              "k": "D",
+              "text": "Ms. Lewis is in the office on weekdays from 9 A.M. to 5 P.M."
+            }
+          ],
+          "answer": "D",
+          "explanation": "(B) Hãy đến gặp chúng tôi nếu bạn đến Toronto.\n(C) Điều cần thiết là phải thuê một nhân viên kế\ntoán thuế và biên chế có năng lực.\n(D) Cô Lewis có mặt tại văn phòng vào các\nngày trong tuần từ 9 giờ sáng. đến 5 giờ chiều",
+          "category": "p6-sentence"
+        }
+      ]
+    },
+    {
+      "id": "test-08-q135-138",
+      "startNo": 135,
+      "endNo": 138,
+      "part": 6,
+      "passageType": "part6",
+      "header": "Questions 135-138 refer to the following notice.",
+      "enParagraphs": [
+        "Attention customers of Metro Coffee:",
+        "We are excited to announce that we ---135--- a",
+        "second Metro Coffee store! As you know, we",
+        "recently expanded our offerings to include",
+        "baked goods as well as coffee. As a result, our -",
+        "--136--- has increased significantly. To keep up",
+        "with demand, we decided that a second store",
+        "was necessary. ---137---. Our new space is",
+        "substantially ---138--- but offers the same wide",
+        "selection of items. Make sure to stop by and",
+        "check out our new location today!"
+      ],
+      "viParagraphs": [
+        "Quý khách hàng của Metro Coffee xin lưu ý:",
+        "Chúng tôi vui mừng thông báo rằng chúng tôi",
+        "đã mở cửa hàng Metro Coffee thứ hai! Như bạn",
+        "đã biết, gần đây chúng tôi đã mở rộng các dịch",
+        "vụ của mình bao gồm đồ nướng cũng như cà",
+        "phê. Kết quả là hoạt động kinh doanh của chúng",
+        "tôi đã tăng lên đáng kể. Để đáp ứng nhu cầu,",
+        "chúng tôi quyết định rằng cửa hàng thứ hai là",
+        "cần thiết. Nó nằm cách đó hai dặm trong khu",
+        "lịch sử.. Không gian mới của chúng tôi lớn hơn",
+        "đáng kể nhưng vẫn cung cấp nhiều lựa chọn mặt",
+        "hàng như nhau. Hãy chắc chắn ghé qua và khám",
+        "phá địa điểm mới của chúng tôi ngay hôm nay!"
+      ],
+      "questions": [
+        {
+          "no": 135,
+          "part": 6,
+          "stem": "Blank 135",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "will open"
+            },
+            {
+              "k": "B",
+              "text": "can open"
+            },
+            {
+              "k": "C",
+              "text": "are opening"
+            },
+            {
+              "k": "D",
+              "text": "have opened"
+            }
+          ],
+          "answer": "D",
+          "explanation": "• Chọn (D) Do các đáp án đều có thể chia\nthì được => Xét nghĩa phù hợp\n• We have opened…..: Chúng tôi đã\nmở…\n• Loại trừ: (A) sẽ mở\n(B) có thể mở\n(D) đang mở",
+          "category": "verb-tense-voice"
+        },
+        {
+          "no": 136,
+          "part": 6,
+          "stem": "Blank 136",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "debt"
+            },
+            {
+              "k": "B",
+              "text": "payroll"
+            },
+            {
+              "k": "C",
+              "text": "business"
+            },
+            {
+              "k": "D",
+              "text": "investment"
+            }
+          ],
+          "answer": "C",
+          "explanation": "• Chọn (C) có nghĩa là việc kinh doanh,\nbuôn bán\n• Loại trừ: (A )khoản nợ\n(C) tiền lương\n(D) đầu tư",
+          "category": "vocab-collocation"
+        },
+        {
+          "no": 137,
+          "part": 6,
+          "stem": "Blank 137",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "Metro Coffee has been a part of the community for nine years."
+            },
+            {
+              "k": "B",
+              "text": "We roast our coffee beans right here on-site."
+            },
+            {
+              "k": "C",
+              "text": "Many people enjoy eating a pastry while drinking a cup of coffee."
+            },
+            {
+              "k": "D",
+              "text": "It is located two miles away in the historic district."
+            }
+          ],
+          "answer": "D",
+          "explanation": "(A) Metro Coffee đã là một phần của cộng đồng\nđược 9 năm.\n(B) Chúng tôi rang hạt cà phê ngay tại chỗ.\n(C) Nhiều người thích ăn bánh ngọt trong khi\nuống một tách cà phê.\n(D) Nó nằm cách đó hai dặm trong khu lịch sử.\n• Chọn ( B )Do TO be + ADJ\n• Xét nghĩa phù hợp",
+          "category": "p6-sentence"
+        },
+        {
+          "no": 138,
+          "part": 6,
+          "stem": "Blank 138",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "large"
+            },
+            {
+              "k": "B",
+              "text": "larger"
+            },
+            {
+              "k": "C",
+              "text": "largely"
+            },
+            {
+              "k": "D",
+              "text": "largest"
+            }
+          ],
+          "answer": "B",
+          "explanation": "• Our new space is substantially larger :\nkhông gian mới của chúng tôi to hơn\nđáng kể….\n• Loại trừ: (A )Adj : To\n(C) ADV\n(D) so sánh nhất",
+          "category": "word-form"
+        }
+      ]
+    },
+    {
+      "id": "test-08-q139-142",
+      "startNo": 139,
+      "endNo": 142,
+      "part": 6,
+      "passageType": "part6",
+      "header": "Questions 139-142 refer to the following memo.",
+      "enParagraphs": [
+        "To: All Ferrese Hotel Employees",
+        "From: Sergio Prieto, Hotel Manager",
+        "Date: Monday, July 4",
+        "Subject: Global Shipping Partners Conference",
+        "The Ferrese Hotel will be hosting the Global",
+        "Shipping Partners Conference next week, from",
+        "Tuesday to Sunday. ---139---, management",
+        "expects to see many more customers in the",
+        "hotel's 139. restaurants and gift shops. ---140---",
+        ". I will be hiring temporary staff to ensure that -",
+        "--141--- can meet these increased demands.",
+        "Please take the time to help them learn our ---",
+        "142--- when they are here. Doing so will ensure",
+        "that all operations run smoothly while the",
+        "conference is taking place."
+      ],
+      "viParagraphs": [
+        "Kính gửi: Tất cả nhân viên khách sạn Ferse",
+        "Từ: Sergio Prieto, Giám đốc khách sạn",
+        "Ngày: Thứ Hai, ngày 4 tháng 7",
+        "Chủ đề: Hội nghị Đối tác Vận tải Toàn cầu",
+        "Khách sạn Ferese sẽ tổ chức Hội nghị Đối tác",
+        "Vận chuyển Toàn cầu vào tuần tới, từ Thứ Ba",
+        "đến Chủ Nhật. Vì vậy, ban quản lý hy vọng sẽ",
+        "gặp được nhiều khách hàng hơn tại 139. nhà",
+        "hàng và cửa hàng quà tặng của khách sạn.",
+        "Trung tâm dịch vụ doanh nhân cũng sẽ bận rộn",
+        "hơn bình thường.. Tôi sẽ thuê nhân viên tạm",
+        "thời để đảm bảo rằng chúng tôi có thể đáp ứng",
+        "những nhu cầu ngày càng tăng này. Hãy dành",
+        "thời gian để giúp họ tìm hiểu các thói quen của",
+        "chúng tôi khi họ ở đây. Làm như vậy sẽ đảm",
+        "bảo mọi hoạt động diễn ra suôn sẻ trong khi hội",
+        "nghị diễn ra."
+      ],
+      "questions": [
+        {
+          "no": 139,
+          "part": 6,
+          "stem": "Blank 139",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "If not"
+            },
+            {
+              "k": "B",
+              "text": "After all"
+            },
+            {
+              "k": "C",
+              "text": "Therefore"
+            },
+            {
+              "k": "D",
+              "text": "In the meantime"
+            }
+          ],
+          "answer": "C",
+          "explanation": "• Chọn (C) có nghĩa là Do đó, vì vậy\n• Loại trừ: (A) Nếu không\n(B) Sau tất cả\n(D )Trong lúc đó\n(A) Việc cải tạo nhà hàng gần như đã hoàn tất.",
+          "category": "prep-conj"
+        },
+        {
+          "no": 140,
+          "part": 6,
+          "stem": "Blank 140",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "Restaurant renovations are almost completed."
+            },
+            {
+              "k": "B",
+              "text": "Conference registration forms have been posted online."
+            },
+            {
+              "k": "C",
+              "text": "Applications will be reviewed later this week."
+            },
+            {
+              "k": "D",
+              "text": "The business center will also be busier than usual."
+            }
+          ],
+          "answer": "D",
+          "explanation": "(B) Mẫu đăng ký hội nghị đã được đăng trực\ntuyến.\n(C) Đơn đăng ký sẽ được xem xét vào cuối tuần\nnày.\n(D) Trung tâm kinh doanh cũng sẽ bận rộn hơn\nbình thường.",
+          "category": "p6-sentence"
+        },
+        {
+          "no": 141,
+          "part": 6,
+          "stem": "Blank 141",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "it"
+            },
+            {
+              "k": "B",
+              "text": "we"
+            },
+            {
+              "k": "C",
+              "text": "both"
+            },
+            {
+              "k": "D",
+              "text": "something"
+            }
+          ],
+          "answer": "B",
+          "explanation": "• Chọn (B) do xét nghĩa phù hợp\n• We can meet demands: chúng ta có thể\nđáp ứng yêu cầu\n• Loại trừ: (A) Nó\n(B) cả 2\n(D) một thứ gì đó\n• Chọn ( D )có nghĩa là thói quen",
+          "category": "pronouns-determiners"
+        },
+        {
+          "no": 142,
+          "part": 6,
+          "stem": "Blank 142",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "lines"
+            },
+            {
+              "k": "B",
+              "text": "steps"
+            },
+            {
+              "k": "C",
+              "text": "names"
+            },
+            {
+              "k": "D",
+              "text": "routines P AR"
+            }
+          ],
+          "answer": "D",
+          "explanation": "• Loại trừ: (A )Dòng,hàng\n(B )các bước\n(C )tên",
+          "category": "vocab-collocation"
+        }
+      ]
+    }
+  ],
+  "part7": [
+    {
+      "id": "test-08-q147-148",
+      "startNo": 147,
+      "endNo": 148,
+      "part": 7,
+      "passageType": "single",
+      "header": "Questions 147-148 refer to the following advertisement.",
+      "enParagraphs": [
+        "Zoya's Basket",
+        "12 Tilton Street, Tenafly, NJ 07670",
+        "www.zoyasbasket.com",
+        "Do you love all the products at Zoya's Basket?",
+        "147",
+        "Here's a reason to love them even more! Sign",
+        "up for our reward program and get up to 5%",
+        "back on everything Zoya's offers! Use your",
+        "cash rewards in the store or online.",
+        "• Vitamins and supplements",
+        "• Nut and seed butters",
+        "• Jams, jellies, and fruit spreads",
+        "• Whole grains and cereals",
+        "• Health and wellness products",
+        "We ship throughout New Jersey. Shipping is",
+        "148",
+        "free with a minimum $35 purchase. Please",
+        "allow up to three days for delivery."
+      ],
+      "viParagraphs": [
+        "Giỏ của Zoya",
+        "12 Phố Tilton, Tenafly, NJ 07670",
+        "www.zoyasbasket.com",
+        "Bạn có yêu thích tất cả các sản phẩm tại Zoya's",
+        "Basket không? Đây là lý do để yêu họ nhiều hơn",
+        "nữa! Đăng ký chương trình phần thưởng của",
+        "chúng tôi và nhận lại tới 5% cho mọi ưu đãi của",
+        "Zoya! Sử dụng phần thưởng tiền mặt của bạn",
+        "trong cửa hàng hoặc trực tuy ến.",
+        "• Vitamin và thực phẩm bổ sung",
+        "• Các loại bơ hạt và hạt",
+        "• Mứt, thạch và phết trái cây",
+        "• Ngũ cốc nguyên hạt và ngũ cốc",
+        "• Sản phẩm chăm sóc sức khỏe và thể chất",
+        "Chúng tôi vận chuyển khắp New Jersey. Vận",
+        "chuyển miễn phí khi mua tối thiểu $ 35. Vui",
+        "lòng chờ tối đa ba ngày để giao hàng.",
+        "147. Một mục đích của quảng cáo là gì?"
+      ],
+      "questions": [
+        {
+          "no": 147,
+          "part": 7,
+          "stem": "What is one purpose of the advertisement?",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "To announce a sale on discontinued products"
+            },
+            {
+              "k": "B",
+              "text": "To ask consumers for feedback on their favorite items"
+            },
+            {
+              "k": "C",
+              "text": "To encourage consumers to join reward program"
+            },
+            {
+              "k": "D",
+              "text": "To advertise a special offer on fresh fruits and vegetables"
+            }
+          ],
+          "answer": "C",
+          "explanation": "",
+          "category": "p7-main-idea"
+        },
+        {
+          "no": 148,
+          "part": 7,
+          "stem": "What is indicated about deliveries?",
+          "stemVi": "Việc giao hàng được chỉ định những gì?",
+          "options": [
+            {
+              "k": "A",
+              "text": "They require a signature.",
+              "textVi": "Cư dân của Kalamata"
+            },
+            {
+              "k": "B",
+              "text": "They arrive within three days.",
+              "textVi": "Du khách nước ngoài đi nghỉ"
+            },
+            {
+              "k": "C",
+              "text": "They are free with a coupon code.",
+              "textVi": "Người lập kế hoạch du lịch cho công ty"
+            },
+            {
+              "k": "D",
+              "text": "They must be scheduled at the time the order is placed.",
+              "textVi": "Các công ty cung cấp thực phẩm địa phương"
+            }
+          ],
+          "answer": "B",
+          "explanation": "",
+          "category": "p7-detail-paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "test-08-q149-150",
+      "startNo": 149,
+      "endNo": 150,
+      "part": 7,
+      "passageType": "single",
+      "header": "Questions 149-150 refer to the following advertisement.",
+      "enParagraphs": [
+        "Grecian Terrace Hotel",
+        "Host your next business conference at our five-",
+        "star hotel on the beautiful Messenian Gulf.",
+        "150",
+        "Our facility has spacious meeting rooms",
+        "overlooking the sea and the picturesque",
+        "149",
+        "beach . The hotel is the perfect setting for a",
+        "corporate retreat for your staff. Enjoy mean,",
+        "bonding experience thile eatera advantage of",
+        "gourmet",
+        "Contact: Helena Samaras, Hospitality Manager",
+        "hsamaras@grecianterrace.com.gr +30 2721",
+        "093365"
+      ],
+      "viParagraphs": [
+        "Khách sạn Grecian Terrace",
+        "Tổ chức hội nghị kinh doanh tiếp theo của bạn",
+        "tại khách sạn năm sao của chúng tôi trên Vịnh",
+        "Messenian xinh đẹp. Cơ sở của chúng tôi có",
+        "phòng họp rộng rãi nhìn ra biển và bãi biển đẹp",
+        "như tranh vẽ. Khách sạn là nơi nghỉ ngơi hoàn",
+        "hảo cho nhân viên của bạn. Tận hưởng ý nghĩa,",
+        "gắn kết trải nghiệm và lợi thế của người sành ăn",
+        "Liên hệ: Helena Samaras, Giám đốc Khách sạn",
+        "hsamaras@greciaterra.com.gr +30 2721",
+        "093365",
+        "149. Quảng cáo có thể nhắm đến ai nhất?"
+      ],
+      "questions": [
+        {
+          "no": 149,
+          "part": 7,
+          "stem": "For whom is the advertisement most likely intended?",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "Residents of Kalamata"
+            },
+            {
+              "k": "B",
+              "text": "Overseas visitors on holiday"
+            },
+            {
+              "k": "C",
+              "text": "Corporate travel planners"
+            },
+            {
+              "k": "D",
+              "text": "Local catering companies"
+            }
+          ],
+          "answer": "C",
+          "explanation": "",
+          "category": "p7-inference"
+        },
+        {
+          "no": 150,
+          "part": 7,
+          "stem": "What is indicated about the Grecian Terrace Hotel?",
+          "stemVi": "Điều gì được chỉ ra về khách sạn Grecian Terrace?",
+          "options": [
+            {
+              "k": "A",
+              "text": "It just renovated its dining room.",
+              "textVi": "Nhà cung cấp dép Cozilete"
+            },
+            {
+              "k": "B",
+              "text": "It is under new management.",
+              "textVi": "Đội ngũ tiếp thị của Dép Cozilete"
+            },
+            {
+              "k": "C",
+              "text": "It has several locations.",
+              "textVi": "Bộ phận vận chuyển của Dép Cozilete"
+            },
+            {
+              "k": "D",
+              "text": "It is near the seaside.",
+              "textVi": "Khách hàng trung thành nhất của Dép Cozilete"
+            }
+          ],
+          "answer": "D",
+          "explanation": "",
+          "category": "p7-detail-paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "test-08-q151-152",
+      "startNo": 151,
+      "endNo": 152,
+      "part": 7,
+      "passageType": "single",
+      "header": "Questions 151-152 refer to the following report.",
+      "enParagraphs": [
+        "Cozilete Slippers",
+        "Social Media Report for December",
+        "Metric Results",
+        "Number of posts this 8",
+        "month",
+        "For each post, average 223,648",
+        "number of times the",
+        "post was viewed",
+        "152",
+        "Average number of 87,122",
+        "individuals who",
+        "viewed each post",
+        "Average number of 1",
+        "advertisements for",
+        "Cozilete Slippers per",
+        "post",
+        "Average number of 24,015",
+        "times a link to an",
+        "advertisement in a post",
+        "was clicked",
+        "Average total 674",
+        "interactions per post",
+        "(number of likes,",
+        "shares, and comments)",
+        "151",
+        "Data for corporate internal use only"
+      ],
+      "viParagraphs": [
+        "Dép Cozilete",
+        "Báo cáo truyền thông xã hội cho tháng 12",
+        "Metric Kết quả",
+        "Số bài viết trong tháng 8",
+        "này",
+        "Đối với mỗi bài đăng, số 223,648",
+        "lần trung bình bài đăng",
+        "được xem",
+        "Số lượng người trung 87,122",
+        "bình đã xem mỗi bài",
+        "đăng",
+        "Số lượng quảng cáo 1",
+        "trung bình cho Dép",
+        "Cozilete trên mỗi bài",
+        "đăng",
+        "Số lần trung bình một 24,015",
+        "liên kết đến quảng cáo",
+        "trong bài đăng được",
+        "nhấp vào",
+        "Tổng số tương tác trung 674",
+        "bình trên mỗi bài đăng",
+        "(số lượt thích, lượt chia",
+        "sẻ và bình luận)",
+        "Dữ liệu chỉ dành cho sử dụng nội bộ của công",
+        "ty",
+        "151. Báo cáo này có thể dành cho ai nhất?"
+      ],
+      "questions": [
+        {
+          "no": 151,
+          "part": 7,
+          "stem": "For whom is the report most likely intended?",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "Cozilete Slippers' suppliers"
+            },
+            {
+              "k": "B",
+              "text": "Cozilete Slippers' marketing team"
+            },
+            {
+              "k": "C",
+              "text": "Cozilete Slippers' shipping department"
+            },
+            {
+              "k": "D",
+              "text": "Cozilete Slippers' most loyal customers"
+            }
+          ],
+          "answer": "B",
+          "explanation": "",
+          "category": "p7-inference"
+        },
+        {
+          "no": 152,
+          "part": 7,
+          "stem": "What is indicated in the report?",
+          "stemVi": "Báo cáo nêu rõ điều gì?",
+          "options": [
+            {
+              "k": "A",
+              "text": "Every post contained more than one advertisement for Cozilete Slippers.",
+              "textVi": "Những gì cần có trong một số hộp"
+            },
+            {
+              "k": "B",
+              "text": "Most individuals commented on each post they viewed.",
+              "textVi": "Khi nào một đơn hàng sẽ được chuyển đi"
+            },
+            {
+              "k": "C",
+              "text": "Each post was viewed by an average of about 87,000 individuals.",
+              "textVi": "Cách đóng gói đồ trang sức một cách an"
+            },
+            {
+              "k": "D",
+              "text": "Few individuals viewed a post more than one time.",
+              "textVi": "Nơi cất giữ danh thiếp"
+            }
+          ],
+          "answer": "C",
+          "explanation": "",
+          "category": "p7-detail-paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "test-08-q153-154",
+      "startNo": 153,
+      "endNo": 154,
+      "part": 7,
+      "passageType": "single",
+      "header": "Questions 153-154 refer to the following text-message chain.",
+      "enParagraphs": [
+        "Keri Mohan (12:40 P.M.) I'm nearly done",
+        "readying the jewelry orders for shipment.",
+        "I've inserted a packing slip and business card in",
+        "each box.",
+        "153",
+        "Should anything else be included before I",
+        "seal them up and drop them off at the post",
+        "office?",
+        "Sujay Rishi (12:42 P.M.) Can you put a Rishi",
+        "Gemstones magnet in each box?",
+        "Keri Mohan (12:43 P.M.) Certainly! I'll do",
+        "that right away.",
+        "Keri Mohan (12:50 P.M.) Also, we're running",
+        "low on shipping labels. I can order some more.",
+        "154",
+        "Sujay Rishi (12:54 P.M.) Actually, we have",
+        "an entire bin of them . Check the supply closet.",
+        "Let me know if you can't find them."
+      ],
+      "viParagraphs": [
+        "Keri Mohan (12:40 CH) Tôi gần như đã hoàn",
+        "tất việc chuẩn bị các đơn hàng trang sức để vận",
+        "chuyển.",
+        "Tôi đã nhét phiếu đóng gói và danh thiếp vào",
+        "mỗi hộp.",
+        "Có nên thêm bất cứ thứ gì khác vào trước khi",
+        "tôi niêm phong chúng và gửi chúng ở bưu điện",
+        "không?",
+        "Sujay Rishi (12:42 CH) Bạn có thể đặt nam",
+        "châm Đá quý Rishi vào mỗi hộp không?",
+        "Keri Mohan (12:43 CH) Chắc chắn rồi! Tôi sẽ",
+        "làm điều đó ngay lập tức.",
+        "Keri Mohan (12:50 CH) Ngoài ra, chúng tôi sắp",
+        "hết nhãn vận chuyển. Tôi có thể đặt hàng thêm.",
+        "Sujay Rishi (12:54 P.M.) Trên thực tế, chúng",
+        "tôi có cả một thùng chứa chúng. Kiểm tra tủ",
+        "cung cấp. Hãy cho tôi biết nếu bạn không thể",
+        "tìm thấy chúng.",
+        "153. Cô Mohan hỏi về điều gì?"
+      ],
+      "questions": [
+        {
+          "no": 153,
+          "part": 7,
+          "stem": "What does Ms. Mohan ask about?",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "What to include in some boxes"
+            },
+            {
+              "k": "B",
+              "text": "When an order will be shipped"
+            },
+            {
+              "k": "C",
+              "text": "How to safely package the jewelry"
+            },
+            {
+              "k": "D",
+              "text": "Where the business cards are stored"
+            }
+          ],
+          "answer": "A",
+          "explanation": "",
+          "category": "p7-detail-paraphrase"
+        },
+        {
+          "no": 154,
+          "part": 7,
+          "stem": "At 12:54 p.M., what does Mr. Rishi most likely mean when he writes, \"Actually, we have an entire bin of them\"?",
+          "stemVi": "Vào lúc 12:54 chiều, rất có thể ông Rishi có ý gì khi viết, \"Thực ra, chúng ta có cả một thùng rác\"?",
+          "options": [
+            {
+              "k": "A",
+              "text": "Ms. Mohan can give away the magnets.",
+              "textVi": "Một nhóm cửa hàng"
+            },
+            {
+              "k": "B",
+              "text": "Ms. Mohan can reorganize the supply closet.",
+              "textVi": "Một trung tâm làm vườn"
+            },
+            {
+              "k": "C",
+              "text": "Ms. Mohan should not order more labels.",
+              "textVi": "Một công viên giải trí"
+            },
+            {
+              "k": "D",
+              "text": "Ms. Mohan should not go to the post office.",
+              "textVi": "Một khu nhà ở phức hợp"
+            }
+          ],
+          "answer": "C",
+          "explanation": "",
+          "category": "p7-inference"
+        }
+      ]
+    },
+    {
+      "id": "test-08-q155-157",
+      "startNo": 155,
+      "endNo": 157,
+      "part": 7,
+      "passageType": "single",
+      "header": "Questions 155-157 refer to the following notice.",
+      "enParagraphs": [
+        "155",
+        "Twin Lakes The best place to live",
+        "Tielersburg!",
+        "155",
+        "Please join the staff of Twin Lakes for our",
+        "monthly resident information meeting.",
+        "Date and time: Tuesday, March 21, 7:00 P.M.-",
+        "8:30 P.M.",
+        "Location: Community Center conference room",
+        "(across the hall from the rental office)",
+        "Agenda items and presenters:",
+        "156",
+        "1. Property enhancements: overview of",
+        "plans for fence repair and new landscaping",
+        "in the pool area-Mr. Abgarian,",
+        "groundskeeping and maintenance supervisor",
+        "2. Community garden: details for garden plot",
+        "sign-up and annual biggest tomato contest-Ms.",
+        "Kantor, events and activities coordinator",
+        "157",
+        "3. Water main work on Huron Street:",
+        "progress update-Mr. Carter, Department of",
+        "Public Works, City of Tielersburg",
+        "4. Utility rates: discussion about the rise in",
+        "quarterly utility fees charged to Twin Lakes",
+        "property management by the city-Mr.",
+        "Underwood, general manager",
+        "5. New business: creation of Resident Advisory",
+        "Board-Ms. Davis, leasing and resident relations",
+        "manager",
+        "6. Questions and comments",
+        "7. Adjournment"
+      ],
+      "viParagraphs": [
+        "in Twin Lakes Nơi tốt nhất để sống ở Tierersburg!",
+        "Vui lòng tham gia cùng đội ngũ nhân viên của",
+        "Twin Lakes để tham gia cuộc họp thông tin cư",
+        "dân hàng tháng của chúng tôi.",
+        "Ngày và giờ: Thứ Ba, ngày 21 tháng 3, 7 giờ tối",
+        "-8 giờ 30 tối.",
+        "Địa điểm: Phòng hội nghị của Trung tâm Cộng",
+        "đồng (đối diện với văn phòng cho thuê)",
+        "Nội dung chương trình nghị sự và người thuyết",
+        "trình:",
+        "1. Cải tạo tài sản: tổng quan về kế hoạch sửa",
+        "chữa hàng rào và cảnh quan mới trong khu vực",
+        "hồ bơi -Mr. Người Abgarian, người giám sát",
+        "việc chăm sóc và bảo trì",
+        "2. Vườn cộng đồng: chi tiết đăng ký lô vườn và",
+        "cuộc thi cà chua lớn nhất hàng năm -Ms. Kantor,",
+        "điều phối viên sự kiện và hoạt động",
+        "3. Công trình nước chính đường Huron: cập",
+        "nhật tiến độ -Mr. Carter, Sở Công trình Công",
+        "cộng, Thành phố Tierersburg",
+        "4. Giá tiện ích: thảo luận về việc thành phố tăng",
+        "phí tiện ích hàng quý đối với hoạt động quản lý",
+        "bất động sản Twin Lakes -Mr. Underwood, tổng",
+        "giám đốc",
+        "5. Lĩnh vực kinh doanh mới: thành lập Ban cố",
+        "vấn thường trú -Ms. Davis, giám đốc quan hệ",
+        "cho thuê và cư trú",
+        "6. Thắc mắc và góp ý",
+        "7. Hoãn",
+        "155. Twin Lakes có lẽ là gì nhất?"
+      ],
+      "questions": [
+        {
+          "no": 155,
+          "part": 7,
+          "stem": "What most likely is Twin Lakes?",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "A group of shops"
+            },
+            {
+              "k": "B",
+              "text": "A gardening center"
+            },
+            {
+              "k": "C",
+              "text": "An amusement park"
+            },
+            {
+              "k": "D",
+              "text": "A housing complex"
+            }
+          ],
+          "answer": "D",
+          "explanation": "",
+          "category": "p7-inference"
+        },
+        {
+          "no": 156,
+          "part": 7,
+          "stem": "What is Mr. Abgarian's role in the meeting?",
+          "stemVi": "Vai trò của ông Abgarian trong cuộc họp là gì?",
+          "options": [
+            {
+              "k": "A",
+              "text": "To provide information about scheduled improvements",
+              "textVi": "Để cung cấp thông tin về các cải tiến theo lịch trình"
+            },
+            {
+              "k": "B",
+              "text": "To explain details of an annual contest",
+              "textVi": "Để giải thích chi tiết về cuộc thi hàng năm"
+            },
+            {
+              "k": "C",
+              "text": "To plan the repair of a broken water pipe",
+              "textVi": "Lập kế hoạch sửa chữa ống nước bị hỏng"
+            },
+            {
+              "k": "D",
+              "text": "To set the fees people will pay",
+              "textVi": "Để thiết lập mức phí mọi người sẽ phải trả"
+            }
+          ],
+          "answer": "A",
+          "explanation": "",
+          "category": "p7-detail-paraphrase"
+        },
+        {
+          "no": 157,
+          "part": 7,
+          "stem": "Who has job responsibilities outside of Twin Lakes?",
+          "stemVi": "Ai chịu trách nhiệm công việc ngoài Twin Lakes?",
+          "options": [
+            {
+              "k": "A",
+              "text": "Ms. Kantor",
+              "textVi": "Học sinh"
+            },
+            {
+              "k": "B",
+              "text": "Mr. Carter",
+              "textVi": "Nhân viên"
+            },
+            {
+              "k": "C",
+              "text": "Mr. Underwood",
+              "textVi": "Đội dọn dẹp"
+            },
+            {
+              "k": "D",
+              "text": "Ms. Davis",
+              "textVi": "Nhân viên cấp cứu"
+            }
+          ],
+          "answer": "B",
+          "explanation": "",
+          "category": "p7-detail-paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "test-08-q158-160",
+      "startNo": 158,
+      "endNo": 160,
+      "part": 7,
+      "passageType": "single",
+      "header": "Questions 158-160 refer to the following notice.",
+      "enParagraphs": [
+        "Lingate Chemical Corporation",
+        "Laboratory Safety Rules",
+        "The following is a partial list of rules you must",
+        "follow while in the laboratory.",
+        "158,159",
+        "Before beginning work in the lab, all",
+        "workers are also required to read our most",
+        "recent safety manual and complete our basic",
+        "safety course .Please contact Mr. Kang if you",
+        "need to complete these prerequisites.",
+        "160",
+        "• Wear mandatory lab coat, goggles, and",
+        "footwear .",
+        "• Follow directions on posted signs in case of an",
+        "accident.",
+        "• Know how to properly operate all safety",
+        "equipment (fire extinguishers, eye wash",
+        "stations, etc.).",
+        "• Know the location of all emergency exits.",
+        "160",
+        "• Refrain from eating or drinking in the",
+        "laboratory.",
+        "160",
+        "• Report any unsafe conditions, accidents",
+        "or spills immediately to your supervisor.",
+        "• In an emergency, exit immediately, call",
+        "emergency services, and then contact your",
+        "supervisor."
+      ],
+      "viParagraphs": [
+        "Công ty Cổ phần Hóa chất Lingate",
+        "Quy tắc an toàn phòng thí nghiệm",
+        "Sau đây là danh sách một phần các quy tắc bạn",
+        "phải tuân theo khi ở trong phòng thí nghiệm.",
+        "Trước khi bắt đầu làm việc trong phòng thí",
+        "nghiệm, tất cả công nhân cũng được yêu cầu",
+        "đọc sổ tay hướng dẫn an toàn mới nhất và hoàn",
+        "thành khóa học an toàn cơ bản của chúng tôi.",
+        "Vui lòng liên hệ với anh Kang nếu bạn có nhu",
+        "cầu hoàn thành những điều kiện tiê n quyết này.",
+        "• Bắt buộc phải mặc áo khoác phòng thí nghiệm,",
+        "đeo kính bảo hộ và đi giày dép.",
+        "• Tuân theo chỉ dẫn trên các biển báo trong",
+        "trường hợp xảy ra tai nạn.",
+        "• Biết cách vận hành đúng cách tất cả các thiết",
+        "bị an toàn (bình chữa cháy, trạm rửa mắt, v.v.).",
+        "• Biết vị trí của tất cả các lối thoát hiểm.",
+        "• Hạn chế ăn uống trong phòng thí nghiệm.",
+        "• Báo cáo ngay mọi tình trạng không an toàn,",
+        ", tai nạn hoặc sự cố tràn đổ cho người giám sát",
+        "của bạn.",
+        "• Trong trường hợp khẩn cấp, hãy thoát ra ngay",
+        "lập tức, gọi dịch vụ khẩn cấp và sau đó liên hệ",
+        "với người giám sát của bạn.",
+        "158. Thông báo này có thể dành cho ai nhất?"
+      ],
+      "questions": [
+        {
+          "no": 158,
+          "part": 7,
+          "stem": "Who is the notice most likely intended for?",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "Students"
+            },
+            {
+              "k": "B",
+              "text": "Employees"
+            },
+            {
+              "k": "C",
+              "text": "Cleaning crews"
+            },
+            {
+              "k": "D",
+              "text": "Emergency personnel"
+            }
+          ],
+          "answer": "B",
+          "explanation": "",
+          "category": "p7-inference"
+        },
+        {
+          "no": 159,
+          "part": 7,
+          "stem": "Why would Mr. Kang be contacted?",
+          "stemVi": "Tại sao phải liên lạc với ông Kang?",
+          "options": [
+            {
+              "k": "A",
+              "text": "To obtain safety equipment",
+              "textVi": "Để có được thiết bị an toàn"
+            },
+            {
+              "k": "B",
+              "text": "To report unsafe conditions",
+              "textVi": "Để báo cáo các điều kiện không an toàn"
+            },
+            {
+              "k": "C",
+              "text": "To arrange to complete a course",
+              "textVi": "Để sắp xếp hoàn thành một khóa học"
+            },
+            {
+              "k": "D",
+              "text": "To submit revisions to the safety manual",
+              "textVi": "Để nộp các bản sửa đổi cho sổ tay hướng dẫn an toàn"
+            }
+          ],
+          "answer": "C",
+          "explanation": "",
+          "category": "p7-detail-paraphrase"
+        },
+        {
+          "no": 160,
+          "part": 7,
+          "stem": "What is NOT a stated rule for working in the laboratory?",
+          "stemVi": "Điều gì KHÔNG phải là quy tắc được nêu khi làm việc trong phòng thí nghiệm?",
+          "options": [
+            {
+              "k": "A",
+              "text": "Goggles must be worn.",
+              "textVi": "Lên lịch họp nhóm"
+            },
+            {
+              "k": "B",
+              "text": "Exits must remain open.",
+              "textVi": "Thiết lập một tài khoản e -mail mới"
+            },
+            {
+              "k": "C",
+              "text": "Food must not be eaten.",
+              "textVi": "Những lo ngại về bảo mật duyệt Web"
+            },
+            {
+              "k": "D",
+              "text": "Accidents must be reported.",
+              "textVi": "Sự cố với mạng máy tính"
+            }
+          ],
+          "answer": "B",
+          "explanation": "",
+          "category": "p7-not-true"
+        }
+      ]
+    },
+    {
+      "id": "test-08-q161-163",
+      "startNo": 161,
+      "endNo": 163,
+      "part": 7,
+      "passageType": "single",
+      "header": "Questions 161-163 refer to the following e-mail",
+      "enParagraphs": [
+        "То: All staff From: Liza Chu, IT Department",
+        "Date: June 8, 1:13 P.M.",
+        "Subject: Network issues",
+        "Good afternoon everyone. — [1] —",
+        "161",
+        "At 10:00 this morning, the Information",
+        "Technology team did some network",
+        "maintenance, resulting in a series of issues",
+        "162",
+        "across the building . — [2] -. We quickly",
+        "received reports of printer malfunctions,",
+        "missing network drives, difficulty loading e-",
+        "mail messages, and other problems . — [3]",
+        "We have now stabilized the situation, but if you",
+        "should still encounter these or similar issues,",
+        "please attempt first to address them",
+        "restarting your computer. — [4] —."
+      ],
+      "viParagraphs": [
+        "То: Tất cả nhân viên Từ: Liza Chu, Phòng",
+        "CNTT Ngày: 1:13 chiều ngày 8 tháng 6.",
+        "Chủ đề: Sự cố mạng",
+        "Chào buổi chiều mọi người. — [1] —",
+        "Lúc 10h sáng nay, đội Công nghệ thông tin tiến",
+        "hành bảo trì mạng dẫn đến hàng loạt sự cố xảy",
+        "ra trên toàn tòa nhà. — [2] -. Chúng tôi nhanh",
+        "chóng nhận được báo cáo về sự cố máy in, thiếu",
+        "ổ đĩa mạng, khó tải e -mail và các sự cố khác. —",
+        "[3]",
+        "Hiện chúng tôi đã ổn định tình hình nhưng nếu",
+        "bạn vẫn gặp phải những vấn đề này hoặc các",
+        "vấn đề tương tự, trước tiên hãy thử giải quyết",
+        "by chúng bằng cách khởi động lại máy tính của",
+        "bạn. -[4] -.",
+        "161. Email nói về điều gì?"
+      ],
+      "questions": [
+        {
+          "no": 161,
+          "part": 7,
+          "stem": "What is the e-mail about?",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "Scheduling a team meeting"
+            },
+            {
+              "k": "B",
+              "text": "Setting up a new e-mail account"
+            },
+            {
+              "k": "C",
+              "text": "Concerns about Web browsing security"
+            },
+            {
+              "k": "D",
+              "text": "Problems with a computer network"
+            }
+          ],
+          "answer": "D",
+          "explanation": "",
+          "category": "p7-detail-paraphrase"
+        },
+        {
+          "no": 162,
+          "part": 7,
+          "stem": "What probably happened before Ms. Chu sent the e-mail?",
+          "stemVi": "Có lẽ chuyện gì đã xảy ra trước khi cô Chu gửi e-mail?",
+          "options": [
+            {
+              "k": "A",
+              "text": "Employees requested assistance from the IT department.",
+              "textVi": "Nhân viên yêu cầu hỗ trợ từ bộ phận CNTT."
+            },
+            {
+              "k": "B",
+              "text": "Log-on procedures for company accounts were changed.",
+              "textVi": "Thủ tục đăng nhập vào tài khoản công ty đã được thay đổi."
+            },
+            {
+              "k": "C",
+              "text": "Computer equipment was removed from the building.",
+              "textVi": "Thiết bị máy tính đã được di dời khỏi tòa nhà."
+            },
+            {
+              "k": "D",
+              "text": "Some staff members received new printers.",
+              "textVi": "Một số nhân viên đã nhận được máy in mới."
+            }
+          ],
+          "answer": "A",
+          "explanation": "",
+          "category": "p7-inference"
+        },
+        {
+          "no": 163,
+          "part": 7,
+          "stem": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"If you continue to have problems after doing so, then give us a call.\"",
+          "stemVi": "Câu sau đây thuộc vị trí nào trong số các vị trí được đánh dấu [1], [2], [3] và [4]? \"Nếu bạn tiếp tục gặp vấn đề sau khi làm như vậy, hãy gọi cho chúng tôi.\"",
+          "options": [
+            {
+              "k": "A",
+              "text": "[1]",
+              "textVi": "Để cảnh báo họ rằng máy chiếu bị hỏng"
+            },
+            {
+              "k": "B",
+              "text": "[2]",
+              "textVi": "Để hỏi xem máy tính đã được đặt ở đâu"
+            },
+            {
+              "k": "C",
+              "text": "[3]",
+              "textVi": "Để yêu cầu trợ giúp tạo bài thuyết trình"
+            },
+            {
+              "k": "D",
+              "text": "[4]",
+              "textVi": "Để tìm hiểu xem có phòng họp nào không"
+            }
+          ],
+          "answer": "D",
+          "explanation": "",
+          "category": "p7-vocab-insert"
+        }
+      ]
+    },
+    {
+      "id": "test-08-q164-167",
+      "startNo": 164,
+      "endNo": 167,
+      "part": 7,
+      "passageType": "single",
+      "header": "Questions 164-167 refer to the following text-message chain",
+      "enParagraphs": [
+        "Sunisa Sommer (1:30 P.M.) Hi Raphael and",
+        "164",
+        "Hamed. Can either of you tell me where I",
+        "can find the laptop that's usually",
+        "Conference Room B?",
+        "It isn't on the cart with the projector.",
+        "Raphael Luongo (1:32 P.M.) I used it for my",
+        "presentation on Monday, but I left it in the",
+        "conference room.",
+        "Hamed Gabr (1:32 P.M.) I believe Martin",
+        "Dabliz was going to ask someone in the IT",
+        "department to look at it because it wasn't",
+        "working properly.",
+        "165",
+        "Sunisa Sommer (1:34 P.M.) Got it . Do you",
+        "know if a repair ticket was submitted?",
+        "166",
+        "Hamed Gabr (1:35 P.M.) I don't think",
+        "Martin knows all the IT procedures. He's",
+        "only in his first week.",
+        "Sunisa Sommer (1:37 P.M.) Right. We should",
+        "make sure that information is included in the",
+        "employee orientation materials.",
+        "167",
+        "Raphael Luongo (1:41 P.M.) I don't see a",
+        "ticket on the IT site. I'll reach out to IT and",
+        "take care of that now."
+      ],
+      "viParagraphs": [
+        "Sunisa Sommer (1:30 chiều) Xin chào Raphael",
+        "và Hamed. Một trong hai người có thể cho tôi",
+        "biết nơi tôi có thể tìm thấy chiếc máy tính xách",
+        "in tay thường ở Phòng họp B không?",
+        "Nó không có trên xe đẩy với máy chiếu.",
+        "Raphael Luongo (1:32 chiều) Tôi đã sử dụng nó",
+        "cho bài thuyết trình của mình vào thứ Hai,",
+        "nhưng tôi đã để nó trong phòng họp.",
+        "Hamed Gabr (1:32 chiều) Tôi tin rằng Martin",
+        "Dabliz sẽ nhờ ai đó ở bộ phận CNTT xem xét",
+        "nó vì nó hoạt động không bình thường.",
+        "Sunisa Sommer (1:34 chiều) Hiểu rồi. Bạn có",
+        "biết liệu phiếu sửa chữa đã được gửi hay chưa?",
+        "Hamed Gabr (1:35 chiều) Tôi không nghĩ",
+        "Martin biết tất cả các quy trình CNTT. Anh ấy",
+        "chỉ mới trong tuần đầu tiên.",
+        "Sunisa Sommer (1:37 chiều) Đúng vậy. Chúng",
+        "ta nên đảm bảo rằng thông tin đó được đưa vào",
+        "tài liệu định hướng cho nhân viên.",
+        "Raphael Luongo (1:41 P.M.) Tôi không thấy vé",
+        "trên trang CNTT. Tôi sẽ liên hệ với bộ phận",
+        "CNTT và xử lý việc đó ngay bây giờ.",
+        "164. Tại sao cô Sommer lại nhắn tin cho đồng"
+      ],
+      "questions": [
+        {
+          "no": 164,
+          "part": 7,
+          "stem": "Why does Ms. Sommer message her colleagues?",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "To alert them that a projector is broken"
+            },
+            {
+              "k": "B",
+              "text": "To ask where a computer has been put"
+            },
+            {
+              "k": "C",
+              "text": "To request help creating a presentation"
+            },
+            {
+              "k": "D",
+              "text": "To find out whether a conference room is available"
+            }
+          ],
+          "answer": "B",
+          "explanation": "",
+          "category": "p7-detail-paraphrase"
+        },
+        {
+          "no": 165,
+          "part": 7,
+          "stem": "At 1:34 p.M., what does Ms. Sommer most likely mean when she writes, \"Got it\"?",
+          "stemVi": "Vào lúc 1:34 chiều, rất có thể cô Sommer có ý gì khi viết \"Hiểu rồi\"?",
+          "options": [
+            {
+              "k": "A",
+              "text": "She found the repair ticket.",
+              "textVi": "Cô ấy đã tìm thấy phiếu sửa chữa."
+            },
+            {
+              "k": "B",
+              "text": "She now has access to a Web site.",
+              "textVi": "Bây giờ cô ấy có quyền truy cập vào một trang Web."
+            },
+            {
+              "k": "C",
+              "text": "She knows the correct procedure to follow.",
+              "textVi": "Cô ấy biết quy trình đúng để làm theo."
+            },
+            {
+              "k": "D",
+              "text": "She understands what happened.",
+              "textVi": "Cô ấy hiểu chuyện gì đã xảy ra."
+            }
+          ],
+          "answer": "D",
+          "explanation": "",
+          "category": "p7-inference"
+        },
+        {
+          "no": 166,
+          "part": 7,
+          "stem": "What is suggested about Mr. Dabliz?",
+          "stemVi": "Điều gì được gợi ý về ông Dabliz?",
+          "options": [
+            {
+              "k": "A",
+              "text": "He was recently hired.",
+              "textVi": "Anh ấy mới được thuê gần đây."
+            },
+            {
+              "k": "B",
+              "text": "He is Mr. Gabr's supervisor.",
+              "textVi": "Anh ấy là người giám sát của ông Gabr."
+            },
+            {
+              "k": "C",
+              "text": "He is the chief technology officer.",
+              "textVi": "Anh ấy là giám đốc công nghệ."
+            },
+            {
+              "k": "D",
+              "text": "He was interviewed on Monday.",
+              "textVi": "Anh ấy đã được phỏng vấn vào thứ Hai."
+            }
+          ],
+          "answer": "A",
+          "explanation": "",
+          "category": "p7-inference"
+        },
+        {
+          "no": 167,
+          "part": 7,
+          "stem": "What will Mr. Luongo probably do next?",
+          "stemVi": "Tiếp theo có lẽ ông Luongo sẽ làm gì?",
+          "options": [
+            {
+              "k": "A",
+              "text": "Revise a company policy",
+              "textVi": "Cô Galloway yêu cầu anh ta kiểm tra đơn"
+            },
+            {
+              "k": "B",
+              "text": "Repair the laptop himself",
+              "textVi": "Cô Galloway để lại tin nhắn cho anh ấy để"
+            },
+            {
+              "k": "C",
+              "text": "Contact the IT department",
+              "textVi": "Anh ấy yêu cầu cô Galloway gọi lại cuộc"
+            },
+            {
+              "k": "D",
+              "text": "Update the training materials",
+              "textVi": "Anh ấy và cô Galloway đã gặp nhau trước đó trong ngày."
+            }
+          ],
+          "answer": "C",
+          "explanation": "",
+          "category": "p7-inference"
+        }
+      ]
+    },
+    {
+      "id": "test-08-q168-171",
+      "startNo": 168,
+      "endNo": 171,
+      "part": 7,
+      "passageType": "single",
+      "header": "Questions 168-171 refer to the following e-mail.",
+      "enParagraphs": [
+        "*E-mail*",
+        "To: Lindsey Galloway",
+        "galloway@sportsupplies.com>",
+        "From: Samuel Bains",
+        "<samuelbains@exertreks.com>",
+        "Date: August 16",
+        "Subject: Exertreks boots for winter activities",
+        "Hello Ms. Galloway,",
+        "168",
+        "I am sorry I missed your call this morning.",
+        "The answers to your questions are given",
+        "below.",
+        "We here at Exertreks have recently completed",
+        "the development of our Winter Hikers.",
+        "Like our other models, they are waterproof, but",
+        "the Winter Hikers are most appropriate for use",
+        "169",
+        "in extreme cold. The boots are lined with a",
+        "proprietary material that is highly effective",
+        "at retaining body heat. They are also",
+        "durable, light, and comfortable . For orders of",
+        "50 pairs or more of the Winter Hikers, the",
+        "wholesale price per pair is $65. The",
+        "recommended retail price is $89. We can",
+        "deliver your order in two weeks.",
+        "Presale reviews of the boots by experts in",
+        "170",
+        "outdoor sports have been enthusiastic. You",
+        "can expect the Winter Hikers to be a big hit",
+        "171",
+        "with your customers this year . I look",
+        "forward to hearing from you soon to answer",
+        "any other questions and to help you with",
+        "your first order.",
+        "Sincerely,",
+        "Samuel Bains"
+      ],
+      "viParagraphs": [
+        "*E -mail*",
+        "< Tới: Lindsey Galloway",
+        "<galoway@sportsupplies.com>",
+        "Từ: Samuel Bains",
+        "<samuelbains@exertreks.com>",
+        "Ngày: 16 tháng 8",
+        "Chủ đề: Giày Exertreks dành cho hoạt động",
+        "mùa đông",
+        "Xin chào cô Galloway,",
+        "Tôi xin lỗi vì đã bỏ lỡ cuộc gọi của bạn sáng",
+        "nay. Câu trả lời cho câu hỏi của bạn được đưa",
+        "ra dưới đây.",
+        "Tại Exertreks, chúng tôi gần đây đã hoàn thành",
+        "quá trình phát triển Người đi bộ mùa đông.",
+        "Giống như các mẫu khác của chúng tôi, chúng",
+        "không thấm nước nhưng Winter Hiker thích",
+        "hợp nhất để sử dụng trong thời tiết cực lạnh.",
+        "Giày được lót bằng chất liệu độc quyền có khả",
+        "năng giữ nhiệt cơ thể hiệu quả cao. Chúng cũng",
+        "bền, nhẹ và thoải mái. Đối với đ ơn đặt hàng từ",
+        "50 đôi Winter Hikers trở lên, giá bán buôn mỗi",
+        "cặp là 65 USD. Giá bán lẻ đề xuất là 89 USD.",
+        "Chúng tôi có thể giao hàng cho bạn trong hai",
+        "tuần.",
+        "Các bài đánh giá trước về giày của các chuyên",
+        "gia trong lĩnh vực thể thao ngoài trời rất nhiệt",
+        "tình. Bạn có thể mong đợi Winter Hikers sẽ gây",
+        "được tiếng vang lớn với khách hàng của bạn",
+        "trong năm nay. Tôi mong sớm nhận được phản",
+        "hồi từ bạn để trả lời bất kỳ câu hỏi nào khác và",
+        "hỗ trợ bạn trong đơn hàng đầu tiên.",
+        "Trân trọng,",
+        "Samuel Bains",
+        "168. Email của ông Bains hàm ý điều gì?"
+      ],
+      "questions": [
+        {
+          "no": 168,
+          "part": 7,
+          "stem": "What is implied in Mr. Bains's e-mail?",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "Ms. Galloway asked him to check on an order she recently placed."
+            },
+            {
+              "k": "B",
+              "text": "Ms. Galloway left a message for him asking for information."
+            },
+            {
+              "k": "C",
+              "text": "He asked Ms. Galloway to return a call he had made the day before."
+            },
+            {
+              "k": "D",
+              "text": "He and Ms. Galloway met earlier in the day."
+            }
+          ],
+          "answer": "B",
+          "explanation": "",
+          "category": "p7-inference"
+        },
+        {
+          "no": 169,
+          "part": 7,
+          "stem": "What is NOT mentioned about the boots?",
+          "stemVi": "Điều gì KHÔNG được đề cập về đôi bốt?",
+          "options": [
+            {
+              "k": "A",
+              "text": "Their color",
+              "textVi": "Màu sắc của chúng"
+            },
+            {
+              "k": "B",
+              "text": "Their weight",
+              "textVi": "Trọng lượng của chúng"
+            },
+            {
+              "k": "C",
+              "text": "Their durability",
+              "textVi": "Độ bền của chúng"
+            },
+            {
+              "k": "D",
+              "text": "Their warmth",
+              "textVi": "Sự ấm áp của họ"
+            }
+          ],
+          "answer": "A",
+          "explanation": "",
+          "category": "p7-not-true"
+        },
+        {
+          "no": 170,
+          "part": 7,
+          "stem": "The word \"hit\" in paragraph 3, line 2, is closest in meaning to",
+          "stemVi": "Từ “hit” ở đoạn 3 dòng 2 có nghĩa gần nhất với (Que diêm",
+          "options": [
+            {
+              "k": "A",
+              "text": "match"
+            },
+            {
+              "k": "B",
+              "text": "arrival",
+              "textVi": "đến"
+            },
+            {
+              "k": "C",
+              "text": "success",
+              "textVi": "thành công"
+            },
+            {
+              "k": "D",
+              "text": "request",
+              "textVi": "yêu cầu"
+            }
+          ],
+          "answer": "C",
+          "explanation": "",
+          "category": "p7-vocab-insert"
+        },
+        {
+          "no": 171,
+          "part": 7,
+          "stem": "What does Mr. Bains want Ms. Galloway to do?",
+          "stemVi": "Ông Bains muốn bà Galloway làm gì?",
+          "options": [
+            {
+              "k": "A",
+              "text": "Give the boots a good review online",
+              "textVi": "Nó làm nổi bật nghệ thuật và thủ công hiện"
+            },
+            {
+              "k": "B",
+              "text": "Contact him to arrange delivery of some boots",
+              "textVi": "Nó lên lịch các sự kiện hàng tháng."
+            },
+            {
+              "k": "C",
+              "text": "Charge customers $65 for each pair of boots",
+              "textVi": "Nó được tài trợ bởi các phòng trưng bày"
+            },
+            {
+              "k": "D",
+              "text": "Sell him insulation material to be used in the boots",
+              "textVi": "Nó đang được cung cấp cho năm thứ ba."
+            }
+          ],
+          "answer": "B",
+          "explanation": "",
+          "category": "p7-detail-paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "test-08-q172-175",
+      "startNo": 172,
+      "endNo": 175,
+      "part": 7,
+      "passageType": "single",
+      "header": "Questions 172-175 refer to the following Web page.",
+      "enParagraphs": [
+        "https://www.hurnhamhistoricalsociety.org/new",
+        "s",
+        "Tuesday Evening Lecture Series",
+        "172",
+        "We are pleased to announce that our third",
+        "annual lecture series will be hosted by the",
+        "Hurnham Heritage Museum on Tuesday",
+        "evenings over the next six weeks.",
+        "173",
+        "— [1] —. Each guest speaker will focus on",
+        "objects from the museum's permanent",
+        "collection. - [2] -. The first lecture, on June 15",
+        "at 7:00 P.M., features Georgia Hinds, head",
+        "curator of the Knowles Art Gallery. — [3] .",
+        "174",
+        "Ms. Hinds will use a writing desk, a chest,",
+        "and a household table to discuss what",
+        "furniture can reveal to us about the lives of",
+        "the first Hurnham residents over 200 years",
+        "ago.",
+        "The lecture series is open to the public and",
+        "includes free admission to the Hurnham",
+        "Heritage Museum. - [4] -. The Fasseller Café,",
+        "next door to the museum, will stay open late on",
+        "Tuesdays to accommodate lecture attendees",
+        "and the general public.",
+        "Posted on June 8"
+      ],
+      "viParagraphs": [
+        "https://www.hurnhamhisalsociety.org/news",
+        "Chuỗi bài giảng tối thứ Ba",
+        "Chúng tôi vui mừng thông báo rằng loạt bài",
+        "giảng thường niên lần thứ ba của chúng tôi sẽ",
+        "được Bảo tàng Di sản Hurnham tổ chức vào các",
+        "tối thứ Ba trong sáu tuần tới.",
+        "— [1] — . Mỗi diễn giả khách mời sẽ tập trung",
+        "vào các đồ vật từ bộ sưu tập cố định của bảo",
+        "tàng. - [2] -. Bài giảng đầu tiên, vào lúc 7 giờ",
+        "tối ngày 15 tháng 6, có sự góp mặt của Georgia",
+        "Hinds, người phụ trách chính của Phòng trưng",
+        "bày Nghệ thuật Knowles. -[3] . Cô Hinds sẽ sử",
+        "dụng một chiếc bàn viết, một chiếc rương và",
+        "một chiếc bàn gia đình để thảo luận xem đồ nội",
+        "thất nào có thể tiết lộ cho chúng ta về cuộc sống",
+        "của những cư dân Hurnham đầu tiên hơn 200",
+        "năm trước.",
+        "Chuỗi bài giảng mở cửa cho công chúng và bao",
+        "gồm vé vào cửa miễn phí Bảo tàng Di sản",
+        "Hurnham. -[4] -. Quán Fasseller Café, cạnh bảo",
+        "tàng, sẽ mở cửa muộn vào các ngày thứ Ba để",
+        "phục vụ những người tham dự buổi diễn thuyết",
+        "và công chúng.",
+        "Đăng vào ngày 8 tháng 6",
+        "172. Điều gì đúng về loạt bài giảng?"
+      ],
+      "questions": [
+        {
+          "no": 172,
+          "part": 7,
+          "stem": "What is true about the lecture series?",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "It highlights modern arts and crafts."
+            },
+            {
+              "k": "B",
+              "text": "It schedules events on a monthly basis."
+            },
+            {
+              "k": "C",
+              "text": "It is sponsored by local art galleries."
+            },
+            {
+              "k": "D",
+              "text": "It is being offered for the third year."
+            }
+          ],
+          "answer": "D",
+          "explanation": "",
+          "category": "p7-detail-paraphrase"
+        },
+        {
+          "no": 173,
+          "part": 7,
+          "stem": "Who owns the objects that Ms. Hinds will speak about?",
+          "stemVi": "Ai sở hữu những đồ vật mà cô Hinds sẽ nói đến?",
+          "options": [
+            {
+              "k": "A",
+              "text": "The Hurnham Historical Society",
+              "textVi": "Hiệp hội lịch sử Hurnham"
+            },
+            {
+              "k": "B",
+              "text": "The Knowles Art Gallery",
+              "textVi": "Phòng trưng bày nghệ thuật Knowles"
+            },
+            {
+              "k": "C",
+              "text": "The Hurnham Heritage Museum",
+              "textVi": "Bảo tàng Di sản Hurnham"
+            },
+            {
+              "k": "D",
+              "text": "The Fasseller Café",
+              "textVi": "Quán cà phê Fasseller"
+            }
+          ],
+          "answer": "C",
+          "explanation": "",
+          "category": "p7-detail-paraphrase"
+        },
+        {
+          "no": 174,
+          "part": 7,
+          "stem": "What is suggested about the town of Hurnham?",
+          "stemVi": "Điều gì được gợi ý về thị trấn Hurnham?",
+          "options": [
+            {
+              "k": "A",
+              "text": "It was founded more than a hundred years ago.",
+              "textVi": "Nó được thành lập hơn một trăm năm trước."
+            },
+            {
+              "k": "B",
+              "text": "It has an aging population.",
+              "textVi": "Nó có dân số già."
+            },
+            {
+              "k": "C",
+              "text": "It attracts many artists.",
+              "textVi": "Nó thu hút nhiều nghệ sĩ."
+            },
+            {
+              "k": "D",
+              "text": "It was a center for furniture production.",
+              "textVi": "Đó là một trung tâm sản xuất đồ nội thất."
+            }
+          ],
+          "answer": "A",
+          "explanation": "",
+          "category": "p7-inference"
+        },
+        {
+          "no": 175,
+          "part": 7,
+          "stem": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"These include items such as furniture, needlework, diaries, musical instruments, and clothing.\"",
+          "stemVi": "Câu sau đây thuộc vị trí nào trong số các vị trí được đánh dấu [1], [2], [3] và [4]? \"Chúng bao gồm các mặt hàng như đồ nội thất, đồ may vá, nhật ký, nhạc cụ và quần áo.\"",
+          "options": [
+            {
+              "k": "A",
+              "text": "[1]",
+              "textVi": "Chủ sở hữu của Nhà xuất bản Skymill"
+            },
+            {
+              "k": "B",
+              "text": "[2]",
+              "textVi": "Một người biên tập sách"
+            },
+            {
+              "k": "C",
+              "text": "[3]",
+              "textVi": "Một doanh nhân địa phương"
+            },
+            {
+              "k": "D",
+              "text": "[4]",
+              "textVi": "Người dẫn đầu ngành"
+            }
+          ],
+          "answer": "B",
+          "explanation": "",
+          "category": "p7-vocab-insert"
+        }
+      ]
+    },
+    {
+      "id": "test-08-q176-180",
+      "startNo": 176,
+      "endNo": 180,
+      "part": 7,
+      "passageType": "double",
+      "header": "Questions 176-180 refer to the following table of contents and book review.",
+      "enParagraphs": [
+        "Leadership: Essays on Being a Great Leader",
+        "Skymill Publishing",
+        "176",
+        "Joan Cristophe, Senior Editor",
+        "Table of Contents",
+        "Introduction ii",
+        "Francis ca Comeeting Agenda: Leadership in",
+        "Action 2",
+        "Francisca Conde",
+        "Leadership Lessons from Local Business",
+        "34",
+        "Xiaofeng Li",
+        "Think Small .Details Matter",
+        "51",
+        "Ron Blake",
+        "Low-Tech Managers in Business",
+        "83",
+        "T. Walker Prince",
+        "Future Leadership Models",
+        "119",
+        "Roderick Muller",
+        "Book Review: Leadership: Essays on Being a",
+        "Great Leader",
+        "177",
+        "As a businessperson, I am glad there is a",
+        "publisher whose sole focus is on business.",
+        "Skymill Publishing's latest book is a great",
+        "one for leaders in all industries . Joan",
+        "Cristophe has sought out some of the world's",
+        "best minds to write essays for this book that will",
+        "provide readers with some unique perspectives.",
+        "178",
+        "In her own introduction, she argues that",
+        "there is a greater need than ever before for",
+        "more effective leaders in business.",
+        "Cristophe expertly arranges the essays in this",
+        "collection so that the voices of each author",
+        "complement one another. The essay",
+        "Xiaofeng Li is the perfect example of this. It is",
+        "strategically sandwiched between Francisca",
+        "Conde's essay on leadership in action and Kon",
+        "Blake's essay on focusing on the details.",
+        "180 179",
+        "Koderick Muller's essay is the sole",
+        "disappointment. Surprisingly little new",
+        "information or insight is offered on its pages,",
+        "and the writing style is rather flat . Besides",
+        "that, the collection is excellent, and readers with",
+        "an interest in leadership in many different",
+        "situations will find useful nuggets of wisdom",
+        "and vision within."
+      ],
+      "viParagraphs": [
+        "Lãnh đạo: Các bài tiểu luận về Trở thành một",
+        "nhà lãnh đạo vĩ đại",
+        "Nhà xuất bản Skymill",
+        "Joan Cristophe, Biên tập viên cao cấp",
+        "Mục lục",
+        "Giới thiệu ii",
+        "Chương trình họp mặt của Francis ca: Lãnh đạo",
+        "trong hành động 2",
+        "Francisca Conde",
+        "Bài học lãnh đạo từ doanh nghiệp địa phương",
+        "34",
+        "Lý Tiểu Phong",
+        "Nghĩ nhỏ .Chi tiết Vấn đề 51",
+        "Ron Blake",
+        "Nhà quản lý công nghệ thấp trong kinh doanh",
+        "83",
+        "Hoàng tử T. Walker",
+        "Các mô hình lãnh đạo tương lai 119",
+        "Roderick Muller",
+        "Đánh giá sách: Khả năng lãnh đạo: Các bài tiểu",
+        "luận về việc trở thành một nhà lãnh đạo vĩ đại",
+        "Là một doanh nhân, tôi rất vui vì có một nhà",
+        "xuất bản chỉ tập trung vào kinh doanh. Cuốn",
+        "sách mới nhất của Skymill Publishing là một",
+        "cuốn sách tuyệt vời dành cho các nhà lãnh đạo",
+        "trong mọi ngành. Joan Cristophe đã tìm kiếm",
+        "một số bộ óc xuất sắc nhất thế gi ới để viết bài",
+        "luận cho cuốn sách này nhằm cung cấp cho độc",
+        "giả một số góc nhìn độc đáo. Trong phần giới",
+        "thiệu của riêng mình, cô lập luận rằng hơn bao",
+        "giờ hết nhu cầu về những nhà lãnh đạo hiệu quả",
+        "hơn trong kinh doanh.",
+        "Cristophe sắp xếp các bài luận trong bộ sưu tập",
+        "by này một cách chuyên nghiệp để tiếng nói của",
+        "mỗi tác giả bổ sung cho nhau. Bài luận của",
+        "Xiaofeng Li là ví dụ hoàn hảo cho điều này. Nó",
+        "được kẹp một cách chiến lược giữa bài tiểu luận",
+        "về lãnh đạo trong hành độn g của Francisca",
+        "Conde và bài luận của Kon Blake về việc tập",
+        "trung vào các chi tiết. Bài luận của Koderick",
+        "Muller là nỗi thất vọng duy nhất. Đáng ngạc",
+        "nhiên là có rất ít thông tin mới hoặc cái nhìn sâu",
+        "sắc được cung cấp trên các trang của nó và",
+        "phong cách v iết khá phẳng. Bên cạnh đó, bộ sưu",
+        "tập này rất xuất sắc và những độc giả quan tâm",
+        "đến khả năng lãnh đạo trong nhiều tình huống",
+        "khác nhau sẽ tìm thấy những kiến thức hữu ích",
+        "về trí tuệ và tầm nhìn bên trong.",
+        "176. Theo mục lục, cô Cristophe là ai?"
+      ],
+      "questions": [
+        {
+          "no": 176,
+          "part": 7,
+          "stem": "According to the table of contents, who is Ms. Cristophe?",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "The owner of Skymill Publishing"
+            },
+            {
+              "k": "B",
+              "text": "A book editor"
+            },
+            {
+              "k": "C",
+              "text": "A local business person"
+            },
+            {
+              "k": "D",
+              "text": "An industry leader"
+            }
+          ],
+          "answer": "B",
+          "explanation": "",
+          "category": "p7-cross-ref"
+        },
+        {
+          "no": 177,
+          "part": 7,
+          "stem": "What is indicated about Skymill Publishing?",
+          "stemVi": "Điều gì được chỉ ra về Nhà xuất bản Skymill? 18",
+          "options": [
+            {
+              "k": "A",
+              "text": "It recently won an award.",
+              "textVi": "Nó gần đây đã giành được một giải thưởng."
+            },
+            {
+              "k": "B",
+              "text": "It specializes in business books.",
+              "textVi": "Nó chuyên về sách kinh doanh."
+            },
+            {
+              "k": "C",
+              "text": "It is currently hiring.",
+              "textVi": "Hiện tại nó đang tuyển dụng."
+            },
+            {
+              "k": "D",
+              "text": "It is releasing its first book.",
+              "textVi": "Nó đang phát hành cuốn sách đầu tiên."
+            }
+          ],
+          "answer": "B",
+          "explanation": "",
+          "category": "p7-cross-ref"
+        },
+        {
+          "no": 178,
+          "part": 7,
+          "stem": "According to the book review, what is the topic of the book introduction?",
+          "stemVi": "Theo review sách, chủ đề giới thiệu sách là gì?",
+          "options": [
+            {
+              "k": "A",
+              "text": "The current need for strong business leadership",
+              "textVi": "Nhu cầu hiện tại về khả năng lãnh đạo doanh nghiệp mạnh mẽ"
+            },
+            {
+              "k": "B",
+              "text": "Learning from famous business leaders",
+              "textVi": "Học hỏi từ các nhà lãnh đạo doanh nghiệp nổi tiếng"
+            },
+            {
+              "k": "C",
+              "text": "Popular training programs in corporations",
+              "textVi": "Các chương trình đào tạo phổ biến trong các tập đoàn"
+            },
+            {
+              "k": "D",
+              "text": "Process improvements that work",
+              "textVi": "Cải tiến quy trình có hiệu quả"
+            }
+          ],
+          "answer": "A",
+          "explanation": "",
+          "category": "p7-cross-ref"
+        },
+        {
+          "no": 179,
+          "part": 7,
+          "stem": "In the book review, the word \"sole\" in paragraph 2, line 5, is closest in meaning to",
+          "stemVi": "Trong bài review sách, từ “sole” ở đoạn 2, dòng 5 có nghĩa gần nhất với",
+          "options": [
+            {
+              "k": "A",
+              "text": "underlying",
+              "textVi": "cơ bản"
+            },
+            {
+              "k": "B",
+              "text": "entire",
+              "textVi": "toàn bộ"
+            },
+            {
+              "k": "C",
+              "text": "only",
+              "textVi": "chỉ"
+            },
+            {
+              "k": "D",
+              "text": "usual",
+              "textVi": "thông thường"
+            }
+          ],
+          "answer": "C",
+          "explanation": "",
+          "category": "p7-vocab-insert"
+        },
+        {
+          "no": 180,
+          "part": 7,
+          "stem": "On what page does the essay with notably minimal new information begin?",
+          "stemVi": "Bài luận với thông tin mới cực kỳ tối thiểu bắt đầu từ trang nào?",
+          "options": [
+            {
+              "k": "A",
+              "text": "Page 34",
+              "textVi": "Chương trình nghị sự cho cuộc họp sắp tới"
+            },
+            {
+              "k": "B",
+              "text": "Page 51",
+              "textVi": "Quy tắc sử dụng phòng họp"
+            },
+            {
+              "k": "C",
+              "text": "Page 83",
+              "textVi": "Chi tiết về tình trạng phòng trống"
+            },
+            {
+              "k": "D",
+              "text": "Page 119",
+              "textVi": "Hướng dẫn sử dụng các thiết bị trong phòng"
+            }
+          ],
+          "answer": "D",
+          "explanation": "",
+          "category": "p7-cross-ref"
+        }
+      ]
+    },
+    {
+      "id": "test-08-q181-185",
+      "startNo": 181,
+      "endNo": 185,
+      "part": 7,
+      "passageType": "double",
+      "header": "Questions 181-185 refer to the following policy and e-mail.",
+      "enParagraphs": [
+        "Tanyalog Industries Policy 4-02",
+        "The cafeteria (3rd floor) is open to",
+        "employees and guests from 8:00 A.M. to 2:30",
+        "P.M. Food from the cafeteria may be eaten there",
+        "or brought on trays to the following conference",
+        "rooms: Chestnut Room (1st floor), Burnside",
+        "Room (2nd floor), Smith Room (3rd floor), and",
+        "Danville Room (4th floor).",
+        "Using the rooms at lunchtime does not require",
+        "a reservation. However, please do not enter the",
+        "room if it is already occupied by staff members",
+        "181",
+        "for a business meeting. The room schedule",
+        "is displayed on a digital panel by the door of",
+        "each conference room.",
+        "182",
+        "All food items and trash must be removed",
+        "from the conference room after use. Bins are",
+        "located directly outside each of the conference",
+        "rooms.",
+        "No food or drink is allowed in the Essex Room",
+        "(3rd floor) or the Martinelli Room (4th floor).",
+        "From: Eugene Lasich",
+        "To: All Expansion Committee Members",
+        "Subject: Tanyalog Industries Expansion",
+        "Meeting",
+        "Date: September 10",
+        "Committee Members,",
+        "Please join me for the first meeting of the",
+        "Expansion Committee on Monday, September",
+        "17. All attendees should arrive at the Martinelli",
+        "183",
+        "Room at 10:00 A.M. Then, at 12:00 P.M.,",
+        "we will break for lunch and you can visit the",
+        "cafeteria to receive a complimentary meal",
+        "184",
+        "Just show your visitor's badge at Window",
+        "185",
+        "4. All committee members should bring",
+        "their trays to the conference room on the",
+        "third floor right beside the cafeteria, where",
+        "we will continue our meeting from 12:45",
+        "P.M. until 4:00 P.M.",
+        "Thank you. We look forward to your input at",
+        "the meeting.",
+        "Eugene Lasich, Expansion Committee Chair",
+        "Tanyalog Industries"
+      ],
+      "viParagraphs": [
+        "Chính sách Công nghiệp Tanyalog 4 -02",
+        "all Nhà ăn (tầng 3) mở cửa phục vụ toàn thể nhân",
+        "viên và khách từ 8h sáng. đến 2 giờ 30 chiều",
+        "Thức ăn từ căng tin có thể được ăn tại đó hoặc",
+        "mang theo khay đến các phòng hội nghị sau:",
+        "Phòng Chestnut (tầng 1), Phòng Burnside (tầng",
+        "2), Phòng Smith (tầng 3) và Ph òng Danville",
+        "(tầng 4).",
+        "Sử dụng phòng vào giờ ăn trưa không cần đặt",
+        "trước. Tuy nhiên, vui lòng không vào phòng",
+        "nếu phòng đó đã có nhân viên tham gia cuộc",
+        "họp kinh doanh. Lịch trình phòng họp được",
+        "hiển thị trên bảng kỹ thuật số ở cửa mỗi phòng",
+        "hội thảo.",
+        "Tất cả đồ ăn và rác thải phải được dọn ra khỏi",
+        "phòng họp sau khi sử dụng. Thùng rác được đặt",
+        "ngay bên ngoài mỗi phòng hội nghị.",
+        "Không được phép mang đồ ăn hoặc đồ uống vào",
+        "Phòng Essex (tầng 3) hoặc Phòng Martinelli",
+        "(tầng 4).",
+        "Từ: Eugene Lasich",
+        "Kính gửi: Tất cả các thành viên Ủy ban Mở rộng",
+        "Chủ đề: Cuộc họp mở rộng ngành công nghiệp",
+        "Tanyalog",
+        "Ngày: 10 tháng 9",
+        "Thành viên Ủy ban,",
+        "Hãy tham gia cùng tôi trong cuộc họp đầu tiên",
+        "của Ủy ban mở rộng vào thứ Hai, ngày 17 tháng",
+        "9. Tất cả những người tham dự phải đến Phòng",
+        "Martinelli lúc 10:00 sáng. Sau đó, lúc 12 giờ",
+        "trưa, chúng ta sẽ nghỉ trưa và bạn có thể ghé vào",
+        ". căng tin để nhận một bữ a ăn miễn phí. Chỉ cần",
+        "xuất trình thẻ khách đến thăm tại Cửa sổ 4. Tất",
+        "cả các thành viên ủy ban nên mang khay của",
+        "mình lên phòng họp trên tầng ba ngay bên cạnh",
+        "căng tin, nơi chúng ta sẽ tiếp tục cuộc họp từ",
+        "12:45 trưa. cho đến 4 giờ chiều",
+        "Cảm ơn. Chúng tôi mong nhận được ý kiến",
+        "đóng góp của bạn tại cuộc họp.",
+        "Eugene Lasich, Chủ tịch Ủy ban Mở rộng",
+        "Tanyalog Industries",
+        "181. Theo chính sách, những gì được hiển thị"
+      ],
+      "questions": [
+        {
+          "no": 181,
+          "part": 7,
+          "stem": "According to the policy, what is shown on a digital panel?",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "The agenda for an upcoming meeting"
+            },
+            {
+              "k": "B",
+              "text": "Rules for meeting room use"
+            },
+            {
+              "k": "C",
+              "text": "Details about a room's availability"
+            },
+            {
+              "k": "D",
+              "text": "Instructions for room devices"
+            }
+          ],
+          "answer": "C",
+          "explanation": "",
+          "category": "p7-cross-ref"
+        },
+        {
+          "no": 182,
+          "part": 7,
+          "stem": "What are conference room users asked to do before leaving a room?",
+          "stemVi": "Người sử dụng phòng hội nghị được yêu cầu làm gì trước khi rời phòng?",
+          "options": [
+            {
+              "k": "A",
+              "text": "Sign the attendance sheet",
+              "textVi": "Ký tên vào bảng điểm danh"
+            },
+            {
+              "k": "B",
+              "text": "Close the door",
+              "textVi": "Đóng cửa lại"
+            },
+            {
+              "k": "C",
+              "text": "Turn off the lights",
+              "textVi": "Tắt đèn"
+            },
+            {
+              "k": "D",
+              "text": "Clean up the space",
+              "textVi": "Dọn dẹp không gian"
+            }
+          ],
+          "answer": "D",
+          "explanation": "",
+          "category": "p7-cross-ref"
+        },
+        {
+          "no": 183,
+          "part": 7,
+          "stem": "In the e-mail, the word \"complimentary\" in paragraph 1, line 4, is closest in meaning to",
+          "stemVi": "Trong e -mail, từ \"miễn phí\" ở đoạn 1, dòng 4, gần nghĩa nhất với",
+          "options": [
+            {
+              "k": "A",
+              "text": "free",
+              "textVi": "miễn phí"
+            },
+            {
+              "k": "B",
+              "text": "healthy",
+              "textVi": "khỏe mạnh"
+            },
+            {
+              "k": "C",
+              "text": "favorable",
+              "textVi": "thuận lợi"
+            },
+            {
+              "k": "D",
+              "text": "balanced",
+              "textVi": "cân bằng"
+            }
+          ],
+          "answer": "A",
+          "explanation": "",
+          "category": "p7-vocab-insert"
+        },
+        {
+          "no": 184,
+          "part": 7,
+          "stem": "What should committee members do at Window 4 ?",
+          "stemVi": "Các thành viên ủy ban nên làm gì ở Window 4?",
+          "options": [
+            {
+              "k": "A",
+              "text": "Collect meeting materials",
+              "textVi": "Thu thập tài liệu cuộc họp"
+            },
+            {
+              "k": "B",
+              "text": "Show proof of identification",
+              "textVi": "Xuất trình bằng chứng nhận dạng"
+            },
+            {
+              "k": "C",
+              "text": "Submit their food orders",
+              "textVi": "Gửi đơn đặt hàng thực phẩm của họ"
+            },
+            {
+              "k": "D",
+              "text": "Return their used trays",
+              "textVi": "Trả lại khay đã sử dụng của họ"
+            }
+          ],
+          "answer": "B",
+          "explanation": "",
+          "category": "p7-cross-ref"
+        },
+        {
+          "no": 185,
+          "part": 7,
+          "stem": "Where will committee members most likely be at 1:00 p.M.?",
+          "stemVi": "Nhiều khả năng các thành viên ủy ban sẽ ở đâu vào lúc 1 giờ chiều?",
+          "options": [
+            {
+              "k": "A",
+              "text": "In the cafeteria",
+              "textVi": "Để quyên tiền để duy trì công viên"
+            },
+            {
+              "k": "B",
+              "text": "In the Smith Room",
+              "textVi": "Để khuyến khích du khách khám phá các"
+            },
+            {
+              "k": "C",
+              "text": "In the Essex Room",
+              "textVi": "Để đảm bảo đường đi không quá đông đúc"
+            },
+            {
+              "k": "D",
+              "text": "In the Martinelli Room",
+              "textVi": "Để xác định những con đường nào được sử dụng thường xuyên nhất"
+            }
+          ],
+          "answer": "B",
+          "explanation": "",
+          "category": "p7-inference"
+        }
+      ]
+    },
+    {
+      "id": "test-08-q186-190",
+      "startNo": 186,
+      "endNo": 190,
+      "part": 7,
+      "passageType": "triple",
+      "header": "Questions 186-190 refer to the following article and e-mails.",
+      "enParagraphs": [
+        "Hiking Permits to Be Required for Upton Parks",
+        "UPTON (January 8)-Starting on May 25, hikers",
+        "will be required to obtain a permit for each day",
+        "they hike on certain trails in Upton parks. The",
+        "designated trails include some of the most",
+        "popular hiking spots in the area. The permits are",
+        "free of charge and require only that hikers",
+        "register online at www.uptonparks.org or at any",
+        "186",
+        "Upton Parks Department office. Upon",
+        "registering, hikers will receive a permit that",
+        "they can print out or display on a mobile",
+        "device.",
+        "The move is part of an effort to reduce foot",
+        "traffic on the most used trails, but some hikers",
+        "are concerned. \"I might not be able to get a",
+        "permit for my favorite trails if none are left",
+        "when I want to go,\" says Regina Faroni, an",
+        "Upton parks hiker. \"In addition, I often check",
+        "the weather in the morning and then decide if",
+        "it's a good day to hike,\" she says. Having to",
+        "apply for a permit could prevent her from taking",
+        "spontaneous hikes. \"On the other hand, it would",
+        "reduce the number of hikers on certain trails,\"",
+        "Faroni admits. —EJ Harjo, Upton Digest",
+        "*E-mail*",
+        "From: Arlo Gomes",
+        "<arlog@uptonhikingclub.org> To: Upton",
+        "Parks Department <info@uptonparks.org>",
+        "Subject: Hiking permits Date: January 22",
+        "To Whom It May Concern,",
+        "I read in the Upton Digest that hikers soon will",
+        "be required to register for permits to hike on",
+        "187",
+        "certain trails. As the organizer of the Upton",
+        "Hiking Club, I would like more details on",
+        "how this will affect our club . For example, is",
+        "there a list of hiking trails that will require",
+        "permits? I checked your Web site and could not",
+        "find one.",
+        "Is it also the case that the number of permits",
+        "189",
+        "issued will vary from trail to trail? About",
+        "seventeen to twenty club members",
+        "participate in our group hikes . I'm concerned",
+        "that we may not get enough permits to hike",
+        "together. Are there special considerations for",
+        "large groups?",
+        "188",
+        "Finally, I am concerned that the permit",
+        "requirement will not allow our club",
+        "members to get together for a hike on the",
+        "spur of the moment . We often will take an",
+        "unplanned hike if we find that several members",
+        "have a free day.",
+        "I hope you are able to respond soon, as we are",
+        "already planning our spring and summer hikes.",
+        "Regards,",
+        "Arlo Gomes Organizer, Upton Hiking Club",
+        "*E-mail*",
+        "From: Upton Parks Department",
+        "<info@uptonparks.org> To: Arlo Gomes",
+        "<arlog@uptonhikingclub.org> Subject: RE:",
+        "Hiking permits",
+        "Date: January 23 Attachment:",
+        "Permit_Information_DRAFT",
+        "Hello, Mr. Gomes,",
+        "Thank you for your e-mail. I apologize that our",
+        "Web site has not yet been updated with the",
+        "information you were searching for and that the",
+        "article in the Upton Digest was not clear. I have",
+        "attached a proposed list of the twelve trails that",
+        "will require permits and the number of permits",
+        "that will be issued per day for each trail. The list",
+        "will be finalized next month.",
+        "Permits can be reserved up to two weeks in",
+        "189",
+        "advance, and the number of permits",
+        "available for most trails is substantially",
+        "higher than the number of Upton Hiking",
+        "Club members who join your group hikes.",
+        "Same-day permits can be obtained.",
+        "190",
+        "If you have not already done so, you can sign",
+        "up on our Web site for our weekly",
+        "newsletter. Doing so will ensure that you get",
+        "advance notice of any updates to our policies.",
+        "Jenny Grieb, Public Relations, Upton Parks",
+        "Department"
+      ],
+      "viParagraphs": [
+        "Cần phải có giấy phép đi bộ đường dài đối với",
+        "Công viên Upton",
+        "UPTON (ngày 8 tháng 1) -Bắt đầu từ ngày 25",
+        "tháng 5, những người đi bộ đường dài sẽ phải",
+        "xin giấy phép cho mỗi ngày họ đi bộ trên một",
+        "số con đường mòn nhất định trong công viên",
+        "Upton. Những con đường mòn được chỉ định",
+        "bao gồm một số điểm đi bộ đường dài phổ biến",
+        "nhất trong khu vực. Giấy phép là miễn phí và",
+        "chỉ yêu cầu người đi bộ phải đăng ký trực tuyến",
+        "tại www.uptonparks.org hoặc tại bất kỳ văn",
+        "phòng nà o của Bộ Công viên Upton. Sau khi",
+        "đăng ký, người đi bộ đường dài sẽ nhận được",
+        "giấy phép mà họ có thể in ra hoặc hiển thị trên",
+        "thiết bị di động.",
+        "Động thái này là một phần trong nỗ lực giảm",
+        "lượng người đi bộ trên những con đường mòn",
+        "được sử dụng nhiều nhất, nhưng một số người",
+        "đi bộ đường dài lo ngại. Regina Faroni, một",
+        "người đi bộ đường dài ở công viên Upton, cho",
+        "biết: “Tôi có thể không xin được giấy phép cho",
+        "những con đường mòn yêu thích của mình nếu",
+        "không còn đường nào khi tôi muốn đi”. Cô nói:",
+        "“Ngoài ra, tôi thường kiểm tra thời tiết vào buổi",
+        "sáng và sau đó quyết định xem hôm nay có phải",
+        "là ngày tốt để đi bộ đường dài hay không”. Việc",
+        "phải xin giấy phép có thể khiến cô không thể đi",
+        "bộ đường dài một cách tự phát. Faroni thừa",
+        "nhận: “Mặt khác, nó sẽ làm giảm số lượng",
+        "người đi bộ đường dài trên một số con đường",
+        "mòn nhất định”. — EJ Harjo, Upton Digest",
+        "*E -mail*",
+        "Từ: Arlo Gomes",
+        "<arlog@uptonhikingclub.org> Đến: Bộ phận",
+        "Công viên Upton <info@uptonparks.org> Chủ",
+        "đề: Giấy phép đi bộ đường dài Ngày: 22 tháng",
+        "1",
+        "Mà nó có thể quan tâm,",
+        "Tôi đọc trên Upton Digest rằng những người đi",
+        "bộ đường dài sẽ sớm phải đăng ký giấy phép để",
+        "đi bộ trên những con đường mòn nhất định. Với",
+        "tư cách là người tổ chức Câu lạc bộ đi bộ đường",
+        "dài Upton, tôi muốn biết thêm thông tin chi tiết",
+        "về việc điều này sẽ ả nh hưởng đến câu lạc bộ",
+        "của chúng tôi như thế nào. Ví dụ: có danh sách",
+        "những con đường mòn đi bộ đường dài cần có",
+        "giấy phép không? Tôi đã kiểm tra trang web của",
+        "bạn và không thể tìm thấy.",
+        "Có phải số lượng giấy phép được cấp sẽ khác",
+        "nhau tùy theo từng con đường? Khoảng 17 đến",
+        "20 thành viên câu lạc bộ tham gia vào chuyến",
+        "đi bộ đường dài của nhóm chúng tôi. Tôi lo ngại",
+        "rằng chúng ta có thể không có đủ giấy phép để",
+        "cùng nhau leo núi. Có những cân nhắc đặc biệt",
+        "nào cho các nhóm lớn không?",
+        "Cuối cùng, tôi lo ngại rằng yêu cầu về giấy phép",
+        "sẽ không cho phép các thành viên câu lạc bộ của",
+        "chúng tôi cùng nhau đi bộ đường dài bất cứ lúc",
+        "nào. Chúng tôi thường đi bộ đường dài ngoài kế",
+        "hoạch nếu nhận thấy một số thành viên có một",
+        "ngày rảnh rỗi.",
+        "Tôi hy vọng bạn có thể phản hồi sớm vì chúng",
+        "tôi đã lên kế hoạch cho chuyến đi bộ đường dài",
+        "vào mùa xuân và mùa hè.",
+        "Trân trọng,",
+        "Nhà tổ chức Arlo Gomes, Câu lạc bộ đi bộ",
+        "Upton",
+        "*E -mail*",
+        "Từ: Sở Công viên Upton",
+        "<info@uptonparks.org> Đến: Arlo Gomes",
+        "<arlog@uptonhikingclub.org> Chủ đề: RE:",
+        "Giấy phép đi bộ đường dài",
+        "Ngày: 23 tháng 1 Đính kèm:",
+        "Permit_Information_DRAFT",
+        "Xin chào ông Gomes,",
+        "Cảm ơn vì lá thư của bạn. Tôi xin lỗi vì trang",
+        "web của chúng tôi chưa được cập nhật thông tin",
+        "bạn đang tìm kiếm và bài viết trên Upton Digest",
+        "không rõ ràng. Tôi đã đính kèm danh sách đề",
+        "xuất gồm mười hai con đường cần có giấy phép",
+        "và số lượng giấy phép sẽ được cấp mỗi ngày",
+        "cho mỗi con đường. Danh sách sẽ được chốt",
+        "vào tháng tới.",
+        "Giấy phép có thể được đặt trước tối đa hai tuần",
+        "và số lượng giấy phép có sẵn cho hầu hết các",
+        "con đường mòn cao hơn đáng kể so với số",
+        "lượng thành viên Câu lạc bộ đi bộ đường dài",
+        "Upton tham gia các chuyến đi bộ đường dài",
+        "trong nhóm của bạn. Giấy phép cùng ng ày có",
+        "thể được lấy.",
+        "Nếu bạn chưa làm như vậy, bạn có thể đăng ký",
+        "trên trang web của chúng tôi để nhận bản tin",
+        "hàng tuần của chúng tôi. Làm như vậy sẽ đảm",
+        "bảo rằng bạn nhận được thông báo trước về bất",
+        "kỳ cập nhật nào đối với chính sách của chúng",
+        "tôi.",
+        "Jenny Grieb, Quan hệ công chúng, Sở Công",
+        "viên Upton",
+        "186. Theo bài báo, tại sao một số đường mòn lại"
+      ],
+      "questions": [
+        {
+          "no": 186,
+          "part": 7,
+          "stem": "According to the article, why will permits be required for some trails?",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "To raise money to maintain the parks"
+            },
+            {
+              "k": "B",
+              "text": "To encourage visitors to explore park activities other than hiking"
+            },
+            {
+              "k": "C",
+              "text": "To ensure the trails are not too crowded"
+            },
+            {
+              "k": "D",
+              "text": "To determine which trails are most frequently used"
+            }
+          ],
+          "answer": "C",
+          "explanation": "",
+          "category": "p7-cross-ref"
+        },
+        {
+          "no": 187,
+          "part": 7,
+          "stem": "Why did Mr. Gomes contact the Upton Parks Department?",
+          "stemVi": "Tại sao ông Gomes lại liên hệ với Sở Công viên Upton?",
+          "options": [
+            {
+              "k": "A",
+              "text": "To request information",
+              "textVi": "Để yêu cầu thông tin"
+            },
+            {
+              "k": "B",
+              "text": "To obtain trail maps",
+              "textVi": "Để có được bản đồ đường đi"
+            },
+            {
+              "k": "C",
+              "text": "To apply for a group permit",
+              "textVi": "Để xin giấy phép nhóm"
+            },
+            {
+              "k": "D",
+              "text": "To discuss membership options",
+              "textVi": "Để thảo luận về các lựa chọn thành viên"
+            }
+          ],
+          "answer": "A",
+          "explanation": "",
+          "category": "p7-main-idea"
+        },
+        {
+          "no": 188,
+          "part": 7,
+          "stem": "What concern does Mr. Gomes share with the Upton Digest reader?",
+          "stemVi": "Ông Gomes chia sẻ mối quan tâm gì với độc giả Upton Digest? be (A) Quá nhiều đường mòn sẽ cần có giấy phép.",
+          "options": [
+            {
+              "k": "A",
+              "text": "Too many trails will require permits."
+            },
+            {
+              "k": "B",
+              "text": "Last-minute permits may not available.",
+              "textVi": "Giấy phép vào phút cuối có thể không có sẵn."
+            },
+            {
+              "k": "C",
+              "text": "It is expensive to get a hiking permit.",
+              "textVi": "Việc xin giấy phép đi bộ đường dài rất tốn kém."
+            },
+            {
+              "k": "D",
+              "text": "Overnight permits will be for groups only.",
+              "textVi": "Giấy phép qua đêm sẽ chỉ dành cho các nhóm."
+            }
+          ],
+          "answer": "B",
+          "explanation": "",
+          "category": "p7-cross-ref"
+        },
+        {
+          "no": 189,
+          "part": 7,
+          "stem": "How many permits will likely be offered for most trails?",
+          "stemVi": "Có bao nhiêu giấy phép có thể sẽ được cấp cho hầu hết các con đường mòn?",
+          "options": [
+            {
+              "k": "A",
+              "text": "Fewer than twelve",
+              "textVi": "Ít hơn mười hai"
+            },
+            {
+              "k": "B",
+              "text": "Twelve to seventeen",
+              "textVi": "Mười hai đến mười bảy"
+            },
+            {
+              "k": "C",
+              "text": "Eighteen to twenty",
+              "textVi": "Mười tám đến hai mươi"
+            },
+            {
+              "k": "D",
+              "text": "More than twenty",
+              "textVi": "Hơn hai mươi"
+            }
+          ],
+          "answer": "D",
+          "explanation": "",
+          "category": "p7-cross-ref"
+        },
+        {
+          "no": 190,
+          "part": 7,
+          "stem": "According to the second e-mail, what does the newsletter provide?",
+          "stemVi": "Theo email thứ hai, bản tin cung cấp những gì?",
+          "options": [
+            {
+              "k": "A",
+              "text": "Articles written by the Upton Hiking Club",
+              "textVi": "Vào ngày 28 tháng 10"
+            },
+            {
+              "k": "B",
+              "text": "Details about trail conditions",
+              "textVi": "Vào ngày 29 tháng 10"
+            },
+            {
+              "k": "C",
+              "text": "Information about policy changes",
+              "textVi": "Vào ngày 30 tháng 10"
+            },
+            {
+              "k": "D",
+              "text": "Access to additional permits",
+              "textVi": "Vào ngày 31 tháng 10"
+            }
+          ],
+          "answer": "C",
+          "explanation": "",
+          "category": "p7-cross-ref"
+        }
+      ]
+    },
+    {
+      "id": "test-08-q191-195",
+      "startNo": 191,
+      "endNo": 195,
+      "part": 7,
+      "passageType": "triple",
+      "header": "Questions 191-195 refer to the following reservation and e-mails.",
+      "enParagraphs": [
+        "Your Move Vehicle Rental Company",
+        "Reservation Number: 15288242",
+        "Pickup Location: 2833 Centennial Rd., Muncie,",
+        "IN 47303",
+        "191",
+        "Date and Time: October 31, 10:00 A.M.",
+        "Drop-off Location: Same as pickup",
+        "Date and Time: October 31, 6:30 P.M.",
+        "Vehicle Description: 5-meter moving van",
+        "192",
+        "If you need to change your reservation,",
+        "you can do so via your online account until",
+        "three days before your scheduled pickup.",
+        "193",
+        "After that point, contact customer support",
+        "at reservations@yourmove.com. Please",
+        "include your reservation number in the e-",
+        "mail subject.",
+        "To: reservations@yourmove.com From:",
+        "selina_os@chestnutmail.com",
+        "Date: October 29",
+        "Subject: Reservation 15288242",
+        "Hello,",
+        "195",
+        "I reserved a moving van online and was",
+        "given an estimated price of $150 . However, I",
+        "mistakenly listed the same location for both",
+        "pickup and drop-off. I'd like to know if there is",
+        "a drop-off location closer to my destination in",
+        "192",
+        "Cumberland. If so, can you please help me",
+        "update the reservation?",
+        "Sincerely,",
+        "Selina Osman",
+        "E-Mail Message",
+        "To: selina_os@chestnutmail.com",
+        "From: reservations@yourmove.com",
+        "Date: October 30 Subject: RE: Reservation",
+        "15288242",
+        "Dear Ms. Osman,",
+        "We have a rental office just outside",
+        "Indianapolis, about a ten-minute drive from",
+        "Cumberland. If that is the drop-off location, you",
+        "would have about 90 kilometers of driving from",
+        "the starting point in Muncie. Based on this, we",
+        "have updated your price estimate as follows.",
+        "Rental: S-meter moving van for 1 day = $39.99",
+        "194",
+        "Rental: wheeled furniture cart = $6.99",
+        "Rental: furniture pads (set of 12) = $9.99",
+        "Distance: $1.05 per kilometer = $94.50 (90",
+        "kilometers estimated)",
+        "Vehicle damage insurance = $19.99",
+        "Total = $171.46",
+        "Please note that this total does not include taxes.",
+        "The final price may vary based on the actual",
+        "distance driven and will be calculated once the",
+        "vehicle is returned to the drop-off location.",
+        "Until that time, your credit card on file will be",
+        "charged for the rental equipment only.",
+        "Sincerely,",
+        "193",
+        "Alistair Muhn Your Move Vehicle Rental",
+        "Company"
+      ],
+      "viParagraphs": [
+        "Công ty cho thuê xe Move của bạn",
+        "Số đặt chỗ: 15288242",
+        "Địa điểm nhận hàng: 2833 Centennial Rd.,",
+        "Muncie, IN 47303",
+        "Ngày và giờ: 31 tháng 10, 10:00 sáng",
+        "Địa điểm trả khách: Giống như điểm đón",
+        "Ngày và giờ: 31 tháng 10, 6:30 chiều",
+        "Mô tả phương tiện: Xe tải di chuyển 5m",
+        "Nếu bạn cần thay đổi đặt chỗ của mình, bạn có",
+        "thể thực hiện việc đó thông qua tài khoản trực",
+        "tuyến của mình cho đến ba ngày trước thời điểm",
+        "đón theo lịch trình. Sau thời điểm đó, hãy liên",
+        "hệ với bộ phận hỗ trợ khách hàng tại",
+        "booking@yourmove.com. Vui lòng bao gồm số",
+        "đặt chỗ của bạn trong chủ đề email.",
+        "Đến: đặt phòng@yourmove.com Từ:",
+        "selina_os@chestnutmail.com",
+        "Ngày: 29 tháng 10",
+        "Chủ đề: Đặt chỗ 15288242",
+        "Xin chào,",
+        "Tôi đã đặt trước một chiếc xe tải chuyển hàng",
+        "trực tuyến và được đưa ra mức giá ước tính là",
+        "150 USD. Tuy nhiên, tôi đã liệt kê nhầm địa",
+        "điểm cho cả điểm đón và điểm trả khách. Tôi",
+        "muốn biết liệu có địa điểm trả khách nào gần",
+        "điểm đến của tôi hơn ở Cumberla nd không. Nếu",
+        "vậy, bạn có thể vui lòng giúp tôi cập nhật đặt",
+        "chỗ được không?",
+        "Trân trọng,",
+        "Selina Osman",
+        "Thư điện tử",
+        "Đến: selina_os@chestnutmail.com Từ: đặt",
+        "chỗ@yourmove.com Ngày: 30 tháng 10 Chủ",
+        "đề: RE: Đặt chỗ 15288242",
+        "Thưa cô Osman,",
+        "Chúng tôi có văn phòng cho thuê ngay bên",
+        "ngoài Indianapolis, cách Cumberland khoảng",
+        "mười phút lái xe. Nếu đó là địa điểm trả khách,",
+        "bạn sẽ phải lái xe khoảng 90 km tính từ điểm",
+        "xuất phát ở Muncie. Dựa trên điều này, chúng",
+        "tôi đã cập nhật ước tính giá của b ạn như sau.",
+        "Thuê: Xe tải di chuyển S -meter trong 1 ngày =",
+        "39,99 USD",
+        "Giá thuê: xe đẩy đồ nội thất có bánh xe = 6,99",
+        "USD",
+        "Giá thuê: miếng lót bàn ghế (bộ 12 miếng) =",
+        "9,99 USD",
+        "Khoảng cách: 1,05 USD mỗi km = 94,50 USD",
+        "(ước tính 90 km)",
+        "Bảo hiểm hư hỏng xe = $19,99",
+        "Tổng cộng = $171,46",
+        "Xin lưu ý rằng tổng số này không bao gồm thuế.",
+        "Giá cuối cùng có thể thay đổi dựa trên quãng",
+        "đường thực tế đã đi và sẽ được tính sau khi xe",
+        "được đưa về địa điểm trả khách. Cho đến thời",
+        "điểm đó, thẻ tín dụng trong hồ sơ của bạn sẽ chỉ",
+        "bị tính phí cho thiết bị thuê.",
+        "Trân trọng,",
+        "Alistair Muhn Công ty cho thuê xe Your Move",
+        "191. Khi nào sẽ thuê xe?"
+      ],
+      "questions": [
+        {
+          "no": 191,
+          "part": 7,
+          "stem": "When will a vehicle be rented?",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "On October 28"
+            },
+            {
+              "k": "B",
+              "text": "On October 29"
+            },
+            {
+              "k": "C",
+              "text": "On October 30"
+            },
+            {
+              "k": "D",
+              "text": "On October 31"
+            }
+          ],
+          "answer": "D",
+          "explanation": "",
+          "category": "p7-cross-ref"
+        },
+        {
+          "no": 192,
+          "part": 7,
+          "stem": "What can be concluded about Ms. Osman?",
+          "stemVi": "Có thể kết luận gì về bà Osman?",
+          "options": [
+            {
+              "k": "A",
+              "text": "She has used the same rental company previously.",
+              "textVi": "Trước đây cô ấy đã sử dụng cùng một công ty cho thuê."
+            },
+            {
+              "k": "B",
+              "text": "She has been planning a move for a long time.",
+              "textVi": "Cô ấy đã lên kế hoạch chuyển nhà từ lâu."
+            },
+            {
+              "k": "C",
+              "text": "She did not read the rental agreement carefully.",
+              "textVi": "Cô ấy không đọc kỹ hợp đồng thuê nhà."
+            },
+            {
+              "k": "D",
+              "text": "She was unable to change her reservation online.",
+              "textVi": "Cô ấy không thể thay đổi đặt chỗ trực tuyến."
+            }
+          ],
+          "answer": "D",
+          "explanation": "",
+          "category": "p7-cross-ref"
+        },
+        {
+          "no": 193,
+          "part": 7,
+          "stem": "Who is Mr. Muhn?",
+          "stemVi": "Ông Muhn là ai?",
+          "options": [
+            {
+              "k": "A",
+              "text": "A furniture mover",
+              "textVi": "Một người vận chuyển đồ đạc"
+            },
+            {
+              "k": "B",
+              "text": "A vehicle insurance agent",
+              "textVi": "Một đại lý bảo hiểm xe cộ"
+            },
+            {
+              "k": "C",
+              "text": "A reservation agent",
+              "textVi": "Một đại lý đặt chỗ"
+            },
+            {
+              "k": "D",
+              "text": "A storage facility manager",
+              "textVi": "Người quản lý cơ sở lưu trữ"
+            }
+          ],
+          "answer": "C",
+          "explanation": "",
+          "category": "p7-cross-ref"
+        },
+        {
+          "no": 194,
+          "part": 7,
+          "stem": "What is indicated about a furniture cart?",
+          "stemVi": "Xe đẩy đồ đạc biểu thị điều gì?",
+          "options": [
+            {
+              "k": "A",
+              "text": "It costs $6.99 per day to rent.",
+              "textVi": "Giá thuê là 6,99 USD mỗi ngày."
+            },
+            {
+              "k": "B",
+              "text": "It does not have to be returned.",
+              "textVi": "Nó không cần phải được trả lại."
+            },
+            {
+              "k": "C",
+              "text": "It folds up for easy transport.",
+              "textVi": "Nó có thể gấp lại để vận chuyển dễ dàng."
+            },
+            {
+              "k": "D",
+              "text": "It is part of a set.",
+              "textVi": "Nó là một phần của một bộ."
+            }
+          ],
+          "answer": "A",
+          "explanation": "",
+          "category": "p7-cross-ref"
+        },
+        {
+          "no": 195,
+          "part": 7,
+          "stem": "What is true about the new cost estimate?",
+          "stemVi": "Điều gì đúng về dự toán chi phí mới?",
+          "options": [
+            {
+              "k": "A",
+              "text": "It is higher than the original estimate.",
+              "textVi": "Học cách sử dụng một số phần mềm của"
+            },
+            {
+              "k": "B",
+              "text": "It must be paid in full immediately.",
+              "textVi": "Xem video về nhân viên mới"
+            },
+            {
+              "k": "C",
+              "text": "It includes the cost of fuel.",
+              "textVi": "Ăn một bữa với nhóm của cô ấy"
+            },
+            {
+              "k": "D",
+              "text": "It expires in three days.",
+              "textVi": "Nhận một máy tính xách tay"
+            }
+          ],
+          "answer": "A",
+          "explanation": "",
+          "category": "p7-cross-ref"
+        }
+      ]
+    },
+    {
+      "id": "test-08-q196-200",
+      "startNo": 196,
+      "endNo": 200,
+      "part": 7,
+      "passageType": "triple",
+      "header": "Questions 196-200 refer to the following e-mails and Web page.",
+      "enParagraphs": [
+        "*E-mail*",
+        "To: Soon- Yee Kim",
+        "From: Frank Zubiri",
+        "Date: February 12",
+        "Subject: Welcome",
+        "Dear Ms. Kim,",
+        "Welcome to Jacobi Technologies' sales team!",
+        "Your first day is Monday, February 28.",
+        "Please arrive at the Green Building, 1 Jacobi",
+        "Circle, Naperville, at 9 A.M. Your team",
+        "supervisor, Sophia Holland, will lead you",
+        "through your first day. Here is an outline of",
+        "what to expect.",
+        "1. Sign your employment contract and receive",
+        "an ID badge.",
+        "2. Visit your assigned cubicle on the fourth",
+        "floor of the Yellow Building.",
+        "196",
+        "3. Attend a luncheon with members of",
+        "your team in the Yellow Building conference",
+        "room .",
+        "4. Join other new hires for a guided tour of the",
+        "campus. Look for an e-mail about this within a",
+        "few days.",
+        "Best regards,",
+        "Frank Zubiri Senior Director, Human",
+        "Resources",
+        "*E-mail*",
+        "To: New Hires Distribution List",
+        "From: Toru Hada",
+        "Date: February 15",
+        "Subject: Campus Tour Dates",
+        "198",
+        "The next tour dates are February 21 and",
+        "28 and March 7 and 14. To sign up, simply",
+        "reply to this e-mail with your full name and",
+        "the date corresponding to your start day.",
+        "Tours begin at 3:00 P.M. and last about an",
+        "hour. Please meet me in the Blue Building",
+        "lobby a few minutes before 3:00 P.M. Note that",
+        "the Blue Building is on Jacobi Circle between",
+        "199",
+        "the Green and Yellow Buildings. The tour",
+        "will include stops at the labs, our sustainable",
+        "power plant, and all employee amenities.",
+        "197",
+        "Should you have any questions about your",
+        "start day, the tour, or any of the employee",
+        "onboarding materials, please do not hesitate",
+        "to contact me.",
+        "https://www.jacobitechnologies.com/about",
+        "Jacobi Technologies develops, manufactures,",
+        "and sells advanced microprocessors that power",
+        "smart TVs, laptop computers, and other",
+        "200",
+        "electronic devices. The company has more",
+        "than 8,000 employees in Naperville, Illinois,",
+        "and another 4,000 in Providence, Rhode",
+        "Island.",
+        "Jacobi Technologies acquired its 900-acre",
+        "Naperville property in 1950. Since then, the",
+        "company has invested more than $3 billion in",
+        "constructing ten Earth-friendly buildings and a",
+        "sustainable infrastructure, including a waste-to-",
+        "energy power plant. In addition to state-of-the-",
+        "art research labs and production facilities,",
+        "199",
+        "the campus boasts special amenities for",
+        "workers, including two cafés, a gym, outdoor",
+        "basketball and tennis courts, and a childcare",
+        "center."
+      ],
+      "viParagraphs": [
+        "*E -mail*",
+        "Đến: Soon -Yee Kim",
+        "Từ: Frank Zubiri",
+        "Ngày: 12 tháng 2",
+        "Chủ đề: Chào mừng",
+        "Thưa cô Kim,",
+        "Chào mừng đến với đội ngũ bán hàng của",
+        "Jacobi Technologies! Ngày đầu tiên của bạn là",
+        "Thứ Hai, ngày 28 tháng 2.",
+        "Vui lòng đến Tòa nhà Xanh, 1 Jacobi Circle,",
+        "Naperville, lúc 9 giờ sáng. Người giám sát",
+        "nhóm của bạn, Sophia Holland, sẽ hướng dẫn",
+        "bạn trong ngày đầu tiên. Đây là một phác thảo",
+        "về những gì mong đợi.",
+        "1. Ký hợp đồng lao động và nhận thẻ ID.",
+        "2. Đến phòng được chỉ định của bạn trên tầng 4",
+        "của Tòa nhà Vàng.",
+        "3. Tham dự bữa tiệc trưa với các thành viên",
+        "trong nhóm của bạn tại phòng hội nghị Tòa nhà",
+        "Vàng.",
+        "4. Tham gia cùng những nhân viên mới khác để",
+        "tham gia chuyến tham quan có hướng dẫn trong",
+        "khuôn viên trường. Hãy tìm e -mail về điều này",
+        "trong vòng một vài ngày.",
+        "Trân trọng,",
+        "Frank Zubiri Giám đốc cấp cao, Nhân sự",
+        "*E -mail*",
+        "Đến: Danh sách phân phối tuyển dụng mới",
+        "Từ: Toru Hada",
+        "Ngày: 15 tháng 2",
+        "Chủ đề: Ngày tham quan khuôn viên trường",
+        "Các ngày tham quan tiếp theo là ngày 21 và 28 tháng",
+        "2 và ngày 7 và 14 tháng 3. Để đăng ký, chỉ cần trả lời",
+        "e-mail này kèm theo tên đầy đủ của bạn và ngày tương",
+        "ứng với ngày bắt đầu của bạn. Chuyến tham quan bắt",
+        "đầu lúc 3:00 chiều và kéo dài khoảng một giờ. Vui",
+        "lòng gặp tôi ở sảnh Tòa nhà Xanh vài phút trước 3 giờ",
+        "chiều. Lưu ý rằng Tòa nhà Xanh lam nằm trên Vòng",
+        "tròn Jacobi giữa Tòa nhà Xanh lục và Tòa nhà Vàng.",
+        "Chuyến tham quan sẽ bao gồm các điểm dừng tại",
+        "phòng thí nghiệm, nhà máy điện bền vững của chúng",
+        "tôi và tất cả các tiện nghi dành cho nhân viên.",
+        "Nếu bạn có bất kỳ câu hỏi nào về ngày bắt đầu, chuyến",
+        "tham quan hoặc bất kỳ tài liệu giới thiệu nào của nhân",
+        "viên, vui lòng liên hệ với tôi.",
+        "https://www.jacobitechnologists.com/about",
+        "Jacobi Technologies phát triển, sản xuất và bán",
+        "bộ vi xử lý tiên tiến cung cấp năng lượng cho",
+        "TV thông minh, máy tính xách tay và các thiết",
+        "bị điện tử khác. Công ty có hơn 8.000 nhân viên",
+        "ở Naperville, Illinois và 4.000 nhân viên khác ở",
+        "Providence, Rhode Island.",
+        "Jacobi Technologies mua lại khu đất rộng 900",
+        "mẫu Anh ở Naperville vào năm 1950. Kể từ đó,",
+        "công ty đã đầu tư hơn 3 tỷ USD vào việc xây",
+        "dựng 10 tòa nhà thân thiện với Trái đất và cơ sở",
+        "hạ tầng bền vững, bao gồm cả nhà máy điện",
+        "biến rác thải thành năng lượng. Ngoài các",
+        "phòng thí nghiệm nghiên cứu và cơ sở sản xuất",
+        "hiện đại, khuôn viên trường còn có các tiện nghi",
+        "đặc biệt dành cho công nhân, bao gồm hai quán",
+        "cà phê, phòng tập thể dục, sân bóng rổ và tennis",
+        "ngoài trời cũng như trung tâm chăm sóc trẻ em.",
+        "196. Theo email đầu tiên, bà Kim sẽ làm gì"
+      ],
+      "questions": [
+        {
+          "no": 196,
+          "part": 7,
+          "stem": "According to the first e-mail, what is one thing that Ms. Kim will do on her first day at work?",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "Learn to use some company software"
+            },
+            {
+              "k": "B",
+              "text": "Watch a video for new hires"
+            },
+            {
+              "k": "C",
+              "text": "Eat a meal with her team"
+            },
+            {
+              "k": "D",
+              "text": "Receive a laptop computer"
+            }
+          ],
+          "answer": "C",
+          "explanation": "",
+          "category": "p7-cross-ref"
+        },
+        {
+          "no": 197,
+          "part": 7,
+          "stem": "Who most likely is Mr. Hada?",
+          "stemVi": "Rất có thể ông Hada là ai?",
+          "options": [
+            {
+              "k": "A",
+              "text": "A human resources staff member",
+              "textVi": "Một nhân viên nhân sự"
+            },
+            {
+              "k": "B",
+              "text": "A sales team leader",
+              "textVi": "Trưởng nhóm bán hàng"
+            },
+            {
+              "k": "C",
+              "text": "A technology expert",
+              "textVi": "Một chuyên gia công nghệ"
+            },
+            {
+              "k": "D",
+              "text": "A café worker",
+              "textVi": "Một nhân viên quán cà phê"
+            }
+          ],
+          "answer": "A",
+          "explanation": "",
+          "category": "p7-inference"
+        },
+        {
+          "no": 198,
+          "part": 7,
+          "stem": "Where will Ms. Kim most likely be at 3 p.M. on February 28 ?",
+          "stemVi": "Rất có thể cô Kim sẽ ở đâu vào lúc 3 giờ chiều. vào ngày 28 tháng 2?",
+          "options": [
+            {
+              "k": "A",
+              "text": "In her cubicle in the Yellow Building",
+              "textVi": "Trong phòng làm việc của cô ấy ở Tòa nhà Vàng"
+            },
+            {
+              "k": "B",
+              "text": "In the lobby of the Blue Building",
+              "textVi": "Tại sảnh của Tòa nhà Xanh"
+            },
+            {
+              "k": "C",
+              "text": "In the Yellow Building conference room",
+              "textVi": "Trong phòng họp Tòa nhà Vàng"
+            },
+            {
+              "k": "D",
+              "text": "In Ms. Holland's office",
+              "textVi": "Trong văn phòng của cô Holland"
+            }
+          ],
+          "answer": "B",
+          "explanation": "",
+          "category": "p7-inference"
+        },
+        {
+          "no": 199,
+          "part": 7,
+          "stem": "What is suggested about guided tours at Jacobi Technologies?",
+          "stemVi": "Điều gì được gợi ý về các chuyến tham quan có hướng dẫn viên tại Jacobi Technologies?",
+          "options": [
+            {
+              "k": "A",
+              "text": "They are open to both employees and nonemployees.",
+              "textVi": "Chúng mở cửa cho cả nhân viên và người không có nhân viên."
+            },
+            {
+              "k": "B",
+              "text": "They stop at both indoor sites and outdoor sites.",
+              "textVi": "Họ dừng lại ở cả địa điểm trong nhà và địa điểm ngoài trời."
+            },
+            {
+              "k": "C",
+              "text": "They last approximately two hours.",
+              "textVi": "Chúng kéo dài khoảng hai giờ."
+            },
+            {
+              "k": "D",
+              "text": "They include a brief talk by a researcher.",
+              "textVi": "Chúng bao gồm một bài nói chuyện ngắn gọn của một nhà nghiên cứu."
+            }
+          ],
+          "answer": "B",
+          "explanation": "",
+          "category": "p7-inference"
+        },
+        {
+          "no": 200,
+          "part": 7,
+          "stem": "According to the Web page, what is true about Jacobi Technologies?",
+          "stemVi": "Theo trang Web, điều gì đúng về Jacobi Technologies?",
+          "options": [
+            {
+              "k": "A",
+              "text": "It will soon open a childcare facility.",
+              "textVi": "Nó sẽ sớm mở một cơ sở chăm sóc trẻ em."
+            },
+            {
+              "k": "B",
+              "text": "It acquired the Naperville property ten years ago.",
+              "textVi": "Nó mua lại tài sản ở Naperville mười năm trước."
+            },
+            {
+              "k": "C",
+              "text": "It charges employees a fee to use the company gym.",
+              "textVi": "Nó tính phí cho nhân viên sử dụng phòng tập thể dục của công ty."
+            },
+            {
+              "k": "D",
+              "text": "It operates more than one campus.",
+              "textVi": "Nó điều hành nhiều hơn một cơ sở."
+            }
+          ],
+          "answer": "D",
+          "explanation": "",
+          "category": "p7-cross-ref"
+        }
+      ]
+    }
+  ]
+}
