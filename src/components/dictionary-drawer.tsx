@@ -17,6 +17,7 @@ interface DictionaryModalProps {
     term: string;
     ipa: string;
     pos: string;
+    meaning: string;
     synonyms: string[];
     antonyms: string[];
     example: string;
@@ -133,6 +134,27 @@ export function DictionaryModal({ term, onClose, onAddWord }: DictionaryModalPro
             <p className="py-8 text-center text-muted-foreground">Đang tra từ điển...</p>
           ) : data ? (
             <>
+              {data.viMeaning || data.viDetails.length > 0 ? (
+                <div className="rounded-2xl border-2 border-emerald-200 bg-emerald-50/70 p-3.5">
+                  <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                    Nghĩa tiếng Việt
+                  </p>
+                  {data.viMeaning ? (
+                    <p className="mt-1 text-base font-bold text-emerald-950">{data.viMeaning}</p>
+                  ) : null}
+                  {data.viDetails.length > 0 ? (
+                    <div className="mt-1.5 space-y-1 text-xs text-emerald-900">
+                      {data.viDetails.map((g, idx) => (
+                        <p key={idx}>
+                          {g.pos ? <span className="mr-1 font-semibold">[{g.pos}]</span> : null}
+                          {g.meanings.join(", ")}
+                        </p>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
+
               {data.definitions.length > 0 ? (
                 <div className="space-y-2">
                   <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
@@ -224,6 +246,7 @@ export function DictionaryModal({ term, onClose, onAddWord }: DictionaryModalPro
                   term: data?.term || cleanTermForLookup(term) || term,
                   ipa: data?.ipa ?? "",
                   pos: data?.pos ?? "",
+                  meaning: data?.viMeaning ?? "",
                   synonyms: data?.synonyms ?? [],
                   antonyms: data?.antonyms ?? [],
                   example: data?.definitions.find((d) => d.example)?.example ?? "",
@@ -249,6 +272,7 @@ interface AddVocabModalProps {
   initialPrefill?: {
     ipa?: string;
     pos?: string;
+    meaning?: string;
     synonyms?: string[];
     antonyms?: string[];
   };
@@ -270,7 +294,7 @@ export function AddVocabModal({
   const [term, setTerm] = useState(initialTerm);
   const [ipa, setIpa] = useState(initialPrefill?.ipa ?? "");
   const [pos, setPos] = useState(initialPrefill?.pos ?? "");
-  const [meaning, setMeaning] = useState("");
+  const [meaning, setMeaning] = useState(initialPrefill?.meaning ?? "");
   const [synonymsText, setSynonymsText] = useState((initialPrefill?.synonyms ?? []).join(", "));
   const [antonymsText, setAntonymsText] = useState((initialPrefill?.antonyms ?? []).join(", "));
   const [collocations, setCollocations] = useState("");
@@ -287,6 +311,7 @@ export function AddVocabModal({
       setFetching(false);
       if (res.ipa) setIpa((v) => v || res.ipa);
       if (res.pos) setPos((v) => v || res.pos);
+      if (res.viMeaning) setMeaning((v) => v || res.viMeaning);
       if (res.synonyms.length) setSynonymsText((v) => v || res.synonyms.join(", "));
       if (res.antonyms.length) setAntonymsText((v) => v || res.antonyms.join(", "));
     });

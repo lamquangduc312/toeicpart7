@@ -393,7 +393,7 @@ function SplitQuestionSession({
   const [addWordState, setAddWordState] = useState<{
     term: string;
     example: string;
-    prefill?: { ipa?: string; pos?: string; synonyms?: string[]; antonyms?: string[] };
+    prefill?: { ipa?: string; pos?: string; meaning?: string; synonyms?: string[]; antonyms?: string[] };
   } | null>(null);
   const feedbackRef = useRef<HTMLDivElement>(null);
   const passageRef = useRef<HTMLDivElement>(null);
@@ -798,6 +798,7 @@ function SplitQuestionSession({
               prefill: {
                 ipa: prefill.ipa,
                 pos: prefill.pos,
+                meaning: prefill.meaning,
                 synonyms: prefill.synonyms,
                 antonyms: prefill.antonyms,
               },
@@ -833,14 +834,20 @@ function Lines({
   variant?: "passage" | "vi" | "body";
 }) {
   const cls = variant === "passage" ? "read-passage" : variant === "vi" ? "read-vi" : "read-body space-y-2";
+  const stripDocTag = (s: string) => s.replace(/\s*\(DOCUMENT\s+\d+\s+OF\s+\d+\)/gi, "").trim();
   return (
     <div className={cls}>
-      {items.map((x, k) =>
-        typeof x === "string" ? (
-          <p key={k}>
-            {highlightTerm ? <HighlightText text={x} query={highlightTerm} /> : x}
-          </p>
-        ) : (
+      {items.map((x, k) => {
+        if (typeof x === "string") {
+          const text = stripDocTag(x);
+          if (!text) return null;
+          return (
+            <p key={k}>
+              {highlightTerm ? <HighlightText text={text} query={highlightTerm} /> : text}
+            </p>
+          );
+        }
+        return (
           <div key={k} className="overflow-x-auto">
             <table className="w-full border-collapse text-[0.92em]">
               <tbody>
@@ -849,7 +856,7 @@ function Lines({
                     {r.map((c, b) => (
                       <td key={b} className="border border-border p-2 align-top">
                         {c.map((s, z) => (
-                          <div key={z}>{s}</div>
+                          <div key={z}>{stripDocTag(s)}</div>
                         ))}
                       </td>
                     ))}
@@ -858,8 +865,8 @@ function Lines({
               </tbody>
             </table>
           </div>
-        )
-      )}
+        );
+      })}
     </div>
   );
 }

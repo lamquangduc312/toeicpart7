@@ -871,10 +871,10 @@
 
   function fetchDict(term, cb) {
     var c = cleanTerm(term).toLowerCase();
-    var out = { term: cleanTerm(term) || term, ipa: "", pos: "", audio: "", defs: [], syn: [], ant: [] };
+    var out = { term: cleanTerm(term) || term, ipa: "", pos: "", audio: "", vi: "", viDict: [], defs: [], syn: [], ant: [] };
     if (!c) { cb(out); return; }
     var syn = {}, ant = {};
-    fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(c))
+    var pDict = fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(c))
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (data && data[0]) {
@@ -892,9 +892,22 @@
             });
           });
         }
-      })
-      .catch(function () {})
-      .finally(function () {
+      }).catch(function () {});
+    var pVi = fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&dt=bd&q=" + encodeURIComponent(c))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (vd) {
+        if (!vd) return;
+        if (Array.isArray(vd[0])) out.vi = vd[0].map(function (x) { return (x && x[0]) || ""; }).join("").trim();
+        if (Array.isArray(vd[1])) {
+          vd[1].forEach(function (g) {
+            var gp = g && typeof g[0] === "string" ? g[0] : "";
+            var gl = g && Array.isArray(g[1]) ? g[1].filter(Boolean).slice(0, 5) : [];
+            if (gl.length) out.viDict.push({ pos: gp, list: gl });
+          });
+        }
+        if (!out.vi && out.viDict[0] && out.viDict[0].list[0]) out.vi = out.viDict[0].list[0];
+      }).catch(function () {});
+    Promise.all([pDict, pVi]).finally(function () {
         var p1 = Object.keys(syn).length < 3 ? fetch("https://api.datamuse.com/words?rel_syn=" + encodeURIComponent(c) + "&max=6").then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }) : Promise.resolve([]);
         var p2 = Object.keys(ant).length < 2 ? fetch("https://api.datamuse.com/words?rel_ant=" + encodeURIComponent(c) + "&max=6").then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }) : Promise.resolve([]);
         Promise.all([p1, p2]).then(function (res) {
@@ -961,6 +974,24 @@
       dictData = res;
       hSub.textContent = (res.ipa ? res.ipa + " " : "") + (res.pos ? "(" + res.pos + ")" : "");
       b.innerHTML = "";
+      if (res.vi || (res.viDict && res.viDict.length)) {
+        var vw = el("div");
+        vw.style.cssText = "margin-bottom:12px;padding:10px 12px;border-radius:10px;border:1px solid #a7f3d0;background:#ecfdf5;color:#064e3b";
+        var vLbl = el("div", null, "Nghĩa tiếng Việt");
+        vLbl.style.cssText = "font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#047857";
+        vw.appendChild(vLbl);
+        if (res.vi) {
+          var vMain = el("div", null, res.vi);
+          vMain.style.cssText = "font-size:16px;font-weight:700;margin-top:2px";
+          vw.appendChild(vMain);
+        }
+        (res.viDict || []).forEach(function (g) {
+          var gp = el("div", null, (g.pos ? "[" + g.pos + "] " : "") + g.list.join(", "));
+          gp.style.cssText = "font-size:13px;margin-top:3px";
+          vw.appendChild(gp);
+        });
+        b.appendChild(vw);
+      }
       if (res.defs.length) {
         res.defs.slice(0, 4).forEach(function (d) {
           var p = el("p", null, (d.pos ? "[" + d.pos + "] " : "") + d.text);
@@ -1031,7 +1062,7 @@
     var iTerm = field("Từ / Cụm từ *", cleanTerm(term) || term);
     var iIpa = field("Phiên âm IPA", prefill ? prefill.ipa : "", "/.../");
     var iPos = field("Từ loại", prefill ? prefill.pos : "", "v, n, adj...");
-    var iMean = field("Nghĩa tiếng Việt *", "", "Nhập nghĩa ngắn gọn...");
+    var iMean = field("Nghĩa tiếng Việt *", prefill ? prefill.vi : "", "Nhập nghĩa ngắn gọn...");
     var iSyn = field("≈ Đồng nghĩa", prefill ? (prefill.syn || []).join(", ") : "", "cách nhau dấu phẩy");
     var iAnt = field("≠ Trái nghĩa", prefill ? (prefill.ant || []).join(", ") : "", "cách nhau dấu phẩy");
     var iCol = field("Collocations", "", "cụm từ hay đi kèm");
@@ -1041,6 +1072,7 @@
       fetchDict(term, function (res) {
         if (res.ipa && !iIpa.value) iIpa.value = res.ipa;
         if (res.pos && !iPos.value) iPos.value = res.pos;
+        if (res.vi && !iMean.value) iMean.value = res.vi;
         if (res.syn.length && !iSyn.value) iSyn.value = res.syn.join(", ");
         if (res.ant.length && !iAnt.value) iAnt.value = res.ant.join(", ");
       });
@@ -1235,9 +1267,26 @@
     });
   }
 
+  function stripDocMarkers(panel) {
+    panel.querySelectorAll(".papers .paper").forEach(function (paper) {
+      var w = document.createTreeWalker(paper, NodeFilter.SHOW_TEXT, null);
+      var node, toRemove = [];
+      while ((node = w.nextNode())) {
+        if (!node.nodeValue || !/\(DOCUMENT\s+\d+\s+OF\s+\d+\)/i.test(node.nodeValue)) continue;
+        if (node.parentElement && node.parentElement.closest(".paper-tag")) continue;
+        node.nodeValue = node.nodeValue.replace(/\s*\(DOCUMENT\s+\d+\s+OF\s+\d+\)/gi, "");
+        if (!node.nodeValue.trim() && node.parentElement && node.parentElement !== paper && !node.parentElement.children.length) {
+          toRemove.push(node.parentElement);
+        }
+      }
+      toRemove.forEach(function (elNode) { elNode.remove(); });
+    });
+  }
+
   function enhancePanel(panel) {
     compactHead(panel);
     mergeHeadings(panel);
+    stripDocMarkers(panel);
     var papers = panel.querySelector(".papers");
     if (papers) addTools(papers.closest(".sub"), panel, false);
     var quiz = panel.querySelector(".quiz");

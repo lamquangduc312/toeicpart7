@@ -69,13 +69,15 @@ export interface DictLookupResult {
   ipa: string;
   pos: string;
   audioUrl: string;
+  viMeaning: string;
+  viDetails: { pos: string; meanings: string[] }[];
   definitions: { pos: string; text: string; example?: string }[];
   synonyms: string[];
   antonyms: string[];
 }
 
 /**
- * Tra từ điển tích hợp miễn phí ngay trên Webapp (Free Dictionary API + Datamuse fallback),
+ * Tra từ điển tích hợp miễn phí ngay trên Webapp (Free Dictionary API + Datamuse + Google Translate EN→VI),
  * không cần API key và không bị chặn iframe.
  */
 export async function lookupWordOnline(rawTerm: string): Promise<DictLookupResult> {
@@ -86,6 +88,8 @@ export async function lookupWordOnline(rawTerm: string): Promise<DictLookupResul
     ipa: "",
     pos: "",
     audioUrl: "",
+    viMeaning: "",
+    viDetails: [],
     definitions: [],
     synonyms: [],
     antonyms: [],
@@ -97,18 +101,45 @@ export async function lookupWordOnline(rawTerm: string): Promise<DictLookupResul
   let ipa = "";
   let pos = "";
   let audioUrl = "";
+  let viMeaning = "";
+  const viDetails: DictLookupResult["viDetails"] = [];
   const definitions: DictLookupResult["definitions"] = [];
 
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 6000);
-    const res = await fetch(
-      `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(query)}`,
-      { signal: controller.signal }
-    );
+    const [dictRes, viRes] = await Promise.all([
+      fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(query)}`, {
+        signal: controller.signal,
+      }).catch(() => null),
+      fetch(
+        `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&dt=bd&q=${encodeURIComponent(query)}`,
+        { signal: controller.signal }
+      ).catch(() => null),
+    ]);
     clearTimeout(timer);
-    if (res.ok) {
-      const data = (await res.json()) as Array<{
+    if (viRes?.ok) {
+      try {
+        const viData = (await viRes.json()) as unknown[];
+        if (Array.isArray(viData[0])) {
+          viMeaning = (viData[0] as Array<[string?]>).map((x) => x?.[0] ?? "").join("").trim();
+        }
+        if (Array.isArray(viData[1])) {
+          for (const group of viData[1] as Array<[string?, string[]?]>) {
+            const gPos = typeof group?.[0] === "string" ? group[0] : "";
+            const gList = Array.isArray(group?.[1]) ? group[1].filter(Boolean).slice(0, 5) : [];
+            if (gList.length) viDetails.push({ pos: gPos, meanings: gList });
+          }
+        }
+        if (!viMeaning && viDetails[0]?.meanings[0]) {
+          viMeaning = viDetails[0].meanings[0];
+        }
+      } catch {
+        // ignore parse error
+      }
+    }
+    if (dictRes?.ok) {
+      const data = (await dictRes.json()) as Array<{
         phonetic?: string;
         phonetics?: Array<{ text?: string; audio?: string }>;
         meanings?: Array<{
@@ -184,6 +215,8 @@ export async function lookupWordOnline(rawTerm: string): Promise<DictLookupResul
     ipa,
     pos,
     audioUrl,
+    viMeaning,
+    viDetails,
     definitions: definitions.slice(0, 5),
     synonyms: [...synSet].slice(0, 6),
     antonyms: [...antSet].slice(0, 6),
