@@ -1391,10 +1391,6 @@
     resizer.title = "Kéo để điều chỉnh kích thước cột";
     var right = el("div", "rx-inline-right");
 
-    // Lấy cặp song ngữ trước khi thao tác DOM
-    var pairs = typeof extractBiPairs === "function" ? extractBiPairs(panel) : [];
-
-    // Gộp tất cả nút điều khiển (Dịch bài, Dịch câu hỏi, Phòng đọc toàn màn hình, A-/A+) vào 1 dòng duy nhất
     var sub11 = papers.closest(".sub");
     var sub12 = quiz.closest(".sub");
     var part1 = papers.closest(".part");
@@ -1406,40 +1402,13 @@
     });
 
     var toolbar = el("div", "rx-inline-toolbar");
-    if (pairs.length) {
-      var bBi = btn("rx-b", "📖 Dịch tiếng Việt", "Xem/ẩn bản dịch tiếng Việt");
-      var biBox = el("div", "rx-inline-bi");
-      pairs.forEach(function (pr) {
-        var row = el("div", "rx-bi-item");
-        row.appendChild(el("div", "en", pr.en));
-        row.appendChild(el("div", "vi", pr.vi));
-        biBox.appendChild(row);
-      });
-      bBi.onclick = function () {
-        var on = !biBox.classList.contains("on");
-        biBox.classList.toggle("on", on);
-        bBi.setAttribute("aria-pressed", on ? "true" : "false");
-      };
-      toolbar.appendChild(bBi);
-      left.appendChild(biBox);
-    }
-
-    var bQVi = btn("rx-b", "💡 Dịch câu hỏi", "Hiện/ẩn dịch tiếng Việt cho tất cả câu hỏi");
-    bQVi.onclick = function () {
-      var qs = quiz.querySelectorAll(".q");
-      var on = bQVi.getAttribute("aria-pressed") !== "true";
-      bQVi.setAttribute("aria-pressed", on ? "true" : "false");
-      qs.forEach(function (qEl) { qEl.classList.toggle("peek-vi", on); });
-    };
-    toolbar.appendChild(bQVi);
-
     var tools11 = sub11 && sub11.querySelector(".sub-h .rx-tools");
     if (tools11) toolbar.appendChild(tools11);
 
-    // Chèn toolbar (dòng 2) + split vào vị trí của .papers
+    // Chèn toolbar + split vào vị trí của .papers
     papers.parentNode.insertBefore(toolbar, papers);
     papers.parentNode.insertBefore(split, papers);
-    left.insertBefore(papers, left.firstChild);
+    left.appendChild(papers);
     right.appendChild(quiz);
 
     split.appendChild(left);
