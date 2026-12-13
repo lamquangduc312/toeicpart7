@@ -3,6 +3,7 @@ import { cleanTermForLookup } from "@/lib/dictionary";
 import { passageItems, type ParsedTopic } from "@/lib/topic-parser";
 import { extractTopicVocab } from "@/lib/vocab-parser";
 import type { VocabCardData } from "@/components/vocab-studio";
+import type { CustomVocabEntry } from "@/lib/progress";
 
 const isStr = (x: unknown): x is string => typeof x === "string";
 
@@ -59,9 +60,13 @@ function buildSnippet(topic: ParsedTopic, lessonIdx: number, term: string) {
   };
 }
 
-export function buildTopicVocabCards(slug: string, topic: ParsedTopic): VocabCardData[] {
+export function buildTopicVocabCards(
+  slug: string,
+  topic: ParsedTopic,
+  customVocab?: Record<string, CustomVocabEntry>
+): VocabCardData[] {
   const extracted = extractTopicVocab(slug, topic);
-  return extracted.map((v) => {
+  const baseCards: VocabCardData[] = extracted.map((v) => {
     const snip = buildSnippet(topic, v.lessonIdx, v.term);
     return {
       id: v.id,
@@ -75,6 +80,28 @@ export function buildTopicVocabCards(slug: string, topic: ParsedTopic): VocabCar
       ...(snip ? { context: { ...snip, slug } } : {}),
     };
   });
+
+  if (!customVocab) return baseCards;
+  const customCards: VocabCardData[] = Object.values(customVocab)
+    .filter((c) => c.slug === slug)
+    .map((c) => {
+      const snip = buildSnippet(topic, c.lessonIdx, c.term);
+      return {
+        id: c.id,
+        term: c.term,
+        ipa: c.ipa,
+        ...(c.pos ? { pos: c.pos } : {}),
+        meaning: c.meaning,
+        ...(c.collocations ? { collocations: c.collocations } : {}),
+        ...(c.example ? { example: c.example } : {}),
+        groupLabel: c.lessonLabel,
+        ...(c.synonyms.length ? { synonyms: c.synonyms.map((t) => ({ term: t })) } : {}),
+        ...(c.antonyms.length ? { antonyms: c.antonyms } : {}),
+        ...(snip ? { context: { ...snip, slug } } : {}),
+      };
+    });
+
+  return [...customCards, ...baseCards];
 }
 
 export function buildGroupVocabCards(groupId?: string): VocabCardData[] {

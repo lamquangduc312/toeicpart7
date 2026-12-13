@@ -34,11 +34,29 @@ export interface VocabRecord {
   firstSeenAt?: number;
 }
 
+export interface CustomVocabEntry {
+  id: string;
+  slug: string;
+  lessonIdx: number;
+  lessonLabel: string;
+  term: string;
+  ipa: string;
+  pos: string;
+  meaning: string;
+  synonyms: string[];
+  antonyms: string[];
+  collocations: string;
+  example: string;
+  createdAt: number;
+  updatedAt: number;
+}
+
 export interface ProgressStore {
   version: 1;
   questions: Record<string, QuestionRecord>;
   rounds: Record<string, RoundSummary>;
   vocab: Record<string, VocabRecord>;
+  customVocab: Record<string, CustomVocabEntry>;
   daily: { date: string; count: number };
 }
 
@@ -88,6 +106,7 @@ function emptyStore(): ProgressStore {
     questions: {},
     rounds: {},
     vocab: {},
+    customVocab: {},
     daily: { date: todayKey(), count: 0 },
   };
 }
@@ -130,6 +149,7 @@ export function loadProgress(): ProgressStore {
       questions: parsed.questions ?? {},
       rounds: parsed.rounds ?? {},
       vocab: parsed.vocab ?? {},
+      customVocab: parsed.customVocab ?? {},
       daily,
     };
   } catch {
@@ -149,6 +169,7 @@ async function pushToCloud(uid: string, email: string, store: ProgressStore): Pr
         questions: store.questions,
         rounds: store.rounds,
         vocab: store.vocab,
+        customVocab: store.customVocab,
         daily: store.daily,
         updatedAt: Date.now(),
       })
@@ -222,6 +243,14 @@ export function mergeProgressStores(
     }
   }
 
+  const customVocab: Record<string, CustomVocabEntry> = { ...local.customVocab };
+  for (const [k, cRec] of Object.entries(cloud.customVocab ?? {})) {
+    const lRec = customVocab[k];
+    if (!lRec || cRec.updatedAt >= lRec.updatedAt) {
+      customVocab[k] = cRec;
+    }
+  }
+
   const today = todayKey();
   const lCount = local.daily.date === today ? local.daily.count : 0;
   const cCount = cloud.daily?.date === today ? cloud.daily.count : 0;
@@ -231,6 +260,7 @@ export function mergeProgressStores(
     questions,
     rounds,
     vocab,
+    customVocab,
     daily: { date: today, count: Math.max(lCount, cCount) },
   };
 }
@@ -253,7 +283,8 @@ export async function syncProgressWithCloud(uid: string, email: string): Promise
       if (
         Object.keys(merged.questions).length > Object.keys(cloud.questions ?? {}).length ||
         Object.keys(merged.rounds).length > Object.keys(cloud.rounds ?? {}).length ||
-        Object.keys(merged.vocab).length > Object.keys(cloud.vocab ?? {}).length
+        Object.keys(merged.vocab).length > Object.keys(cloud.vocab ?? {}).length ||
+        Object.keys(merged.customVocab).length > Object.keys(cloud.customVocab ?? {}).length
       ) {
         await pushToCloud(uid, email, merged);
       } else {
@@ -324,6 +355,42 @@ export function recordLessonRound(
 
 export function clearProgress(): void {
   saveProgress(emptyStore());
+}
+
+/** Tạo mã ổn định cho từ vựng tự thêm từ bài đọc. */
+export function customVocabId(slug: string, lessonIdx: number, term: string): string {
+  const norm = term
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  return `custom:${slug}:L${lessonIdx}:${norm || "term"}`;
+}
+
+/** Lưu hoặc cập nhật một từ vựng tự thêm (đồng bộ Firebase). */
+export function saveCustomVocab(
+  input: Omit<CustomVocabEntry, "id" | "createdAt" | "updatedAt"> & { id?: string }
+): CustomVocabEntry {
+  const store = loadProgress();
+  const now = Date.now();
+  const id = input.id || customVocabId(input.slug, input.lessonIdx, input.term);
+  const prev = store.customVocab[id];
+  const entry: CustomVocabEntry = {
+    ...input,
+    id,
+    createdAt: prev?.createdAt ?? now,
+    updatedAt: now,
+  };
+  store.customVocab[id] = entry;
+  saveProgress(store);
+  return entry;
+}
+
+export function deleteCustomVocab(id: string): void {
+  const store = loadProgress();
+  if (!store.customVocab[id]) return;
+  delete store.customVocab[id];
+  saveProgress(store);
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000;

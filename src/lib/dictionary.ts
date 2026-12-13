@@ -18,6 +18,22 @@ export function oxfordUrl(term: string): string {
   return `https://www.oxfordlearnersdictionaries.com/search/english/?q=${encodeURIComponent(clean)}`;
 }
 
+/**
+ * Mở Longman hoặc Oxford trên ĐÚNG 1 tab đặt tên "toeic-dict" để tái sử dụng cho mọi lần tra sau,
+ * tránh mở tràn nhiều tab mới. (Không dùng "noopener" vì trình duyệt sẽ cô lập và không ghi đè lại tab cũ).
+ */
+export function openDictTab(url: string): void {
+  if (typeof window === "undefined") return;
+  window.setTimeout(() => {
+    const win = window.open(url, "toeic-dict");
+    try {
+      win?.focus();
+    } catch {
+      // ignore cross-origin focus restrictions
+    }
+  }, 0);
+}
+
 /** Làm sạch chuỗi thuật ngữ (bỏ phần ghi chú trong ngoặc, dấu gạch chéo...) để tra từ điển chính xác. */
 export function cleanTermForLookup(raw: string): string {
   const firstVariant = raw.split("/")[0] ?? raw;
@@ -46,4 +62,130 @@ export function speakEnglish(text: string, rate: 0.8 | 1.0 = 1.0): void {
   if (preferred) utter.voice = preferred;
 
   window.speechSynthesis.speak(utter);
+}
+
+export interface DictLookupResult {
+  term: string;
+  ipa: string;
+  pos: string;
+  audioUrl: string;
+  definitions: { pos: string; text: string; example?: string }[];
+  synonyms: string[];
+  antonyms: string[];
+}
+
+/**
+ * Tra từ điển tích hợp miễn phí ngay trên Webapp (Free Dictionary API + Datamuse fallback),
+ * không cần API key và không bị chặn iframe.
+ */
+export async function lookupWordOnline(rawTerm: string): Promise<DictLookupResult> {
+  const clean = cleanTermForLookup(rawTerm);
+  const query = clean.toLowerCase();
+  const empty: DictLookupResult = {
+    term: clean || rawTerm.trim(),
+    ipa: "",
+    pos: "",
+    audioUrl: "",
+    definitions: [],
+    synonyms: [],
+    antonyms: [],
+  };
+  if (!query) return empty;
+
+  const synSet = new Set<string>();
+  const antSet = new Set<string>();
+  let ipa = "";
+  let pos = "";
+  let audioUrl = "";
+  const definitions: DictLookupResult["definitions"] = [];
+
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
+    const res = await fetch(
+      `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(query)}`,
+      { signal: controller.signal }
+    );
+    clearTimeout(timer);
+    if (res.ok) {
+      const data = (await res.json()) as Array<{
+        phonetic?: string;
+        phonetics?: Array<{ text?: string; audio?: string }>;
+        meanings?: Array<{
+          partOfSpeech?: string;
+          synonyms?: string[];
+          antonyms?: string[];
+          definitions?: Array<{
+            definition?: string;
+            example?: string;
+            synonyms?: string[];
+            antonyms?: string[];
+          }>;
+        }>;
+      }>;
+      const entry = data[0];
+      if (entry) {
+        ipa =
+          entry.phonetic ||
+          entry.phonetics?.find((p) => p.text)?.text ||
+          "";
+        audioUrl = entry.phonetics?.find((p) => p.audio)?.audio || "";
+        for (const m of entry.meanings ?? []) {
+          if (!pos && m.partOfSpeech) pos = m.partOfSpeech;
+          m.synonyms?.forEach((s) => synSet.add(s));
+          m.antonyms?.forEach((a) => antSet.add(a));
+          for (const d of (m.definitions ?? []).slice(0, 2)) {
+            if (d.definition) {
+              definitions.push({
+                pos: m.partOfSpeech ?? "",
+                text: d.definition,
+                ...(d.example ? { example: d.example } : {}),
+              });
+            }
+            d.synonyms?.forEach((s) => synSet.add(s));
+            d.antonyms?.forEach((a) => antSet.add(a));
+          }
+        }
+      }
+    }
+  } catch {
+    // fallback silently to Datamuse / Web Speech
+  }
+
+  // Bổ sung đồng nghĩa / trái nghĩa từ Datamuse nếu còn ít
+  if (synSet.size < 3 || antSet.size < 2) {
+    try {
+      const [synRes, antRes] = await Promise.all([
+        synSet.size < 3
+          ? fetch(`https://api.datamuse.com/words?rel_syn=${encodeURIComponent(query)}&max=6`)
+          : Promise.resolve(null),
+        antSet.size < 2
+          ? fetch(`https://api.datamuse.com/words?rel_ant=${encodeURIComponent(query)}&max=6`)
+          : Promise.resolve(null),
+      ]);
+      if (synRes?.ok) {
+        const list = (await synRes.json()) as Array<{ word: string }>;
+        list.forEach((x) => synSet.add(x.word));
+      }
+      if (antRes?.ok) {
+        const list = (await antRes.json()) as Array<{ word: string }>;
+        list.forEach((x) => antSet.add(x.word));
+      }
+    } catch {
+      // ignore network error
+    }
+  }
+
+  synSet.delete(query);
+  antSet.delete(query);
+
+  return {
+    term: clean || rawTerm.trim(),
+    ipa,
+    pos,
+    audioUrl,
+    definitions: definitions.slice(0, 5),
+    synonyms: [...synSet].slice(0, 6),
+    antonyms: [...antSet].slice(0, 6),
+  };
 }

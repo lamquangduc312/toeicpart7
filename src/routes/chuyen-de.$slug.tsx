@@ -85,7 +85,10 @@ function TopicPage() {
     filterTouched.current = true;
     setVocabLessonFilter(v);
   };
-  const allVocabCards = useMemo(() => buildTopicVocabCards(slug, topic), [slug, topic]);
+  const allVocabCards = useMemo(
+    () => buildTopicVocabCards(slug, topic, store.customVocab),
+    [slug, topic, store.customVocab]
+  );
 
   // Bảng tra từ → mã thẻ cho Landing Page (Phần 5) hiện nhãn trạng thái ôn tập. Xem public/landing/vocab-enhance.js
   useEffect(() => {

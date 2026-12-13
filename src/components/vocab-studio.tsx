@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { cleanTermForLookup, longmanUrl, oxfordUrl, speakEnglish } from "@/lib/dictionary";
+import { DictionaryModal } from "@/components/dictionary-drawer";
+import { cleanTermForLookup, longmanUrl, openDictTab, oxfordUrl, speakEnglish } from "@/lib/dictionary";
 import { optionKey, typingTarget } from "@/lib/keys";
 import {
   buildVocabQueue,
@@ -32,6 +33,8 @@ export interface VocabCardData {
   groupLabel?: string;
   /** Từ đồng nghĩa / gần nghĩa, đã xếp gần nghĩa nhất trước (kèm nghĩa nếu có). */
   synonyms?: { term: string; meaning?: string }[];
+  /** Từ trái nghĩa (≠). */
+  antonyms?: string[];
   context?: VocabContextRef;
 }
 
@@ -167,6 +170,31 @@ function ExampleLines({ example, label = "Ví dụ:" }: { example: string; label
   );
 }
 
+function AntonymList({ antonyms }: { antonyms: string[] }) {
+  if (!antonyms.length) return null;
+  return (
+    <div className="rounded-2xl border-2 border-rose-100 bg-rose-50/50 p-3">
+      <div className="flex flex-wrap gap-1.5">
+        {antonyms.map((a) => (
+          <button
+            key={a}
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              speakEnglish(a, 1.0);
+            }}
+            title="Từ trái nghĩa · Bấm để nghe"
+            className="inline-flex items-center gap-1 rounded-full border-2 border-rose-200 bg-white px-2.5 py-0.5 text-sm font-semibold text-rose-800 transition hover:border-rose-400"
+          >
+            <span className="text-xs font-bold text-rose-500">≠</span>
+            <span>{a}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function VocabStatusBadge({ status, className = "" }: { status: VocabStatus; className?: string }) {
   const m = STATUS_META[status];
   return (
@@ -241,6 +269,7 @@ export function VocabStudio({
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [contextCard, setContextCard] = useState<VocabCardData | null>(null);
+  const [dictTerm, setDictTerm] = useState<string | null>(null);
   const [extraNew, setExtraNew] = useState(0);
   // Tự đọc từ khi sang thẻ mới (nhớ lựa chọn trên máy)
   const [autoSpeak, setAutoSpeak] = useState<boolean>(() => {
@@ -400,19 +429,19 @@ export function VocabStudio({
   // Phím tắt (xem VOCAB_SHORTCUTS): Enter lật · Space đọc · Shift+Space đọc chậm
   // Ctrl+Space tra Longman · Ctrl/⌘+Enter tra Oxford · 1–4 chấm · ← → chuyển thẻ
   useEffect(() => {
-    if (mode === "table" || contextCard || !current) return;
+    if (mode === "table" || contextCard || dictTerm || !current) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (typingTarget(e.target)) return;
 
       const withCtrl = (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey;
       if (withCtrl && e.code === "Space" && e.ctrlKey) {
         e.preventDefault();
-        openDictionaryTab(longmanUrl(current.term));
+        openDictTab(longmanUrl(current.term));
         return;
       }
       if (withCtrl && e.key === "Enter") {
         e.preventDefault();
-        openDictionaryTab(oxfordUrl(current.term));
+        openDictTab(oxfordUrl(current.term));
         return;
       }
       if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -473,7 +502,7 @@ export function VocabStudio({
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [mode, contextCard, current, flipped, queue.length, handleRate, quizOptions, quizPicked, review, goNext]);
+  }, [mode, contextCard, dictTerm, current, flipped, queue.length, handleRate, quizOptions, quizPicked, review, goNext]);
 
   return (
     <div className="space-y-4">
@@ -624,6 +653,11 @@ export function VocabStudio({
                           <b>≈</b> {c.synonyms.slice(0, 4).map((s) => s.term).join(" · ")}
                         </p>
                       ) : null}
+                      {c.antonyms && c.antonyms.length > 0 ? (
+                        <p className="text-xs text-rose-700">
+                          <b>≠</b> {c.antonyms.slice(0, 4).join(" · ")}
+                        </p>
+                      ) : null}
                       {c.collocations ? (
                         <p className="text-xs italic text-muted-foreground">
                           {c.collocations}
@@ -645,24 +679,30 @@ export function VocabStudio({
                         >
                           🔊
                         </button>
-                        <a
-                          href={longmanUrl(c.term)}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                        <button
+                          type="button"
+                          onClick={() => setDictTerm(c.term)}
+                          className="btn btn-sm btn-white text-emerald-700"
+                          title="Tra từ ngay trên webapp"
+                        >
+                          Tra từ
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => openDictTab(longmanUrl(c.term))}
                           className="btn btn-sm btn-white"
-                          title="Tra Longman Dictionary"
+                          title="Tra Longman Dictionary (1 tab)"
                         >
                           Longman
-                        </a>
-                        <a
-                          href={oxfordUrl(c.term)}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => openDictTab(oxfordUrl(c.term))}
                           className="btn btn-sm btn-white"
-                          title="Tra Oxford Learner's Dictionary"
+                          title="Tra Oxford Learner's Dictionary (1 tab)"
                         >
                           Oxford
-                        </a>
+                        </button>
                         {c.context ? (
                           <button
                             type="button"
@@ -785,6 +825,9 @@ export function VocabStudio({
                       <b>Paraphrase ETS:</b> {current.paraphrases}
                     </div>
                   ) : null}
+                  {current.antonyms && current.antonyms.length > 0 ? (
+                    <AntonymList antonyms={current.antonyms} />
+                  ) : null}
                   {current.collocations ? (
                     <div className="rounded-lg border border-border bg-muted/60 p-3 text-sm">
                       <b>Collocations:</b> <span className="italic">{current.collocations}</span>
@@ -802,24 +845,30 @@ export function VocabStudio({
             {/* Thanh dưới thẻ – 1 dòng: cụm Tra cứu */}
             <div className="flex flex-nowrap items-center justify-center gap-1.5 overflow-x-auto whitespace-nowrap [scrollbar-width:none] border-t-2 border-dashed border-orange-100 bg-orange-50/50 px-3 py-2.5 sm:px-6">
               <div className="flex shrink-0 items-center gap-1">
-                <a
-                  href={longmanUrl(current.term)}
+                <button
+                  type="button"
+                  onClick={() => setDictTerm(current.term)}
+                  title="Tra từ ngay trên webapp (bấm Back để quay lại)"
+                  className="btn btn-sm border-2 border-b-[3px] border-emerald-300 bg-emerald-50 px-2.5 text-emerald-800 hover:bg-emerald-100"
+                >
+                  Tra từ
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openDictTab(longmanUrl(current.term))}
                   title="Tra Longman (Ctrl + Space)"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-sm border-2 border-b-[3px] border-indigo-300 bg-indigo-50 px-2 text-indigo-800 hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950/50 dark:text-indigo-200"
+                  className="btn btn-sm border-2 border-b-[3px] border-indigo-300 bg-indigo-50 px-2 text-indigo-800 hover:bg-indigo-100"
                 >
-                  <span className="hidden sm:inline">📖 </span>Longman
-                </a>
-                <a
-                  href={oxfordUrl(current.term)}
+                  Longman
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openDictTab(oxfordUrl(current.term))}
                   title="Tra Oxford (Ctrl + Enter)"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-sm border-2 border-b-[3px] border-blue-300 bg-blue-50 px-2 text-blue-800 hover:bg-blue-100 dark:border-blue-800 dark:bg-blue-950/50 dark:text-blue-200"
+                  className="btn btn-sm border-2 border-b-[3px] border-blue-300 bg-blue-50 px-2 text-blue-800 hover:bg-blue-100"
                 >
-                  <span className="hidden sm:inline">📘 </span>Oxford
-                </a>
+                  Oxford
+                </button>
                 {current.context ? (
                   <button
                     type="button"
@@ -1033,6 +1082,9 @@ export function VocabStudio({
             </div>
           </div>
         </div>
+      ) : null}
+      {dictTerm ? (
+        <DictionaryModal term={dictTerm} onClose={() => setDictTerm(null)} />
       ) : null}
     </div>
   );

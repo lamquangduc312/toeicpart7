@@ -4,6 +4,7 @@ import { optionKey } from "@/lib/keys";
 import {
   buildVocabQueue,
   clearProgress,
+  customVocabId,
   getAllWrongItems,
   getTopicProgress,
   isVocabDue,
@@ -13,6 +14,7 @@ import {
   recordLessonRound,
   newVocabLearnedToday,
   recordVocabReview,
+  saveCustomVocab,
   vocabStatus,
 } from "@/lib/progress";
 
@@ -68,6 +70,7 @@ describe("progress store", () => {
       },
       rounds: { "logistics:0": { best: 8, worst: 6, last: 8, count: 2 } },
       vocab: {},
+      customVocab: {},
       daily: { date: "2026-12-10", count: 3 },
     };
     const cloud = {
@@ -89,6 +92,26 @@ describe("progress store", () => {
     expect(merged.questions["logistics:0:181"]?.correct).toBe(true);
     expect(merged.questions["logistics:0:181"]?.wrongCount).toBe(2);
     expect(merged.rounds["logistics:0"]).toEqual({ best: 10, worst: 6, last: 10, count: 3 });
+  });
+
+  it("saves and deduplicates custom vocabulary entries by topic and lesson", () => {
+    const entry = saveCustomVocab({
+      term: "Expedite",
+      meaning: "Xúc tiến, đẩy nhanh",
+      ipa: "/ˈekspədaɪt/",
+      pos: "v",
+      synonyms: ["accelerate", "speed up"],
+      antonyms: ["delay"],
+      collocations: "expedite shipment",
+      example: "We will expedite your shipment.",
+      slug: "logistics",
+      lessonIdx: 0,
+      lessonLabel: "Bài 1 · Vận chuyển",
+    });
+    expect(entry.id).toBe(customVocabId("logistics", 0, "Expedite"));
+    const store = loadProgress();
+    expect(store.customVocab[entry.id]?.meaning).toBe("Xúc tiến, đẩy nhanh");
+    expect(store.customVocab[entry.id]?.antonyms).toEqual(["delay"]);
   });
 });
 

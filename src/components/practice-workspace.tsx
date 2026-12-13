@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { DictionaryModal, AddVocabModal } from "@/components/dictionary-drawer";
 import { MistakesModal } from "@/components/mistakes-modal";
 import { ScoreRange, TONES, TOPIC_TONE } from "@/components/score-level";
 import { HighlightText } from "@/components/vocab-studio";
+import { speakEnglish } from "@/lib/dictionary";
 import { optionKey, typingTarget } from "@/lib/keys";
 import {
   getTopicProgress,
@@ -355,6 +357,7 @@ function LessonPracticeView({
 
 /** Giao diện 2 cột (Bài đọc trái · Câu hỏi phải) kèm phím tắt 1-4 / A-D / ← → / Enter. */
 function SplitQuestionSession({
+  slug,
   lesson,
   questions,
   answers,
@@ -384,8 +387,26 @@ function SplitQuestionSession({
   const [viewAll, setViewAll] = useState(false);
   const [showTranslation, setShowTranslation] = useState(false);
   const [roundSaved, setRoundSaved] = useState(false);
+  const [selectedText, setSelectedText] = useState<{ term: string; example: string } | null>(null);
+  const [dictTerm, setDictTerm] = useState<string | null>(null);
+  const [addWordState, setAddWordState] = useState<{
+    term: string;
+    example: string;
+    prefill?: { ipa?: string; pos?: string; synonyms?: string[]; antonyms?: string[] };
+  } | null>(null);
   const feedbackRef = useRef<HTMLDivElement>(null);
   const passageRef = useRef<HTMLDivElement>(null);
+
+  const handlePassageSelect = () => {
+    const sel = window.getSelection();
+    const raw = sel?.toString().trim() ?? "";
+    if (!raw || raw.length > 60 || /[\r\n]/.test(raw)) return;
+    const anchorText = sel?.anchorNode?.textContent ?? "";
+    const sentences = anchorText.split(/(?<=[.!?])\s+/);
+    const matchSentence =
+      sentences.find((s) => s.toLowerCase().includes(raw.toLowerCase())) ?? anchorText;
+    setSelectedText({ term: raw, example: matchSentence.trim().slice(0, 260) });
+  };
 
   useEffect(() => {
     if (!highlightTerm || !passageRef.current) return;
@@ -506,7 +527,55 @@ function SplitQuestionSession({
             </button>
           ) : null}
         </div>
-        <div ref={passageRef} className="max-h-[55vh] overflow-y-auto p-4 lg:max-h-[calc(100vh-var(--header-h,0px)-var(--practice-bar-h,0px)-5rem)]">
+        {selectedText ? (
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-orange-100 bg-amber-50/80 px-3 py-1.5 text-xs sm:px-4">
+            <span className="min-w-0 truncate font-semibold text-slate-700">
+              “{selectedText.term}”
+            </span>
+            <div className="flex shrink-0 items-center gap-1">
+              <button
+                type="button"
+                onClick={() => speakEnglish(selectedText.term, 1.0)}
+                className="btn btn-sm btn-white"
+              >
+                🔊 Đọc
+              </button>
+              <button
+                type="button"
+                onClick={() => setDictTerm(selectedText.term)}
+                className="btn btn-sm border-2 border-b-[3px] border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
+              >
+                Tra từ
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setAddWordState({
+                    term: selectedText.term,
+                    example: selectedText.example,
+                  })
+                }
+                className="btn btn-sm btn-indigo"
+              >
+                Thêm từ
+              </button>
+              <button
+                type="button"
+                onClick={() => setSelectedText(null)}
+                className="btn btn-sm btn-white px-1.5"
+                aria-label="Đóng"
+              >
+                ✕
+              </button>
+            </div>
+          </div>
+        ) : null}
+        <div
+          ref={passageRef}
+          onMouseUp={handlePassageSelect}
+          onTouchEnd={handlePassageSelect}
+          className="max-h-[55vh] overflow-y-auto p-4 lg:max-h-[calc(100vh-var(--header-h,0px)-var(--practice-bar-h,0px)-5rem)]"
+        >
           <Lines items={passageRaw} highlightTerm={highlightTerm} />
           {showTranslation && translationRaw.length > 0 ? (
             <div className="mt-5 border-t border-dashed border-border pt-4">
@@ -713,6 +782,39 @@ function SplitQuestionSession({
           ) : null}
         </div>
       </div>
+      {dictTerm ? (
+        <DictionaryModal
+          term={dictTerm}
+          onClose={() => setDictTerm(null)}
+          onAddWord={(prefill) => {
+            setDictTerm(null);
+            setAddWordState({
+              term: prefill.term,
+              example: selectedText?.example || prefill.example,
+              prefill: {
+                ipa: prefill.ipa,
+                pos: prefill.pos,
+                synonyms: prefill.synonyms,
+                antonyms: prefill.antonyms,
+              },
+            });
+          }}
+        />
+      ) : null}
+      {addWordState ? (
+        <AddVocabModal
+          slug={slug}
+          lessonIdx={lesson.n - 1}
+          lessonLabel={`Bài ${lesson.n} · ${lesson.label}`}
+          initialTerm={addWordState.term}
+          initialExample={addWordState.example}
+          {...(addWordState.prefill ? { initialPrefill: addWordState.prefill } : {})}
+          onClose={() => {
+            setAddWordState(null);
+            setSelectedText(null);
+          }}
+        />
+      ) : null}
     </div>
   );
 }

@@ -64,21 +64,31 @@ function VocabPage() {
     return m;
   }, [store.vocab]);
 
-  // Từ vựng chuyên đề: mã thẻ "<slug>:L…" / "<slug>:T…" → đếm từ đến hạn & các chuyên đề đã bắt đầu học từ
+  // Từ vựng chuyên đề: mã thẻ "<slug>:L…" / "<slug>:T…" hoặc "custom:<slug>:…"
+  const slugOfVocabId = (id: string) => {
+    if (id.startsWith("custom:")) return id.slice(7, id.indexOf(":", 7));
+    return id.slice(0, id.indexOf(":"));
+  };
   const topicReviewCount = useMemo(() => {
     const m: Record<string, number> = {};
     for (const [id, rec] of Object.entries(store.vocab)) {
       if (id.startsWith("grp:")) continue;
-      const slug = id.slice(0, id.indexOf(":"));
+      const slug = slugOfVocabId(id);
       if (isVocabDue(rec)) m[slug] = (m[slug] ?? 0) + 1;
     }
+    for (const c of Object.values(store.customVocab)) {
+      if (!store.vocab[c.id] || isVocabDue(store.vocab[c.id])) {
+        m[c.slug] = (m[c.slug] ?? 0) + 1;
+      }
+    }
     return m;
-  }, [store.vocab]);
+  }, [store.vocab, store.customVocab]);
   const vocabSlugsKey = useMemo(() => {
     const s = new Set<string>();
-    for (const id of Object.keys(store.vocab)) if (!id.startsWith("grp:")) s.add(id.slice(0, id.indexOf(":")));
+    for (const id of Object.keys(store.vocab)) if (!id.startsWith("grp:")) s.add(slugOfVocabId(id));
+    for (const c of Object.values(store.customVocab)) s.add(c.slug);
     return [...s].sort().join(",");
-  }, [store.vocab]);
+  }, [store.vocab, store.customVocab]);
 
   // Nhóm mặc định: lần trước đã chọn → nhóm có nhiều từ cần ôn nhất → nhóm đầu tiên
   const [selectedGroup, setSelectedGroupState] = useState<string>(() => {
@@ -148,6 +158,10 @@ function VocabPage() {
   const vocabRef = useRef(store.vocab);
   vocabRef.current = store.vocab;
 
+  const customVocabRef = useRef(store.customVocab);
+  customVocabRef.current = store.customVocab;
+  const customKey = useMemo(() => Object.keys(store.customVocab).sort().join(","), [store.customVocab]);
+
   useEffect(() => {
     if (tab !== "today") return;
     const slugs = new Set<string>([...studiedBySlug.keys(), ...(vocabSlugsKey ? vocabSlugsKey.split(",") : [])]);
@@ -156,6 +170,7 @@ function VocabPage() {
       return;
     }
     const vocabSnapshot = vocabRef.current;
+    const customSnapshot = customVocabRef.current;
     let cancelled = false;
     setLoadingToday(true);
     void (async () => {
@@ -163,9 +178,9 @@ function VocabPage() {
         const loaded = await Promise.all(
           [...slugs].filter((s) => TOPICS.some((t) => t.slug === s)).map(async (slug) => {
             const lessonSet = studiedBySlug.get(slug) ?? new Set<number>();
-            const cards = buildTopicVocabCards(slug, parseTopic(await loadTopic(slug)));
+            const cards = buildTopicVocabCards(slug, parseTopic(await loadTopic(slug)), customSnapshot);
             return cards.filter(
-              (c) => (c.context && lessonSet.has(c.context.lessonIdx)) || !!vocabSnapshot[c.id]
+              (c) => (c.context && lessonSet.has(c.context.lessonIdx)) || !!vocabSnapshot[c.id] || !!customSnapshot[c.id]
             );
           })
         );
@@ -177,7 +192,7 @@ function VocabPage() {
     return () => {
       cancelled = true;
     };
-  }, [tab, studiedBySlug, vocabSlugsKey]);
+  }, [tab, studiedBySlug, vocabSlugsKey, customKey]);
 
   // Từ chuyên đề đứng trước (được ưu tiên khi lấy từ mới), sau đó 14 nhóm từ.
   // Hàng đợi trong VocabStudio tự lọc: hay quên → đến hạn → tối đa 10 từ mới/ngày.
@@ -196,7 +211,7 @@ function VocabPage() {
     setLoadingTopic(true);
     void (async () => {
       try {
-        const cards = buildTopicVocabCards(selectedTopic, parseTopic(await loadTopic(selectedTopic)));
+        const cards = buildTopicVocabCards(selectedTopic, parseTopic(await loadTopic(selectedTopic)), customVocabRef.current);
         const done = studiedBySlug.get(selectedTopic) ?? new Set<number>();
         const first = cards.filter((c) => c.context && done.has(c.context.lessonIdx));
         const rest = cards.filter((c) => !(c.context && done.has(c.context.lessonIdx)));
