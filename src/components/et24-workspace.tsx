@@ -7,6 +7,7 @@ import {
   Clock,
   Eye,
   Gauge,
+  Paperclip,
   RotateCcw,
   Target,
   XCircle,
@@ -640,6 +641,103 @@ function renderPassageHeader(header: string): ReactNode {
   );
 }
 
+const EMAIL_HEADER_RE = /^(To|From|Date|Sent|Subject|Re|Cc|Bcc|Attachments?):\s*(.*)$/i;
+
+function splitPassageSegments(paragraphs: string[]): string[][] {
+  const segments: string[][] = [];
+  let cur: string[] = [];
+  for (const p of paragraphs) {
+    if (/^─+$/.test(p.trim())) {
+      if (cur.length > 0) {
+        segments.push(cur);
+        cur = [];
+      }
+    } else {
+      cur.push(p);
+    }
+  }
+  if (cur.length > 0) segments.push(cur);
+  return segments;
+}
+
+function parseEmailSegment(lines: string[]): {
+  headers: { label: string; value: string; isAttachment: boolean }[];
+  body: string[];
+} | null {
+  const headers: { label: string; value: string; isAttachment: boolean }[] = [];
+  let idx = 0;
+  while (idx < lines.length) {
+    const m = lines[idx]!.trim().match(EMAIL_HEADER_RE);
+    if (!m) break;
+    const key = m[1]!;
+    headers.push({
+      label: `${key}:`,
+      value: m[2] ?? "",
+      isAttachment: /^attachments?$/i.test(key),
+    });
+    idx++;
+  }
+  if (headers.length < 2) return null;
+  return { headers, body: lines.slice(idx) };
+}
+
+function PassageDocumentSegment({
+  lines,
+  revealedClues,
+}: {
+  lines: string[];
+  revealedClues: ClueMark[];
+}) {
+  const email = parseEmailSegment(lines);
+  if (email) {
+    return (
+      <div className="overflow-hidden border border-slate-400 bg-slate-200/80 shadow-xs">
+        <div className="flex items-center justify-between border-b border-slate-400 bg-slate-300/75 px-2.5 py-1 text-xs font-bold text-slate-900">
+          <span className="inline-block h-3 w-3 border border-slate-500 bg-slate-200" aria-hidden="true" />
+          <span className="tracking-wide">*E-mail*</span>
+          <span className="inline-block h-3 w-3 border border-slate-500 bg-slate-200" aria-hidden="true" />
+        </div>
+
+        <div className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1.5 px-3 py-2.5 text-sm">
+          {email.headers.map((h, i) => (
+            <div key={i} className="contents">
+              <span className="font-medium text-slate-800">{h.label}</span>
+              <div className="flex items-center gap-1.5 border border-slate-400 bg-white px-2.5 py-0.5 text-slate-900">
+                {h.isAttachment ? <Paperclip className="h-3.5 w-3.5 shrink-0 text-slate-500" /> : null}
+                <span className="min-w-0 break-words">{highlightClues(h.value, revealedClues)}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="mx-2.5 mb-2.5 space-y-3 border border-slate-400 bg-white p-4 text-[15px] leading-relaxed text-slate-900">
+          {email.body.map((p, idx) => (
+            <p
+              key={idx}
+              className={isCenteredPassageHeading(p) ? "text-center font-semibold tracking-wide" : undefined}
+            >
+              {highlightClues(p, revealedClues)}
+            </p>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-3 rounded-xl border border-slate-300 bg-white p-5 text-[15px] leading-relaxed text-slate-900 shadow-xs">
+      {lines.map((p, idx) => (
+        <p
+          key={idx}
+          className={isCenteredPassageHeading(p) ? "text-center font-semibold tracking-wide" : undefined}
+        >
+          {highlightClues(p, revealedClues)}
+        </p>
+      ))}
+    </div>
+  );
+}
+
 function PassageGroupView({
   group,
   activeNoSet,
@@ -697,21 +795,12 @@ function PassageGroupView({
 
       <div className="grid gap-5 lg:grid-cols-2">
         {/* Left: Passage */}
-        <div className="space-y-3 self-start rounded-xl border border-slate-300 bg-white p-5 text-[15px] leading-relaxed text-slate-900 shadow-xs">
-          {group.enParagraphs.map((p, idx) =>
-            /^─+$/.test(p.trim()) ? (
-              <hr key={idx} className="my-4 border-slate-300" />
-            ) : (
-              <p
-                key={idx}
-                className={isCenteredPassageHeading(p) ? "text-center font-semibold tracking-wide" : undefined}
-              >
-                {highlightClues(p, revealedClues)}
-              </p>
-            ),
-          )}
+        <div className="space-y-4 self-start">
+          {splitPassageSegments(group.enParagraphs).map((seg, sIdx) => (
+            <PassageDocumentSegment key={sIdx} lines={seg} revealedClues={revealedClues} />
+          ))}
           {displayVi && group.viParagraphs.length > 0 ? (
-            <div className="mt-4 space-y-2 border-t border-slate-200 pt-3 text-xs leading-relaxed text-slate-600">
+            <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-600">
               <p className="font-bold uppercase tracking-wide text-indigo-600">Bản dịch tiếng Việt</p>
               {group.viParagraphs.map((p, idx) =>
                 /^─+$/.test(p.trim()) ? (
