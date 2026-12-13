@@ -22,7 +22,7 @@ export function TopicCard({ topic, index }: { topic: TopicMeta; index: number })
 
   return (
     <div
-      className={`@container group flex min-w-0 flex-col justify-between rounded-3xl border-2 p-5 shadow-[0_12px_30px_-18px_rgba(234,88,12,0.45)] transition hover:-translate-y-1 hover:border-indigo-300 hover:shadow-[0_18px_36px_-18px_rgba(79,70,229,0.45)] ${tone.card}`}
+      className={`@container group flex h-full min-w-0 flex-col justify-between rounded-3xl border-2 p-4 shadow-[0_12px_30px_-18px_rgba(234,88,12,0.45)] transition hover:-translate-y-1 hover:border-indigo-300 hover:shadow-[0_18px_36px_-18px_rgba(79,70,229,0.45)] sm:p-5 ${tone.card}`}
     >
       <div>
         <div className="flex items-start justify-between gap-2">

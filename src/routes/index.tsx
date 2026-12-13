@@ -50,8 +50,8 @@ const WHY = [
 function Index() {
   return (
     <Page>
-      <section id="chuyen-de-section" className="mx-auto max-w-6xl px-4 pb-12 pt-6">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <section id="chuyen-de-section" className="mx-auto w-full max-w-[1720px] px-3 pb-12 pt-5 sm:px-6 sm:pt-6 lg:px-8 xl:px-10">
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-5 xl:grid-cols-4">
           {TOPICS.map((t, i) => (
             <TopicCard key={t.slug} topic={t} index={i} />
           ))}
@@ -59,7 +59,7 @@ function Index() {
       </section>
 
       <section id="cach-hoc" className="scroll-mt-20 border-y-2 border-orange-100 bg-white/80 py-12 md:py-16">
-        <div className="mx-auto max-w-6xl px-4">
+        <div className="mx-auto w-full max-w-[1720px] px-3 sm:px-6 lg:px-8 xl:px-10">
           <h2 className="font-display text-2xl font-extrabold leading-tight sm:text-3xl md:text-4xl">
             4 bước trong <span className="text-indigo-600">mỗi bài học</span>
           </h2>
@@ -77,7 +77,7 @@ function Index() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-5 px-4 py-12 md:grid-cols-3 md:py-16">
+      <section className="mx-auto grid w-full max-w-[1720px] gap-5 px-3 py-12 sm:px-6 md:grid-cols-3 md:py-16 lg:px-8 xl:px-10">
         {WHY.map(([t, d], i) => (
           <div key={t} className="card p-6">
             <span className="text-3xl">{WHY_ICONS[i]}</span>
