@@ -505,9 +505,9 @@ export function VocabStudio({
   }, [mode, contextCard, dictTerm, current, flipped, queue.length, handleRate, quizOptions, quizPicked, review, goNext]);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       {/* Thanh điều khiển: tổng quan trạng thái + phạm vi + chế độ */}
-      <div className="card flex flex-wrap items-center justify-between gap-3 p-3.5">
+      <div className="card flex flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5">
         <div className="min-w-0">
           <h3 className="truncate font-display text-base font-extrabold sm:text-lg">{title}</h3>
           <p className="mt-0.5 flex flex-wrap gap-x-2.5 gap-y-0.5 text-xs text-muted-foreground">
@@ -722,7 +722,7 @@ export function VocabStudio({
           </table>
         </div>
       ) : mode === "flashcard" && current ? (
-        <div className="mx-auto max-w-2xl space-y-4">
+        <div className="mx-auto max-w-3xl space-y-3">
           <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
             <span className="min-w-0 truncate">
               {scope === "today" ? "Hôm nay" : "Thẻ"} {safeIdx + 1}/{queue.length} ·{" "}
@@ -839,7 +839,11 @@ export function VocabStudio({
                     </div>
                   ) : null}
                 </div>
-              ) : null}
+              ) : (
+                <p className="mt-4 text-xs font-medium text-muted-foreground/75">
+                  Nhấn vào thẻ hoặc phím <kbd className="rounded border border-orange-200 bg-white px-1 py-0.5 text-[10px] font-bold text-slate-600">Enter</kbd> để xem nghĩa
+                </p>
+              )}
             </div>
 
             {/* Thanh dưới thẻ – 1 dòng: cụm Tra cứu */}
@@ -917,7 +921,7 @@ export function VocabStudio({
         </div>
       ) : current ? (
         /* Trắc nghiệm Paraphrase / Nghĩa 5 giây */
-        <div className="mx-auto max-w-2xl card p-6">
+        <div className="mx-auto max-w-3xl card p-6">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3 text-xs text-muted-foreground">
             <span>
               Câu {safeIdx + 1}/{queue.length} · 1–4 / A–D chọn · Space đọc · Enter câu tiếp · Ctrl+Space Longman · Ctrl+Enter Oxford

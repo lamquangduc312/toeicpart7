@@ -365,35 +365,34 @@ function TopicPage() {
 
   return (
     <Page>
-      <section className="mx-auto max-w-7xl px-4 py-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-3">
-          <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-              <Link to="/chuyen-de" className="hover:text-primary transition-colors">
+      <section className="mx-auto max-w-6xl px-4 py-3 sm:py-4">
+        <div className="flex flex-col gap-2.5 border-b border-border pb-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+              <Link to="/chuyen-de" className="transition-colors hover:text-primary">
                 Chuyên đề
               </Link>
               <span>/</span>
-              <span className="text-foreground">{meta?.name}</span>
+              <span className="truncate text-foreground">{meta?.name}</span>
             </div>
-            <h1 className="mt-1 font-display text-xl sm:text-2xl md:text-3xl font-extrabold text-foreground tracking-tight">
+            <h1 className="mt-0.5 truncate font-display text-lg font-extrabold tracking-tight text-foreground sm:text-xl md:text-2xl">
               {meta?.title ?? data.title}
             </h1>
-            <p className="text-xs uppercase tracking-wide text-muted-foreground">{meta?.enSub}</p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <div className="flex min-w-0 flex-1 whitespace-nowrap rounded-2xl border-2 border-orange-100 bg-white p-1 text-xs sm:flex-none sm:text-sm">
               <button
                 type="button"
                 onClick={() => setActiveTab("landing")}
-                className="flex-1 rounded-xl px-2 py-1.5 font-semibold text-muted-foreground transition hover:bg-orange-50 hover:text-foreground sm:flex-none sm:px-3"
+                className="flex-1 rounded-xl px-2 py-1 font-semibold text-muted-foreground transition hover:bg-orange-50 hover:text-foreground sm:flex-none sm:px-3"
               >
                 <span className="hidden sm:inline">Giao diện </span>Landing<span className="hidden sm:inline"> Page</span>
               </button>
               <button
                 type="button"
                 onClick={() => setActiveTab("react")}
-                className={`flex-1 rounded-xl px-2 py-1.5 font-semibold transition sm:flex-none sm:px-3 ${
+                className={`flex-1 rounded-xl px-2 py-1 font-semibold transition sm:flex-none sm:px-3 ${
                   activeTab === "react"
                     ? "bg-indigo-600 text-white shadow-sm"
                     : "text-muted-foreground hover:bg-orange-50 hover:text-foreground"
@@ -404,7 +403,7 @@ function TopicPage() {
               <button
                 type="button"
                 onClick={() => setActiveTab("vocab")}
-                className={`flex-1 rounded-xl px-2 py-1.5 font-semibold transition sm:flex-none sm:px-3 ${
+                className={`flex-1 rounded-xl px-2 py-1 font-semibold transition sm:flex-none sm:px-3 ${
                   activeTab === "vocab"
                     ? "bg-teal-500 text-white shadow-sm"
                     : "text-muted-foreground hover:bg-orange-50 hover:text-foreground"
@@ -442,7 +441,7 @@ function TopicPage() {
           </div>
         </div>
 
-        <div className="mt-6">
+        <div className="mt-3 sm:mt-4">
           {activeTab === "vocab" ? (
             <TopicVocabTab
               slug={slug}
@@ -536,9 +535,9 @@ function TopicVocabTab({
     ) : null;
 
   return (
-    <div className="space-y-4">
+    <div className="mx-auto max-w-5xl space-y-2.5">
       {/* Dải chọn phạm vi 1 dòng, vuốt ngang; huy hiệu cam = số từ cần ôn của bài */}
-      <div className="card flex gap-1.5 overflow-x-auto p-2.5 [scrollbar-width:none]">
+      <div className="card flex gap-1.5 overflow-x-auto p-2 [scrollbar-width:none]">
         <button
           type="button"
           onClick={() => onChangeFilter("all")}
