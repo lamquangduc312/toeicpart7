@@ -225,7 +225,21 @@
     "html.rx-toc-mini .toc a{width:36px;height:34px;padding:0!important;justify-content:center;align-items:center!important;overflow:hidden;font-size:0!important;gap:0!important}" +
     "html.rx-toc-mini .toc a b{min-width:0;font-size:16px;line-height:1}" +
     "}" +
-    "@media (max-width:960px){.rx-toc-btn{display:none!important}}";
+    "@media (max-width:960px){.rx-toc-btn{display:none!important}}" +
+    // bố cục 2 cột ngay trên trang Landing: trái = Văn bản 1-2-3 xếp dọc cuộn được, phải = Câu hỏi + dịch tiếng Việt, giữa = thanh kéo đổi kích thước
+    ".rx-inline-split{display:grid;grid-template-columns:minmax(0,calc(var(--rx-inline-split,58) * 1%)) 10px minmax(0,1fr);gap:0;align-items:start;margin-top:8px}" +
+    ".rx-inline-left{min-width:0;max-height:76vh;overflow-y:auto;padding-right:6px;overscroll-behavior:contain}" +
+    ".rx-inline-left .papers{display:flex!important;flex-direction:column!important;gap:14px!important;grid-template-columns:none!important}" +
+    ".rx-inline-right{min-width:0;max-height:76vh;overflow-y:auto;padding-left:6px;overscroll-behavior:contain}" +
+    ".rx-inline-resizer{height:100%;min-height:240px;cursor:col-resize;position:relative;touch-action:none;user-select:none}" +
+    ".rx-inline-resizer::before{content:'';position:absolute;top:0;bottom:0;left:4px;width:2px;background:var(--line)}" +
+    ".rx-inline-resizer::after{content:'⋮';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 1px;font-size:13px;line-height:1;color:var(--muted)}" +
+    ".rx-inline-resizer:hover::before,.rx-inline-resizer.drag::before{background:var(--brand)}" +
+    ".rx-inline-resizer:hover::after,.rx-inline-resizer.drag::after{border-color:var(--brand);color:var(--brand)}" +
+    ".rx-inline-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}" +
+    ".rx-inline-bi{display:none;margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);font-size:clamp(15px,calc(14px + 0.15625vw),16px);line-height:1.6}" +
+    ".rx-inline-bi.on{display:block}" +
+    "@media (max-width:960px){.rx-inline-split{grid-template-columns:minmax(0,1fr)!important;gap:16px}.rx-inline-resizer{display:none}.rx-inline-left,.rx-inline-right{max-height:none;padding:0}}";
 
   /* đầu bài gọn: bỏ "BÀI THỰC HÀNH", số bài thành huy hiệu cùng hàng tiêu đề, tiêu đề tiếng Anh ghép vào cùng câu
      sau dấu "—" (nhỏ, nhạt), hộp "NGUỒN …" dài thay bằng 2 nhãn ngắn: số văn bản · dải câu (nguồn đầy đủ ở tooltip) */
@@ -1339,6 +1353,82 @@
     toc.insertBefore(b, toc.firstChild);
   }
 
+  function buildInlineSplit(panel) {
+    var papers = panel.querySelector(".papers");
+    var quiz = panel.querySelector(".quiz");
+    if (!papers || !quiz || panel.querySelector(".rx-inline-split")) return;
+    var split = el("div", "rx-inline-split");
+    var saved = parseFloat(get("rx-inline-split", "58"));
+    if (isFinite(saved)) split.style.setProperty("--rx-inline-split", String(Math.min(75, Math.max(35, saved))));
+
+    var left = el("div", "rx-inline-left");
+    var resizer = el("div", "rx-inline-resizer");
+    resizer.title = "Kéo để điều chỉnh kích thước cột";
+    var right = el("div", "rx-inline-right");
+
+    // Chèn split vào vị trí của .papers
+    papers.parentNode.insertBefore(split, papers);
+    left.appendChild(papers);
+
+    // Nút Dịch song ngữ cho bài đọc ở cột trái
+    var pairs = collectBiPairs(panel);
+    if (pairs.length) {
+      var lBar = el("div", "rx-inline-bar");
+      var bBi = btn("rx-b", "📖 Dịch tiếng Việt", "Xem/ẩn bản dịch tiếng Việt");
+      var biBox = el("div", "rx-inline-bi");
+      pairs.forEach(function (pr) {
+        var row = el("div", "rx-bi-item");
+        row.appendChild(el("div", "en", pr.en));
+        row.appendChild(el("div", "vi", pr.vi));
+        biBox.appendChild(row);
+      });
+      bBi.onclick = function () {
+        var on = !biBox.classList.contains("on");
+        biBox.classList.toggle("on", on);
+        bBi.setAttribute("aria-pressed", on ? "true" : "false");
+      };
+      lBar.appendChild(bBi);
+      left.insertBefore(lBar, papers);
+      left.appendChild(biBox);
+    }
+
+    // Nút Dịch câu hỏi ở cột phải
+    var rBar = el("div", "rx-inline-bar");
+    rBar.appendChild(el("strong", null, "Câu hỏi"));
+    var bQVi = btn("rx-b", "💡 Dịch câu hỏi", "Hiện/ẩn dịch tiếng Việt cho tất cả câu hỏi");
+    bQVi.onclick = function () {
+      var qs = quiz.querySelectorAll(".q");
+      var on = bQVi.getAttribute("aria-pressed") !== "true";
+      bQVi.setAttribute("aria-pressed", on ? "true" : "false");
+      qs.forEach(function (qEl) { qEl.classList.toggle("peek-vi", on); });
+    };
+    rBar.appendChild(bQVi);
+    right.appendChild(rBar);
+    right.appendChild(quiz);
+
+    split.appendChild(left);
+    split.appendChild(resizer);
+    split.appendChild(right);
+
+    // Kéo thanh chia cột
+    var drag = false;
+    resizer.addEventListener("pointerdown", function (e) {
+      drag = true; resizer.classList.add("drag");
+      try { resizer.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    resizer.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      var rect = split.getBoundingClientRect();
+      if (rect.width <= 0) return;
+      var pct = Math.min(75, Math.max(35, Math.round(((e.clientX - rect.left) / rect.width) * 100)));
+      split.style.setProperty("--rx-inline-split", String(pct));
+      set("rx-inline-split", String(pct));
+    });
+    var endDrag = function () { drag = false; resizer.classList.remove("drag"); };
+    resizer.addEventListener("pointerup", endDrag);
+    resizer.addEventListener("pointercancel", endDrag);
+  }
+
   function enhancePanel(panel) {
     compactHead(panel);
     mergeHeadings(panel);
@@ -1351,6 +1441,7 @@
       enhanceQuiz(quiz);
       if (papers) addTools(quiz.closest(".sub"), panel, true);
     }
+    buildInlineSplit(panel);
   }
 
   function scan() {
