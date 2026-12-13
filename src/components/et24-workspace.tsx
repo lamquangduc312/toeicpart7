@@ -642,6 +642,8 @@ function renderPassageHeader(header: string): ReactNode {
 }
 
 const EMAIL_HEADER_RE = /^(To|From|Date|Sent|Subject|Re|Cc|Bcc|Attachments?):\s*(.*)$/i;
+const CHAT_LINE_RE = /^([^:()[\]]+?)\s*([(\[]\d{1,2}:\d{2}(?:\s*(?:A\.?M\.?|P\.?M\.?))?[)\]])\s*:\s*(.+)$/i;
+const PAIR_ROW_RE = /^(.+?)\s+—\s+(.+)$/;
 
 function splitPassageSegments(paragraphs: string[]): string[][] {
   const segments: string[][] = [];
@@ -681,6 +683,83 @@ function parseEmailSegment(lines: string[]): {
   return { headers, body: lines.slice(idx) };
 }
 
+function parseChatSegment(lines: string[]): { sender?: string; time?: string; text: string }[] | null {
+  if (lines.length < 2) return null;
+  const parsed = lines.map((line) => {
+    const m = line.trim().match(CHAT_LINE_RE);
+    if (!m) return { text: line };
+    return { sender: m[1]!.trim(), time: m[2]!.trim(), text: m[3]!.trim() };
+  });
+  const matchedCount = parsed.filter((x) => x.sender).length;
+  if (matchedCount < 2 || matchedCount < Math.ceil(lines.length * 0.7)) return null;
+  return parsed;
+}
+
+function renderScheduleCell(raw: string, revealedClues: ClueMark[]): ReactNode {
+  const hasUnderline = /\(underlined\)/i.test(raw);
+  const clean = raw.replace(/\s*\(underlined\)/gi, "").trim();
+  const content = highlightClues(clean, revealedClues);
+  return hasUnderline ? <span className="underline decoration-1 underline-offset-4">{content}</span> : content;
+}
+
+function renderDocumentBody(lines: string[], revealedClues: ClueMark[]): ReactNode {
+  const blocks: ReactNode[] = [];
+  let i = 0;
+  while (i < lines.length) {
+    const cur = lines[i]!;
+    if (PAIR_ROW_RE.test(cur.trim()) && !/^—\s*\[\d+\]\s*—$/.test(cur.trim())) {
+      const rows: { left: string; right: string; raw: string }[] = [];
+      while (i < lines.length) {
+        const line = lines[i]!.trim();
+        const m = line.match(PAIR_ROW_RE);
+        if (!m || /^—\s*\[\d+\]\s*—$/.test(line)) break;
+        rows.push({ left: m[1]!.trim(), right: m[2]!.trim(), raw: line });
+        i++;
+      }
+      if (rows.length >= 2) {
+        const firstIsHeader = !/\d/.test(rows[0]!.left) && !/\d/.test(rows[0]!.right);
+        blocks.push(
+          <div
+            key={`tbl-${i}`}
+            className="mx-auto my-2 grid w-fit grid-cols-[auto_auto_auto] items-center gap-x-5 gap-y-1 text-[15px]"
+          >
+            {rows.map((r, rIdx) => {
+              const isHdr = firstIsHeader && rIdx === 0;
+              return (
+                <div key={rIdx} className="contents">
+                  <div className={isHdr ? "font-bold text-slate-900" : "text-center text-slate-900"}>
+                    {renderScheduleCell(r.left, revealedClues)}
+                  </div>
+                  <div className="text-center text-slate-600">{isHdr ? "" : "—"}</div>
+                  <div className={isHdr ? "font-bold text-slate-900" : "text-center text-slate-900"}>
+                    {renderScheduleCell(r.right, revealedClues)}
+                  </div>
+                </div>
+              );
+            })}
+          </div>,
+        );
+        continue;
+      }
+      // Single row only -> render normally
+      blocks.push(
+        <p key={`p-${i - 1}`} className={isCenteredPassageHeading(cur) ? "text-center font-semibold tracking-wide" : undefined}>
+          {highlightClues(cur, revealedClues)}
+        </p>,
+      );
+      continue;
+    }
+
+    blocks.push(
+      <p key={`p-${i}`} className={isCenteredPassageHeading(cur) ? "text-center font-semibold tracking-wide" : undefined}>
+        {highlightClues(cur, revealedClues)}
+      </p>,
+    );
+    i++;
+  }
+  return blocks;
+}
+
 function PassageDocumentSegment({
   lines,
   revealedClues,
@@ -711,29 +790,46 @@ function PassageDocumentSegment({
         </div>
 
         <div className="mx-2.5 mb-2.5 space-y-3 border border-slate-400 bg-white p-4 text-[15px] leading-relaxed text-slate-900">
-          {email.body.map((p, idx) => (
-            <p
-              key={idx}
-              className={isCenteredPassageHeading(p) ? "text-center font-semibold tracking-wide" : undefined}
-            >
-              {highlightClues(p, revealedClues)}
-            </p>
+          {renderDocumentBody(email.body, revealedClues)}
+        </div>
+      </div>
+    );
+  }
+
+  const chat = parseChatSegment(lines);
+  if (chat) {
+    return (
+      <div className="mx-auto max-w-md rounded-[2rem] border-[3px] border-slate-800 bg-white px-3.5 py-3 shadow-sm">
+        <div className="mb-2.5 flex flex-col items-center gap-1.5" aria-hidden="true">
+          <span className="h-2 w-2 rounded-full bg-slate-800" />
+          <span className="h-1.5 w-12 rounded-full bg-slate-800" />
+        </div>
+
+        <div className="space-y-3.5 border-2 border-slate-700 bg-white p-4 text-[15px] leading-relaxed text-slate-900">
+          {chat.map((msg, idx) => (
+            <div key={idx}>
+              {msg.sender ? (
+                <div className="font-bold text-slate-900">
+                  {msg.sender} {msg.time}
+                </div>
+              ) : null}
+              <div>{highlightClues(msg.text, revealedClues)}</div>
+            </div>
           ))}
+        </div>
+
+        <div className="mt-2.5 flex justify-center" aria-hidden="true">
+          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-800">
+            <span className="h-3 w-3 rounded-[2px] border border-white" />
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="space-y-3 rounded-xl border border-slate-300 bg-white p-5 text-[15px] leading-relaxed text-slate-900 shadow-xs">
-      {lines.map((p, idx) => (
-        <p
-          key={idx}
-          className={isCenteredPassageHeading(p) ? "text-center font-semibold tracking-wide" : undefined}
-        >
-          {highlightClues(p, revealedClues)}
-        </p>
-      ))}
+    <div className="space-y-3 border border-slate-400 bg-white p-5 text-[15px] leading-relaxed text-slate-900 shadow-xs">
+      {renderDocumentBody(lines, revealedClues)}
     </div>
   );
 }
