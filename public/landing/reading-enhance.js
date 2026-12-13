@@ -189,21 +189,20 @@
      số liệu 1 hàng, 9 bài thành nút nhỏ 1 dòng (số + tên, bỏ mã câu) */
   var H = ".hero-band ";
   var cssHero =
-    H + ".hero{padding-block:14px!important;gap:clamp(14px,2vw,28px)!important;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important}" +
+    H + ".hero{padding-block:10px!important;gap:clamp(12px,1.8vw,24px)!important;grid-template-columns:minmax(0,.78fr) minmax(0,1.45fr)!important;align-items:center!important}" +
     // bỏ dòng "Chuyên đề…", mô tả phương pháp và hàng số liệu (9 bài · 45 câu hỏi · …)
     H + ".eyebrow," + H + ".en-sub," + H + ".stats{display:none!important}" +
-    H + ".hero h1{font-size:clamp(19px,1.8vw,28px)!important;line-height:1.2!important;margin-top:0!important}" +
+    H + ".hero h1{font-size:clamp(18px,1.55vw,25px)!important;line-height:1.18!important;margin-top:0!important}" +
     H + ".hero h1 br{display:none}" + H + ".hero h1 span::before{content:'\\00a0'}" +
-    H + ".yard{gap:6px!important;max-width:none!important;width:100%}" +
-    H + ".box{min-height:0!important;padding:6px 10px!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important;gap:8px!important;border-radius:9px!important}" +
+    H + ".yard{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important;max-width:none!important;width:100%}" +
+    H + ".box{min-height:0!important;padding:5px 8px!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important;gap:6px!important;border-radius:8px!important}" +
     H + ".box:hover{transform:translateY(-1px)!important}" +
-    H + ".box .n{font-size:15px!important;order:-1;flex:0 0 auto}" +
+    H + ".box .n{font-size:14px!important;order:-1;flex:0 0 auto}" +
     H + ".box .qr{display:none!important}" +
-    H + ".box .code{display:block!important;-webkit-line-clamp:unset!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px!important;min-width:0}" +
-    // 10 bài: 2 hàng × 5 cột, tên được xuống 2 dòng
-    "@media (min-width:1600px){" + H + ".yard.rx-y10{grid-template-columns:repeat(5,minmax(0,1fr))!important}" +
-    H + ".yard.rx-y10 .code{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2!important;white-space:normal;line-height:1.25}}" +
-    "@media (max-width:1020px){" + H + ".hero{grid-template-columns:minmax(0,1fr)!important}" + H + ".yard{justify-self:stretch!important}}";
+    H + ".box .code{display:block!important;-webkit-line-clamp:unset!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px!important;min-width:0}" +
+    "@media (max-width:1100px){" + H + ".hero{grid-template-columns:minmax(0,1fr)!important}" + H + ".yard{justify-self:stretch!important}}" +
+    "@media (max-width:760px){" + H + ".yard{grid-template-columns:repeat(3,minmax(0,1fr))!important}}" +
+    "@media (max-width:480px){" + H + ".yard{grid-template-columns:repeat(2,minmax(0,1fr))!important}}";
 
   /* đầu bài gọn: bỏ "BÀI THỰC HÀNH", số bài thành huy hiệu cùng hàng tiêu đề, tiêu đề tiếng Anh ghép vào cùng câu
      sau dấu "—" (nhỏ, nhạt), hộp "NGUỒN …" dài thay bằng 2 nhãn ngắn: số văn bản · dải câu (nguồn đầy đủ ở tooltip) */
