@@ -2,7 +2,818 @@
   "id": "test-09",
   "title": "ET24 Reading — Test 09",
   "testNumber": 9,
-  "part5": [],
+  "part5": [
+    {
+      "no": 101,
+      "part": 5,
+      "stem": "Mr. Liu is known for negotiating employee disputes -------.",
+      "stemVi": "Ông Liu nổi tiếng vì giải quyết tranh chấp của nhân viên một cách bình tĩnh.",
+      "options": [
+        {
+          "k": "A",
+          "text": "calm"
+        },
+        {
+          "k": "B",
+          "text": "calmly"
+        },
+        {
+          "k": "C",
+          "text": "calmest"
+        },
+        {
+          "k": "D",
+          "text": "calmness"
+        }
+      ],
+      "answer": "B",
+      "explanation": "• Chọn (B) calmly: bổ nghĩa cho động từ \"negotiating\" cần trạng từ, đứng cuối câu.\n• Loại trừ: (A), (C) tính từ; (D) danh từ.",
+      "category": "word-form"
+    },
+    {
+      "no": 102,
+      "part": 5,
+      "stem": "The city is accepting proposals for the redesign of Oshida Public Park ------- January 25.",
+      "stemVi": "Thành phố đang nhận các đề xuất thiết kế lại Công viên Oshida cho đến ngày 25 tháng 1.",
+      "options": [
+        {
+          "k": "A",
+          "text": "when"
+        },
+        {
+          "k": "B",
+          "text": "until"
+        },
+        {
+          "k": "C",
+          "text": "a few"
+        },
+        {
+          "k": "D",
+          "text": "whether"
+        }
+      ],
+      "answer": "B",
+      "explanation": "• Chọn (B) until: hành động kéo dài (đang nhận đề xuất) đến mốc thời gian.\n• Loại trừ: (A), (D) liên từ cần mệnh đề; (C) a few + danh từ số nhiều.",
+      "category": "prep-conj"
+    },
+    {
+      "no": 103,
+      "part": 5,
+      "stem": "Sales ------- maintain client files and provide logistical support.",
+      "stemVi": "Các trợ lý kinh doanh quản lý hồ sơ khách hàng và hỗ trợ hậu cần.",
+      "options": [
+        {
+          "k": "A",
+          "text": "assists"
+        },
+        {
+          "k": "B",
+          "text": "assisted"
+        },
+        {
+          "k": "C",
+          "text": "assisting"
+        },
+        {
+          "k": "D",
+          "text": "assistants"
+        }
+      ],
+      "answer": "D",
+      "explanation": "• Chọn (D) assistants: chủ ngữ cần danh từ chỉ người số nhiều (đi với \"maintain\") → sales assistants.\n• Loại trừ: (A) động từ chia; (B) V3; (C) V-ing.",
+      "category": "word-form"
+    },
+    {
+      "no": 104,
+      "part": 5,
+      "stem": "Tonight at Harbor Falls Library, writer Delroy Greene will be ------- stories from his childhood in Jamaica.",
+      "stemVi": "Tối nay tại thư viện Harbor Falls, nhà văn Delroy Greene sẽ chia sẻ những câu chuyện thời thơ ấu ở Jamaica.",
+      "options": [
+        {
+          "k": "A",
+          "text": "dividing"
+        },
+        {
+          "k": "B",
+          "text": "sharing"
+        },
+        {
+          "k": "C",
+          "text": "using"
+        },
+        {
+          "k": "D",
+          "text": "awarding"
+        }
+      ],
+      "answer": "B",
+      "explanation": "• Chọn (B) sharing: \"share stories\" = kể/chia sẻ câu chuyện.\n• Loại trừ: (A) chia ra, (C) sử dụng, (D) trao giải – không hợp với stories.",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 105,
+      "part": 5,
+      "stem": "Mr. Kam has invited all staff members to attend ------- retirement party.",
+      "stemVi": "Ông Kam đã mời toàn thể nhân viên dự tiệc nghỉ hưu của ông.",
+      "options": [
+        {
+          "k": "A",
+          "text": "he"
+        },
+        {
+          "k": "B",
+          "text": "his"
+        },
+        {
+          "k": "C",
+          "text": "him"
+        },
+        {
+          "k": "D",
+          "text": "himself"
+        }
+      ],
+      "answer": "B",
+      "explanation": "• Chọn (B) his: trước cụm danh từ \"retirement party\" cần tính từ sở hữu.\n• Loại trừ: (A) chủ ngữ; (C) tân ngữ; (D) phản thân.",
+      "category": "pronouns-determiners"
+    },
+    {
+      "no": 106,
+      "part": 5,
+      "stem": "Stanley Point Theater in downtown Detroit will produce four plays and three ------- next season.",
+      "stemVi": "Nhà hát Stanley Point ở trung tâm Detroit sẽ dựng bốn vở kịch và ba vở nhạc kịch vào mùa tới.",
+      "options": [
+        {
+          "k": "A",
+          "text": "actors"
+        },
+        {
+          "k": "B",
+          "text": "audiences"
+        },
+        {
+          "k": "C",
+          "text": "tickets"
+        },
+        {
+          "k": "D",
+          "text": "musicals"
+        }
+      ],
+      "answer": "D",
+      "explanation": "• Chọn (D) musicals: \"produce four plays and three musicals\" – cùng loại tác phẩm sân khấu được dựng.\n• Loại trừ: (A) diễn viên, (B) khán giả, (C) vé – không \"produce\" như tác phẩm.",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 107,
+      "part": 5,
+      "stem": "There is enough money ------- in the budget to cover travel expenses.",
+      "stemVi": "Còn đủ tiền trong ngân sách để chi trả chi phí đi lại.",
+      "options": [
+        {
+          "k": "A",
+          "text": "remains"
+        },
+        {
+          "k": "B",
+          "text": "remainder"
+        },
+        {
+          "k": "C",
+          "text": "remained"
+        },
+        {
+          "k": "D",
+          "text": "remaining"
+        }
+      ],
+      "answer": "D",
+      "explanation": "• Chọn (D) remaining: V-ing rút gọn mệnh đề quan hệ chủ động (money that remains) → money remaining.\n• Loại trừ: (A) động từ chia (câu đã có \"is\"); (B) danh từ; (C) V3 không mang nghĩa bị động ở đây.",
+      "category": "verb-tense-voice"
+    },
+    {
+      "no": 108,
+      "part": 5,
+      "stem": "Romm Industries staff trained nine new associates who were hired ------- the same day.",
+      "stemVi": "Nhân viên Romm Industries đã đào tạo chín nhân viên mới được tuyển vào cùng một ngày.",
+      "options": [
+        {
+          "k": "A",
+          "text": "as"
+        },
+        {
+          "k": "B",
+          "text": "into"
+        },
+        {
+          "k": "C",
+          "text": "on"
+        },
+        {
+          "k": "D",
+          "text": "once"
+        }
+      ],
+      "answer": "C",
+      "explanation": "• Chọn (C) on: \"on + ngày\" (on the same day).\n• Loại trừ: (A), (B), (D) không dùng với ngày.",
+      "category": "prep-conj"
+    },
+    {
+      "no": 109,
+      "part": 5,
+      "stem": "Taylor Kanagawa wrote several books on effective team management ------- his 40-year career at Sapp Publishers Ltd.",
+      "stemVi": "Taylor Kanagawa đã viết nhiều sách về quản lý nhóm hiệu quả trong suốt 40 năm làm việc tại Sapp Publishers Ltd.",
+      "options": [
+        {
+          "k": "A",
+          "text": "between"
+        },
+        {
+          "k": "B",
+          "text": "while"
+        },
+        {
+          "k": "C",
+          "text": "beside"
+        },
+        {
+          "k": "D",
+          "text": "during"
+        }
+      ],
+      "answer": "D",
+      "explanation": "• Chọn (D) during + cụm danh từ chỉ khoảng thời gian (his 40-year career).\n• Loại trừ: (B) while + mệnh đề/V-ing; (A) giữa hai mốc; (C) bên cạnh.",
+      "category": "prep-conj"
+    },
+    {
+      "no": 110,
+      "part": 5,
+      "stem": "The community clinic project is designed to improve health ------- in isolated areas.",
+      "stemVi": "Dự án phòng khám cộng đồng nhằm cải thiện kết quả sức khỏe ở các vùng hẻo lánh.",
+      "options": [
+        {
+          "k": "A",
+          "text": "outcomes"
+        },
+        {
+          "k": "B",
+          "text": "reasons"
+        },
+        {
+          "k": "C",
+          "text": "corrections"
+        },
+        {
+          "k": "D",
+          "text": "grades"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) outcomes: \"health outcomes\" = kết quả/tình trạng sức khỏe – collocation.\n• Loại trừ: (B) lý do, (C) sửa chữa, (D) điểm số – không hợp.",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 111,
+      "part": 5,
+      "stem": "Jingshen Airlines announced that it will be hiring 200 ------- employees next year.",
+      "stemVi": "Hãng hàng không Jingshen thông báo sẽ tuyển thêm 200 nhân viên vào năm tới.",
+      "options": [
+        {
+          "k": "A",
+          "text": "add"
+        },
+        {
+          "k": "B",
+          "text": "adding"
+        },
+        {
+          "k": "C",
+          "text": "additional"
+        },
+        {
+          "k": "D",
+          "text": "additionally"
+        }
+      ],
+      "answer": "C",
+      "explanation": "• Chọn (C) additional: trước danh từ \"employees\" cần tính từ.\n• Loại trừ: (A) động từ; (B) V-ing; (D) trạng từ.",
+      "category": "word-form"
+    },
+    {
+      "no": 112,
+      "part": 5,
+      "stem": "The customer was impressed by how ------- Mr. Schmid operated the complicated machinery.",
+      "stemVi": "Khách hàng ấn tượng với việc ông Schmid vận hành máy móc phức tạp khéo léo đến thế nào.",
+      "options": [
+        {
+          "k": "A",
+          "text": "skillfully"
+        },
+        {
+          "k": "B",
+          "text": "primarily"
+        },
+        {
+          "k": "C",
+          "text": "obviously"
+        },
+        {
+          "k": "D",
+          "text": "richly"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) skillfully: \"how skillfully he operated\" = khéo léo đến mức nào.\n• Loại trừ: (B) chủ yếu, (C) rõ ràng, (D) giàu có – không mô tả cách vận hành máy.",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 113,
+      "part": 5,
+      "stem": "Staff are invited to participate in a ------- of social events during the first week of May.",
+      "stemVi": "Nhân viên được mời tham gia một chuỗi sự kiện giao lưu trong tuần đầu tháng 5.",
+      "options": [
+        {
+          "k": "A",
+          "text": "series"
+        },
+        {
+          "k": "B",
+          "text": "status"
+        },
+        {
+          "k": "C",
+          "text": "theory"
+        },
+        {
+          "k": "D",
+          "text": "guest"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) series: \"a series of events\" = một loạt sự kiện.\n• Loại trừ: (B) tình trạng, (C) lý thuyết, (D) khách – không đi với \"of social events\".",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 114,
+      "part": 5,
+      "stem": "The contract states that Solcus Corporation will be ------- for any costs resulting from work delays.",
+      "stemVi": "Hợp đồng nêu rõ Tập đoàn Solcus sẽ chịu trách nhiệm cho mọi chi phí phát sinh do chậm tiến độ.",
+      "options": [
+        {
+          "k": "A",
+          "text": "accountable"
+        },
+        {
+          "k": "B",
+          "text": "manageable"
+        },
+        {
+          "k": "C",
+          "text": "knowledgeable"
+        },
+        {
+          "k": "D",
+          "text": "flexible"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) accountable: \"be accountable for\" = chịu trách nhiệm về.\n• Loại trừ: (B) có thể quản lý, (C) am hiểu, (D) linh hoạt – không đi với \"for costs\".",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 115,
+      "part": 5,
+      "stem": "Author Minh Phan's latest novel was ------- influenced by Vietnamese folk stories.",
+      "stemVi": "Tiểu thuyết mới nhất của tác giả Minh Phan chịu ảnh hưởng sâu sắc từ truyện dân gian Việt Nam.",
+      "options": [
+        {
+          "k": "A",
+          "text": "heavy"
+        },
+        {
+          "k": "B",
+          "text": "heavily"
+        },
+        {
+          "k": "C",
+          "text": "heaviest"
+        },
+        {
+          "k": "D",
+          "text": "heavier"
+        }
+      ],
+      "answer": "B",
+      "explanation": "• Chọn (B) heavily: bổ nghĩa cho V3 \"influenced\" cần trạng từ → heavily influenced.\n• Loại trừ: (A), (C), (D) là tính từ.",
+      "category": "word-form"
+    },
+    {
+      "no": 116,
+      "part": 5,
+      "stem": "Tourists are expected to flock to the Sorachi Discovery Museum when it opens ------- in Mikasa, Hokkaido.",
+      "stemVi": "Du khách được dự đoán sẽ đổ về Bảo tàng Khám phá Sorachi khi bảo tàng sớm khai trương ở Mikasa, Hokkaido.",
+      "options": [
+        {
+          "k": "A",
+          "text": "soon"
+        },
+        {
+          "k": "B",
+          "text": "as"
+        },
+        {
+          "k": "C",
+          "text": "almost"
+        },
+        {
+          "k": "D",
+          "text": "initial"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) soon: \"opens soon\" = sắp mở cửa; trạng từ bổ nghĩa cho động từ.\n• Loại trừ: (B) as là liên từ/giới từ; (C) gần như; (D) tính từ.",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 117,
+      "part": 5,
+      "stem": "The factory floor is divided into four ------- sections: one for each stage of product assembly.",
+      "stemVi": "Sàn nhà máy được chia thành bốn khu riêng biệt: mỗi khu cho một công đoạn lắp ráp sản phẩm.",
+      "options": [
+        {
+          "k": "A",
+          "text": "previous"
+        },
+        {
+          "k": "B",
+          "text": "eligible"
+        },
+        {
+          "k": "C",
+          "text": "distinct"
+        },
+        {
+          "k": "D",
+          "text": "installed"
+        }
+      ],
+      "answer": "C",
+      "explanation": "• Chọn (C) distinct: \"four distinct sections\" = bốn khu riêng biệt.\n• Loại trừ: (A) trước đó, (B) đủ điều kiện, (D) đã lắp đặt – không hợp nghĩa.",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 118,
+      "part": 5,
+      "stem": "Handouts for the afternoon seminar must be prepared ------- the lunch break.",
+      "stemVi": "Tài liệu phát tay cho hội thảo buổi chiều phải được chuẩn bị trước giờ nghỉ trưa.",
+      "options": [
+        {
+          "k": "A",
+          "text": "down"
+        },
+        {
+          "k": "B",
+          "text": "beside"
+        },
+        {
+          "k": "C",
+          "text": "before"
+        },
+        {
+          "k": "D",
+          "text": "off"
+        }
+      ],
+      "answer": "C",
+      "explanation": "• Chọn (C) before: chuẩn bị tài liệu TRƯỚC giờ nghỉ trưa (hội thảo buổi chiều).\n• Loại trừ: (A), (B), (D) không chỉ thời gian.",
+      "category": "prep-conj"
+    },
+    {
+      "no": 119,
+      "part": 5,
+      "stem": "Chat Mobile will determine, based on end-of-the-year sales numbers, ------- the company will open any additional stores.",
+      "stemVi": "Dựa trên doanh số cuối năm, Chat Mobile sẽ quyết định liệu công ty có mở thêm cửa hàng nào không.",
+      "options": [
+        {
+          "k": "A",
+          "text": "whether"
+        },
+        {
+          "k": "B",
+          "text": "who"
+        },
+        {
+          "k": "C",
+          "text": "since"
+        },
+        {
+          "k": "D",
+          "text": "that"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) whether: \"determine whether ...\" = xác định liệu có … hay không; \"any\" gợi ý câu hỏi có/không.\n• Loại trừ: (B) who chỉ người; (C) since (vì/kể từ); (D) that không mang nghĩa \"liệu\".",
+      "category": "prep-conj"
+    },
+    {
+      "no": 120,
+      "part": 5,
+      "stem": "The red line will ------- only express stops from Finn Street to Boone Street on weekends.",
+      "stemVi": "Vào cuối tuần, tuyến đỏ sẽ chỉ dừng ở các ga tốc hành từ phố Finn đến phố Boone.",
+      "options": [
+        {
+          "k": "A",
+          "text": "made"
+        },
+        {
+          "k": "B",
+          "text": "makes"
+        },
+        {
+          "k": "C",
+          "text": "make"
+        },
+        {
+          "k": "D",
+          "text": "making"
+        }
+      ],
+      "answer": "C",
+      "explanation": "• Chọn (C) make: sau động từ khuyết thiếu \"will\" dùng động từ nguyên mẫu; \"make stops\" = dừng (tại ga).\n• Loại trừ: (A), (B), (D) không đi sau will.",
+      "category": "verb-tense-voice"
+    },
+    {
+      "no": 121,
+      "part": 5,
+      "stem": "The company's latest video game, Hunting for Treasure, has been praised ------- by reviewers.",
+      "stemVi": "Trò chơi điện tử mới nhất của công ty, Hunting for Treasure, được giới phê bình khen ngợi nhiệt liệt.",
+      "options": [
+        {
+          "k": "A",
+          "text": "enthusiastically"
+        },
+        {
+          "k": "B",
+          "text": "enthusiastic"
+        },
+        {
+          "k": "C",
+          "text": "enthusiasm"
+        },
+        {
+          "k": "D",
+          "text": "enthusiast"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) enthusiastically: bổ nghĩa cho động từ bị động \"has been praised\" cần trạng từ.\n• Loại trừ: (B) tính từ; (C), (D) danh từ.",
+      "category": "word-form"
+    },
+    {
+      "no": 122,
+      "part": 5,
+      "stem": "During the off-season, the Great Mountain Amusement Park operates on ------- hours.",
+      "stemVi": "Vào mùa thấp điểm, công viên giải trí Great Mountain hoạt động theo giờ rút ngắn.",
+      "options": [
+        {
+          "k": "A",
+          "text": "reduced"
+        },
+        {
+          "k": "B",
+          "text": "employed"
+        },
+        {
+          "k": "C",
+          "text": "slow"
+        },
+        {
+          "k": "D",
+          "text": "busy"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) reduced: \"reduced hours\" = giờ hoạt động rút ngắn, hợp với mùa thấp điểm.\n• Loại trừ: (D) bận rộn – trái nghĩa; (B), (C) không đi với hours theo nghĩa này.",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 123,
+      "part": 5,
+      "stem": "The construction project will ------- 30 residential units and 10 commercial spaces.",
+      "stemVi": "Dự án xây dựng sẽ bao gồm 30 căn hộ ở và 10 mặt bằng thương mại.",
+      "options": [
+        {
+          "k": "A",
+          "text": "overall"
+        },
+        {
+          "k": "B",
+          "text": "first"
+        },
+        {
+          "k": "C",
+          "text": "about"
+        },
+        {
+          "k": "D",
+          "text": "include"
+        }
+      ],
+      "answer": "D",
+      "explanation": "• Chọn (D) include: sau \"will\" cần động từ nguyên mẫu; include = bao gồm.\n• Loại trừ: (A), (B), (C) không phải động từ.",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 124,
+      "part": 5,
+      "stem": "Ms. Pham's employment contract cannot be finalized ------- her starting salary is still being negotiated.",
+      "stemVi": "Hợp đồng lao động của bà Pham chưa thể hoàn tất vì mức lương khởi điểm vẫn đang được thương lượng.",
+      "options": [
+        {
+          "k": "A",
+          "text": "once"
+        },
+        {
+          "k": "B",
+          "text": "because"
+        },
+        {
+          "k": "C",
+          "text": "after"
+        },
+        {
+          "k": "D",
+          "text": "until"
+        }
+      ],
+      "answer": "B",
+      "explanation": "• Chọn (B) because: vế sau giải thích lý do chưa thể chốt hợp đồng.\n• Loại trừ: (A), (C), (D) là liên từ thời gian – không hợp với \"is still being negotiated\".",
+      "category": "prep-conj"
+    },
+    {
+      "no": 125,
+      "part": 5,
+      "stem": "Office supplies are available in our resources cabinet for ------- who needs them.",
+      "stemVi": "Văn phòng phẩm có sẵn trong tủ tài nguyên cho bất kỳ ai cần.",
+      "options": [
+        {
+          "k": "A",
+          "text": "anyone"
+        },
+        {
+          "k": "B",
+          "text": "whichever"
+        },
+        {
+          "k": "C",
+          "text": "such"
+        },
+        {
+          "k": "D",
+          "text": "more"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) anyone: \"anyone who needs\" = bất kỳ ai cần (động từ số ít).\n• Loại trừ: (B) whichever chỉ vật/lựa chọn; (C), (D) không đi với \"who\".",
+      "category": "pronouns-determiners"
+    },
+    {
+      "no": 126,
+      "part": 5,
+      "stem": "Through its network of local agents, new housing start-up Philocenia intends to ------- the rental sector.",
+      "stemVi": "Thông qua mạng lưới đại lý địa phương, công ty khởi nghiệp nhà ở Philocenia dự định cách mạng hóa lĩnh vực cho thuê.",
+      "options": [
+        {
+          "k": "A",
+          "text": "exercise"
+        },
+        {
+          "k": "B",
+          "text": "indicate"
+        },
+        {
+          "k": "C",
+          "text": "participate"
+        },
+        {
+          "k": "D",
+          "text": "revolutionize"
+        }
+      ],
+      "answer": "D",
+      "explanation": "• Chọn (D) revolutionize: \"revolutionize the rental sector\" = thay đổi hoàn toàn lĩnh vực cho thuê; có tân ngữ trực tiếp.\n• Loại trừ: (C) participate cần \"in\"; (A), (B) sai nghĩa.",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 127,
+      "part": 5,
+      "stem": "Rapid Books has the payroll solutions every company needs, allowing users ------- invoices in three easy steps.",
+      "stemVi": "Rapid Books có các giải pháp tính lương mà mọi công ty cần, cho phép người dùng gửi hóa đơn chỉ trong ba bước đơn giản.",
+      "options": [
+        {
+          "k": "A",
+          "text": "sent"
+        },
+        {
+          "k": "B",
+          "text": "have sent"
+        },
+        {
+          "k": "C",
+          "text": "sending"
+        },
+        {
+          "k": "D",
+          "text": "to send"
+        }
+      ],
+      "answer": "D",
+      "explanation": "• Chọn (D) to send: cấu trúc \"allow somebody to do something\".\n• Loại trừ: (A), (B), (C) không đi sau allow + O.",
+      "category": "verb-tense-voice"
+    },
+    {
+      "no": 128,
+      "part": 5,
+      "stem": "Epky Electronics will open eight additional retail stores ------- the next two years.",
+      "stemVi": "Epky Electronics sẽ mở thêm tám cửa hàng bán lẻ trong vòng hai năm tới.",
+      "options": [
+        {
+          "k": "A",
+          "text": "above"
+        },
+        {
+          "k": "B",
+          "text": "behind"
+        },
+        {
+          "k": "C",
+          "text": "about"
+        },
+        {
+          "k": "D",
+          "text": "within"
+        }
+      ],
+      "answer": "D",
+      "explanation": "• Chọn (D) within: \"within the next two years\" = trong vòng hai năm tới.\n• Loại trừ: (A), (B), (C) không chỉ khoảng thời gian.",
+      "category": "prep-conj"
+    },
+    {
+      "no": 129,
+      "part": 5,
+      "stem": "The three-day workshop focuses on the public speaking ------- that are central to delivering memorable presentations.",
+      "stemVi": "Hội thảo ba ngày tập trung vào các chiến lược nói trước công chúng – yếu tố cốt lõi để có bài thuyết trình đáng nhớ.",
+      "options": [
+        {
+          "k": "A",
+          "text": "strategies"
+        },
+        {
+          "k": "B",
+          "text": "strategized"
+        },
+        {
+          "k": "C",
+          "text": "strategically"
+        },
+        {
+          "k": "D",
+          "text": "strategic"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) strategies: sau \"the public speaking\" cần danh từ số nhiều (đi với \"that are\").\n• Loại trừ: (B) V3; (C) trạng từ; (D) tính từ.",
+      "category": "word-form"
+    },
+    {
+      "no": 130,
+      "part": 5,
+      "stem": "Critics agree that the movie An Unusual Introduction ------- combines computer-generated images and live action.",
+      "stemVi": "Giới phê bình đồng tình rằng bộ phim An Unusual Introduction kết hợp hình ảnh đồ họa máy tính và cảnh quay thật một cách liền mạch.",
+      "options": [
+        {
+          "k": "A",
+          "text": "seamlessly"
+        },
+        {
+          "k": "B",
+          "text": "collectively"
+        },
+        {
+          "k": "C",
+          "text": "factually"
+        },
+        {
+          "k": "D",
+          "text": "distantly"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) seamlessly: \"seamlessly combines\" = kết hợp liền mạch, nhuần nhuyễn.\n• Loại trừ: (B) tập thể, (C) theo thực tế, (D) xa cách – không hợp với \"combines\".",
+      "category": "vocab-collocation"
+    }
+  ],
   "part6": [
     {
       "id": "test-09-q131-134",

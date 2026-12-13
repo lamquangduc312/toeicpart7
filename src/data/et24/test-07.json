@@ -2,7 +2,818 @@
   "id": "test-07",
   "title": "ET24 Reading — Test 07",
   "testNumber": 7,
-  "part5": [],
+  "part5": [
+    {
+      "no": 101,
+      "part": 5,
+      "stem": "Passengers must keep ------- boarding passes and luggage with them at all times.",
+      "stemVi": "Hành khách phải luôn giữ thẻ lên máy bay và hành lý bên mình.",
+      "options": [
+        {
+          "k": "A",
+          "text": "their"
+        },
+        {
+          "k": "B",
+          "text": "his"
+        },
+        {
+          "k": "C",
+          "text": "my"
+        },
+        {
+          "k": "D",
+          "text": "our"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) their: thay cho chủ ngữ số nhiều \"Passengers\" → tính từ sở hữu their.\n• Loại trừ: (B) his số ít; (C) my, (D) our không khớp chủ ngữ ngôi thứ ba số nhiều.",
+      "category": "pronouns-determiners"
+    },
+    {
+      "no": 102,
+      "part": 5,
+      "stem": "The company's policy allows business travel by ------- train and airplane.",
+      "stemVi": "Chính sách của công ty cho phép đi công tác bằng cả tàu hỏa và máy bay.",
+      "options": [
+        {
+          "k": "A",
+          "text": "both"
+        },
+        {
+          "k": "B",
+          "text": "either"
+        },
+        {
+          "k": "C",
+          "text": "further"
+        },
+        {
+          "k": "D",
+          "text": "hardly"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) both: cặp liên từ \"both A and B\".\n• Loại trừ: (B) either đi với \"or\"; (C), (D) không tạo cấu trúc với \"and\".",
+      "category": "prep-conj"
+    },
+    {
+      "no": 103,
+      "part": 5,
+      "stem": "The production technicians are ------- for maintaining our factory equipment.",
+      "stemVi": "Các kỹ thuật viên sản xuất chịu trách nhiệm bảo trì thiết bị nhà máy của chúng tôi.",
+      "options": [
+        {
+          "k": "A",
+          "text": "responsibly"
+        },
+        {
+          "k": "B",
+          "text": "responsible"
+        },
+        {
+          "k": "C",
+          "text": "responsibility"
+        },
+        {
+          "k": "D",
+          "text": "responsibilities"
+        }
+      ],
+      "answer": "B",
+      "explanation": "• Chọn (B) responsible: \"be responsible for\" = chịu trách nhiệm về; sau \"are\" cần tính từ.\n• Loại trừ: (A) trạng từ; (C), (D) danh từ.",
+      "category": "word-form"
+    },
+    {
+      "no": 104,
+      "part": 5,
+      "stem": "The team found Ms. Dietrich's advice on managing office staff to be especially -------.",
+      "stemVi": "Nhóm thấy lời khuyên của bà Dietrich về quản lý nhân viên văn phòng đặc biệt hữu ích.",
+      "options": [
+        {
+          "k": "A",
+          "text": "helpful"
+        },
+        {
+          "k": "B",
+          "text": "thankful"
+        },
+        {
+          "k": "C",
+          "text": "regular"
+        },
+        {
+          "k": "D",
+          "text": "extra"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) helpful: lời khuyên (advice) thì \"hữu ích\".\n• Loại trừ: (B) thankful (biết ơn) dùng cho người; (C) thường xuyên, (D) thêm – không hợp nghĩa.",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 105,
+      "part": 5,
+      "stem": "The film crew ------- in Namibia earlier this week to prepare for the promotional tourism campaign.",
+      "stemVi": "Đoàn làm phim đã đến Namibia đầu tuần này để chuẩn bị cho chiến dịch quảng bá du lịch.",
+      "options": [
+        {
+          "k": "A",
+          "text": "to arrive"
+        },
+        {
+          "k": "B",
+          "text": "having arrived"
+        },
+        {
+          "k": "C",
+          "text": "arrived"
+        },
+        {
+          "k": "D",
+          "text": "arriving"
+        }
+      ],
+      "answer": "C",
+      "explanation": "• Chọn (C) arrived: câu thiếu động từ chính; \"earlier this week\" → quá khứ đơn.\n• Loại trừ: (A), (B), (D) không làm động từ chính.",
+      "category": "verb-tense-voice"
+    },
+    {
+      "no": 106,
+      "part": 5,
+      "stem": "The committee expects to be finished with the negotiations ------- 4:00 P.M.",
+      "stemVi": "Ủy ban dự kiến sẽ hoàn tất các cuộc đàm phán trước 4 giờ chiều.",
+      "options": [
+        {
+          "k": "A",
+          "text": "over"
+        },
+        {
+          "k": "B",
+          "text": "until"
+        },
+        {
+          "k": "C",
+          "text": "on"
+        },
+        {
+          "k": "D",
+          "text": "by"
+        }
+      ],
+      "answer": "D",
+      "explanation": "• Chọn (D) by: \"by + mốc thời gian\" = trước/chậm nhất là, đi với hành động hoàn tất (be finished).\n• Loại trừ: (B) until dùng cho hành động kéo dài đến mốc; (A), (C) không đi với giờ theo nghĩa này.",
+      "category": "prep-conj"
+    },
+    {
+      "no": 107,
+      "part": 5,
+      "stem": "United Medical Board is an ------- panel of physicians that makes recommendations for hospital improvements.",
+      "stemVi": "United Medical Board là một hội đồng bác sĩ chuyên gia đưa ra khuyến nghị cải thiện bệnh viện.",
+      "options": [
+        {
+          "k": "A",
+          "text": "expertise"
+        },
+        {
+          "k": "B",
+          "text": "expert"
+        },
+        {
+          "k": "C",
+          "text": "expertness"
+        },
+        {
+          "k": "D",
+          "text": "expertly"
+        }
+      ],
+      "answer": "B",
+      "explanation": "• Chọn (B) expert: \"an expert panel\" = hội đồng chuyên gia; \"an\" + từ bắt đầu bằng nguyên âm, expert dùng như tính từ/danh từ ghép bổ nghĩa cho panel.\n• Loại trừ: (A), (C) danh từ trừu tượng; (D) trạng từ.",
+      "category": "word-form"
+    },
+    {
+      "no": 108,
+      "part": 5,
+      "stem": "Digital payments are ------- accepted at all Southern Coach bus stations.",
+      "stemVi": "Hiện nay thanh toán điện tử đã được chấp nhận tại tất cả các bến xe Southern Coach.",
+      "options": [
+        {
+          "k": "A",
+          "text": "tightly"
+        },
+        {
+          "k": "B",
+          "text": "far"
+        },
+        {
+          "k": "C",
+          "text": "after"
+        },
+        {
+          "k": "D",
+          "text": "now"
+        }
+      ],
+      "answer": "D",
+      "explanation": "• Chọn (D) now: \"are now accepted\" = nay đã được chấp nhận.\n• Loại trừ: (A) chặt chẽ, (B) xa, (C) sau – không hợp nghĩa.",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 109,
+      "part": 5,
+      "stem": "The fund-raising event for the library was successful, ------- the author's reading was canceled.",
+      "stemVi": "Sự kiện gây quỹ cho thư viện đã thành công, mặc dù buổi đọc sách của tác giả bị hủy.",
+      "options": [
+        {
+          "k": "A",
+          "text": "seldom"
+        },
+        {
+          "k": "B",
+          "text": "though"
+        },
+        {
+          "k": "C",
+          "text": "rarely"
+        },
+        {
+          "k": "D",
+          "text": "secondly"
+        }
+      ],
+      "answer": "B",
+      "explanation": "• Chọn (B) though: nối hai mệnh đề tương phản (thành công – dù bị hủy).\n• Loại trừ: (A), (C), (D) là trạng từ, không nối mệnh đề.",
+      "category": "prep-conj"
+    },
+    {
+      "no": 110,
+      "part": 5,
+      "stem": "To ------- the status of your delivery, select the Track Order option in the drop-down menu.",
+      "stemVi": "Để kiểm tra tình trạng giao hàng, hãy chọn mục Track Order trong menu thả xuống.",
+      "options": [
+        {
+          "k": "A",
+          "text": "place"
+        },
+        {
+          "k": "B",
+          "text": "want"
+        },
+        {
+          "k": "C",
+          "text": "check"
+        },
+        {
+          "k": "D",
+          "text": "look"
+        }
+      ],
+      "answer": "C",
+      "explanation": "• Chọn (C) check: \"check the status\" = kiểm tra tình trạng.\n• Loại trừ: (D) look cần giới từ (look at); (A) đặt, (B) muốn – sai nghĩa.",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 111,
+      "part": 5,
+      "stem": "Our project-based mentoring approach enables executives with limited time ------- junior staff.",
+      "stemVi": "Phương pháp kèm cặp theo dự án của chúng tôi giúp các lãnh đạo ít thời gian có thể hướng dẫn nhân viên cấp dưới.",
+      "options": [
+        {
+          "k": "A",
+          "text": "to counsel"
+        },
+        {
+          "k": "B",
+          "text": "should counsel"
+        },
+        {
+          "k": "C",
+          "text": "counseling"
+        },
+        {
+          "k": "D",
+          "text": "counseled"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) to counsel: cấu trúc \"enable somebody to do something\".\n• Loại trừ: (B), (C), (D) không đi sau enable + O.",
+      "category": "verb-tense-voice"
+    },
+    {
+      "no": 112,
+      "part": 5,
+      "stem": "Mr. Yerkes is updating our quarterly sales ------- after receiving the final report from the Boston office.",
+      "stemVi": "Ông Yerkes đang cập nhật số liệu doanh số quý sau khi nhận báo cáo cuối cùng từ văn phòng Boston.",
+      "options": [
+        {
+          "k": "A",
+          "text": "measures"
+        },
+        {
+          "k": "B",
+          "text": "grounds"
+        },
+        {
+          "k": "C",
+          "text": "instructions"
+        },
+        {
+          "k": "D",
+          "text": "figures"
+        }
+      ],
+      "answer": "D",
+      "explanation": "• Chọn (D) figures: \"sales figures\" = số liệu doanh số – collocation.\n• Loại trừ: (A) biện pháp, (B) căn cứ, (C) hướng dẫn – không đi với sales theo nghĩa này.",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 113,
+      "part": 5,
+      "stem": "------- up your desk with beautiful paper products from Norimi Stationery.",
+      "stemVi": "Hãy làm bàn làm việc của bạn tươi sáng hơn với các sản phẩm giấy đẹp mắt của Norimi Stationery.",
+      "options": [
+        {
+          "k": "A",
+          "text": "Brightens"
+        },
+        {
+          "k": "B",
+          "text": "Brighten"
+        },
+        {
+          "k": "C",
+          "text": "Brightened"
+        },
+        {
+          "k": "D",
+          "text": "Brightening"
+        }
+      ],
+      "answer": "B",
+      "explanation": "• Chọn (B) Brighten: câu mệnh lệnh (quảng cáo) không có chủ ngữ → động từ nguyên mẫu.\n• Loại trừ: (A) chia số ít cần chủ ngữ; (C), (D) không làm động từ mệnh lệnh.",
+      "category": "verb-tense-voice"
+    },
+    {
+      "no": 114,
+      "part": 5,
+      "stem": "Ultitemp, an application that allows users to ------- room temperature remotely, is currently available only in Asia.",
+      "stemVi": "Ultitemp, ứng dụng cho phép người dùng điều khiển nhiệt độ phòng từ xa, hiện chỉ có ở châu Á.",
+      "options": [
+        {
+          "k": "A",
+          "text": "control"
+        },
+        {
+          "k": "B",
+          "text": "impose"
+        },
+        {
+          "k": "C",
+          "text": "announce"
+        },
+        {
+          "k": "D",
+          "text": "encourage"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) control: \"control room temperature remotely\" = điều khiển nhiệt độ từ xa.\n• Loại trừ: (B) áp đặt, (C) thông báo, (D) khuyến khích – sai nghĩa.",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 115,
+      "part": 5,
+      "stem": "------- the cost of travel, the cost of attending the conference is reasonable.",
+      "stemVi": "Ngoài chi phí đi lại, chi phí tham dự hội nghị là hợp lý.",
+      "options": [
+        {
+          "k": "A",
+          "text": "Along"
+        },
+        {
+          "k": "B",
+          "text": "Even if"
+        },
+        {
+          "k": "C",
+          "text": "Aside from"
+        },
+        {
+          "k": "D",
+          "text": "Because"
+        }
+      ],
+      "answer": "C",
+      "explanation": "• Chọn (C) Aside from: giới từ + cụm danh từ = ngoài … ra / không tính đến.\n• Loại trừ: (B), (D) là liên từ cần mệnh đề; (A) Along (dọc theo) sai nghĩa.",
+      "category": "prep-conj"
+    },
+    {
+      "no": 116,
+      "part": 5,
+      "stem": "Customers are ------- anticipating the latest model pickup truck from Askio Automobiles.",
+      "stemVi": "Khách hàng đang háo hức chờ đợi mẫu xe bán tải mới nhất của Askio Automobiles.",
+      "options": [
+        {
+          "k": "A",
+          "text": "eagerly"
+        },
+        {
+          "k": "B",
+          "text": "sharply"
+        },
+        {
+          "k": "C",
+          "text": "voluntarily"
+        },
+        {
+          "k": "D",
+          "text": "rapidly"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) eagerly: \"eagerly anticipate\" = háo hức mong đợi – collocation.\n• Loại trừ: (B) mạnh/đột ngột, (C) tự nguyện, (D) nhanh chóng – không đi với anticipate.",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 117,
+      "part": 5,
+      "stem": "Once you have Mr. Garcia's -------, please post the job listing to the usual Web sites.",
+      "stemVi": "Khi đã có sự phê duyệt của ông Garcia, vui lòng đăng tin tuyển dụng lên các trang web thường dùng.",
+      "options": [
+        {
+          "k": "A",
+          "text": "approve"
+        },
+        {
+          "k": "B",
+          "text": "approves"
+        },
+        {
+          "k": "C",
+          "text": "approval"
+        },
+        {
+          "k": "D",
+          "text": "approving"
+        }
+      ],
+      "answer": "C",
+      "explanation": "• Chọn (C) approval: sau sở hữu cách \"Mr. Garcia's\" cần danh từ.\n• Loại trừ: (A), (B) động từ; (D) V-ing không hợp.",
+      "category": "word-form"
+    },
+    {
+      "no": 118,
+      "part": 5,
+      "stem": "Dabby's Restaurant broadened its customer base by making ------- changes to its menu.",
+      "stemVi": "Nhà hàng Dabby's đã mở rộng tệp khách hàng bằng cách thay đổi đáng kể thực đơn.",
+      "options": [
+        {
+          "k": "A",
+          "text": "extensive"
+        },
+        {
+          "k": "B",
+          "text": "precious"
+        },
+        {
+          "k": "C",
+          "text": "commercial"
+        },
+        {
+          "k": "D",
+          "text": "accurate"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) extensive: \"extensive changes\" = thay đổi lớn/sâu rộng.\n• Loại trừ: (B) quý giá, (C) thương mại, (D) chính xác – không hợp với \"changes\".",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 119,
+      "part": 5,
+      "stem": "The redesigned intersection ------- shortens the street-crossing distance for pedestrians, making it safer.",
+      "stemVi": "Giao lộ được thiết kế lại đã rút ngắn hiệu quả quãng đường băng qua đường cho người đi bộ, giúp an toàn hơn.",
+      "options": [
+        {
+          "k": "A",
+          "text": "effectively"
+        },
+        {
+          "k": "B",
+          "text": "effects"
+        },
+        {
+          "k": "C",
+          "text": "effective"
+        },
+        {
+          "k": "D",
+          "text": "effected"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) effectively: đứng trước động từ \"shortens\" cần trạng từ.\n• Loại trừ: (B) danh từ/động từ; (C) tính từ; (D) V3.",
+      "category": "word-form"
+    },
+    {
+      "no": 120,
+      "part": 5,
+      "stem": "Workshop attendees are asked to ------- from asking questions until the end of the formal presentation.",
+      "stemVi": "Người dự hội thảo được đề nghị không đặt câu hỏi cho đến khi kết thúc phần trình bày chính thức.",
+      "options": [
+        {
+          "k": "A",
+          "text": "refrain"
+        },
+        {
+          "k": "B",
+          "text": "forbid"
+        },
+        {
+          "k": "C",
+          "text": "retreat"
+        },
+        {
+          "k": "D",
+          "text": "hesitate"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) refrain: \"refrain from + V-ing\" = kiềm chế/không làm gì.\n• Loại trừ: (B) forbid sb from (cần tân ngữ); (C) rút lui; (D) hesitate to V.",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 121,
+      "part": 5,
+      "stem": "The Tamano Foundation accepts grant ------- related to a wide range of scientific research.",
+      "stemVi": "Quỹ Tamano tiếp nhận các đề xuất xin tài trợ liên quan đến nhiều lĩnh vực nghiên cứu khoa học.",
+      "options": [
+        {
+          "k": "A",
+          "text": "proposes"
+        },
+        {
+          "k": "B",
+          "text": "proposed"
+        },
+        {
+          "k": "C",
+          "text": "proposals"
+        },
+        {
+          "k": "D",
+          "text": "proposing"
+        }
+      ],
+      "answer": "C",
+      "explanation": "• Chọn (C) proposals: \"grant proposals\" = đề xuất xin tài trợ (danh từ ghép, làm tân ngữ của accepts).\n• Loại trừ: (A) động từ; (B) V3; (D) V-ing.",
+      "category": "word-form"
+    },
+    {
+      "no": 122,
+      "part": 5,
+      "stem": "Gateway Electronics will cancel any orders that have not been picked up ------- five days.",
+      "stemVi": "Gateway Electronics sẽ hủy mọi đơn hàng không được đến lấy trong vòng năm ngày.",
+      "options": [
+        {
+          "k": "A",
+          "text": "about"
+        },
+        {
+          "k": "B",
+          "text": "during"
+        },
+        {
+          "k": "C",
+          "text": "within"
+        },
+        {
+          "k": "D",
+          "text": "from"
+        }
+      ],
+      "answer": "C",
+      "explanation": "• Chọn (C) within: \"within five days\" = trong vòng 5 ngày (thời hạn).\n• Loại trừ: (B) during + giai đoạn/sự kiện cụ thể; (A), (D) sai nghĩa.",
+      "category": "prep-conj"
+    },
+    {
+      "no": 123,
+      "part": 5,
+      "stem": "------- who arrives at the company parking garage after 10:00 A.M. must contact security for an access code.",
+      "stemVi": "Bất kỳ ai đến bãi đỗ xe của công ty sau 10 giờ sáng phải liên hệ bảo vệ để lấy mã ra vào.",
+      "options": [
+        {
+          "k": "A",
+          "text": "Each"
+        },
+        {
+          "k": "B",
+          "text": "Those"
+        },
+        {
+          "k": "C",
+          "text": "Everything"
+        },
+        {
+          "k": "D",
+          "text": "Anyone"
+        }
+      ],
+      "answer": "D",
+      "explanation": "• Chọn (D) Anyone: \"Anyone who + V số ít\" = bất kỳ ai.\n• Loại trừ: (B) Those who + V số nhiều (arrive); (A) Each cần danh từ theo sau; (C) Everything chỉ vật.",
+      "category": "pronouns-determiners"
+    },
+    {
+      "no": 124,
+      "part": 5,
+      "stem": "To get to the conference room, turn left ------- after passing the employee cafeteria.",
+      "stemVi": "Để đến phòng hội nghị, hãy rẽ trái ngay sau khi đi qua căng-tin nhân viên.",
+      "options": [
+        {
+          "k": "A",
+          "text": "immediately"
+        },
+        {
+          "k": "B",
+          "text": "recently"
+        },
+        {
+          "k": "C",
+          "text": "originally"
+        },
+        {
+          "k": "D",
+          "text": "lately"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) immediately: \"immediately after\" = ngay sau khi.\n• Loại trừ: (B), (D) gần đây; (C) ban đầu – không hợp chỉ đường.",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 125,
+      "part": 5,
+      "stem": "The wellness ------- at Trayer Media Group directly led to greater employee satisfaction with the company.",
+      "stemVi": "Sáng kiến chăm sóc sức khỏe tại Trayer Media Group đã trực tiếp giúp nhân viên hài lòng hơn với công ty.",
+      "options": [
+        {
+          "k": "A",
+          "text": "initiate"
+        },
+        {
+          "k": "B",
+          "text": "initiator"
+        },
+        {
+          "k": "C",
+          "text": "initiated"
+        },
+        {
+          "k": "D",
+          "text": "initiative"
+        }
+      ],
+      "answer": "D",
+      "explanation": "• Chọn (D) initiative: \"wellness initiative\" = sáng kiến/chương trình sức khỏe; cần danh từ làm chủ ngữ.\n• Loại trừ: (A) động từ; (B) người khởi xướng – không hợp nghĩa; (C) V3.",
+      "category": "word-form"
+    },
+    {
+      "no": 126,
+      "part": 5,
+      "stem": "We will keep producing our signature shoe designs ------- there is demand for them.",
+      "stemVi": "Chúng tôi sẽ tiếp tục sản xuất các mẫu giày đặc trưng chừng nào vẫn còn nhu cầu.",
+      "options": [
+        {
+          "k": "A",
+          "text": "or else"
+        },
+        {
+          "k": "B",
+          "text": "as long as"
+        },
+        {
+          "k": "C",
+          "text": "as well as"
+        },
+        {
+          "k": "D",
+          "text": "in between"
+        }
+      ],
+      "answer": "B",
+      "explanation": "• Chọn (B) as long as: = chừng nào/miễn là, nối với mệnh đề \"there is demand\".\n• Loại trừ: (A) nếu không thì; (C) cũng như (nối danh từ); (D) ở giữa.",
+      "category": "prep-conj"
+    },
+    {
+      "no": 127,
+      "part": 5,
+      "stem": "Regular applications of fertilizer improve seedling health and ------- enhance the growth of leafy vegetables.",
+      "stemVi": "Bón phân đều đặn giúp cây con khỏe hơn và tăng cường đáng kể sự phát triển của rau ăn lá.",
+      "options": [
+        {
+          "k": "A",
+          "text": "drama"
+        },
+        {
+          "k": "B",
+          "text": "dramatic"
+        },
+        {
+          "k": "C",
+          "text": "dramatically"
+        },
+        {
+          "k": "D",
+          "text": "dramatize"
+        }
+      ],
+      "answer": "C",
+      "explanation": "• Chọn (C) dramatically: đứng trước động từ \"enhance\" cần trạng từ.\n• Loại trừ: (A) danh từ; (B) tính từ; (D) động từ.",
+      "category": "word-form"
+    },
+    {
+      "no": 128,
+      "part": 5,
+      "stem": "Wantner Manufacturing received this year's Top Employer Award in ------- of its people-centered workplace environment.",
+      "stemVi": "Wantner Manufacturing nhận giải Nhà tuyển dụng hàng đầu năm nay để ghi nhận môi trường làm việc lấy con người làm trung tâm.",
+      "options": [
+        {
+          "k": "A",
+          "text": "service"
+        },
+        {
+          "k": "B",
+          "text": "accordance"
+        },
+        {
+          "k": "C",
+          "text": "recognition"
+        },
+        {
+          "k": "D",
+          "text": "dedication"
+        }
+      ],
+      "answer": "C",
+      "explanation": "• Chọn (C) recognition: \"in recognition of\" = để ghi nhận/công nhận.\n• Loại trừ: (B) in accordance with (theo đúng); (A), (D) không tạo cụm với \"in ... of\" theo nghĩa này.",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 129,
+      "part": 5,
+      "stem": "The editor noted some ------- content and marked the text to be deleted.",
+      "stemVi": "Biên tập viên nhận thấy một số nội dung bị lặp lại và đánh dấu để xóa.",
+      "options": [
+        {
+          "k": "A",
+          "text": "repetition"
+        },
+        {
+          "k": "B",
+          "text": "repetitious"
+        },
+        {
+          "k": "C",
+          "text": "repetitiously"
+        },
+        {
+          "k": "D",
+          "text": "repetitiousness"
+        }
+      ],
+      "answer": "B",
+      "explanation": "• Chọn (B) repetitious: trước danh từ \"content\" cần tính từ.\n• Loại trừ: (A), (D) danh từ; (C) trạng từ.",
+      "category": "word-form"
+    },
+    {
+      "no": 130,
+      "part": 5,
+      "stem": "Bay City Zoo members get ------- access to members-only activities, such as after-hours guided tours.",
+      "stemVi": "Hội viên Sở thú Bay City được quyền tham gia độc quyền các hoạt động chỉ dành cho hội viên, như tour có hướng dẫn ngoài giờ.",
+      "options": [
+        {
+          "k": "A",
+          "text": "exclusive"
+        },
+        {
+          "k": "B",
+          "text": "unknown"
+        },
+        {
+          "k": "C",
+          "text": "creative"
+        },
+        {
+          "k": "D",
+          "text": "previous"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) exclusive: \"exclusive access\" = quyền truy cập độc quyền, hợp với \"members-only\".\n• Loại trừ: (B) không biết, (C) sáng tạo, (D) trước đó – sai nghĩa.",
+      "category": "vocab-collocation"
+    }
+  ],
   "part6": [
     {
       "id": "test-07-q131-134",
@@ -12,57 +823,525 @@
       "passageType": "part6",
       "header": "Questions 131-134 refer to the following e-mail.",
       "enParagraphs": [
-        "To: Naomi Richter",
-        "naomirichter@mailcurrent.com> From:",
-        "Watanu Sakamoto",
-        "<wsakamoto@RHNimports.com>",
+        "To: Naomi Richter <naomirichter@mailcurrent.com>",
+        "From: Watanu Sakamoto <wsakamoto@RHNimports.com>",
         "Date: 23 November",
         "Subject: Follow-up",
         "Attachment: Logistics coordinator description",
         "Dear Ms. Richter,",
-        "Thank you for coming to our office to interview",
-        "for the assistant import manager position last",
-        "week. We were impressed with your credentials",
-        "and enthusiasm. --131-- we are moving ahead",
-        "with another candidate, we would like to offer",
-        "you a different position that just became",
-        "available: logistics coordinator.",
-        "---132--- The attached document contains the",
-        "detailed job description and pay rate. This ---",
-        "133--- has not yet been posted publicly. If you",
-        "are ---134---, please let me know by the end of",
-        "this week.",
+        "Thank you for coming to our office to interview for the assistant import manager position last week. We were impressed with your credentials and enthusiasm. ---(131)--- we are moving ahead with another candidate, we would like to offer you a different position that just became available: logistics coordinator.",
+        "---(132)---. The attached document contains the detailed job description and pay rate. This ---(133)--- has not yet been posted publicly. If you are ---(134)---, please let me know by the end of this week.",
         "Sincerely,",
-        "Watanu Sakamoto Human Resource Manager,",
-        "RHN Imports"
+        "Watanu Sakamoto, Human Resource Manager, RHN Imports"
       ],
       "viParagraphs": [
-        "<",
-        "Đến: Naomi Richter <",
-        "naomirichter@mailcurrent.com> Từ: Watanu",
-        "Sakamoto <wsakamoto@RHNimports.com>",
+        "Đến: Naomi Richter",
+        "Từ: Watanu Sakamoto",
         "Ngày: 23 tháng 11",
-        "Chủ đề: Theo dõi",
-        "Tệp đính kèm: Mô tả điều phối viên hậu cần",
-        "Thưa cô Richter,",
-        "Cảm ơn bạn đã đến văn phòng chúng tôi để",
-        "phỏng vấn vị trí trợ lý giám đốc nhập khẩu vào",
-        "tuần trước. Chúng tôi rất ấn tượng với bằng cấp",
-        "và sự nhiệt tình của bạn. Mặc dù chúng tôi đang",
-        "tuyển dụng một ứng viên khác, nhưng chúng tôi",
-        "muốn cung cấp cho bạn một vị trí khác vừa mới",
-        "được tuyển dụng: điều phối viên hậu cần.",
-        "Kinh nghiệm và kỹ năng của bạn sẽ giúp bạn",
-        "trở thành người phù hợp tuyệt vời. Tài liệu đính",
-        "kèm mô tả công việc chi tiết và mức lương. Cơ",
-        "hội này vẫn chưa được đăng công khai. Nếu bạn",
-        "quan tâm, xin vui lòng cho tôi biết vào cuối tuần",
-        "này.",
+        "Chủ đề: Thư tiếp theo sau phỏng vấn",
+        "Tệp đính kèm: Mô tả công việc điều phối viên hậu cần",
+        "Kính gửi bà Richter,",
+        "Cảm ơn bà đã đến văn phòng chúng tôi phỏng vấn vị trí trợ lý quản lý nhập khẩu tuần trước. Chúng tôi rất ấn tượng với trình độ và sự nhiệt tình của bà. (131: Mặc dù) chúng tôi đã quyết định chọn một ứng viên khác, chúng tôi muốn mời bà một vị trí khác vừa trống: điều phối viên hậu cần.",
+        "(132: Kinh nghiệm và kỹ năng của bà rất phù hợp.) Tài liệu đính kèm có mô tả công việc chi tiết và mức lương. (133: Cơ hội) này chưa được đăng tuyển công khai. Nếu bà (134: quan tâm), vui lòng báo cho tôi trước cuối tuần này.",
         "Trân trọng,",
-        "Watanu Sakamoto Giám đốc Nhân sự, RHN",
-        "Imports"
+        "Watanu Sakamoto, Trưởng phòng Nhân sự, RHN Imports"
       ],
-      "questions": []
+      "questions": [
+        {
+          "no": 131,
+          "part": 6,
+          "stem": "Blank 131",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "Rather"
+            },
+            {
+              "k": "B",
+              "text": "Although"
+            },
+            {
+              "k": "C",
+              "text": "Similarly"
+            },
+            {
+              "k": "D",
+              "text": "Consequently"
+            }
+          ],
+          "answer": "B",
+          "explanation": "• Chọn (B) Although: nối hai mệnh đề tương phản – dù đã chọn người khác, vẫn muốn mời bà vị trí khác.\n• Loại trừ: (A), (C), (D) là trạng từ, không nối được hai mệnh đề trong một câu.",
+          "category": "prep-conj"
+        },
+        {
+          "no": 132,
+          "part": 6,
+          "stem": "Blank 132",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "There are several other internal applicants."
+            },
+            {
+              "k": "B",
+              "text": "Unfortunately, the position is no longer available."
+            },
+            {
+              "k": "C",
+              "text": "My assistant will schedule your second interview."
+            },
+            {
+              "k": "D",
+              "text": "Your experience and skill set make you a great fit."
+            }
+          ],
+          "answer": "D",
+          "explanation": "• Chọn (D): ngay sau lời mời vị trí mới, nêu lý do – kinh nghiệm và kỹ năng của bà phù hợp.\n• Loại trừ: (B) trái với \"just became available\"; (A) làm giảm lời mời; (C) không nhắc phỏng vấn vòng hai.",
+          "category": "p6-sentence"
+        },
+        {
+          "no": 133,
+          "part": 6,
+          "stem": "Blank 133",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "opportunity"
+            },
+            {
+              "k": "B",
+              "text": "authorization"
+            },
+            {
+              "k": "C",
+              "text": "application"
+            },
+            {
+              "k": "D",
+              "text": "capacity"
+            }
+          ],
+          "answer": "A",
+          "explanation": "• Chọn (A) opportunity: \"This opportunity has not yet been posted publicly\" = cơ hội việc làm này chưa đăng công khai.\n• Loại trừ: (B) sự cho phép, (C) đơn ứng tuyển, (D) sức chứa – không hợp.",
+          "category": "vocab-collocation"
+        },
+        {
+          "no": 134,
+          "part": 6,
+          "stem": "Blank 134",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "interest"
+            },
+            {
+              "k": "B",
+              "text": "interests"
+            },
+            {
+              "k": "C",
+              "text": "interested"
+            },
+            {
+              "k": "D",
+              "text": "interesting"
+            }
+          ],
+          "answer": "C",
+          "explanation": "• Chọn (C) interested: chủ ngữ là người (you) cảm thấy quan tâm → tính từ đuôi -ed.\n• Loại trừ: (D) -ing mô tả sự vật gây hứng thú; (A), (B) danh từ/động từ.",
+          "category": "word-form"
+        }
+      ]
+    },
+    {
+      "id": "test-07-q135-138",
+      "startNo": 135,
+      "endNo": 138,
+      "part": 6,
+      "passageType": "part6",
+      "header": "Questions 135-138 refer to the following notice.",
+      "enParagraphs": [
+        "The Oakville Horticulture Club ---(135)--- a plant sale on Saturday, 9 September. The sale will be held from 9:00 A.M. to 4:00 P.M. at the Oakville Community Centre at 478 Hill Avenue. There will be great deals on hanging baskets, grasses, and herbs. ---(136)---. We ---(137)--- have a delicious selection of fruits and vegetables available for purchase. Enjoy live talks and demonstrations ---(138)--- the day. For more information, visit the Oakville Horticulture Web site: www.oakvillehorticultureclub.co.uk/events."
+      ],
+      "viParagraphs": [
+        "Câu lạc bộ Làm vườn Oakville (135: sẽ tổ chức) phiên chợ bán cây vào thứ Bảy, ngày 9/9. Phiên chợ diễn ra từ 9 giờ sáng đến 4 giờ chiều tại Trung tâm Cộng đồng Oakville, số 478 Hill Avenue. Sẽ có nhiều ưu đãi lớn cho giỏ cây treo, các loại cỏ và rau thơm. (136: Hãy đến sớm để có nhiều lựa chọn nhất.) Chúng tôi (137: cũng) có nhiều loại trái cây và rau củ ngon để bán. Hãy thưởng thức các buổi nói chuyện và trình diễn trực tiếp (138: suốt) cả ngày. Để biết thêm thông tin, truy cập website: www.oakvillehorticultureclub.co.uk/events."
+      ],
+      "questions": [
+        {
+          "no": 135,
+          "part": 6,
+          "stem": "Blank 135",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "host"
+            },
+            {
+              "k": "B",
+              "text": "hosted"
+            },
+            {
+              "k": "C",
+              "text": "is hosting"
+            },
+            {
+              "k": "D",
+              "text": "has hosted"
+            }
+          ],
+          "answer": "C",
+          "explanation": "• Chọn (C) is hosting: sự kiện đã lên kế hoạch trong tương lai (\"The sale will be held...\") → hiện tại tiếp diễn chỉ tương lai; chủ ngữ số ít.\n• Loại trừ: (A) không hòa hợp số ít; (B), (D) quá khứ/hoàn thành.",
+          "category": "verb-tense-voice"
+        },
+        {
+          "no": 136,
+          "part": 6,
+          "stem": "Blank 136",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "Come early to get the best selection."
+            },
+            {
+              "k": "B",
+              "text": "Plants help make your home beautiful."
+            },
+            {
+              "k": "C",
+              "text": "Join the club for a discount on local garden tours."
+            },
+            {
+              "k": "D",
+              "text": "The community center was just renovated."
+            }
+          ],
+          "answer": "A",
+          "explanation": "• Chọn (A): sau khi nói về ưu đãi cây giá tốt → lời khuyên đến sớm để chọn được nhiều nhất, hợp mạch thông báo bán hàng.\n• Loại trừ: (B) chung chung; (C) tour vườn – lạc đề; (D) không liên quan.",
+          "category": "p6-sentence"
+        },
+        {
+          "no": 137,
+          "part": 6,
+          "stem": "Blank 137",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "later"
+            },
+            {
+              "k": "B",
+              "text": "also"
+            },
+            {
+              "k": "C",
+              "text": "nearly"
+            },
+            {
+              "k": "D",
+              "text": "merely"
+            }
+          ],
+          "answer": "B",
+          "explanation": "• Chọn (B) also: bổ sung mặt hàng khác (trái cây, rau củ) ngoài cây cảnh.\n• Loại trừ: (A) sau đó, (C) gần như, (D) chỉ – sai nghĩa.",
+          "category": "vocab-collocation"
+        },
+        {
+          "no": 138,
+          "part": 6,
+          "stem": "Blank 138",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "within"
+            },
+            {
+              "k": "B",
+              "text": "forward"
+            },
+            {
+              "k": "C",
+              "text": "following"
+            },
+            {
+              "k": "D",
+              "text": "throughout"
+            }
+          ],
+          "answer": "D",
+          "explanation": "• Chọn (D) throughout: \"throughout the day\" = suốt cả ngày.\n• Loại trừ: (A) trong vòng (thời hạn); (B) về phía trước; (C) sau – không hợp.",
+          "category": "prep-conj"
+        }
+      ]
+    },
+    {
+      "id": "test-07-q139-142",
+      "startNo": 139,
+      "endNo": 142,
+      "part": 6,
+      "passageType": "part6",
+      "header": "Questions 139-142 refer to the following letter.",
+      "enParagraphs": [
+        "July 2",
+        "Dear Mr. Arakaki:",
+        "I am writing to inform you of scheduled road maintenance on Briggs Avenue. Beginning on July 15, Briggs Avenue ---(139)--- reduced to one lane from Elm Street to Bay Road. ---(140)---. Although your ---(141)--- is not located in this section of Briggs Avenue, traffic on most of the street will move more slowly than usual while work is being performed. You may ---(142)--- consider advising your employees to take alternate routes to work during this time. The project is expected to be completed on or before October 22. Thank you for your cooperation and assistance.",
+        "Sincerely,",
+        "Amalia Villalobos, Director of Transportation",
+        "Enclosure"
+      ],
+      "viParagraphs": [
+        "Ngày 2 tháng 7",
+        "Kính gửi ông Arakaki:",
+        "Tôi viết thư để thông báo với ông về đợt bảo trì đường đã lên lịch trên đại lộ Briggs. Bắt đầu từ ngày 15/7, đại lộ Briggs (139: sẽ bị) thu hẹp còn một làn từ phố Elm đến đường Bay. (140: Vui lòng xem bản đồ khu vực bị ảnh hưởng gửi kèm.) Mặc dù (141: doanh nghiệp) của ông không nằm ở đoạn này của đại lộ Briggs, giao thông trên phần lớn con đường sẽ chậm hơn bình thường trong thời gian thi công. (142: Vì vậy), ông có thể cân nhắc khuyên nhân viên đi đường khác đến chỗ làm trong thời gian này. Dự án dự kiến hoàn thành vào hoặc trước ngày 22/10. Cảm ơn sự hợp tác và hỗ trợ của ông.",
+        "Trân trọng,",
+        "Amalia Villalobos, Giám đốc Sở Giao thông",
+        "Tài liệu gửi kèm"
+      ],
+      "questions": [
+        {
+          "no": 139,
+          "part": 6,
+          "stem": "Blank 139",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "was"
+            },
+            {
+              "k": "B",
+              "text": "will be"
+            },
+            {
+              "k": "C",
+              "text": "can be"
+            },
+            {
+              "k": "D",
+              "text": "has been"
+            }
+          ],
+          "answer": "B",
+          "explanation": "• Chọn (B) will be: thư đề ngày 2/7, sự việc bắt đầu 15/7 → tương lai.\n• Loại trừ: (A), (D) quá khứ/hoàn thành; (C) can be chỉ khả năng, không phải lịch đã định.",
+          "category": "verb-tense-voice"
+        },
+        {
+          "no": 140,
+          "part": 6,
+          "stem": "Blank 140",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "Briggs Avenue is only two miles away."
+            },
+            {
+              "k": "B",
+              "text": "The event will take place on Elm Street."
+            },
+            {
+              "k": "C",
+              "text": "Please refer to the enclosed map of the affected area."
+            },
+            {
+              "k": "D",
+              "text": "However, all city services will close during this time."
+            }
+          ],
+          "answer": "C",
+          "explanation": "• Chọn (C): thư có \"Enclosure\" (tài liệu gửi kèm) → câu nhắc xem bản đồ khu vực bị ảnh hưởng là hợp lý sau khi nêu đoạn đường thi công.\n• Loại trừ: (B) không có sự kiện nào; (D) không có căn cứ; (A) lạc ý.",
+          "category": "p6-sentence"
+        },
+        {
+          "no": 141,
+          "part": 6,
+          "stem": "Blank 141",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "mailbox"
+            },
+            {
+              "k": "B",
+              "text": "school"
+            },
+            {
+              "k": "C",
+              "text": "signage"
+            },
+            {
+              "k": "D",
+              "text": "business"
+            }
+          ],
+          "answer": "D",
+          "explanation": "• Chọn (D) business: câu sau nhắc \"advising your employees\" → ông Arakaki có doanh nghiệp.\n• Loại trừ: (B) school không đi với \"employees\" tự nhiên; (A), (C) không hợp \"located\" theo ngữ cảnh.",
+          "category": "vocab-collocation"
+        },
+        {
+          "no": 142,
+          "part": 6,
+          "stem": "Blank 142",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "fortunately"
+            },
+            {
+              "k": "B",
+              "text": "instead"
+            },
+            {
+              "k": "C",
+              "text": "likewise"
+            },
+            {
+              "k": "D",
+              "text": "therefore"
+            }
+          ],
+          "answer": "D",
+          "explanation": "• Chọn (D) therefore: giao thông chậm → VÌ VẬY nên khuyên nhân viên đi đường khác (quan hệ nguyên nhân – kết quả).\n• Loại trừ: (A) may mắn thay; (B) thay vào đó; (C) tương tự – sai logic.",
+          "category": "prep-conj"
+        }
+      ]
+    },
+    {
+      "id": "test-07-q143-146",
+      "startNo": 143,
+      "endNo": 146,
+      "part": 6,
+      "passageType": "part6",
+      "header": "Questions 143-146 refer to the following article.",
+      "enParagraphs": [
+        "Franklin Planetarium to Move Downtown",
+        "(June 3)—After 48 years in its present location on Mayfield's south side, the Franklin Planetarium is moving to a new home. Construction is underway on the downtown facility, part of a complex that includes the new Natural History Museum. Both ---(143)--- are expected to open to the public next September.",
+        "The current planetarium's main attraction is a 300-seat theater, where visitors can view projections of stars and planets on the dome above. ---(144)--- a larger theater, the new planetarium will feature an upgraded digital projection system. ---(145)---. Visitors will be able ---(146)--- the night sky more clearly and explore other planets and galaxies through new, interactive displays."
+      ],
+      "viParagraphs": [
+        "Cung thiên văn Franklin chuyển về trung tâm thành phố",
+        "(3/6) — Sau 48 năm ở vị trí hiện tại phía nam Mayfield, Cung thiên văn Franklin sắp chuyển đến địa điểm mới. Cơ sở ở trung tâm thành phố đang được xây dựng, thuộc một khu phức hợp có cả Bảo tàng Lịch sử Tự nhiên mới. Cả hai (143: tòa nhà) dự kiến mở cửa đón khách vào tháng 9 năm sau.",
+        "Điểm thu hút chính của cung thiên văn hiện nay là rạp 300 chỗ, nơi khách xem hình chiếu các ngôi sao và hành tinh trên mái vòm. (144: Ngoài) một rạp lớn hơn, cung thiên văn mới sẽ có hệ thống trình chiếu kỹ thuật số nâng cấp. (145: Ngoài ra còn có chỗ cho ba khu trưng bày ngắn hạn.) Khách tham quan sẽ có thể (146: ngắm) bầu trời đêm rõ hơn và khám phá các hành tinh, thiên hà khác qua các màn hình tương tác mới."
+      ],
+      "questions": [
+        {
+          "no": 143,
+          "part": 6,
+          "stem": "Blank 143",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "trails"
+            },
+            {
+              "k": "B",
+              "text": "buildings"
+            },
+            {
+              "k": "C",
+              "text": "campuses"
+            },
+            {
+              "k": "D",
+              "text": "performances"
+            }
+          ],
+          "answer": "B",
+          "explanation": "• Chọn (B) buildings: \"Both\" chỉ cung thiên văn và bảo tàng – hai tòa nhà đang xây sắp mở cửa.\n• Loại trừ: (A) đường mòn, (C) khuôn viên trường, (D) buổi biểu diễn – không khớp.",
+          "category": "vocab-collocation"
+        },
+        {
+          "no": 144,
+          "part": 6,
+          "stem": "Blank 144",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "In addition to"
+            },
+            {
+              "k": "B",
+              "text": "In particular"
+            },
+            {
+              "k": "C",
+              "text": "In agreement with"
+            },
+            {
+              "k": "D",
+              "text": "For instance"
+            }
+          ],
+          "answer": "A",
+          "explanation": "• Chọn (A) In addition to + N: ngoài rạp lớn hơn, còn có hệ thống trình chiếu mới.\n• Loại trừ: (B), (D) là trạng từ liên kết, không đi trực tiếp với cụm danh từ; (C) đồng ý với – sai nghĩa.",
+          "category": "prep-conj"
+        },
+        {
+          "no": 145,
+          "part": 6,
+          "stem": "Blank 145",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "There are currently three other museums in the Mayfield area."
+            },
+            {
+              "k": "B",
+              "text": "Attendance at the planetarium has been up in recent years."
+            },
+            {
+              "k": "C",
+              "text": "Planning for the new planetarium began five years ago."
+            },
+            {
+              "k": "D",
+              "text": "There will be room for three short-term exhibits as well."
+            }
+          ],
+          "answer": "D",
+          "explanation": "• Chọn (D): đoạn đang liệt kê tiện ích của cung thiên văn mới (rạp lớn, hệ thống chiếu) → thêm \"as well\" chỗ cho triển lãm ngắn hạn; câu sau nói về \"interactive displays\".\n• Loại trừ: (A), (B), (C) không tiếp nối danh sách tiện ích mới.",
+          "category": "p6-sentence"
+        },
+        {
+          "no": 146,
+          "part": 6,
+          "stem": "Blank 146",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "to see"
+            },
+            {
+              "k": "B",
+              "text": "will see"
+            },
+            {
+              "k": "C",
+              "text": "who saw"
+            },
+            {
+              "k": "D",
+              "text": "by seeing"
+            }
+          ],
+          "answer": "A",
+          "explanation": "• Chọn (A) to see: cấu trúc \"be able to + V\".\n• Loại trừ: (B), (C), (D) không đi sau \"be able\".",
+          "category": "verb-tense-voice"
+        }
+      ]
     }
   ],
   "part7": [

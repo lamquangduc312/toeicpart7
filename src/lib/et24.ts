@@ -18,6 +18,13 @@ export interface Et24Option {
   textVi?: string;
 }
 
+export interface Et24VocabItem {
+  term: string;
+  meaning: string;
+  /** Collocation / cụm đi kèm hoặc paraphrase hay gặp. */
+  colloc?: string;
+}
+
 export interface Et24Question {
   no: number;
   part: 5 | 6 | 7;
@@ -27,6 +34,21 @@ export interface Et24Question {
   answer: "A" | "B" | "C" | "D";
   explanation: string;
   category: Et24CategoryId;
+  /** Câu/cụm NGUYÊN VĂN trong đề làm căn cứ chọn đáp án (Part 6/7 được tô vàng trong đoạn văn). */
+  clue?: string[];
+  /** Dịch nghĩa phần manh mối. */
+  clueVi?: string;
+  /** Cặp diễn đạt tương đương giữa bài đọc và đáp án, vd "'all of the reviews were excellent' ⇄ 'rated very highly'". */
+  paraphrase?: string;
+  /** Lý do loại từng phương án sai, mở đầu bằng tên loại bẫy. */
+  traps?: Partial<Record<"A" | "B" | "C" | "D", string>>;
+  /** Từ vựng & collocation đáng nhớ trong câu/đoạn. */
+  vocab?: Et24VocabItem[];
+  /** Chỉ có ở bộ luyện chủ điểm gộp nhiều đề: đề gốc và số câu gốc để lưu tiến độ đúng chỗ. */
+  srcTestId?: string;
+  srcNo?: number;
+  /** Nhãn hiển thị thay cho số câu (vd "T03·105") khi câu được gộp từ nhiều đề. */
+  label?: string;
 }
 
 export interface Et24PassageGroup {
@@ -48,6 +70,8 @@ export interface Et24Test {
   part5: Et24Question[];
   part6: Et24PassageGroup[];
   part7: Et24PassageGroup[];
+  /** Có giá trị khi đây là bộ luyện một chủ điểm gộp từ cả 10 đề. */
+  pooledCategory?: Et24CategoryId;
 }
 
 export interface Et24CategoryMeta {

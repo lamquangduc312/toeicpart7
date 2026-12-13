@@ -711,7 +711,10 @@ export function getEt24Analytics(store: ProgressStore) {
     .filter(([k]) => k.startsWith("et24:"))
     .map(([key, summary]) => ({ key, ...summary }));
 
-  const bestRcScore = et24Rounds.reduce((mx, r) => Math.max(mx, r.rcScore ?? 0), 0);
+  // Chỉ lượt làm trọn đề (chế độ Full) mới có điểm RC đáng tin; lượt luyện lẻ vài câu sẽ thổi phồng điểm.
+  const bestRcScore = et24Rounds
+    .filter((r) => r.key.endsWith(":full"))
+    .reduce((mx, r) => Math.max(mx, r.rcScore ?? 0), 0);
 
   return {
     totalAnswered: records.length,

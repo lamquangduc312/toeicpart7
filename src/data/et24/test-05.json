@@ -814,7 +814,522 @@
       "category": "verb-tense-voice"
     }
   ],
-  "part6": [],
+  "part6": [
+    {
+      "id": "test-05-q131-134",
+      "startNo": 131,
+      "endNo": 134,
+      "part": 6,
+      "passageType": "part6",
+      "header": "Questions 131-134 refer to the following article.",
+      "enParagraphs": [
+        "Grocery Chain to Host Event",
+        "LEIGHTON (October 8)—Ohale Foods, one of the region's largest supermarket chains, is seeking to fill almost 100 open positions. For that reason, the company is holding a ---(131)--- event on October 20. Job opportunities exist at all fourteen of Ohale's current stores. ---(132)---, Ohale is seeking employees for its new Westside location, which is still under construction. ---(133)---.",
+        "Those who ---(134)--- the event should bring copies of their résumé to the Grand Ballroom of the Palace Suites Hotel between 10 A.M. and 7 P.M. No appointment is required."
+      ],
+      "viParagraphs": [
+        "Chuỗi siêu thị tổ chức sự kiện",
+        "LEIGHTON (8/10) — Ohale Foods, một trong những chuỗi siêu thị lớn nhất khu vực, đang tìm người cho gần 100 vị trí còn trống. Vì vậy, công ty sẽ tổ chức một sự kiện (131: tuyển dụng) vào ngày 20/10. Cơ hội việc làm có ở cả mười bốn cửa hàng hiện tại của Ohale. (132: Ngoài ra), Ohale cũng đang tìm nhân viên cho cửa hàng mới ở Westside, hiện vẫn đang xây dựng. (133: Lễ khai trương của cửa hàng này dự kiến vào giữa tháng 11.)",
+        "Những ai (134: sẽ tham dự) sự kiện nên mang theo bản sao sơ yếu lý lịch đến Đại sảnh của Khách sạn Palace Suites từ 10 giờ sáng đến 7 giờ tối. Không cần hẹn trước."
+      ],
+      "questions": [
+        {
+          "no": 131,
+          "part": 6,
+          "stem": "Blank 131",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "manufacturing"
+            },
+            {
+              "k": "B",
+              "text": "hiring"
+            },
+            {
+              "k": "C",
+              "text": "political"
+            },
+            {
+              "k": "D",
+              "text": "sporting"
+            }
+          ],
+          "answer": "B",
+          "explanation": "• Chọn (B) hiring: công ty cần \"fill almost 100 open positions\" → tổ chức sự kiện tuyển dụng (hiring event).\n• Loại trừ: (A) sản xuất, (C) chính trị, (D) thể thao – không hợp ngữ cảnh.",
+          "category": "vocab-collocation"
+        },
+        {
+          "no": 132,
+          "part": 6,
+          "stem": "Blank 132",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "If not"
+            },
+            {
+              "k": "B",
+              "text": "After all"
+            },
+            {
+              "k": "C",
+              "text": "Additionally"
+            },
+            {
+              "k": "D",
+              "text": "For example"
+            }
+          ],
+          "answer": "C",
+          "explanation": "• Chọn (C) Additionally (ngoài ra): câu trước nói có việc ở 14 cửa hàng hiện tại, câu sau bổ sung thêm việc ở cửa hàng mới → quan hệ bổ sung.\n• Loại trừ: (D) For example – cửa hàng mới không phải ví dụ cho 14 cửa hàng hiện tại; (A), (B) sai logic.",
+          "category": "prep-conj"
+        },
+        {
+          "no": 133,
+          "part": 6,
+          "stem": "Blank 133",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "Its grand opening is scheduled for mid-November."
+            },
+            {
+              "k": "B",
+              "text": "Most applicants had prior experience."
+            },
+            {
+              "k": "C",
+              "text": "Its appointment of Linda Okumu as its CEO has surprised analysts."
+            },
+            {
+              "k": "D",
+              "text": "Local competitors cannot match its prices."
+            }
+          ],
+          "answer": "A",
+          "explanation": "• Chọn (A): câu trước nói cửa hàng Westside \"still under construction\" → câu tiếp theo hợp lý là thông tin ngày khai trương (Its = cửa hàng mới).\n• Loại trừ: (B) sự kiện chưa diễn ra nên chưa có ứng viên; (C), (D) lạc đề tuyển dụng.",
+          "category": "p6-sentence"
+        },
+        {
+          "no": 134,
+          "part": 6,
+          "stem": "Blank 134",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "attending"
+            },
+            {
+              "k": "B",
+              "text": "to attend"
+            },
+            {
+              "k": "C",
+              "text": "attended"
+            },
+            {
+              "k": "D",
+              "text": "are attending"
+            }
+          ],
+          "answer": "D",
+          "explanation": "• Chọn (D) are attending: mệnh đề quan hệ \"Those who ___ the event\" cần một động từ chia thì; hiện tại tiếp diễn diễn tả kế hoạch tương lai (sự kiện ngày 20/10).\n• Loại trừ: (A) V-ing, (B) to-V không làm động từ chính sau who; (C) quá khứ sai thời gian.",
+          "category": "verb-tense-voice"
+        }
+      ]
+    },
+    {
+      "id": "test-05-q135-138",
+      "startNo": 135,
+      "endNo": 138,
+      "part": 6,
+      "passageType": "part6",
+      "header": "Questions 135-138 refer to the following instructions.",
+      "enParagraphs": [
+        "Thank you for your purchase of an Ajaz Water Filter Pitcher. It is a wonderful solution for water that tastes great! To improve the effectiveness of the Ajaz Water Filter Pitcher, we ---(135)--- priming the filter before the first use. ---(136)---. Then screw the filter clockwise into the lid of the pitcher until it fits ---(137)---. As you use the pitcher, remember that ---(138)--- water flow is a signal that the filter is becoming clogged and will need to be replaced soon."
+      ],
+      "viParagraphs": [
+        "Cảm ơn bạn đã mua Bình lọc nước Ajaz. Đây là giải pháp tuyệt vời cho nguồn nước có vị ngon! Để tăng hiệu quả của Bình lọc nước Ajaz, chúng tôi (135: khuyên) bạn làm ướt (kích hoạt) lõi lọc trước lần sử dụng đầu tiên. (136: Để làm việc này, hãy cho nước máy mát chảy qua lõi lọc trong ba phút.) Sau đó vặn lõi lọc theo chiều kim đồng hồ vào nắp bình cho đến khi khớp (137: chặt). Khi dùng bình, hãy nhớ rằng dòng nước chảy (138: yếu đi) là dấu hiệu lõi lọc đang bị tắc và sắp cần thay."
+      ],
+      "questions": [
+        {
+          "no": 135,
+          "part": 6,
+          "stem": "Blank 135",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "tried"
+            },
+            {
+              "k": "B",
+              "text": "recommend"
+            },
+            {
+              "k": "C",
+              "text": "consider"
+            },
+            {
+              "k": "D",
+              "text": "started"
+            }
+          ],
+          "answer": "B",
+          "explanation": "• Chọn (B) recommend: \"we recommend priming the filter\" = chúng tôi khuyên nên làm ướt lõi lọc; recommend + V-ing.\n• Loại trừ: (A), (D) quá khứ không hợp lời hướng dẫn; (C) consider (cân nhắc) không phù hợp vai trò nhà sản xuất hướng dẫn khách.",
+          "category": "vocab-collocation"
+        },
+        {
+          "no": 136,
+          "part": 6,
+          "stem": "Blank 136",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "Our filtration system will be redesigned within the next year."
+            },
+            {
+              "k": "B",
+              "text": "Water use may be reduced by running your dishwasher less frequently."
+            },
+            {
+              "k": "C",
+              "text": "To do this, run cool tap water through the filter for three minutes."
+            },
+            {
+              "k": "D",
+              "text": "There are 150 liters of water in the main storage tank at all times."
+            }
+          ],
+          "answer": "C",
+          "explanation": "• Chọn (C): câu trước nhắc \"priming the filter\", câu sau là bước tiếp theo \"Then screw the filter...\" → cần câu hướng dẫn cách làm; \"To do this\" thay cho việc priming.\n• Loại trừ: (A), (B), (D) không phải bước hướng dẫn.",
+          "category": "p6-sentence"
+        },
+        {
+          "no": 137,
+          "part": 6,
+          "stem": "Blank 137",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "extremely"
+            },
+            {
+              "k": "B",
+              "text": "highly"
+            },
+            {
+              "k": "C",
+              "text": "tightly"
+            },
+            {
+              "k": "D",
+              "text": "steadily"
+            }
+          ],
+          "answer": "C",
+          "explanation": "• Chọn (C) tightly: \"fits tightly\" = khớp chặt – collocation khi vặn lõi lọc.\n• Loại trừ: (A), (B) là trạng từ chỉ mức độ, bổ nghĩa cho tính từ; (D) steadily = đều đặn, không hợp.",
+          "category": "vocab-collocation"
+        },
+        {
+          "no": 138,
+          "part": 6,
+          "stem": "Blank 138",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "diminished"
+            },
+            {
+              "k": "B",
+              "text": "diminishes"
+            },
+            {
+              "k": "C",
+              "text": "diminish"
+            },
+            {
+              "k": "D",
+              "text": "diminishable"
+            }
+          ],
+          "answer": "A",
+          "explanation": "• Chọn (A) diminished: trước cụm danh từ \"water flow\" cần tính từ; V3 dùng như tính từ mang nghĩa bị động \"bị giảm\" → dòng chảy yếu đi.\n• Loại trừ: (B), (C) là động từ; (D) diminishable = có thể giảm – sai nghĩa.",
+          "category": "word-form"
+        }
+      ]
+    },
+    {
+      "id": "test-05-q139-142",
+      "startNo": 139,
+      "endNo": 142,
+      "part": 6,
+      "passageType": "part6",
+      "header": "Questions 139-142 refer to the following policy.",
+      "enParagraphs": [
+        "Returning merchandise",
+        "Abney Home Products is committed to providing outstanding service, and we guarantee the ---(139)--- of all the products in our catalog. If you are not satisfied with a purchase, call our customer service line at 339-555-0177 to request a return authorization code. The service agent ---(140)--- you for the invoice number from the package insert. ---(141)---. Please be aware that Abney Home Products is not ---(142)--- for postage on merchandise returns."
+      ],
+      "viParagraphs": [
+        "Đổi trả hàng hóa",
+        "Abney Home Products cam kết cung cấp dịch vụ xuất sắc, và chúng tôi bảo đảm (139: tình trạng/chất lượng) của mọi sản phẩm trong danh mục. Nếu bạn không hài lòng với sản phẩm đã mua, hãy gọi đường dây chăm sóc khách hàng 339-555-0177 để xin mã chấp thuận trả hàng. Nhân viên (140: sẽ hỏi) bạn số hóa đơn trên tờ giấy kèm trong kiện hàng. (141: Khi gửi trả sản phẩm, nhớ ghi kèm mã chấp thuận.) Xin lưu ý rằng Abney Home Products không (142: chịu trách nhiệm) chi trả cước phí gửi trả hàng."
+      ],
+      "questions": [
+        {
+          "no": 139,
+          "part": 6,
+          "stem": "Blank 139",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "condition"
+            },
+            {
+              "k": "B",
+              "text": "object"
+            },
+            {
+              "k": "C",
+              "text": "explanation"
+            },
+            {
+              "k": "D",
+              "text": "preview"
+            }
+          ],
+          "answer": "A",
+          "explanation": "• Chọn (A) condition: \"guarantee the condition of all the products\" = bảo đảm tình trạng/chất lượng sản phẩm.\n• Loại trừ: (B) đồ vật, (C) lời giải thích, (D) bản xem trước – không đi với guarantee trong ngữ cảnh này.",
+          "category": "vocab-collocation"
+        },
+        {
+          "no": 140,
+          "part": 6,
+          "stem": "Blank 140",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "asked"
+            },
+            {
+              "k": "B",
+              "text": "is asking"
+            },
+            {
+              "k": "C",
+              "text": "has asked"
+            },
+            {
+              "k": "D",
+              "text": "will ask"
+            }
+          ],
+          "answer": "D",
+          "explanation": "• Chọn (D) will ask: việc nhân viên hỏi số hóa đơn xảy ra sau khi khách gọi điện → tương lai.\n• Loại trừ: (A), (C) quá khứ/hoàn thành; (B) đang hỏi – sai thời điểm.",
+          "category": "verb-tense-voice"
+        },
+        {
+          "no": 141,
+          "part": 6,
+          "stem": "Blank 141",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "Our employees have software training and are skilled at resolving problems."
+            },
+            {
+              "k": "B",
+              "text": "To cancel a furniture delivery, please call within 24 hours of ordering."
+            },
+            {
+              "k": "C",
+              "text": "When you send back the product, be sure to include the authorization code."
+            },
+            {
+              "k": "D",
+              "text": "The catalog has sections for kitchen goods, lighting, appliances, and more."
+            }
+          ],
+          "answer": "C",
+          "explanation": "• Chọn (C): tiếp nối quy trình trả hàng – sau khi có \"return authorization code\" thì gửi trả kèm mã; câu sau nói về cước phí gửi trả.\n• Loại trừ: (A), (B), (D) lạc khỏi quy trình đổi trả.",
+          "category": "p6-sentence"
+        },
+        {
+          "no": 142,
+          "part": 6,
+          "stem": "Blank 142",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "responsibly"
+            },
+            {
+              "k": "B",
+              "text": "responsible"
+            },
+            {
+              "k": "C",
+              "text": "responsibility"
+            },
+            {
+              "k": "D",
+              "text": "responsibleness"
+            }
+          ],
+          "answer": "B",
+          "explanation": "• Chọn (B) responsible: cấu trúc \"be responsible for\" = chịu trách nhiệm về; sau \"is not\" cần tính từ.\n• Loại trừ: (A) trạng từ; (C), (D) danh từ.",
+          "category": "word-form"
+        }
+      ]
+    },
+    {
+      "id": "test-05-q143-146",
+      "startNo": 143,
+      "endNo": 146,
+      "part": 6,
+      "passageType": "part6",
+      "header": "Questions 143-146 refer to the following memo.",
+      "enParagraphs": [
+        "To: All Employees",
+        "From: Marina Papantonio, Safety Liaison",
+        "Date: November 12",
+        "Subject: Safety Training",
+        "It is time once again for our annual safety training workshop. This year, training will focus on digital safety measures, like avoiding scams and protecting against cyberattacks. Our technology experts already have installed new programs throughout our company's information system to reduce risk. ---(143)---, we all need to understand how the programs work and what to do when a problem arises.",
+        "To accommodate ---(144)---, several workshops will be conducted throughout the upcoming week. You can register for any one of these ---(145)--- on our company's intranet page. Just click on the link for \"Safety Training.\"",
+        "---(146)---. If you are unable to take part in any of the scheduled workshops for any reason, you must inform your supervisor."
+      ],
+      "viParagraphs": [
+        "Đến: Toàn thể nhân viên",
+        "Từ: Marina Papantonio, Phụ trách an toàn",
+        "Ngày: 12 tháng 11",
+        "Chủ đề: Đào tạo an toàn",
+        "Lại đến lúc tổ chức hội thảo đào tạo an toàn thường niên. Năm nay, nội dung đào tạo tập trung vào các biện pháp an toàn số, như tránh lừa đảo và phòng chống tấn công mạng. Các chuyên gia công nghệ của chúng ta đã cài đặt các chương trình mới trên toàn hệ thống thông tin của công ty để giảm rủi ro. (143: Tuy nhiên), tất cả chúng ta cần hiểu các chương trình hoạt động thế nào và phải làm gì khi có sự cố.",
+        "Để (144: tất cả mọi người) đều tham gia được, nhiều buổi hội thảo sẽ được tổ chức trong suốt tuần tới. Bạn có thể đăng ký bất kỳ (145: buổi) nào trên trang nội bộ của công ty. Chỉ cần nhấn vào đường dẫn \"Safety Training.\"",
+        "(146: Hãy cố gắng hết sức để đăng ký.) Nếu vì bất kỳ lý do gì bạn không thể tham gia buổi nào theo lịch, bạn phải báo cho cấp trên của mình."
+      ],
+      "questions": [
+        {
+          "no": 143,
+          "part": 6,
+          "stem": "Blank 143",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "If so"
+            },
+            {
+              "k": "B",
+              "text": "However"
+            },
+            {
+              "k": "C",
+              "text": "Otherwise"
+            },
+            {
+              "k": "D",
+              "text": "In that case"
+            }
+          ],
+          "answer": "B",
+          "explanation": "• Chọn (B) However: chuyên gia đã cài chương trình giảm rủi ro, TUY NHIÊN mọi người vẫn cần hiểu cách chúng hoạt động → quan hệ tương phản.\n• Loại trừ: (A), (D) điều kiện; (C) Otherwise (nếu không thì) – sai logic.",
+          "category": "prep-conj"
+        },
+        {
+          "no": 144,
+          "part": 6,
+          "stem": "Blank 144",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "itself"
+            },
+            {
+              "k": "B",
+              "text": "his"
+            },
+            {
+              "k": "C",
+              "text": "whose"
+            },
+            {
+              "k": "D",
+              "text": "everyone"
+            }
+          ],
+          "answer": "D",
+          "explanation": "• Chọn (D) everyone: \"To accommodate everyone\" = để mọi người đều tham gia được → nhiều buổi trong tuần; cần đại từ làm tân ngữ.\n• Loại trừ: (A) phản thân không có chủ ngữ tương ứng; (B) his cần danh từ theo sau; (C) whose là đại từ quan hệ.",
+          "category": "pronouns-determiners"
+        },
+        {
+          "no": 145,
+          "part": 6,
+          "stem": "Blank 145",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "sessions"
+            },
+            {
+              "k": "B",
+              "text": "positions"
+            },
+            {
+              "k": "C",
+              "text": "conferences"
+            },
+            {
+              "k": "D",
+              "text": "competitions"
+            }
+          ],
+          "answer": "A",
+          "explanation": "• Chọn (A) sessions: \"any one of these sessions\" thay cho \"several workshops\" ở câu trước → các buổi học.\n• Loại trừ: (B) vị trí, (C) hội nghị, (D) cuộc thi – không phải các buổi workshop nội bộ.",
+          "category": "vocab-collocation"
+        },
+        {
+          "no": 146,
+          "part": 6,
+          "stem": "Blank 146",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "Cyberattacks are on the rise."
+            },
+            {
+              "k": "B",
+              "text": "The training is held each summer."
+            },
+            {
+              "k": "C",
+              "text": "Please make every effort to sign up."
+            },
+            {
+              "k": "D",
+              "text": "Last year's program was canceled."
+            }
+          ],
+          "answer": "C",
+          "explanation": "• Chọn (C): đoạn cuối nhấn mạnh việc tham gia (\"If you are unable to take part... you must inform your supervisor\") → câu trước đó hợp lý là lời kêu gọi đăng ký.\n• Loại trừ: (B) sai – memo đề ngày tháng 11; (D) trái với \"annual\" và \"once again\"; (A) không nối với câu sau.",
+          "category": "p6-sentence"
+        }
+      ]
+    }
+  ],
   "part7": [
     {
       "id": "test-05-q147-148",
@@ -1893,8 +2408,11 @@
             },
             {
               "k": "C",
-              "text": "rearranging D) moving",
-              "textVi": "sắp xếp lại D) di chuyển"
+              "text": "rearranging"
+            },
+            {
+              "k": "D",
+              "text": "moving"
             }
           ],
           "answer": "A",

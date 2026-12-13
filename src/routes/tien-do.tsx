@@ -382,9 +382,8 @@ function ProgressPage() {
                             </div>
                             <p className="mt-1 text-[11px] text-slate-600">{meta.studyTips[0]}</p>
                             <Link
-                              to="/et24/$testId"
-                              params={{ testId: "test-04" }}
-                              search={{ cat: meta.id }}
+                              to="/et24/chu-de/$cat"
+                              params={{ cat: meta.id }}
                               className="mt-2 inline-block text-[11px] font-bold text-indigo-600 hover:underline"
                             >
                               Ôn ngay chủ điểm này →

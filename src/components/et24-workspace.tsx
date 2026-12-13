@@ -11,7 +11,7 @@ import {
   Target,
   XCircle,
 } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   ET24_CATEGORIES,
   PACE_BENCHMARKS,
@@ -21,7 +21,7 @@ import {
   type Et24Question,
   type Et24Test,
 } from "@/lib/et24";
-import { recordEt24AnswersBatch, recordEt24Round, useProgress } from "@/lib/progress";
+import { recordEt24AnswersBatch, recordEt24Round, useProgress, type Et24AnswerEntry } from "@/lib/progress";
 
 export type Et24Mode = "full" | "part5" | "part6" | "part7" | "wrong" | "category";
 
@@ -67,6 +67,8 @@ export function Et24Workspace({
   const lastPickTimeRef = useRef(0);
 
   const fullDurationSec = 75 * 60;
+  const isPooled = Boolean(test.pooledCategory);
+  const isFullMock = mode === "full" && !isPooled;
 
   // All questions in test
   const allQuestions = useMemo<Et24Question[]>(() => {
@@ -77,14 +79,18 @@ export function Et24Workspace({
     ];
   }, [test]);
 
+  // Câu sai đã lưu: tra theo đề gốc + số câu gốc (bộ luyện chủ điểm gộp câu từ nhiều đề)
   const wrongSet = useMemo(() => {
-    const slug = `et24:${test.id}`;
-    const s = new Set<number>();
+    const wrongKeys = new Set<string>();
     for (const rec of Object.values(store.questions)) {
-      if (rec.slug === slug && !rec.correct) s.add(Number(rec.questionNo));
+      if (rec.slug.startsWith("et24:") && !rec.correct) wrongKeys.add(`${rec.slug}#${rec.questionNo}`);
+    }
+    const s = new Set<number>();
+    for (const q of allQuestions) {
+      if (wrongKeys.has(`et24:${q.srcTestId ?? test.id}#${q.srcNo ?? q.no}`)) s.add(q.no);
     }
     return s;
-  }, [store.questions, test.id]);
+  }, [store.questions, allQuestions, test.id]);
 
   // Visible questions based on mode
   const activeQuestions = useMemo<Et24Question[]>(() => {
@@ -129,20 +135,28 @@ export function Et24Workspace({
 
   const handleSubmit = () => {
     if (activeQuestions.length === 0 || submitted) return;
-    const entries = activeQuestions.map((q) => {
+    // Lưu từng câu về đúng đề gốc (bộ chủ điểm gộp câu từ nhiều đề)
+    const byTest = new Map<string, Et24AnswerEntry[]>();
+    let correctCount = 0;
+    for (const q of activeQuestions) {
       const picked = answers[q.no] ?? "";
-      return {
-        questionNo: q.no,
+      const correct = picked === q.answer;
+      if (correct) correctCount += 1;
+      const srcId = q.srcTestId ?? test.id;
+      const list = byTest.get(srcId) ?? [];
+      list.push({
+        questionNo: q.srcNo ?? q.no,
         part: q.part,
         category: q.category,
         userAnswer: picked,
-        correct: picked === q.answer,
+        correct,
         timeSec: questionTimes[q.no],
-      };
-    });
-    const correctCount = entries.filter((e) => e.correct).length;
-    const rcScore = estimateRcScore(correctCount, activeQuestions.length);
-    recordEt24AnswersBatch(test.id, entries);
+      });
+      byTest.set(srcId, list);
+    }
+    for (const [srcId, entries] of byTest) recordEt24AnswersBatch(srcId, entries);
+    // Điểm RC chỉ có ý nghĩa khi làm trọn đề 100 câu; các chế độ luyện lẻ chỉ lưu tỷ lệ đúng.
+    const rcScore = isFullMock ? estimateRcScore(correctCount, activeQuestions.length) : 0;
     recordEt24Round(test.id, mode, correctCount, activeQuestions.length, rcScore, elapsedSec);
     setSubmitted(true);
     setShowVi(true);
@@ -242,7 +256,7 @@ export function Et24Workspace({
 
           {/* Mode pills */}
           <div className="flex flex-wrap items-center gap-1.5">
-            {test.part5.length > 0 && test.part6.length > 0 && test.part7.length > 0 ? (
+            {!isPooled && test.part5.length > 0 && test.part6.length > 0 && test.part7.length > 0 ? (
               <button
                 type="button"
                 onClick={() => resetSession("full")}
@@ -316,7 +330,7 @@ export function Et24Workspace({
                   : "bg-teal-50 text-teal-700 hover:bg-teal-100"
               }`}
             >
-              Theo chủ điểm
+              {isPooled ? `Cả lượt (${allQuestions.length})` : "Theo chủ điểm"}
             </button>
           </div>
 
@@ -392,7 +406,7 @@ export function Et24Workspace({
         </div>
 
         {/* Category selector when in category mode */}
-        {mode === "category" ? (
+        {mode === "category" && !isPooled ? (
           <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2.5">
             <span className="text-xs font-bold text-slate-600">Chọn chủ điểm:</span>
             {(Object.keys(ET24_CATEGORIES) as Et24CategoryId[]).map((cid) => {
@@ -433,9 +447,18 @@ export function Et24Workspace({
                 Đúng {correctCount}/{activeQuestions.length} câu ({Math.round((correctCount / Math.max(1, activeQuestions.length)) * 100)}%)
               </h2>
               <p className="mt-1 text-sm text-slate-600">
-                Thời gian làm bài: <strong>{formatClock(elapsedSec)}</strong> · Điểm Reading quy đổi ước tính:{" "}
-                <strong className="text-indigo-700">{estimatedRc} / 495</strong>{" "}
-                <span className="text-xs text-slate-500">(Mục tiêu 750 tổng cần ~380+ RC)</span>
+                Thời gian làm bài: <strong>{formatClock(elapsedSec)}</strong>
+                {isFullMock ? (
+                  <>
+                    {" "}· Điểm Reading quy đổi ước tính:{" "}
+                    <strong className="text-indigo-700">{estimatedRc} / 495</strong>{" "}
+                    <span className="text-xs text-slate-500">(Mục tiêu 750 tổng cần ~380+ RC)</span>
+                  </>
+                ) : (
+                  <span className="block text-xs text-slate-500">
+                    Điểm RC quy đổi chỉ tính khi làm trọn đề ở chế độ Full 75p.
+                  </span>
+                )}
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -599,6 +622,13 @@ export function Et24Workspace({
   );
 }
 
+function isCenteredPassageHeading(p: string): boolean {
+  const trimmed = p.trim();
+  if (!trimmed || trimmed.length > 60) return false;
+  if (/^(To|From|Date|Subject|Attachment):/i.test(trimmed)) return false;
+  return /[A-Z]/.test(trimmed) && !/[a-z]/.test(trimmed);
+}
+
 function PassageGroupView({
   group,
   activeNoSet,
@@ -619,6 +649,10 @@ function PassageGroupView({
   const [localVi, setLocalVi] = useState(false);
   const displayVi = showVi || localVi;
   const qs = group.questions.filter((q) => activeNoSet.has(q.no));
+  // Manh mối chỉ tô sáng trong đoạn văn khi câu tương ứng đã được chấm / xem đáp án
+  const revealedClues = qs
+    .filter((q) => submitted || (instantExplain && Boolean(answers[q.no])))
+    .flatMap((q) => (q.clue ?? []).map((text) => ({ text, label: q.label ?? String(q.no) })));
 
   const badgeLabel =
     group.passageType === "part6"
@@ -636,7 +670,6 @@ function PassageGroupView({
           <span className="rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-bold text-indigo-700">
             {badgeLabel}
           </span>
-          <span className="text-xs font-bold text-slate-700">{group.header}</span>
         </div>
         {group.viParagraphs.length > 0 ? (
           <button
@@ -652,16 +685,31 @@ function PassageGroupView({
 
       <div className="grid gap-5 lg:grid-cols-2">
         {/* Left: Passage */}
-        <div className="space-y-3 rounded-2xl border border-slate-100 bg-slate-50/70 p-4 text-sm leading-relaxed text-slate-800 lg:max-h-[72vh] lg:overflow-y-auto">
-          {group.enParagraphs.map((p, idx) => (
-            <p key={idx}>{p}</p>
-          ))}
+        <div className="space-y-3 rounded-xl border border-slate-300 bg-white p-5 text-[15px] leading-relaxed text-slate-900 shadow-xs lg:max-h-[72vh] lg:overflow-y-auto">
+          {group.enParagraphs.map((p, idx) =>
+            /^─+$/.test(p.trim()) ? (
+              <hr key={idx} className="my-4 border-slate-300" />
+            ) : (
+              <p
+                key={idx}
+                className={isCenteredPassageHeading(p) ? "text-center font-semibold tracking-wide" : undefined}
+              >
+                {highlightClues(p, revealedClues)}
+              </p>
+            ),
+          )}
           {displayVi && group.viParagraphs.length > 0 ? (
             <div className="mt-4 space-y-2 border-t border-slate-200 pt-3 text-xs leading-relaxed text-slate-600">
               <p className="font-bold uppercase tracking-wide text-indigo-600">Bản dịch tiếng Việt</p>
-              {group.viParagraphs.map((p, idx) => (
-                <p key={idx}>{p}</p>
-              ))}
+              {group.viParagraphs.map((p, idx) =>
+                /^─+$/.test(p.trim()) ? (
+                  <hr key={idx} className="my-3 border-slate-200" />
+                ) : (
+                  <p key={idx} className={isCenteredPassageHeading(p) ? "text-center font-semibold" : undefined}>
+                    {p}
+                  </p>
+                ),
+              )}
             </div>
           ) : null}
         </div>
@@ -682,6 +730,50 @@ function PassageGroupView({
       </div>
     </div>
   );
+}
+
+interface ClueMark {
+  text: string;
+  label: string;
+}
+
+/** Tô vàng các đoạn manh mối (khớp nguyên văn, không phân biệt hoa thường) trong một đoạn văn. */
+function highlightClues(text: string, clues: ClueMark[]): ReactNode {
+  if (clues.length === 0) return text;
+  const lower = text.toLowerCase();
+  const ranges: { start: number; end: number; label: string }[] = [];
+  for (const c of clues) {
+    const needle = c.text.toLowerCase();
+    if (!needle) continue;
+    let from = 0;
+    for (;;) {
+      const i = lower.indexOf(needle, from);
+      if (i < 0) break;
+      ranges.push({ start: i, end: i + needle.length, label: c.label });
+      from = i + needle.length;
+    }
+  }
+  if (ranges.length === 0) return text;
+  ranges.sort((a, b) => a.start - b.start);
+  const out: ReactNode[] = [];
+  let pos = 0;
+  ranges.forEach((r, i) => {
+    if (r.start < pos) return; // bỏ phần chồng lấn
+    if (r.start > pos) out.push(text.slice(pos, r.start));
+    out.push(
+      <mark
+        key={i}
+        title={`Manh mối câu ${r.label}`}
+        className="rounded bg-amber-200/80 px-0.5 text-slate-900"
+      >
+        {text.slice(r.start, r.end)}
+        <sup className="ml-0.5 text-[9px] font-bold text-amber-800">{r.label}</sup>
+      </mark>,
+    );
+    pos = r.end;
+  });
+  if (pos < text.length) out.push(text.slice(pos));
+  return out;
 }
 
 function QuestionCard({
@@ -713,9 +805,9 @@ function QuestionCard({
       <div className="flex flex-wrap items-start justify-between gap-2">
         <p className="text-sm font-semibold leading-snug text-slate-900">
           <span className="mr-1.5 inline-block rounded-md bg-slate-900 px-1.5 py-0.5 text-xs font-extrabold text-white">
-            {q.no}
+            {q.label ?? q.no}
           </span>
-          {q.stem}
+          {reveal && q.part === 5 && q.clue ? highlightClues(q.stem, q.clue.map((text) => ({ text, label: "" }))) : q.stem}
         </p>
         <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600">
           {catMeta.name}
@@ -754,6 +846,11 @@ function QuestionCard({
                     {opt.textVi}
                   </span>
                 ) : null}
+                {reveal && !isAns && q.traps?.[opt.k] ? (
+                  <span className="mt-1 block text-[11px] font-normal text-rose-700">
+                    <span className="font-bold">Bẫy:</span> {q.traps[opt.k]}
+                  </span>
+                ) : null}
               </span>
               {reveal && isAns ? <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" /> : null}
               {reveal && selected && !isAns ? <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rose-600" /> : null}
@@ -767,8 +864,55 @@ function QuestionCard({
           <p className="font-bold text-slate-900">
             Đáp án đúng: <span className="text-emerald-700">({q.answer})</span>
           </p>
+          {q.clue && q.clue.length > 0 ? (
+            <div className="mt-2 rounded-lg border border-amber-200 bg-amber-50/70 p-2">
+              <p className="font-bold text-amber-900">🔎 Manh mối {q.part === 5 ? "trong câu" : "trong bài"}</p>
+              {q.clue.map((c) => (
+                <p key={c} className="mt-0.5 italic text-slate-800">“{c}”</p>
+              ))}
+              {q.clueVi ? <p className="mt-0.5 text-slate-600">→ {q.clueVi}</p> : null}
+            </div>
+          ) : null}
+          {q.paraphrase ? (
+            <p className="mt-2 text-slate-700">
+              <span className="font-bold text-indigo-700">⇄ Paraphrase:</span> {q.paraphrase}
+            </p>
+          ) : null}
           {q.explanation ? (
-            <p className="mt-1 whitespace-pre-line leading-relaxed text-slate-600">{q.explanation}</p>
+            <div className="mt-2">
+              <p className="font-bold text-slate-900">Vì sao chọn ({q.answer})</p>
+              <p className="mt-0.5 whitespace-pre-line leading-relaxed text-slate-600">{q.explanation}</p>
+            </div>
+          ) : null}
+          {q.traps && Object.keys(q.traps).length > 0 ? (
+            <div className="mt-2">
+              <p className="font-bold text-rose-800">Bẫy ở các phương án sai</p>
+              <ul className="mt-0.5 space-y-0.5">
+                {(["A", "B", "C", "D"] as const)
+                  .filter((k) => k !== q.answer && q.traps?.[k])
+                  .map((k) => (
+                    <li key={k} className="text-slate-600">
+                      <span className="font-bold">({k})</span> {q.traps?.[k]}
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          ) : null}
+          {q.vocab && q.vocab.length > 0 ? (
+            <div className="mt-2">
+              <p className="font-bold text-teal-800">📚 Từ vựng & collocation</p>
+              <table className="mt-1 w-full border-collapse text-[11px]">
+                <tbody>
+                  {q.vocab.map((v) => (
+                    <tr key={v.term} className="border-t border-slate-100 align-top">
+                      <td className="py-1 pr-2 font-bold text-slate-900">{v.term}</td>
+                      <td className="py-1 pr-2 text-slate-700">{v.meaning}</td>
+                      <td className="py-1 italic text-slate-500">{v.colloc ?? ""}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           ) : null}
         </div>
       ) : null}

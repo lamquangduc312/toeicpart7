@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Award, Clock, Layers, Target } from "lucide-react";
 import { Et24GmailGate } from "@/components/et24-gmail-gate";
 import { Page } from "@/components/site-chrome";
-import { ET24_TESTS } from "@/data/et24";
+import { ET24_CATEGORY_COUNTS, ET24_TESTS } from "@/data/et24";
 import { ET24_CATEGORIES, type Et24CategoryId } from "@/lib/et24";
 import { getEt24Analytics, useProgress } from "@/lib/progress";
 
@@ -166,7 +166,7 @@ function Et24IndexPage() {
                 </h2>
                 <p className="mt-1 text-xs text-slate-600">
                   Mỗi câu hỏi trong ET24 đều được gắn thẻ chủ điểm. Khi sai nhiều ở chủ điểm nào, bạn có thể bấm vào
-                  để luyện riêng chủ điểm đó trên Test 04 (đủ 100 câu) hoặc bất kỳ đề nào.
+                  để luyện riêng chủ điểm đó — câu hỏi được gom từ cả 10 đề, chia thành từng lượt khoảng 20 câu.
                 </p>
               </div>
             </div>
@@ -201,13 +201,12 @@ function Et24IndexPage() {
                     </div>
                     <div className="mt-3 pt-2">
                       <Link
-                        to="/et24/$testId"
-                        params={{ testId: "test-04" }}
-                        search={{ cat: cid }}
+                        to="/et24/chu-de/$cat"
+                        params={{ cat: cid }}
                         className="inline-flex items-center gap-1 text-xs font-bold text-teal-700 hover:underline"
                       >
                         <Target className="h-3.5 w-3.5" />
-                        <span>Luyện chủ điểm này (Test 04) →</span>
+                        <span>Luyện chủ điểm này ({ET24_CATEGORY_COUNTS[cid]} câu · 10 đề) →</span>
                       </Link>
                     </div>
                   </div>

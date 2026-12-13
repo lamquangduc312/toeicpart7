@@ -16,6 +16,7 @@ import { Route as ChuyenDeIndexRouteImport } from './routes/chuyen-de.index'
 import { Route as ChuyenDeSlugRouteImport } from './routes/chuyen-de.$slug'
 import { Route as Et24IndexRouteImport } from './routes/et24.index'
 import { Route as Et24TestIdRouteImport } from './routes/et24.$testId'
+import { Route as Et24ChuDeCatRouteImport } from './routes/et24.chu-de.$cat'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +53,11 @@ const Et24TestIdRoute = Et24TestIdRouteImport.update({
   path: '/et24/$testId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Et24ChuDeCatRoute = Et24ChuDeCatRouteImport.update({
+  id: '/et24/chu-de/$cat',
+  path: '/et24/chu-de/$cat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -61,6 +67,7 @@ export interface FileRoutesByFullPath {
   '/et24/$testId': typeof Et24TestIdRoute
   '/chuyen-de/': typeof ChuyenDeIndexRoute
   '/et24/': typeof Et24IndexRoute
+  '/et24/chu-de/$cat': typeof Et24ChuDeCatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,6 +77,7 @@ export interface FileRoutesByTo {
   '/et24/$testId': typeof Et24TestIdRoute
   '/chuyen-de': typeof ChuyenDeIndexRoute
   '/et24': typeof Et24IndexRoute
+  '/et24/chu-de/$cat': typeof Et24ChuDeCatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,6 +88,7 @@ export interface FileRoutesById {
   '/et24/$testId': typeof Et24TestIdRoute
   '/chuyen-de/': typeof ChuyenDeIndexRoute
   '/et24/': typeof Et24IndexRoute
+  '/et24/chu-de/$cat': typeof Et24ChuDeCatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,6 +100,7 @@ export interface FileRouteTypes {
     | '/et24/$testId'
     | '/chuyen-de/'
     | '/et24/'
+    | '/et24/chu-de/$cat'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,6 +110,7 @@ export interface FileRouteTypes {
     | '/et24/$testId'
     | '/chuyen-de'
     | '/et24'
+    | '/et24/chu-de/$cat'
   id:
     | '__root__'
     | '/'
@@ -109,6 +120,7 @@ export interface FileRouteTypes {
     | '/et24/$testId'
     | '/chuyen-de/'
     | '/et24/'
+    | '/et24/chu-de/$cat'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -119,6 +131,7 @@ export interface RootRouteChildren {
   Et24TestIdRoute: typeof Et24TestIdRoute
   ChuyenDeIndexRoute: typeof ChuyenDeIndexRoute
   Et24IndexRoute: typeof Et24IndexRoute
+  Et24ChuDeCatRoute: typeof Et24ChuDeCatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -172,6 +185,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Et24TestIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/et24/chu-de/$cat': {
+      id: '/et24/chu-de/$cat'
+      path: '/et24/chu-de/$cat'
+      fullPath: '/et24/chu-de/$cat'
+      preLoaderRoute: typeof Et24ChuDeCatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -183,6 +203,7 @@ const rootRouteChildren: RootRouteChildren = {
   Et24TestIdRoute: Et24TestIdRoute,
   ChuyenDeIndexRoute: ChuyenDeIndexRoute,
   Et24IndexRoute: Et24IndexRoute,
+  Et24ChuDeCatRoute: Et24ChuDeCatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

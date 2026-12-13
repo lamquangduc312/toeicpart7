@@ -2,7 +2,818 @@
   "id": "test-08",
   "title": "ET24 Reading — Test 08",
   "testNumber": 8,
-  "part5": [],
+  "part5": [
+    {
+      "no": 101,
+      "part": 5,
+      "stem": "The order is estimated to arrive ------- November 15.",
+      "stemVi": "Đơn hàng dự kiến sẽ đến trước ngày 15 tháng 11.",
+      "options": [
+        {
+          "k": "A",
+          "text": "by"
+        },
+        {
+          "k": "B",
+          "text": "until"
+        },
+        {
+          "k": "C",
+          "text": "at"
+        },
+        {
+          "k": "D",
+          "text": "down"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) by: \"arrive by + ngày\" = đến chậm nhất vào ngày đó (hành động xảy ra một lần).\n• Loại trừ: (B) until dùng cho hành động kéo dài; (C) at + giờ; (D) down không chỉ thời gian.",
+      "category": "prep-conj"
+    },
+    {
+      "no": 102,
+      "part": 5,
+      "stem": "Please make sure that ------- personal belongings are safely stored out of sight.",
+      "stemVi": "Vui lòng đảm bảo đồ dùng cá nhân của bạn được cất an toàn, khuất tầm nhìn.",
+      "options": [
+        {
+          "k": "A",
+          "text": "you"
+        },
+        {
+          "k": "B",
+          "text": "yourself"
+        },
+        {
+          "k": "C",
+          "text": "yours"
+        },
+        {
+          "k": "D",
+          "text": "your"
+        }
+      ],
+      "answer": "D",
+      "explanation": "• Chọn (D) your: trước cụm danh từ \"personal belongings\" cần tính từ sở hữu.\n• Loại trừ: (A) đại từ chủ/tân ngữ; (B) phản thân; (C) đại từ sở hữu đứng một mình.",
+      "category": "pronouns-determiners"
+    },
+    {
+      "no": 103,
+      "part": 5,
+      "stem": "Be sure to fold all the clothes ------- before placing them in bags for customers.",
+      "stemVi": "Nhớ gấp gọn gàng tất cả quần áo trước khi cho vào túi cho khách.",
+      "options": [
+        {
+          "k": "A",
+          "text": "neatly"
+        },
+        {
+          "k": "B",
+          "text": "deeply"
+        },
+        {
+          "k": "C",
+          "text": "highly"
+        },
+        {
+          "k": "D",
+          "text": "surely"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) neatly: \"fold neatly\" = gấp gọn gàng.\n• Loại trừ: (B) sâu sắc, (C) rất/cao, (D) chắc chắn – không hợp với \"fold\".",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 104,
+      "part": 5,
+      "stem": "Visitors should not take ------- while touring the restricted areas of the facility.",
+      "stemVi": "Khách tham quan không nên chụp ảnh khi đi qua các khu vực hạn chế của cơ sở.",
+      "options": [
+        {
+          "k": "A",
+          "text": "photographic"
+        },
+        {
+          "k": "B",
+          "text": "photographing"
+        },
+        {
+          "k": "C",
+          "text": "photographs"
+        },
+        {
+          "k": "D",
+          "text": "photographed"
+        }
+      ],
+      "answer": "C",
+      "explanation": "• Chọn (C) photographs: \"take photographs\" = chụp ảnh; sau động từ take cần danh từ làm tân ngữ.\n• Loại trừ: (A) tính từ; (B) V-ing không đi với take; (D) V3.",
+      "category": "word-form"
+    },
+    {
+      "no": 105,
+      "part": 5,
+      "stem": "The new novel by mystery writer Meredith Delgado will be ------- in bookstores nationwide on July 9.",
+      "stemVi": "Cuốn tiểu thuyết mới của nhà văn trinh thám Meredith Delgado sẽ có mặt tại các hiệu sách trên toàn quốc vào ngày 9/7.",
+      "options": [
+        {
+          "k": "A",
+          "text": "regular"
+        },
+        {
+          "k": "B",
+          "text": "available"
+        },
+        {
+          "k": "C",
+          "text": "convenient"
+        },
+        {
+          "k": "D",
+          "text": "completed"
+        }
+      ],
+      "answer": "B",
+      "explanation": "• Chọn (B) available: \"be available in bookstores\" = có bán tại hiệu sách.\n• Loại trừ: (A) thường xuyên, (C) thuận tiện, (D) hoàn thành – không hợp \"in bookstores\".",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 106,
+      "part": 5,
+      "stem": "Cashiers should call for an ------- cashier when more than three customers are in line.",
+      "stemVi": "Thu ngân nên gọi thêm một thu ngân khác khi có hơn ba khách đang xếp hàng.",
+      "options": [
+        {
+          "k": "A",
+          "text": "addition"
+        },
+        {
+          "k": "B",
+          "text": "additions"
+        },
+        {
+          "k": "C",
+          "text": "additional"
+        },
+        {
+          "k": "D",
+          "text": "additionally"
+        }
+      ],
+      "answer": "C",
+      "explanation": "• Chọn (C) additional: giữa \"an\" và danh từ \"cashier\" cần tính từ.\n• Loại trừ: (A), (B) danh từ; (D) trạng từ.",
+      "category": "word-form"
+    },
+    {
+      "no": 107,
+      "part": 5,
+      "stem": "Nga Ho, currently the sales manager for the southern division, will take on a new ------- within the Trang Media Group in February.",
+      "stemVi": "Nga Ho, hiện là trưởng phòng kinh doanh khu vực phía nam, sẽ đảm nhận một vai trò mới trong Tập đoàn Trang Media vào tháng 2.",
+      "options": [
+        {
+          "k": "A",
+          "text": "view"
+        },
+        {
+          "k": "B",
+          "text": "access"
+        },
+        {
+          "k": "C",
+          "text": "role"
+        },
+        {
+          "k": "D",
+          "text": "session"
+        }
+      ],
+      "answer": "C",
+      "explanation": "• Chọn (C) role: \"take on a new role\" = đảm nhận vai trò mới.\n• Loại trừ: (A) quan điểm, (B) quyền truy cập, (D) phiên – không đi với take on trong ngữ cảnh chức vụ.",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 108,
+      "part": 5,
+      "stem": "To prevent the sauce from scorching while being heated, stir it ------- with a wooden spoon.",
+      "stemVi": "Để nước sốt không bị cháy khi đun, hãy khuấy liên tục bằng thìa gỗ.",
+      "options": [
+        {
+          "k": "A",
+          "text": "continues"
+        },
+        {
+          "k": "B",
+          "text": "continue"
+        },
+        {
+          "k": "C",
+          "text": "continuously"
+        },
+        {
+          "k": "D",
+          "text": "continuous"
+        }
+      ],
+      "answer": "C",
+      "explanation": "• Chọn (C) continuously: bổ nghĩa cho động từ \"stir\" cần trạng từ.\n• Loại trừ: (A), (B) động từ; (D) tính từ.",
+      "category": "word-form"
+    },
+    {
+      "no": 109,
+      "part": 5,
+      "stem": "Naito Travel Agency is ------- experienced guides to lead tours in Japan.",
+      "stemVi": "Công ty Du lịch Naito đang tìm kiếm hướng dẫn viên có kinh nghiệm để dẫn tour ở Nhật Bản.",
+      "options": [
+        {
+          "k": "A",
+          "text": "seeking"
+        },
+        {
+          "k": "B",
+          "text": "spreading"
+        },
+        {
+          "k": "C",
+          "text": "working"
+        },
+        {
+          "k": "D",
+          "text": "focusing"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) seeking: \"seek + người\" = tìm kiếm (tuyển) ai đó; có tân ngữ trực tiếp.\n• Loại trừ: (C), (D) cần giới từ (work with, focus on); (B) lan truyền – sai nghĩa.",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 110,
+      "part": 5,
+      "stem": "------- a mineral-rich spring was discovered nearby, Hotel Denzali became a popular tourist destination.",
+      "stemVi": "Sau khi một suối khoáng được phát hiện gần đó, khách sạn Denzali trở thành điểm du lịch nổi tiếng.",
+      "options": [
+        {
+          "k": "A",
+          "text": "That"
+        },
+        {
+          "k": "B",
+          "text": "After"
+        },
+        {
+          "k": "C",
+          "text": "How"
+        },
+        {
+          "k": "D",
+          "text": "Every"
+        }
+      ],
+      "answer": "B",
+      "explanation": "• Chọn (B) After: liên từ thời gian nối mệnh đề phụ với mệnh đề chính → sau khi.\n• Loại trừ: (A) That, (C) How tạo mệnh đề danh từ; (D) Every cần danh từ.",
+      "category": "prep-conj"
+    },
+    {
+      "no": 111,
+      "part": 5,
+      "stem": "To save time, download your tickets to your mobile phone ------- arriving at the venue.",
+      "stemVi": "Để tiết kiệm thời gian, hãy tải vé về điện thoại trước khi đến địa điểm.",
+      "options": [
+        {
+          "k": "A",
+          "text": "since"
+        },
+        {
+          "k": "B",
+          "text": "before"
+        },
+        {
+          "k": "C",
+          "text": "although"
+        },
+        {
+          "k": "D",
+          "text": "without"
+        }
+      ],
+      "answer": "B",
+      "explanation": "• Chọn (B) before + V-ing: tải vé TRƯỚC KHI đến nơi.\n• Loại trừ: (A) kể từ; (C) mặc dù; (D) không có – sai logic.",
+      "category": "prep-conj"
+    },
+    {
+      "no": 112,
+      "part": 5,
+      "stem": "Several companies have already ------- bids to paint logos on our delivery trucks.",
+      "stemVi": "Một số công ty đã nộp hồ sơ dự thầu để sơn logo lên xe tải giao hàng của chúng tôi.",
+      "options": [
+        {
+          "k": "A",
+          "text": "submit"
+        },
+        {
+          "k": "B",
+          "text": "submission"
+        },
+        {
+          "k": "C",
+          "text": "submitted"
+        },
+        {
+          "k": "D",
+          "text": "submitting"
+        }
+      ],
+      "answer": "C",
+      "explanation": "• Chọn (C) submitted: \"have already + V3\" (hiện tại hoàn thành).\n• Loại trừ: (A) nguyên mẫu; (B) danh từ; (D) V-ing.",
+      "category": "verb-tense-voice"
+    },
+    {
+      "no": 113,
+      "part": 5,
+      "stem": "The jewel-toned fabrics featured in Norfolk Fashion's spring collection gave the ------- a luxurious look.",
+      "stemVi": "Những loại vải màu đá quý trong bộ sưu tập xuân của Norfolk Fashion mang lại vẻ sang trọng cho các trang phục.",
+      "options": [
+        {
+          "k": "A",
+          "text": "marks"
+        },
+        {
+          "k": "B",
+          "text": "portions"
+        },
+        {
+          "k": "C",
+          "text": "types"
+        },
+        {
+          "k": "D",
+          "text": "garments"
+        }
+      ],
+      "answer": "D",
+      "explanation": "• Chọn (D) garments: vải tạo nên trang phục (garments) trông sang trọng.\n• Loại trừ: (A) dấu, (B) phần, (C) loại – không hợp nghĩa.",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 114,
+      "part": 5,
+      "stem": "Please do not share your resident access code with ------- living in communities other than Arbor Hill Apartments.",
+      "stemVi": "Vui lòng không chia sẻ mã ra vào dành cho cư dân với bất kỳ ai sống ở khu khác ngoài Arbor Hill Apartments.",
+      "options": [
+        {
+          "k": "A",
+          "text": "anyone"
+        },
+        {
+          "k": "B",
+          "text": "either"
+        },
+        {
+          "k": "C",
+          "text": "most"
+        },
+        {
+          "k": "D",
+          "text": "each"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) anyone: câu phủ định \"do not share with anyone\" = không chia sẻ với bất kỳ ai; anyone + V-ing (rút gọn mệnh đề).\n• Loại trừ: (B) either chỉ 1 trong 2; (C), (D) cần danh từ/of đi kèm.",
+      "category": "pronouns-determiners"
+    },
+    {
+      "no": 115,
+      "part": 5,
+      "stem": "The social media specialist should always be looking for ways to make people more ------- of the Zintaman brand.",
+      "stemVi": "Chuyên viên mạng xã hội nên luôn tìm cách giúp mọi người biết đến thương hiệu Zintaman nhiều hơn.",
+      "options": [
+        {
+          "k": "A",
+          "text": "concise"
+        },
+        {
+          "k": "B",
+          "text": "aware"
+        },
+        {
+          "k": "C",
+          "text": "precious"
+        },
+        {
+          "k": "D",
+          "text": "defined"
+        }
+      ],
+      "answer": "B",
+      "explanation": "• Chọn (B) aware: \"be aware of\" = biết đến/nhận biết.\n• Loại trừ: (A) súc tích, (C) quý giá, (D) được định nghĩa – không đi với \"of the brand\".",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 116,
+      "part": 5,
+      "stem": "All Tayton residents ------- their unwanted appliances at the public works facility for a small fee.",
+      "stemVi": "Mọi cư dân Tayton đều có thể bỏ các thiết bị không dùng nữa tại cơ sở công trình công cộng với một khoản phí nhỏ.",
+      "options": [
+        {
+          "k": "A",
+          "text": "can discard"
+        },
+        {
+          "k": "B",
+          "text": "have been discarded"
+        },
+        {
+          "k": "C",
+          "text": "to be discarding"
+        },
+        {
+          "k": "D",
+          "text": "discarding"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) can discard: câu thiếu động từ chính, có tân ngữ \"their unwanted appliances\" → chủ động.\n• Loại trừ: (B) bị động nhưng có tân ngữ; (C), (D) không làm vị ngữ.",
+      "category": "verb-tense-voice"
+    },
+    {
+      "no": 117,
+      "part": 5,
+      "stem": "Following numerous requests from customers, Manilla Lunchbox has ------- added vegetarian options to its menu.",
+      "stemVi": "Sau nhiều yêu cầu của khách hàng, Manilla Lunchbox cuối cùng đã thêm món chay vào thực đơn.",
+      "options": [
+        {
+          "k": "A",
+          "text": "extremely"
+        },
+        {
+          "k": "B",
+          "text": "typically"
+        },
+        {
+          "k": "C",
+          "text": "finally"
+        },
+        {
+          "k": "D",
+          "text": "closely"
+        }
+      ],
+      "answer": "C",
+      "explanation": "• Chọn (C) finally: sau nhiều yêu cầu → cuối cùng đã thêm.\n• Loại trừ: (A) cực kỳ (bổ nghĩa tính từ); (B) thường; (D) chặt chẽ – sai nghĩa.",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 118,
+      "part": 5,
+      "stem": "Crutchfield Heating and Cooling installs gas, oil, and electric furnaces from the industry's ------- manufacturers.",
+      "stemVi": "Crutchfield Heating and Cooling lắp đặt lò sưởi gas, dầu và điện của các nhà sản xuất hàng đầu trong ngành.",
+      "options": [
+        {
+          "k": "A",
+          "text": "leading"
+        },
+        {
+          "k": "B",
+          "text": "leader"
+        },
+        {
+          "k": "C",
+          "text": "leads"
+        },
+        {
+          "k": "D",
+          "text": "leadership"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) leading: trước danh từ \"manufacturers\" cần tính từ → leading (hàng đầu).\n• Loại trừ: (B), (D) danh từ; (C) động từ.",
+      "category": "word-form"
+    },
+    {
+      "no": 119,
+      "part": 5,
+      "stem": "To reduce stress and ------- productivity, Sciallo Corp. offers free lunchtime fitness classes to its employees.",
+      "stemVi": "Để giảm căng thẳng và tăng năng suất, Sciallo Corp. tổ chức lớp thể dục miễn phí giờ trưa cho nhân viên.",
+      "options": [
+        {
+          "k": "A",
+          "text": "distribute"
+        },
+        {
+          "k": "B",
+          "text": "boost"
+        },
+        {
+          "k": "C",
+          "text": "sweat"
+        },
+        {
+          "k": "D",
+          "text": "tone"
+        }
+      ],
+      "answer": "B",
+      "explanation": "• Chọn (B) boost: \"boost productivity\" = tăng năng suất.\n• Loại trừ: (A) phân phối, (C) đổ mồ hôi, (D) làm săn chắc – không đi với productivity.",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 120,
+      "part": 5,
+      "stem": "Yoshimi Fashion customers ------- a secure online shopping experience.",
+      "stemVi": "Khách hàng của Yoshimi Fashion được đảm bảo trải nghiệm mua sắm trực tuyến an toàn.",
+      "options": [
+        {
+          "k": "A",
+          "text": "are guaranteed"
+        },
+        {
+          "k": "B",
+          "text": "to guarantee"
+        },
+        {
+          "k": "C",
+          "text": "guaranteeing"
+        },
+        {
+          "k": "D",
+          "text": "having guaranteed"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) are guaranteed: câu thiếu động từ chính; khách hàng ĐƯỢC đảm bảo (guarantee sb sth → bị động: sb is guaranteed sth).\n• Loại trừ: (B), (C), (D) không làm vị ngữ.",
+      "category": "verb-tense-voice"
+    },
+    {
+      "no": 121,
+      "part": 5,
+      "stem": "Using last year's record profits, Mr. Shakar was able to invest ------- a new grocery delivery service.",
+      "stemVi": "Nhờ lợi nhuận kỷ lục năm ngoái, ông Shakar đã có thể đầu tư vào một dịch vụ giao hàng tạp hóa mới.",
+      "options": [
+        {
+          "k": "A",
+          "text": "about"
+        },
+        {
+          "k": "B",
+          "text": "near"
+        },
+        {
+          "k": "C",
+          "text": "in"
+        },
+        {
+          "k": "D",
+          "text": "of"
+        }
+      ],
+      "answer": "C",
+      "explanation": "• Chọn (C) in: \"invest in something\" = đầu tư vào.\n• Loại trừ: (A), (B), (D) không đi với invest.",
+      "category": "prep-conj"
+    },
+    {
+      "no": 122,
+      "part": 5,
+      "stem": "Central Oregon Power must renew the ------- at least 30 days before the current one expires.",
+      "stemVi": "Central Oregon Power phải gia hạn hợp đồng ít nhất 30 ngày trước khi hợp đồng hiện tại hết hạn.",
+      "options": [
+        {
+          "k": "A",
+          "text": "contractor"
+        },
+        {
+          "k": "B",
+          "text": "contract"
+        },
+        {
+          "k": "C",
+          "text": "contracting"
+        },
+        {
+          "k": "D",
+          "text": "contracted"
+        }
+      ],
+      "answer": "B",
+      "explanation": "• Chọn (B) contract: sau \"the\" cần danh từ; \"renew the contract\" và \"the current one expires\" → hợp đồng.\n• Loại trừ: (A) nhà thầu – không \"expire\"; (C), (D) không phải danh từ phù hợp.",
+      "category": "word-form"
+    },
+    {
+      "no": 123,
+      "part": 5,
+      "stem": "Please park on the west side of the building ------- parking spaces closer to the entrance can be used by customers.",
+      "stemVi": "Vui lòng đỗ xe ở phía tây tòa nhà để khách hàng có thể dùng các chỗ đỗ gần lối vào hơn.",
+      "options": [
+        {
+          "k": "A",
+          "text": "instead of"
+        },
+        {
+          "k": "B",
+          "text": "so that"
+        },
+        {
+          "k": "C",
+          "text": "resulting from"
+        },
+        {
+          "k": "D",
+          "text": "as if"
+        }
+      ],
+      "answer": "B",
+      "explanation": "• Chọn (B) so that + mệnh đề: chỉ mục đích (để cho).\n• Loại trừ: (A), (C) + danh từ; (D) như thể – sai nghĩa.",
+      "category": "prep-conj"
+    },
+    {
+      "no": 124,
+      "part": 5,
+      "stem": "The report was authored ------- by Chae-Won Sohn in the research department and by Ray Hahn, the head of marketing.",
+      "stemVi": "Bản báo cáo được đồng tác giả bởi Chae-Won Sohn ở phòng nghiên cứu và Ray Hahn, trưởng phòng marketing.",
+      "options": [
+        {
+          "k": "A",
+          "text": "joint"
+        },
+        {
+          "k": "B",
+          "text": "joints"
+        },
+        {
+          "k": "C",
+          "text": "jointed"
+        },
+        {
+          "k": "D",
+          "text": "jointly"
+        }
+      ],
+      "answer": "D",
+      "explanation": "• Chọn (D) jointly: bổ nghĩa cho động từ \"was authored\" cần trạng từ → cùng viết.\n• Loại trừ: (A) tính từ; (B) danh từ; (C) V3.",
+      "category": "word-form"
+    },
+    {
+      "no": 125,
+      "part": 5,
+      "stem": "The Teason Resort offers ------- activities for children and adults throughout the day.",
+      "stemVi": "Khu nghỉ dưỡng Teason có rất nhiều hoạt động cho trẻ em và người lớn suốt cả ngày.",
+      "options": [
+        {
+          "k": "A",
+          "text": "capable"
+        },
+        {
+          "k": "B",
+          "text": "dense"
+        },
+        {
+          "k": "C",
+          "text": "absent"
+        },
+        {
+          "k": "D",
+          "text": "numerous"
+        }
+      ],
+      "answer": "D",
+      "explanation": "• Chọn (D) numerous: \"numerous activities\" = nhiều hoạt động.\n• Loại trừ: (A) có năng lực, (B) dày đặc, (C) vắng mặt – không hợp với activities.",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 126,
+      "part": 5,
+      "stem": "Because the museum receives generous donations, it ------- raises the price of admission tickets.",
+      "stemVi": "Vì nhận được nhiều khoản quyên góp hào phóng, bảo tàng hiếm khi tăng giá vé vào cửa.",
+      "options": [
+        {
+          "k": "A",
+          "text": "nearly"
+        },
+        {
+          "k": "B",
+          "text": "likely"
+        },
+        {
+          "k": "C",
+          "text": "generally"
+        },
+        {
+          "k": "D",
+          "text": "rarely"
+        }
+      ],
+      "answer": "D",
+      "explanation": "• Chọn (D) rarely: có tiền quyên góp → hiếm khi phải tăng giá vé (quan hệ nhân quả).\n• Loại trừ: (C) generally (thường) trái logic; (A) gần như; (B) likely là tính từ/trạng từ không hợp vị trí.",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 127,
+      "part": 5,
+      "stem": "Global Data LLC will promote Hae-In Ahn to Chief Financial Officer ------- June 1.",
+      "stemVi": "Global Data LLC sẽ thăng chức Hae-In Ahn lên Giám đốc Tài chính có hiệu lực từ ngày 1/6.",
+      "options": [
+        {
+          "k": "A",
+          "text": "effective"
+        },
+        {
+          "k": "B",
+          "text": "effecting"
+        },
+        {
+          "k": "C",
+          "text": "effected"
+        },
+        {
+          "k": "D",
+          "text": "effect"
+        }
+      ],
+      "answer": "A",
+      "explanation": "• Chọn (A) effective: \"effective + ngày\" = có hiệu lực từ ngày.\n• Loại trừ: (B), (C), (D) không tạo cụm này.",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 128,
+      "part": 5,
+      "stem": "The upcoming focus group will be an online meeting during ------- each participant can join via a videoconferencing program.",
+      "stemVi": "Buổi thảo luận nhóm sắp tới sẽ là cuộc họp trực tuyến mà trong đó mỗi người tham gia có thể vào qua chương trình hội nghị truyền hình.",
+      "options": [
+        {
+          "k": "A",
+          "text": "through"
+        },
+        {
+          "k": "B",
+          "text": "there"
+        },
+        {
+          "k": "C",
+          "text": "which"
+        },
+        {
+          "k": "D",
+          "text": "who"
+        }
+      ],
+      "answer": "C",
+      "explanation": "• Chọn (C) which: giới từ + đại từ quan hệ \"during which\" thay cho \"an online meeting\" (vật).\n• Loại trừ: (D) who chỉ người; (A), (B) không phải đại từ quan hệ.",
+      "category": "pronouns-determiners"
+    },
+    {
+      "no": 129,
+      "part": 5,
+      "stem": "Patricia Park developed a proprietary ------- for Sprayeze, an all-organic cleaning compound.",
+      "stemVi": "Patricia Park đã phát triển một công thức độc quyền cho Sprayeze, một hợp chất tẩy rửa hoàn toàn hữu cơ.",
+      "options": [
+        {
+          "k": "A",
+          "text": "menu"
+        },
+        {
+          "k": "B",
+          "text": "formula"
+        },
+        {
+          "k": "C",
+          "text": "article"
+        },
+        {
+          "k": "D",
+          "text": "decision"
+        }
+      ],
+      "answer": "B",
+      "explanation": "• Chọn (B) formula: hợp chất tẩy rửa được làm theo công thức (formula) độc quyền.\n• Loại trừ: (A) thực đơn, (C) bài báo, (D) quyết định – không hợp.",
+      "category": "vocab-collocation"
+    },
+    {
+      "no": 130,
+      "part": 5,
+      "stem": "Rayel Pharmaceutical provides a list of its ------- and their affiliations on its Web site.",
+      "stemVi": "Rayel Pharmaceutical cung cấp danh sách các nhà nghiên cứu và đơn vị trực thuộc của họ trên website.",
+      "options": [
+        {
+          "k": "A",
+          "text": "research"
+        },
+        {
+          "k": "B",
+          "text": "researching"
+        },
+        {
+          "k": "C",
+          "text": "researched"
+        },
+        {
+          "k": "D",
+          "text": "researchers"
+        }
+      ],
+      "answer": "D",
+      "explanation": "• Chọn (D) researchers: \"their affiliations\" (đơn vị trực thuộc của họ) → cần danh từ chỉ người số nhiều.\n• Loại trừ: (A) danh từ chỉ việc nghiên cứu; (B), (C) không phải danh từ.",
+      "category": "word-form"
+    }
+  ],
   "part6": [
     {
       "id": "test-08-q131-134",
@@ -452,6 +1263,130 @@
           "answer": "D",
           "explanation": "• Loại trừ: (A )Dòng,hàng\n(B )các bước\n(C )tên",
           "category": "vocab-collocation"
+        }
+      ]
+    },
+    {
+      "id": "test-08-q143-146",
+      "startNo": 143,
+      "endNo": 146,
+      "part": 6,
+      "passageType": "part6",
+      "header": "Questions 143-146 refer to the following article.",
+      "enParagraphs": [
+        "DALLAS (July 28)—Zura Technology Solutions (ZTS) announced today that it has completed the ---(143)--- of an office building located at 425 Van Kirk Street here in Dallas. The building, most recently the headquarters of Brickhall Insurance, will serve as ZTS's ---(144)--- base of operations. The company's relocation from Fort Worth is expected to be complete by the end of the calendar year. ---(145)---. \"Our decision to acquire the building reflects ZTS's ongoing commitment to the Dallas area and will enable us to better serve our customers, business partners, and stakeholders,\" said Gloria Rubirosa, ZTS's CEO. \"From our new home in Dallas, we ---(146)--- to work hard to meet the needs of each and every one of our customers around the world.\""
+      ],
+      "viParagraphs": [
+        "DALLAS (28/7) — Hôm nay, Zura Technology Solutions (ZTS) thông báo đã hoàn tất việc (143: mua lại) một tòa nhà văn phòng tại số 425 Van Kirk Street, Dallas. Tòa nhà, gần đây nhất là trụ sở của Brickhall Insurance, sẽ trở thành cơ sở hoạt động (144: chính) của ZTS. Việc chuyển trụ sở từ Fort Worth dự kiến hoàn tất trước cuối năm dương lịch. (145: Ban lãnh đạo ZTS coi việc chuyển trụ sở là một bước đi chiến lược.) \"Quyết định mua tòa nhà thể hiện cam kết lâu dài của ZTS với khu vực Dallas và sẽ giúp chúng tôi phục vụ khách hàng, đối tác kinh doanh và các bên liên quan tốt hơn,\" bà Gloria Rubirosa, CEO của ZTS, cho biết. \"Từ ngôi nhà mới ở Dallas, chúng tôi (146: sẽ tiếp tục) nỗ lực đáp ứng nhu cầu của từng khách hàng trên toàn thế giới.\""
+      ],
+      "questions": [
+        {
+          "no": 143,
+          "part": 6,
+          "stem": "Blank 143",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "construction"
+            },
+            {
+              "k": "B",
+              "text": "cleaning"
+            },
+            {
+              "k": "C",
+              "text": "inspection"
+            },
+            {
+              "k": "D",
+              "text": "purchase"
+            }
+          ],
+          "answer": "D",
+          "explanation": "• Chọn (D) purchase: phía sau CEO nói \"Our decision to acquire the building\" → hoàn tất việc mua tòa nhà.\n• Loại trừ: (A) tòa nhà đã có sẵn (từng là trụ sở Brickhall); (B), (C) không khớp với \"acquire\".",
+          "category": "vocab-collocation"
+        },
+        {
+          "no": 144,
+          "part": 6,
+          "stem": "Blank 144",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "voluntary"
+            },
+            {
+              "k": "B",
+              "text": "primary"
+            },
+            {
+              "k": "C",
+              "text": "short-term"
+            },
+            {
+              "k": "D",
+              "text": "occasional"
+            }
+          ],
+          "answer": "B",
+          "explanation": "• Chọn (B) primary: công ty chuyển hẳn trụ sở về đây (\"our new home\") → cơ sở hoạt động chính.\n• Loại trừ: (C) ngắn hạn, (D) thỉnh thoảng – trái với \"relocation\"; (A) tự nguyện – sai nghĩa.",
+          "category": "vocab-collocation"
+        },
+        {
+          "no": 145,
+          "part": 6,
+          "stem": "Blank 145",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "ZTS's leadership team sees the move as strategic."
+            },
+            {
+              "k": "B",
+              "text": "For example, it provides a range of services to small businesses."
+            },
+            {
+              "k": "C",
+              "text": "There are only a few available sites in the Main Street District."
+            },
+            {
+              "k": "D",
+              "text": "Over 15,000 people are employed by ZTS worldwide."
+            }
+          ],
+          "answer": "A",
+          "explanation": "• Chọn (A): nối việc chuyển trụ sở (\"the move\") với lời CEO giải thích lý do chiến lược ngay sau đó.\n• Loại trừ: (B) \"For example\" không có ý trước để minh họa; (C) Main Street District không được nhắc; (D) lạc ý.",
+          "category": "p6-sentence"
+        },
+        {
+          "no": 146,
+          "part": 6,
+          "stem": "Blank 146",
+          "stemVi": "",
+          "options": [
+            {
+              "k": "A",
+              "text": "continued"
+            },
+            {
+              "k": "B",
+              "text": "continuing"
+            },
+            {
+              "k": "C",
+              "text": "would have continued"
+            },
+            {
+              "k": "D",
+              "text": "will continue"
+            }
+          ],
+          "answer": "D",
+          "explanation": "• Chọn (D) will continue: \"From our new home...\" nói về tương lai sau khi chuyển; câu cần động từ chính.\n• Loại trừ: (A) quá khứ; (B) V-ing không làm vị ngữ; (C) điều kiện quá khứ.",
+          "category": "verb-tense-voice"
         }
       ]
     }
