@@ -237,6 +237,10 @@
     ".rx-inline-resizer:hover::before,.rx-inline-resizer.drag::before{background:var(--brand)}" +
     ".rx-inline-resizer:hover::after,.rx-inline-resizer.drag::after{border-color:var(--brand);color:var(--brand)}" +
     ".rx-inline-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}" +
+    ".rx-inline-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0 10px;border-bottom:1px solid var(--line);margin-bottom:8px}" +
+    ".rx-inline-toolbar .rx-tools{margin-left:auto}" +
+    ".rx-part1-hide .part-h,.rx-sub11-hide .sub-h{display:none!important}" +
+    "@media (min-width:768px){.rx-in-iframe " + LH + "{padding-right:104px!important}}" +
     ".rx-inline-bi{display:none;margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);font-size:clamp(15px,calc(14px + 0.15625vw),16px);line-height:1.6}" +
     ".rx-inline-bi.on{display:block}" +
     "@media (max-width:960px){.rx-inline-split{grid-template-columns:minmax(0,1fr)!important;gap:16px}.rx-inline-resizer{display:none}.rx-inline-left,.rx-inline-right{max-height:none;padding:0}}";
@@ -1389,13 +1393,14 @@
     // Lấy cặp song ngữ trước khi thao tác DOM
     var pairs = typeof extractBiPairs === "function" ? extractBiPairs(panel) : [];
 
-    // Chèn split vào vị trí của .papers
-    papers.parentNode.insertBefore(split, papers);
-    left.appendChild(papers);
+    // Gộp tất cả nút điều khiển (Dịch bài, Dịch câu hỏi, Phòng đọc toàn màn hình, A-/A+) vào 1 dòng duy nhất
+    var sub11 = papers.closest(".sub");
+    var part1 = papers.closest(".part");
+    if (part1) part1.classList.add("rx-part1-hide");
+    if (sub11) sub11.classList.add("rx-sub11-hide");
 
-    // Nút Dịch song ngữ cho bài đọc ở cột trái
+    var toolbar = el("div", "rx-inline-toolbar");
     if (pairs.length) {
-      var lBar = el("div", "rx-inline-bar");
       var bBi = btn("rx-b", "📖 Dịch tiếng Việt", "Xem/ẩn bản dịch tiếng Việt");
       var biBox = el("div", "rx-inline-bi");
       pairs.forEach(function (pr) {
@@ -1409,14 +1414,10 @@
         biBox.classList.toggle("on", on);
         bBi.setAttribute("aria-pressed", on ? "true" : "false");
       };
-      lBar.appendChild(bBi);
-      left.insertBefore(lBar, papers);
+      toolbar.appendChild(bBi);
       left.appendChild(biBox);
     }
 
-    // Nút Dịch câu hỏi ở cột phải
-    var rBar = el("div", "rx-inline-bar");
-    rBar.appendChild(el("strong", null, "Câu hỏi"));
     var bQVi = btn("rx-b", "💡 Dịch câu hỏi", "Hiện/ẩn dịch tiếng Việt cho tất cả câu hỏi");
     bQVi.onclick = function () {
       var qs = quiz.querySelectorAll(".q");
@@ -1424,8 +1425,15 @@
       bQVi.setAttribute("aria-pressed", on ? "true" : "false");
       qs.forEach(function (qEl) { qEl.classList.toggle("peek-vi", on); });
     };
-    rBar.appendChild(bQVi);
-    right.appendChild(rBar);
+    toolbar.appendChild(bQVi);
+
+    var tools11 = sub11 && sub11.querySelector(".sub-h .rx-tools");
+    if (tools11) toolbar.appendChild(tools11);
+
+    // Chèn toolbar (dòng 2) + split vào vị trí của .papers
+    papers.parentNode.insertBefore(toolbar, papers);
+    papers.parentNode.insertBefore(split, papers);
+    left.insertBefore(papers, left.firstChild);
     right.appendChild(quiz);
 
     split.appendChild(left);
@@ -1478,6 +1486,7 @@
   }
 
   function init() {
+    if (window.parent && window.parent !== window) document.documentElement.classList.add("rx-in-iframe");
     markYard();
     // Gộp Song ngữ / Che bản dịch + Tối/Sáng (+ Tổng hợp nếu có) lên banner, bỏ thanh .bar lặp lại
     var heroLeft = document.querySelector(".hero-band .hero > div:first-child");
