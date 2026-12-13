@@ -697,7 +697,7 @@ function PassageGroupView({
 
       <div className="grid gap-5 lg:grid-cols-2">
         {/* Left: Passage */}
-        <div className="space-y-3 rounded-xl border border-slate-300 bg-white p-5 text-[15px] leading-relaxed text-slate-900 shadow-xs lg:max-h-[72vh] lg:overflow-y-auto">
+        <div className="space-y-3 self-start rounded-xl border border-slate-300 bg-white p-5 text-[15px] leading-relaxed text-slate-900 shadow-xs">
           {group.enParagraphs.map((p, idx) =>
             /^─+$/.test(p.trim()) ? (
               <hr key={idx} className="my-4 border-slate-300" />
