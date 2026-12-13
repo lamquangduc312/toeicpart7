@@ -82,9 +82,6 @@ export function SiteHeader({ slot }: { slot?: ReactNode } = {}) {
               </span>
             ) : null}
           </Link>
-          <Link to="/" hash="cach-hoc" className={tabCls("method")}>
-            Phương pháp
-          </Link>
           <HeaderAuthButton />
         </nav>
       </div>
