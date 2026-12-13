@@ -202,7 +202,16 @@
     H + ".box .code{display:block!important;-webkit-line-clamp:unset!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px!important;min-width:0}" +
     "@media (max-width:1100px){" + H + ".hero{grid-template-columns:minmax(0,1fr)!important}" + H + ".yard{justify-self:stretch!important}}" +
     "@media (max-width:760px){" + H + ".yard{grid-template-columns:repeat(3,minmax(0,1fr))!important}}" +
-    "@media (max-width:480px){" + H + ".yard{grid-template-columns:repeat(2,minmax(0,1fr))!important}}";
+    "@media (max-width:480px){" + H + ".yard{grid-template-columns:repeat(2,minmax(0,1fr))!important}}" +
+    // bỏ thanh tab lặp lại bên dưới banner; gộp Song ngữ / Che bản dịch + Sáng/Tối lên banner
+    ".bar{display:none!important}" +
+    ".rx-hero-ctrls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}" +
+    ".rx-hero-ctrls .mode{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22)}" +
+    ".rx-hero-ctrls .mode button{color:rgba(255,255,255,.85);padding:4px 10px;font-size:12px}" +
+    ".rx-hero-ctrls .mode button[aria-pressed=\"true\"]{background:#fff;color:var(--navy);font-weight:700}" +
+    ".rx-hero-ctrls .rx-theme{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#fff;padding:4px 10px;font-size:12px}" +
+    ".rx-hero-ctrls .rx-para-btn{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer}" +
+    ".rx-hero-ctrls .rx-para-btn:hover{background:rgba(255,255,255,.22)}";
 
   /* đầu bài gọn: bỏ "BÀI THỰC HÀNH", số bài thành huy hiệu cùng hàng tiêu đề, tiêu đề tiếng Anh ghép vào cùng câu
      sau dấu "—" (nhỏ, nhạt), hộp "NGUỒN …" dài thay bằng 2 nhãn ngắn: số văn bản · dải câu (nguồn đầy đủ ở tooltip) */
@@ -1316,9 +1325,24 @@
 
   function init() {
     markYard();
-    // nút tối/sáng trên thanh tab, cạnh "Song ngữ / Che bản dịch"
-    var barIn = document.querySelector(".bar-in");
-    if (barIn && !barIn.querySelector(".rx-theme")) barIn.appendChild(themeBtn());
+    // Gộp Song ngữ / Che bản dịch + Tối/Sáng (+ Tổng hợp nếu có) lên banner, bỏ thanh .bar lặp lại
+    var heroLeft = document.querySelector(".hero-band .hero > div:first-child");
+    var modeEl = document.querySelector(".bar .mode");
+    var paraTab = document.getElementById("tab-paraphrase");
+    if (heroLeft && !heroLeft.querySelector(".rx-hero-ctrls")) {
+      var ctrls = el("div", "rx-hero-ctrls");
+      if (modeEl) ctrls.appendChild(modeEl);
+      ctrls.appendChild(themeBtn());
+      if (paraTab) {
+        var pb = btn("rx-para-btn", "★ Tổng hợp", "Mở bảng tổng hợp thuật ngữ / Paraphrase");
+        pb.onclick = function () { paraTab.click(); };
+        ctrls.appendChild(pb);
+      }
+      heroLeft.appendChild(ctrls);
+    } else {
+      var barIn = document.querySelector(".bar-in");
+      if (barIn && !barIn.querySelector(".rx-theme")) barIn.appendChild(themeBtn());
+    }
     scan();
     var main = document.getElementById("main");
     if (main) new MutationObserver(scan).observe(main, { childList: true, subtree: true });
