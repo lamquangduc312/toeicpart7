@@ -629,6 +629,17 @@ function isCenteredPassageHeading(p: string): boolean {
   return /[A-Z]/.test(trimmed) && !/[a-z]/.test(trimmed);
 }
 
+function renderPassageHeader(header: string): ReactNode {
+  const m = header.match(/^(Questions?\s+\d+(?:\s*[-–]\s*\d+)?)(\s+.*)$/i);
+  if (!m) return header;
+  return (
+    <>
+      <strong className="font-bold text-slate-900">{m[1]}</strong>
+      <span className="font-normal text-slate-700">{m[2]}</span>
+    </>
+  );
+}
+
 function PassageGroupView({
   group,
   activeNoSet,
@@ -666,10 +677,11 @@ function PassageGroupView({
   return (
     <div className="rounded-3xl border-2 border-slate-200 bg-white p-4 shadow-sm sm:p-5">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-bold text-indigo-700">
             {badgeLabel}
           </span>
+          <span className="text-sm text-slate-700">{renderPassageHeader(group.header)}</span>
         </div>
         {group.viParagraphs.length > 0 ? (
           <button
