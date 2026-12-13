@@ -1366,12 +1366,14 @@
     resizer.title = "Kéo để điều chỉnh kích thước cột";
     var right = el("div", "rx-inline-right");
 
+    // Lấy cặp song ngữ trước khi thao tác DOM
+    var pairs = typeof extractBiPairs === "function" ? extractBiPairs(panel) : [];
+
     // Chèn split vào vị trí của .papers
     papers.parentNode.insertBefore(split, papers);
     left.appendChild(papers);
 
     // Nút Dịch song ngữ cho bài đọc ở cột trái
-    var pairs = collectBiPairs(panel);
     if (pairs.length) {
       var lBar = el("div", "rx-inline-bar");
       var bBi = btn("rx-b", "📖 Dịch tiếng Việt", "Xem/ẩn bản dịch tiếng Việt");
