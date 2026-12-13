@@ -192,9 +192,7 @@
     H + ".hero{padding-block:8px!important;gap:10px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important}" +
     H + ".hero>div:first-child{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 auto}" +
     // bỏ dòng "Chuyên đề…", mô tả phương pháp và hàng số liệu (9 bài · 45 câu hỏi · …)
-    H + ".eyebrow," + H + ".en-sub," + H + ".stats{display:none!important}" +
-    H + ".hero h1{font-size:clamp(14px,1.1vw,17px)!important;line-height:1.2!important;margin-top:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px}" +
-    H + ".hero h1 br{display:none}" + H + ".hero h1 span::before{content:'\\00a0'}" +
+    H + ".eyebrow," + H + ".en-sub," + H + ".stats," + H + ".hero h1{display:none!important}" +
     H + ".yard{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:5px!important;max-width:none!important;width:auto!important;overflow-x:auto!important}" +
     H + ".box{min-height:0!important;padding:4px 9px!important;flex:0 0 auto!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:5px!important;border-radius:8px!important}" +
     H + ".box:hover{transform:translateY(-1px)!important}" +
