@@ -97,7 +97,6 @@ function SynonymList({ synonyms }: { synonyms: { term: string; meaning?: string 
   };
   return (
     <div className="rounded-2xl border-2 border-indigo-100 bg-indigo-50/50 p-3">
-      <p className="mb-2 text-xs font-bold text-indigo-700">≈ Đồng nghĩa · gần nghĩa nhất trước</p>
       {withMeaning ? (
         <ol className="space-y-1">
           {top.map((s, i) => (
@@ -139,6 +138,31 @@ function SynonymList({ synonyms }: { synonyms: { term: string; meaning?: string 
           ))}
         </ol>
       )}
+    </div>
+  );
+}
+
+/** Hiển thị ví dụ, tự xuống dòng trước dấu gạch nối ( - / — ) phân tách câu tiếng Anh và nghĩa tiếng Việt. */
+function ExampleLines({ example, label = "Ví dụ:" }: { example: string; label?: string }) {
+  const parts = example
+    .split(/\s+[-–—]\s+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (parts.length <= 1) {
+    return (
+      <p>
+        <b>{label}</b> {example}
+      </p>
+    );
+  }
+  return (
+    <div className="space-y-1">
+      <p>
+        <b>{label}</b> {parts[0]}
+      </p>
+      {parts.slice(1).map((p, i) => (
+        <p key={i}>- {p}</p>
+      ))}
     </div>
   );
 }
@@ -606,7 +630,9 @@ export function VocabStudio({
                         </p>
                       ) : null}
                       {c.example ? (
-                        <p className="text-xs text-muted-foreground">Vd: {c.example}</p>
+                        <div className="text-xs text-muted-foreground">
+                          <ExampleLines example={c.example} label="Vd:" />
+                        </div>
                       ) : null}
                     </td>
                     <td className="p-3 align-top text-right">
@@ -708,16 +734,7 @@ export function VocabStudio({
               onClick={() => setFlipped((f) => !f)}
               className="cursor-pointer select-none px-5 pb-5 pt-5 text-center transition hover:bg-orange-50/40 sm:px-8 sm:pt-7"
             >
-              <div className="flex flex-wrap items-center justify-center gap-1.5">
-                <VocabStatusBadge status={vocabStatus(store.vocab[current.id])} className="text-[11px]" />
-                {current.groupLabel ? (
-                  <span className="inline-block rounded-full bg-primary/10 px-3 py-0.5 text-[11px] font-bold text-primary">
-                    {current.groupLabel}
-                  </span>
-                ) : null}
-              </div>
-
-              <h4 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+              <h4 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
                 {current.term}
               </h4>
               <div className="mt-2 flex flex-wrap items-center justify-center gap-2 text-sm">
@@ -760,7 +777,7 @@ export function VocabStudio({
 
               {flipped ? (
                 <div className="animate-pop mt-5 space-y-2.5 border-t-2 border-dashed border-orange-100 pt-4 text-left">
-                  <p className="text-base font-bold text-foreground">{current.meaning}</p>
+                  <p className="text-base font-normal text-foreground">{current.meaning}</p>
                   {current.synonyms && current.synonyms.length > 0 ? (
                     <SynonymList synonyms={current.synonyms} />
                   ) : current.paraphrases ? (
@@ -775,7 +792,7 @@ export function VocabStudio({
                   ) : null}
                   {current.example ? (
                     <div className="rounded-lg border border-border/70 bg-background p-3 text-sm text-muted-foreground">
-                      <b>Ví dụ:</b> {current.example}
+                      <ExampleLines example={current.example} />
                     </div>
                   ) : null}
                 </div>
