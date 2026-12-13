@@ -192,7 +192,7 @@
     H + ".hero{padding-block:10px!important;gap:clamp(12px,1.8vw,24px)!important;grid-template-columns:minmax(0,.78fr) minmax(0,1.45fr)!important;align-items:center!important}" +
     // bỏ dòng "Chuyên đề…", mô tả phương pháp và hàng số liệu (9 bài · 45 câu hỏi · …)
     H + ".eyebrow," + H + ".en-sub," + H + ".stats{display:none!important}" +
-    H + ".hero h1{font-size:clamp(18px,1.55vw,25px)!important;line-height:1.18!important;margin-top:0!important}" +
+    H + ".hero h1{font-size:clamp(15px,1.18vw,19px)!important;line-height:1.2!important;margin-top:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
     H + ".hero h1 br{display:none}" + H + ".hero h1 span::before{content:'\\00a0'}" +
     H + ".yard{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important;max-width:none!important;width:100%}" +
     H + ".box{min-height:0!important;padding:5px 8px!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important;gap:6px!important;border-radius:8px!important}" +
@@ -205,7 +205,7 @@
     "@media (max-width:480px){" + H + ".yard{grid-template-columns:repeat(2,minmax(0,1fr))!important}}" +
     // bỏ thanh tab lặp lại bên dưới banner; gộp Song ngữ / Che bản dịch + Sáng/Tối lên banner
     ".bar{display:none!important}" +
-    ".rx-hero-ctrls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}" +
+    ".rx-hero-ctrls{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}" +
     ".rx-hero-ctrls .mode{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22)}" +
     ".rx-hero-ctrls .mode button{color:rgba(255,255,255,.85);padding:4px 10px;font-size:12px}" +
     ".rx-hero-ctrls .mode button[aria-pressed=\"true\"]{background:#fff;color:var(--navy);font-weight:700}" +
