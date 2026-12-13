@@ -211,6 +211,11 @@
     ".rx-hero-ctrls .rx-theme{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#fff;padding:4px 10px;font-size:12px}" +
     ".rx-hero-ctrls .rx-para-btn{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer}" +
     ".rx-hero-ctrls .rx-para-btn:hover{background:rgba(255,255,255,.22)}" +
+    "@media (min-width:960px){.rx-in-iframe " + H + ".hero h1{display:none!important}}" +
+    H + ".hero .rx-tools{margin-left:auto;gap:5px;flex:0 0 auto}" +
+    H + ".hero .rx-tools .rx-b{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff;padding:4px 9px;font-size:12px}" +
+    H + ".hero .rx-tools .rx-b.pri{background:#2563EB;border-color:#60A5FA;color:#fff}" +
+    H + ".hero .rx-tools .rx-fsl," + H + ".hero .rx-tools .rx-fsv{color:rgba(255,255,255,.85)}" +
     // mục lục trái: thu gọn chiều ngang còn 46px (chỉ hiện số 1..5) để mở rộng không gian đọc
     ".layout{transition:grid-template-columns .18s ease,gap .18s ease;margin-top:8px!important}" +
     "main{padding-top:8px!important}" +
@@ -1401,12 +1406,20 @@
       if (/^1\.2\b/.test((a.textContent || "").trim())) a.style.display = "none";
     });
 
-    var toolbar = el("div", "rx-inline-toolbar");
     var tools11 = sub11 && sub11.querySelector(".sub-h .rx-tools");
-    if (tools11) toolbar.appendChild(tools11);
+    var heroEl = document.querySelector(".hero-band .hero");
+    if (tools11 && heroEl) {
+      panel._rxTools = tools11;
+      var oldTools = heroEl.querySelector(".rx-tools");
+      if (oldTools) oldTools.remove();
+      heroEl.appendChild(tools11);
+    } else if (tools11) {
+      var toolbar = el("div", "rx-inline-toolbar");
+      toolbar.appendChild(tools11);
+      papers.parentNode.insertBefore(toolbar, papers);
+    }
 
-    // Chèn toolbar + split vào vị trí của .papers
-    papers.parentNode.insertBefore(toolbar, papers);
+    // Chèn split vào vị trí của .papers
     papers.parentNode.insertBefore(split, papers);
     left.appendChild(papers);
     right.appendChild(quiz);
@@ -1489,7 +1502,17 @@
     }
     scan();
     var main = document.getElementById("main");
-    if (main) new MutationObserver(scan).observe(main, { childList: true, subtree: true });
+    if (main) new MutationObserver(function () {
+      scan();
+      var heroEl = document.querySelector(".hero-band .hero");
+      if (!heroEl) return;
+      var active = main.querySelector("section[role=tabpanel]:not([hidden])");
+      if (active && active._rxTools && active._rxTools.parentNode !== heroEl) {
+        var oldT = heroEl.querySelector(".rx-tools");
+        if (oldT) oldT.remove();
+        heroEl.appendChild(active._rxTools);
+      }
+    }).observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
