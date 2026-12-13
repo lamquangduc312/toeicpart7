@@ -1267,6 +1267,9 @@
   }
 
   function stripDocMarkers(panel) {
+    panel.querySelectorAll(".strat-t").forEach(function (t) {
+      if (/Original ETS Passages|Đề thi tiếng Anh gốc/i.test(t.textContent || "")) t.remove();
+    });
     panel.querySelectorAll(".papers .paper").forEach(function (paper) {
       var w = document.createTreeWalker(paper, NodeFilter.SHOW_TEXT, null);
       var node, toRemove = [];
