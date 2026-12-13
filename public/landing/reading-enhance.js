@@ -129,7 +129,23 @@
     ".rx-diag{margin-top:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);font-size:13px;line-height:1.5}" +
     ".rx-diag h4{margin:0 0 6px;font-size:13.5px;font-weight:700;color:var(--navy-ink)}" +
     ".rx-diag ul{margin:0;padding-left:18px;display:grid;gap:4px}" +
-    ".rx-diag-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}";
+    ".rx-diag-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}" +
+    /* 7 dạng câu hỏi + thanh nhịp 4 chặng + đánh dấu điểm giao thoa + ẩn 1.3 */
+    ".rx-qtype{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:600;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);margin-left:6px;white-space:nowrap}" +
+    ".rx-qtype.p1{border-color:#6ee7b7;color:#047857;background:rgba(16,185,129,.12)}" +
+    ".rx-qtype.p2{border-color:#93c5fd;color:#1d4ed8;background:rgba(59,130,246,.12)}" +
+    ".rx-qtype.p3{border-color:#fcd34d;color:#b45309;background:rgba(245,158,11,.12)}" +
+    "[data-theme=dark] .rx-qtype.p1{color:#6ee7b7}[data-theme=dark] .rx-qtype.p2{color:#93c5fd}[data-theme=dark] .rx-qtype.p3{color:#fcd34d}" +
+    ".rx-quiz-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}" +
+    ".rx-pace{display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:8px;font-size:11.5px}" +
+    ".rx-pace.on{display:grid}" +
+    ".rx-pace-s{padding:4px 6px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--muted);text-align:center;line-height:1.25}" +
+    ".rx-pace-s b{display:block;font-family:var(--f-mono);font-size:11px}" +
+    ".rx-pace-s.now{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 14%,var(--surface));color:var(--ink)}" +
+    "mark.rx-pin{background:#fef08a;color:#0f172a;padding:0 3px;border-radius:4px;cursor:pointer}" +
+    "[data-theme=dark] mark.rx-pin{background:#eab308;color:#0f172a}" +
+    ".rx-sub13-hold{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:10px;border:1px dashed var(--line);background:var(--surface);color:var(--muted);font-size:14px}" +
+    ".rx-sub13-masked>*:not(.sub-h):not(.rx-sub13-hold){display:none!important}";
     /* bấm giờ */
     ".rx-b.rx-go{background:var(--emerald);border-color:var(--emerald);color:#fff}.rx-b.rx-go:hover{color:#fff;filter:brightness(1.08)}" +
     ".rx-sum{font-family:var(--f-mono);font-size:11.5px}.rx-sum.bad{color:var(--bad)}.rx-sum.good{color:var(--ok)}" +
@@ -347,14 +363,94 @@
     document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
   })();
 
+  /* ---------- Phân loại 7 dạng câu hỏi & Cẩm nang chiến thuật ---------- */
+  var Q_TYPES = {
+    vocab:  { label: "Từ vựng",       time: "20–30s", pri: 1, cls: "p1", tip: "Ưu tiên #1: Đọc 1 câu chứa từ, che từ tự đoán nghĩa rồi lắp 4 đáp án." },
+    purpose:{ label: "Mục đích",      time: "25–35s", pri: 2, cls: "p1", tip: "Ưu tiên #2: Thường nằm ở 3–5 dòng đầu Văn bản 1 (tiêu đề, SUBJECT, mở đầu)." },
+    insert: { label: "Điền câu",      time: "35–45s", pri: 3, cls: "p2", tip: "Ưu tiên #3: Bắt đại từ (this, these, such) và từ nối, đọc kẹp câu trước & sau." },
+    detail: { label: "Chi tiết",      time: "35–50s", pri: 4, cls: "p2", tip: "Ưu tiên #4: Gạch từ khóa câu hỏi, nhảy thẳng tới đoạn chứa từ khóa & đối chiếu paraphrase." },
+    not:    { label: "NOT TRUE",      time: "55–65s", pri: 5, cls: "p3", tip: "Ưu tiên #5: Kiểm tra số liệu/tên riêng trước, gạch bỏ 3 phương án đúng." },
+    infer:  { label: "Suy luận",      time: "60–70s", pri: 6, cls: "",   tip: "Suy luận 1 bước từ dữ kiện; tránh đáp án cực đoan (all, always, never, only)." },
+    cross:  { label: "Liên kết chéo", time: "60–75s", pri: 7, cls: "",   tip: "Tìm mẩu tin gốc ở Văn bản 2–3 rồi bắc cầu ngược lên bảng/lịch ở Văn bản 1." }
+  };
+
+  function classifyQuestion(stem, idx, total) {
+    var s = (stem || "").toLowerCase();
+    if (/closest in meaning|the word\s+["'“]|the phrase\s+["'“]/.test(s)) return Q_TYPES.vocab;
+    if (/positions?\s+marked|\[\s*1\s*\]|sentence best belong/.test(s)) return Q_TYPES.insert;
+    if (/\bnot\b|except\b|not true|not mentioned|not indicated/.test(s)) return Q_TYPES.not;
+    if (/purpose|why\s+(?:did|was|is|has|are)|mainly\s+about|intended\s+for/.test(s)) return Q_TYPES.purpose;
+    if (/infer|imply|suggest|most likely|probably/.test(s)) return Q_TYPES.infer;
+    if (/\bboth\b|documents?\b|according to the .*(?:and|with)/.test(s) || (total >= 4 && idx >= total - 2)) return Q_TYPES.cross;
+    return Q_TYPES.detail;
+  }
+
+  function openStrategyModal() {
+    var bg = el("div", "rx-modal-bg");
+    var m = el("div", "rx-modal");
+    var h = el("div", "rx-modal-h");
+    h.appendChild(el("strong", null, "⚡ Chiến thuật Thực chiến Đoạn đôi & Đoạn ba (5 phút)"));
+    var bClose = btn("rx-b rx-ic", "✕");
+    bClose.onclick = function () { bg.remove(); };
+    h.appendChild(bClose);
+    var b = el("div", "rx-modal-b");
+    b.innerHTML =
+      "<p style='font-weight:700;margin-bottom:6px'>Quy trình 4 bước cuốn chiếu (tổng 5:00 – 5:15)</p>" +
+      "<ul style='margin:0 0 14px;padding-left:18px;display:grid;gap:4px'>" +
+      "<li><b>0:00–0:15 · Bản đồ văn bản:</b> Lướt tiêu đề, người gửi/nhận để biết vai trò từng văn bản.</li>" +
+      "<li><b>0:15–1:45 · Văn bản 1 + Câu 1–2:</b> Đọc câu hỏi 1–2 trước, đọc kỹ Văn bản 1 để chốt ngay.</li>" +
+      "<li><b>1:45–3:30 · Văn bản 2 + Câu 3:</b> Đọc câu 3, đọc Văn bản 2 & 📌 Đánh dấu điểm giao thoa (giá, ngày, mã, tên).</li>" +
+      "<li><b>3:30–5:15 · Văn bản 3 + Câu 4–5:</b> Đọc Văn bản 3 và bắc cầu ngược lên Văn bản 1–2 cho câu liên kết chéo.</li>" +
+      "</ul>" +
+      "<p style='font-weight:700;margin-bottom:6px'>Thứ tự ưu tiên 7 dạng câu hỏi</p>" +
+      "<ul style='margin:0;padding-left:18px;display:grid;gap:5px'>" +
+      "<li><b>#1 Từ vựng (20–30s):</b> Đọc 1 câu chứa từ, che từ tự đoán nghĩa rồi thay 4 đáp án.</li>" +
+      "<li><b>#2 Mục đích / Ý chính (25–35s):</b> Xem 3–5 dòng đầu Văn bản 1 (SUBJECT, mở đầu).</li>" +
+      "<li><b>#3 Điền câu [1]–[4] (35–45s):</b> Bắt đại từ/từ nối, đọc kẹp câu trước & câu sau.</li>" +
+      "<li><b>#4 Chi tiết trực tiếp (35–50s):</b> Bắt từ khóa, nhảy thẳng tới câu chứa tin & paraphrase.</li>" +
+      "<li><b>#5 NOT TRUE (55–65s):</b> Kiểm tra số liệu/tên riêng trước, gạch bỏ 3 phương án đúng.</li>" +
+      "<li><b>#6 Suy luận (60–70s):</b> Suy luận 1 bước trực tiếp; loại bỏ từ cực đoan (all, always, never).</li>" +
+      "<li><b>#7 Liên kết chéo (60–75s):</b> Tìm tin ở Văn bản 2–3 rồi bắc cầu ngược lên bảng/lịch Văn bản 1.</li>" +
+      "</ul>";
+    m.appendChild(h); m.appendChild(b); bg.appendChild(m);
+    bg.onclick = function (e) { if (e.target === bg) bg.remove(); };
+    document.body.appendChild(bg);
+  }
+
+  function pinSelection(container) {
+    var sel = window.getSelection();
+    if (!sel || !sel.rangeCount || sel.isCollapsed) return false;
+    var r = sel.getRangeAt(0);
+    if (!container.contains(r.commonAncestorContainer)) return false;
+    try {
+      var mark = document.createElement("mark");
+      mark.className = "rx-pin";
+      mark.title = "Điểm giao thoa (bấm để bỏ đánh dấu)";
+      mark.onclick = function () {
+        var p = mark.parentNode;
+        while (mark.firstChild) p.insertBefore(mark.firstChild, mark);
+        p.removeChild(mark);
+        p.normalize();
+      };
+      r.surroundContents(mark);
+      sel.removeAllRanges();
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
   /* ---------- B. bản dịch câu hỏi bên phải ---------- */
   function enhanceQuiz(quiz) {
     if (quiz.dataset.rx) return;
     quiz.dataset.rx = "1";
     var panel = quiz.closest("section[role=tabpanel]") || document;
-    quiz.querySelectorAll(".q").forEach(function (q) {
+    var qList = quiz.querySelectorAll(".q");
+    qList.forEach(function (q, qIdx) {
       var noEl = q.querySelector(".q-no");
       var no = noEl ? noEl.textContent.trim() : "";
+      var stemText = (q.querySelector(".q-stem") ? q.querySelector(".q-stem").textContent : "");
+      var qt = classifyQuestion(stemText, qIdx, qList.length);
       var card = no && panel.querySelector('.qt-card[data-no="' + no + '"]');
       if (!card) return;
       var stemVi = card.querySelector(".stem .vi-t");
@@ -386,6 +482,9 @@
       q.classList.add("rx-bi");
       var qHead = en.querySelector(".q-head");
       if (qHead) {
+        var qtPill = el("span", "rx-qtype " + qt.cls, qt.label + " · " + qt.time);
+        qtPill.title = qt.tip;
+        qHead.insertBefore(qtPill, qHead.querySelector(".rx-qpeek") || null);
         var pk = btn("rx-qpeek", "💡", "Xem nhanh bản dịch câu hỏi");
         pk.onclick = function (e) { e.stopPropagation(); q.classList.toggle("peek-vi"); };
         qHead.appendChild(pk);
@@ -531,9 +630,11 @@
       bDic.onclick = function () { openDictModal(raw, ex, panel, n); };
       var bAdd = btn("rx-b pri", "Thêm từ");
       bAdd.onclick = function () { openAddWordModal(raw, ex, null, panel, n); };
+      var bPin = btn("rx-b", "📌 Đánh dấu", "Tô sáng điểm giao thoa (giá, ngày, tên, mã)");
+      bPin.onclick = function () { pinSelection(cols); selBar.classList.remove("on"); };
       var bX = btn("rx-b rx-ic", "✕");
       bX.onclick = function () { selBar.classList.remove("on"); };
-      [bSpk, bDic, bAdd, bX].forEach(function (b) { selBar.appendChild(b); });
+      [bSpk, bDic, bAdd, bPin, bX].forEach(function (b) { selBar.appendChild(b); });
       selBar.classList.add("on");
     }
     cols.addEventListener("mouseup", onSelectPassage);
@@ -1228,6 +1329,18 @@
     if (rushedWrong.length) {
       ul.appendChild(el("li", null, "Đọc hơi vội (<20s) ở câu: " + rushedWrong.join(", ") + " — dễ dính bẫy chi tiết."));
     }
+    var byType = {};
+    rows.forEach(function (r, idx) {
+      var qEl = panel.querySelectorAll(".quiz .q")[idx];
+      var qt = classifyQuestion(qEl && qEl.querySelector(".q-stem") ? qEl.querySelector(".q-stem").textContent : "", idx, rows.length);
+      if (!byType[qt.label]) byType[qt.label] = { ok: 0, total: 0 };
+      byType[qt.label].total++;
+      if (r.ok) byType[qt.label].ok++;
+    });
+    var weakTypes = Object.keys(byType).filter(function (k) { return byType[k].ok < byType[k].total; });
+    if (weakTypes.length) {
+      ul.appendChild(el("li", null, "Dạng câu cần luyện thêm: " + weakTypes.map(function (k) { return k + " (" + byType[k].ok + "/" + byType[k].total + ")"; }).join(", ") + "."));
+    }
     box.appendChild(ul);
 
     var acts = el("div", "rx-diag-acts");
@@ -1432,8 +1545,111 @@
 
     // Chèn split vào vị trí của .papers
     papers.parentNode.insertBefore(split, papers);
+
+    // Thanh chọn chữ ngay trên cột trái (Đọc · Tra từ · Thêm từ · 📌 Đánh dấu)
+    var iSelBar = el("div", "rx-selbar");
+    var lessonNo = (panel.id || "").replace(/\D+/g, "") || "1";
+    function onInlineSelect() {
+      var sel = window.getSelection();
+      var raw = sel ? sel.toString().trim() : "";
+      if (!raw || raw.length > 60 || /[\r\n]/.test(raw)) return;
+      var anchor = sel && sel.anchorNode ? sel.anchorNode.textContent || "" : "";
+      var sents = anchor.split(/(?<=[.!?])\s+/);
+      var ex = sents.find(function (s) { return s.toLowerCase().indexOf(raw.toLowerCase()) >= 0; }) || anchor;
+      ex = ex.trim().slice(0, 260);
+      iSelBar.innerHTML = "";
+      iSelBar.appendChild(el("span", "term", "“" + raw + "”"));
+      var bS = btn("rx-b", "🔊 Đọc"); bS.onclick = function () { speakEn(raw, 1.0); };
+      var bD = btn("rx-b", "Tra từ"); bD.onclick = function () { openDictModal(raw, ex, panel, lessonNo); };
+      var bA = btn("rx-b pri", "Thêm từ"); bA.onclick = function () { openAddWordModal(raw, ex, null, panel, lessonNo); };
+      var bP = btn("rx-b", "📌 Đánh dấu"); bP.onclick = function () { pinSelection(papers); iSelBar.classList.remove("on"); };
+      var bC = btn("rx-b rx-ic", "✕"); bC.onclick = function () { iSelBar.classList.remove("on"); };
+      [bS, bD, bA, bP, bC].forEach(function (x) { iSelBar.appendChild(x); });
+      iSelBar.classList.add("on");
+    }
+    papers.addEventListener("mouseup", onInlineSelect);
+    papers.addEventListener("touchend", onInlineSelect);
+
+    // Thanh đầu cột phải: ⚡ Chiến thuật + ⏱ Bấm giờ 5 phút + Thanh nhịp 4 chặng
+    var qBar = el("div", "rx-quiz-bar");
+    var bStrat = btn("rx-b", "⚡ Chiến thuật", "Mở cẩm nang 4 bước cuốn chiếu & 7 dạng câu hỏi");
+    bStrat.onclick = openStrategyModal;
+    var bTimer = btn("rx-b rx-go", "⏱ Bấm giờ 5 phút", "Bắt đầu tính giờ theo 4 chặng cuốn chiếu");
+    var paceBar = el("div", "rx-pace");
+    var stages = [
+      { t: "0:00–0:15", name: "Bản đồ 3 VB", max: 15 },
+      { t: "0:15–1:45", name: "Văn bản 1 + C1–2", max: 105 },
+      { t: "1:45–3:30", name: "Văn bản 2 + C3", max: 210 },
+      { t: "3:30–5:15", name: "Văn bản 3 + C4–5", max: 9999 }
+    ];
+    var stageEls = stages.map(function (st) {
+      var d = el("div", "rx-pace-s");
+      d.appendChild(el("b", null, st.t));
+      d.appendChild(el("span", null, st.name));
+      paceBar.appendChild(d);
+      return d;
+    });
+    var tClock = el("span", "rx-fsv");
+    tClock.style.display = "none";
+    var tId = 0, tSec = 0;
+    function paintPace(sec) {
+      var m = Math.floor(sec / 60), s = sec % 60;
+      tClock.textContent = m + ":" + (s < 10 ? "0" : "") + s;
+      var activeIdx = stages.findIndex(function (st) { return sec < st.max; });
+      if (activeIdx < 0) activeIdx = 3;
+      stageEls.forEach(function (d, i) { d.classList.toggle("now", i === activeIdx); });
+    }
+    bTimer.onclick = function () {
+      if (tId) {
+        clearInterval(tId); tId = 0;
+        bTimer.textContent = "⏱ Bấm giờ 5 phút";
+        paceBar.classList.remove("on");
+        tClock.style.display = "none";
+        return;
+      }
+      tSec = 0;
+      bTimer.textContent = "⏹ Dừng";
+      paceBar.classList.add("on");
+      tClock.style.display = "inline";
+      paintPace(0);
+      tId = setInterval(function () { tSec++; paintPace(tSec); }, 1000);
+    };
+    qBar.appendChild(bStrat);
+    qBar.appendChild(bTimer);
+    qBar.appendChild(tClock);
+
+    left.appendChild(iSelBar);
     left.appendChild(papers);
+    right.appendChild(qBar);
+    right.appendChild(paceBar);
     right.appendChild(quiz);
+
+    // Ẩn tóm tắt 1.3 lúc đang làm bài → tự mở khi làm xong hết câu hỏi (hoặc bấm Mở xem ngay)
+    var sub13 = null;
+    panel.querySelectorAll(".sub").forEach(function (s) {
+      var h = s.querySelector(".sub-h");
+      if (h && /^1\.3\b/.test((h.textContent || "").trim())) sub13 = s;
+    });
+    if (sub13 && !sub13.querySelector(".rx-sub13-hold")) {
+      var hold = el("div", "rx-sub13-hold");
+      hold.appendChild(el("span", null, "🔒 Tóm tắt & hướng dẫn 1.3 tự mở sau khi bạn hoàn thành các câu hỏi."));
+      var bUnlock = btn("rx-b", "Mở xem ngay");
+      function unlock13() {
+        sub13.classList.remove("rx-sub13-masked");
+        hold.style.display = "none";
+      }
+      bUnlock.onclick = unlock13;
+      hold.appendChild(bUnlock);
+      sub13.classList.add("rx-sub13-masked");
+      sub13.appendChild(hold);
+      quiz.addEventListener("click", function () {
+        setTimeout(function () {
+          var totalQ = quiz.querySelectorAll(".q").length;
+          var doneQ = quiz.querySelectorAll(".q.rx-answered, .q .opt.rx-pick, .q .opt.selected").length;
+          if (totalQ > 0 && doneQ >= totalQ) unlock13();
+        }, 60);
+      });
+    }
 
     split.appendChild(left);
     split.appendChild(resizer);
