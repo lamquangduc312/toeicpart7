@@ -230,10 +230,12 @@
     "}" +
     "@media (max-width:960px){.rx-toc-btn{display:none!important}}" +
     // bố cục 2 cột ngay trên trang Landing: trái = Văn bản 1-2-3 xếp dọc cuộn được, phải = Câu hỏi + dịch tiếng Việt, giữa = thanh kéo đổi kích thước
-    ".rx-inline-split{display:grid;grid-template-columns:minmax(0,calc(var(--rx-inline-split,58) * 1%)) 10px minmax(0,1fr);gap:0;align-items:start;margin-top:8px}" +
-    ".rx-inline-left{min-width:0;max-height:76vh;overflow-y:auto;padding-right:6px;overscroll-behavior:contain}" +
+    ".rx-inline-split{display:grid;grid-template-columns:minmax(0,calc(var(--rx-inline-split,58) * 1%)) 10px minmax(0,1fr);gap:0;align-items:start;margin-top:4px}" +
+    ".rx-inline-left{min-width:0;padding-right:8px}" +
     ".rx-inline-left .papers{display:flex!important;flex-direction:column!important;gap:14px!important;grid-template-columns:none!important}" +
-    ".rx-inline-right{min-width:0;max-height:76vh;overflow-y:auto;padding-left:6px;overscroll-behavior:contain}" +
+    ".rx-inline-right{min-width:0;padding-left:8px;position:sticky;top:12px;align-self:start}" +
+    ".rx-inline-right .q.rx-bi{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}" +
+    ".rx-inline-right .rx-qvi{border-left:0!important;border-top:1px dashed var(--line);padding-left:0!important;padding-top:10px}" +
     ".rx-inline-resizer{height:100%;min-height:240px;cursor:col-resize;position:relative;touch-action:none;user-select:none}" +
     ".rx-inline-resizer::before{content:'';position:absolute;top:0;bottom:0;left:4px;width:2px;background:var(--line)}" +
     ".rx-inline-resizer::after{content:'⋮';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 1px;font-size:13px;line-height:1;color:var(--muted)}" +
@@ -247,7 +249,7 @@
     "@media (min-width:768px){.rx-in-iframe " + LH + "{padding-right:104px!important}}" +
     ".rx-inline-bi{display:none;margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);font-size:clamp(15px,calc(14px + 0.15625vw),16px);line-height:1.6}" +
     ".rx-inline-bi.on{display:block}" +
-    "@media (max-width:960px){.rx-inline-split{grid-template-columns:minmax(0,1fr)!important;gap:16px}.rx-inline-resizer{display:none}.rx-inline-left,.rx-inline-right{max-height:none;padding:0}}";
+    "@media (max-width:960px){.rx-inline-split{grid-template-columns:minmax(0,1fr)!important;gap:16px}.rx-inline-resizer{display:none}.rx-inline-left,.rx-inline-right{position:static;padding:0}}";
 
   /* đầu bài gọn: bỏ "BÀI THỰC HÀNH", số bài thành huy hiệu cùng hàng tiêu đề, tiêu đề tiếng Anh ghép vào cùng câu
      sau dấu "—" (nhỏ, nhạt), hộp "NGUỒN …" dài thay bằng 2 nhãn ngắn: số văn bản · dải câu (nguồn đầy đủ ở tooltip) */
