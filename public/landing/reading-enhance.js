@@ -253,12 +253,16 @@
     "}" +
     "@media (max-width:960px){.rx-toc-btn{display:none!important}}" +
     // bố cục 2 cột ngay trên trang Landing: trái = Văn bản 1-2-3 xếp dọc cuộn được, phải = Câu hỏi + dịch tiếng Việt, giữa = thanh kéo đổi kích thước
-    ".rx-inline-split{display:grid;grid-template-columns:minmax(0,calc(var(--rx-inline-split,58) * 1%)) 10px minmax(0,1fr);gap:0;align-items:start;margin-top:4px}" +
+    ".rx-inline-split{display:grid;grid-template-columns:minmax(0,calc(var(--rx-inline-split,50) * 1%)) 10px minmax(0,1fr);gap:0;align-items:start;margin-top:4px}" +
     ".rx-inline-left{min-width:0;padding-right:8px}" +
     ".rx-inline-left .papers{display:flex!important;flex-direction:column!important;gap:14px!important;grid-template-columns:none!important}" +
     ".rx-inline-right{min-width:0;padding-left:8px;position:sticky;top:12px;align-self:start}" +
-    ".rx-inline-right .q.rx-bi{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}" +
-    ".rx-inline-right .rx-qvi{border-left:0!important;border-top:1px dashed var(--line);padding-left:0!important;padding-top:10px}" +
+    ".rx-inline-right .q.rx-bi{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:0 14px!important;padding:12px 14px!important}" +
+    ".rx-inline-right .rx-qvi{border-left:1px dashed var(--line)!important;border-top:0!important;padding-left:14px!important;padding-top:0!important}" +
+    ".rx-inline-right .q-stem,.rx-inline-right .rx-qvi-stem{font-size:clamp(14.5px,1.05vw,16px)!important;line-height:1.45!important}" +
+    ".rx-inline-right .opt,.rx-inline-right .rx-qvi-opt{font-size:clamp(13.5px,.98vw,15px)!important;line-height:1.45!important;padding:6px 10px!important;min-height:36px!important}" +
+    ".rx-inline-right .quiz-h{margin:0!important;padding:0!important;border:0!important}" +
+    "@media (max-width:720px){.rx-inline-right .q.rx-bi{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}.rx-inline-right .rx-qvi{border-left:0!important;border-top:1px dashed var(--line)!important;padding-left:0!important;padding-top:10px!important}}" +
     ".rx-inline-resizer{height:100%;min-height:240px;cursor:col-resize;position:relative;touch-action:none;user-select:none}" +
     ".rx-inline-resizer::before{content:'';position:absolute;top:0;bottom:0;left:4px;width:2px;background:var(--line)}" +
     ".rx-inline-resizer::after{content:'⋮';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 1px;font-size:13px;line-height:1;color:var(--muted)}" +
@@ -400,7 +404,7 @@
     if (/\bnot\b|except\b|not true|not mentioned|not indicated/.test(s)) return Q_TYPES.not;
     if (/purpose|why\s+(?:did|was|is|has|are)|mainly\s+about|intended\s+for/.test(s)) return Q_TYPES.purpose;
     if (/infer|imply|suggest|most likely|probably/.test(s)) return Q_TYPES.infer;
-    if (/\bboth\b|documents?\b|according to the .*(?:and|with)/.test(s) || (total >= 4 && idx >= total - 2)) return Q_TYPES.cross;
+    if (/\bboth\b|documents\b|according to the .*(?:and|with)/.test(s) || (total >= 4 && idx >= total - 2)) return Q_TYPES.cross;
     return Q_TYPES.detail;
   }
 
@@ -1537,7 +1541,7 @@
     var quiz = panel.querySelector(".quiz");
     if (!papers || !quiz || panel.querySelector(".rx-inline-split")) return;
     var split = el("div", "rx-inline-split");
-    var saved = parseFloat(get("rx-inline-split", "58"));
+    var saved = parseFloat(get("rx-inline-split", "50"));
     if (isFinite(saved)) split.style.setProperty("--rx-inline-split", String(Math.min(75, Math.max(35, saved))));
 
     var left = el("div", "rx-inline-left");
@@ -1642,10 +1646,15 @@
     qBar.appendChild(bStrat);
     qBar.appendChild(bTimer);
     qBar.appendChild(tClock);
+    var quizH = quiz.querySelector(".quiz-h");
+    if (quizH) {
+      quizH.style.marginLeft = "auto";
+      qBar.appendChild(quizH);
+    }
 
-    // Lộ trình làm bài theo thứ tự ưu tiên: Mục đích -> Chi tiết -> Từ vựng -> ...
+    // Lộ trình làm bài gọn (1–2 dòng): Mục đích -> Chi tiết -> Từ vựng -> ...
     var planBar = el("div", "rx-plan");
-    planBar.appendChild(el("span", "rx-plan-lbl", "🎯 Thứ tự làm bài:"));
+    planBar.appendChild(el("span", "rx-plan-lbl", "🎯 Thứ tự:"));
     var planItems = Array.prototype.map.call(quiz.querySelectorAll(".q"), function (qEl, idx) {
       var noEl = qEl.querySelector(".q-no");
       return {
@@ -1659,7 +1668,8 @@
       };
     }).sort(function (a, b) { return a.pri - b.pri || a.idx - b.idx; });
     var planChips = planItems.map(function (it) {
-      var chip = btn("rx-plan-chip", "Câu " + it.no + " (" + it.type + " → " + it.doc.replace(" + đối chiếu ", "+") + ")", "Đọc " + it.doc + " · Định mức " + it.time);
+      var shortDoc = it.doc.replace(/Văn bản\s*/g, "VB").replace(" + đối chiếu ", "+");
+      var chip = btn("rx-plan-chip", it.no + " · " + it.type + " (" + shortDoc + ")", "Đọc " + it.doc + " · Định mức " + it.time);
       chip.onclick = function () {
         it.qEl.scrollIntoView({ behavior: "smooth", block: "center" });
       };
