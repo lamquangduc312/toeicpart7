@@ -109,6 +109,51 @@ function renderDocumentBody(
   let i = 0;
   while (i < lines.length) {
     const cur = lines[i]!;
+    // Multi-column pipe table (e.g. "Venue | City | Date | Time" with 2+ consecutive rows of equal column count)
+    if (cur.includes("|") && !/^—\s*\[\d+\]\s*—$/.test(cur.trim())) {
+      const firstCols = cur.split("|").map((s) => s.trim());
+      if (firstCols.length >= 2) {
+        const pipeRows: string[][] = [firstCols];
+        let j = i + 1;
+        while (j < lines.length && lines[j]!.includes("|")) {
+          const cols = lines[j]!.split("|").map((s) => s.trim());
+          if (cols.length !== firstCols.length) break;
+          pipeRows.push(cols);
+          j++;
+        }
+        if (pipeRows.length >= 2) {
+          blocks.push(
+            <div key={`ptbl-${i}`} className="my-2 overflow-x-auto">
+              <table className="w-full border-collapse border border-slate-500 text-sm">
+                <thead>
+                  <tr className="bg-slate-50">
+                    {pipeRows[0]!.map((col, cIdx) => (
+                      <th key={cIdx} className="border border-slate-500 px-2.5 py-1.5 text-left font-bold text-slate-950">
+                        {renderScheduleCell(col, revealedClues)}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {pipeRows.slice(1).map((row, rIdx) => (
+                    <tr key={rIdx}>
+                      {row.map((cell, cIdx) => (
+                        <td key={cIdx} className="border border-slate-500 px-2.5 py-1.5 align-top text-slate-900">
+                          {renderScheduleCell(cell, revealedClues)}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>,
+          );
+          i = j;
+          continue;
+        }
+      }
+    }
+
     if (PAIR_ROW_RE.test(cur.trim()) && !/^—\s*\[\d+\]\s*—$/.test(cur.trim())) {
       const rows: { left: string; right: string; raw: string }[] = [];
       while (i < lines.length) {
@@ -593,11 +638,13 @@ export function PassageDocumentSegment({
       : null;
   const twoLineArticle =
     !articleMatch &&
-    /\barticle\b/i.test(header) &&
+    /(?:\barticle\b|\breview\b|\breport\b)/i.test(header) &&
     lines.length >= 3 &&
     lines[0]!.trim().length <= 70 &&
     !/[.,;]$/.test(lines[0]!.trim()) &&
-    (/^By\s+.+$/i.test(lines[1]!.trim()) || (lines[1]!.trim().length <= 35 && !/[.,;]$/.test(lines[1]!.trim()) && /^[A-ZÀ-Ỹ]/.test(lines[1]!.trim())));
+    (/^By\s+.+$/i.test(lines[1]!.trim()) ||
+      /^Tác giả:\s*.+$/i.test(lines[1]!.trim()) ||
+      (/\barticle\b/i.test(header) && lines[1]!.trim().length <= 35 && !/[.,;]$/.test(lines[1]!.trim()) && /^[A-ZÀ-Ỹ]/.test(lines[1]!.trim())));
   if (articleMatch || twoLineArticle) {
     const artTitle = articleMatch ? articleMatch[1]! : lines[0]!.trim();
     const artAuthor = articleMatch ? articleMatch[2]! : lines[1]!.trim();
