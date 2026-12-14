@@ -194,9 +194,31 @@ function VocabPage() {
     };
   }, [tab, studiedBySlug, vocabSlugsKey, customKey]);
 
-  // Từ chuyên đề đứng trước (được ưu tiên khi lấy từ mới), sau đó 14 nhóm từ.
+  // Từ vựng lưu từ ET24 / câu sai (slug không nằm trong 16 chuyên đề)
+  const extraCustomCards = useMemo<VocabCardData[]>(() => {
+    const topicSlugs = new Set(TOPICS.map((t) => t.slug));
+    return Object.values(store.customVocab)
+      .filter((c) => !topicSlugs.has(c.slug))
+      .map((c) => ({
+        id: c.id,
+        term: c.term,
+        ipa: c.ipa,
+        pos: c.pos,
+        meaning: c.meaning,
+        collocations: c.collocations,
+        example: c.example,
+        groupLabel: c.lessonLabel || "ET24 Collocations",
+        synonyms: c.synonyms.map((t) => ({ term: t })),
+        antonyms: c.antonyms,
+      }));
+  }, [store.customVocab]);
+
+  // Từ chuyên đề + từ lưu từ ET24 đứng trước (được ưu tiên khi lấy từ mới), sau đó 14 nhóm từ.
   // Hàng đợi trong VocabStudio tự lọc: hay quên → đến hạn → tối đa 10 từ mới/ngày.
-  const todayCards = useMemo(() => [...todayTopicCards, ...allGroupCards], [todayTopicCards, allGroupCards]);
+  const todayCards = useMemo(
+    () => [...extraCustomCards, ...todayTopicCards, ...allGroupCards],
+    [extraCustomCards, todayTopicCards, allGroupCards]
+  );
   const todaySlugCount = useMemo(
     () => new Set(todayTopicCards.map((c) => c.id.slice(0, c.id.indexOf(":")))).size,
     [todayTopicCards]
