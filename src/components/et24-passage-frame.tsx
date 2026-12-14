@@ -527,6 +527,37 @@ export function PassageDocumentSegment({
     );
   }
 
+  // Invitation frame (centered bold title + full-width divider + body + grouped metadata lines)
+  const isInvitation =
+    /\binvitation\b/i.test(header) &&
+    lines.length >= 2 &&
+    lines[0]!.trim().length <= 80 &&
+    !/[.,;]$/.test(lines[0]!.trim()) &&
+    !EMAIL_HEADER_RE.test(lines[0]!.trim());
+  if (isInvitation) {
+    const titleLine = lines[0]!.trim();
+    const rest = lines.slice(1);
+    const metaStart = rest.findIndex((l) => /^[^•:]{2,40}:\s+\S/.test(l.trim()) && !/^https?:/i.test(l.trim()));
+    const hasTrailingMeta =
+      metaStart >= 0 && rest.slice(metaStart).every((l) => /^[^•:]{2,40}:\s+\S/.test(l.trim()) && !/^https?:/i.test(l.trim()));
+    const bodyLines = hasTrailingMeta ? rest.slice(0, metaStart) : rest;
+    const metaLines = hasTrailingMeta ? rest.slice(metaStart) : [];
+
+    return (
+      <div className="overflow-hidden border border-slate-500 bg-white text-[15px] leading-relaxed text-slate-900 shadow-xs">
+        <div className="border-b border-slate-500 px-5 py-2.5 text-center font-bold text-slate-950">
+          {renderPassageText(titleLine, revealedClues, isVi)}
+        </div>
+        <div className="space-y-3.5 p-5">
+          {renderDocumentBody(bodyLines, revealedClues, isVi)}
+          {metaLines.length > 0 ? (
+            <div className="space-y-0.5 pt-0.5">{renderDocumentBody(metaLines, revealedClues, isVi)}</div>
+          ) : null}
+        </div>
+      </div>
+    );
+  }
+
   const isUnboxed =
     passageType === "single" && /\b(notice|product\s+review|review|article|letter|memo)\b/i.test(header);
 
