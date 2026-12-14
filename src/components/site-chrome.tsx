@@ -105,10 +105,10 @@ export function SiteFooter() {
   );
 }
 
-export function Page({ children }: { children: ReactNode }) {
+export function Page({ children, hideHeader = false }: { children: ReactNode; hideHeader?: boolean }) {
   return (
     <div className="min-h-screen font-sans text-foreground">
-      <SiteHeader />
+      {hideHeader ? null : <SiteHeader />}
       {children}
       <SiteFooter />
     </div>

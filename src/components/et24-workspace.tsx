@@ -307,11 +307,7 @@ export function Et24Workspace({
     >
       <div className={isFullscreen ? "mx-auto w-full max-w-[1600px]" : ""}>
       {/* Top sticky control bar */}
-      <div
-        className={`et24-sticky-bar sticky ${
-          isFullscreen ? "top-0" : "top-[var(--header-h,0px)]"
-        } z-20 mb-6 rounded-2xl border-2 border-amber-200 bg-white/95 px-3 py-2.5 shadow-sm backdrop-blur`}
-      >
+      <div className="et24-sticky-bar sticky top-0 z-20 mb-6 rounded-2xl border-2 border-amber-200 bg-white/95 px-3 py-2.5 shadow-sm backdrop-blur">
         <div className="flex items-center justify-between gap-2 overflow-x-auto [scrollbar-width:none]">
           <div className="flex shrink-0 items-center gap-2">
             <Link

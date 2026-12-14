@@ -53,7 +53,7 @@ function Et24CategoryPage() {
   const current = sets[setIdx];
 
   return (
-    <Page>
+    <Page hideHeader={Boolean(current)}>
       <Et24GmailGate>
         {!validCat ? (
           <div className="mx-auto max-w-xl px-4 py-12 text-center">

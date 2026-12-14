@@ -47,7 +47,7 @@ function Et24TestPage() {
   }, [testId]);
 
   return (
-    <Page>
+    <Page hideHeader={Boolean(test)}>
       <Et24GmailGate>
         {err ? (
           <div className="mx-auto max-w-xl px-4 py-12 text-center">
