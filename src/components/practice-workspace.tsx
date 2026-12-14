@@ -837,8 +837,8 @@ function Lines({
   const cls = variant === "passage" ? "read-passage" : variant === "vi" ? "read-vi" : "read-body space-y-2";
   const stripDocTag = (s: string) => s.replace(/\s*\(DOCUMENT\s+\d+\s+OF\s+\d+\)/gi, "").trim();
 
-  // Nếu là bài đọc ET24 (hoặc có dấu phân cách ────────) và không đang tìm highlight từ vựng → dùng khung đề thi TOEIC
-  if (variant === "passage" && !highlightTerm && items.every((x) => typeof x === "string")) {
+  // Nếu là bài đọc hoặc bản dịch ET24 (có dấu phân cách ────────) và không đang tìm highlight từ vựng → dùng khung đề thi TOEIC
+  if ((variant === "passage" || variant === "vi") && !highlightTerm && items.every((x) => typeof x === "string")) {
     const cleanLines = (items as string[])
       .map(stripDocTag)
       .filter((s) => s.length > 0 && !/^\[ORIGINAL ETS PASSAGES/i.test(s));
@@ -851,6 +851,7 @@ function Lines({
               key={idx}
               lines={seg}
               passageType={segs.length >= 3 ? "triple" : segs.length === 2 ? "double" : "single"}
+              isVi={variant === "vi"}
             />
           ))}
         </div>
