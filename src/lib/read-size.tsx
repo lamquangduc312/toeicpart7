@@ -87,6 +87,32 @@ export function useReadSize() {
     [sizes]
   );
 
+  const bumpPassage = useCallback(
+    (d: number) => {
+      const clamp = (n: number) => Math.min(READ_FS_MAX, Math.max(READ_FS_MIN, n));
+      try {
+        window.localStorage.setItem(FS_KEY, String(clamp(sizes.fs + d)));
+      } catch {
+        // bỏ qua
+      }
+      window.dispatchEvent(new Event(EVENT));
+    },
+    [sizes.fs]
+  );
+
+  const bumpQuestion = useCallback(
+    (d: number) => {
+      const clamp = (n: number) => Math.min(READ_FS_MAX, Math.max(READ_FS_MIN, n));
+      try {
+        window.localStorage.setItem(QFS_KEY, String(clamp(sizes.qfs + d)));
+      } catch {
+        // bỏ qua
+      }
+      window.dispatchEvent(new Event(EVENT));
+    },
+    [sizes.qfs]
+  );
+
   const reset = useCallback(() => {
     try {
       window.localStorage.removeItem(FS_KEY);
@@ -97,7 +123,7 @@ export function useReadSize() {
     window.dispatchEvent(new Event(EVENT));
   }, []);
 
-  return { fs: sizes.fs, qfs: sizes.qfs, custom, bump, reset };
+  return { fs: sizes.fs, qfs: sizes.qfs, custom, bump, bumpPassage, bumpQuestion, reset };
 }
 
 /** Nhóm nút A− [cỡ] A+ gọn, dùng trên thanh tiêu đề bài đọc. Bấm vào số để về cỡ mặc định. */

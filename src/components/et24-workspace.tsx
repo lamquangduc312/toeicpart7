@@ -27,6 +27,7 @@ import {
   type Et24Test,
 } from "@/lib/et24";
 import { recordEt24AnswersBatch, recordEt24Round, useProgress, type Et24AnswerEntry } from "@/lib/progress";
+import { READ_FS_MAX, READ_FS_MIN, useReadSize } from "@/lib/read-size";
 import { useThemeMode } from "@/lib/theme";
 
 export type Et24Mode = "full" | "part5" | "part6" | "part7" | "wrong" | "category";
@@ -50,6 +51,7 @@ export function Et24Workspace({
   initialCategory,
 }: Et24WorkspaceProps) {
   const store = useProgress();
+  const { fs, qfs, bumpPassage, bumpQuestion } = useReadSize();
 
   const defaultMode: Et24Mode = useMemo(() => {
     if (initialCategory) return "category";
@@ -475,6 +477,60 @@ export function Et24Workspace({
               </button>
             ) : null}
 
+            {/* Chỉnh cỡ chữ Đề & Câu hỏi */}
+            <div className="hidden items-center gap-1.5 md:flex">
+              <div
+                className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-2 py-1 text-[11px] font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                title="Tăng/giảm cỡ chữ đoạn văn / đề bài"
+              >
+                <span className="text-slate-500 dark:text-slate-400">Đề</span>
+                <button
+                  type="button"
+                  disabled={fs <= READ_FS_MIN}
+                  onClick={() => bumpPassage(-1)}
+                  aria-label="Giảm cỡ chữ đề"
+                  className="rounded px-1 font-bold hover:bg-slate-100 disabled:opacity-40 dark:hover:bg-slate-700"
+                >
+                  A−
+                </button>
+                <span className="tabular-nums text-[11px]">{fs}</span>
+                <button
+                  type="button"
+                  disabled={fs >= READ_FS_MAX}
+                  onClick={() => bumpPassage(1)}
+                  aria-label="Tăng cỡ chữ đề"
+                  className="rounded px-1 font-bold hover:bg-slate-100 disabled:opacity-40 dark:hover:bg-slate-700"
+                >
+                  A+
+                </button>
+              </div>
+              <div
+                className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-2 py-1 text-[11px] font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                title="Tăng/giảm cỡ chữ câu hỏi & đáp án"
+              >
+                <span className="text-slate-500 dark:text-slate-400">Câu hỏi</span>
+                <button
+                  type="button"
+                  disabled={qfs <= READ_FS_MIN}
+                  onClick={() => bumpQuestion(-1)}
+                  aria-label="Giảm cỡ chữ câu hỏi"
+                  className="rounded px-1 font-bold hover:bg-slate-100 disabled:opacity-40 dark:hover:bg-slate-700"
+                >
+                  A−
+                </button>
+                <span className="tabular-nums text-[11px]">{qfs}</span>
+                <button
+                  type="button"
+                  disabled={qfs >= READ_FS_MAX}
+                  onClick={() => bumpQuestion(1)}
+                  aria-label="Tăng cỡ chữ câu hỏi"
+                  className="rounded px-1 font-bold hover:bg-slate-100 disabled:opacity-40 dark:hover:bg-slate-700"
+                >
+                  A+
+                </button>
+              </div>
+            </div>
+
             {!submitted ? (
               <button
                 type="button"
@@ -809,7 +865,7 @@ function PassageGroupView({
 
       <div className="grid gap-5 lg:grid-cols-2">
         {/* Left: Passage */}
-        <div className="space-y-4 self-start">
+        <div className="et24-passage-scale space-y-4 self-start">
           {splitPassageSegments(group.enParagraphs).map((seg, sIdx) => (
             <PassageDocumentSegment
               key={sIdx}
@@ -883,7 +939,7 @@ function QuestionCard({
       }`}
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <p className="text-[15px] font-medium leading-relaxed text-slate-900">
+        <p className="read-q font-medium leading-relaxed text-slate-900">
           <span className="mr-1.5 inline-block rounded-md bg-slate-900 px-1.5 py-0.5 text-xs font-extrabold text-white">
             {q.label ?? q.no}
           </span>
@@ -919,7 +975,7 @@ function QuestionCard({
               type="button"
               disabled={reveal}
               onClick={() => onPick(opt.k)}
-              className={`flex items-start gap-2 rounded-xl border px-3 py-2.5 text-left text-sm transition ${cls}`}
+              className={`read-opt flex items-start gap-2 rounded-xl border px-3 py-2.5 text-left transition ${cls}`}
             >
               <span className="font-extrabold">({opt.k})</span>
               <span className="flex-1">
