@@ -1,7 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { DictionaryModal } from "@/components/dictionary-drawer";
-import { cleanTermForLookup, longmanUrl, openDictTab, oxfordUrl, speakEnglish } from "@/lib/dictionary";
+import {
+  cleanTermForLookup,
+  extractLookupKeywords,
+  longmanUrl,
+  openDictTab,
+  oxfordUrl,
+  speakEnglish,
+} from "@/lib/dictionary";
 import { optionKey, typingTarget } from "@/lib/keys";
 import {
   buildVocabQueue,
@@ -300,6 +307,7 @@ export function VocabStudio({
 
   // Quiz state
   const [quizPicked, setQuizPicked] = useState<string | null>(null);
+  const [selectedKw, setSelectedKw] = useState<string | null>(null);
 
   useEffect(() => {
     writeUiPref(storageKey, { mode, scope });
@@ -869,43 +877,77 @@ export function VocabStudio({
               )}
             </div>
 
-            {/* Thanh dưới thẻ – 1 dòng: cụm Tra cứu */}
-            <div className="flex flex-nowrap items-center justify-center gap-1.5 overflow-x-auto whitespace-nowrap [scrollbar-width:none] border-t-2 border-dashed border-orange-100 bg-orange-50/50 px-3 py-3 dark:border-slate-700 dark:bg-slate-800/70 sm:px-6">
-              <div className="flex shrink-0 items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setDictTerm(current.term)}
-                  title="Tra từ ngay trên webapp (bấm Back để quay lại)"
-                  className="btn btn-sm border-2 border-b-[3px] border-emerald-300 bg-emerald-50 px-2.5 text-emerald-800 hover:bg-emerald-100 dark:border-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-200 dark:hover:bg-emerald-900/80"
-                >
-                  Tra từ
-                </button>
-                <button
-                  type="button"
-                  onClick={() => openDictTab(longmanUrl(current.term))}
-                  title="Tra Longman (Ctrl + Space)"
-                  className="btn btn-sm border-2 border-b-[3px] border-sky-300 bg-sky-50 px-2.5 text-sky-800 hover:bg-sky-100 dark:border-sky-700 dark:bg-sky-950/70 dark:text-sky-200 dark:hover:bg-sky-900/80"
-                >
-                  Longman
-                </button>
-                <button
-                  type="button"
-                  onClick={() => openDictTab(oxfordUrl(current.term))}
-                  title="Tra Oxford (Ctrl + Enter)"
-                  className="btn btn-sm border-2 border-b-[3px] border-blue-300 bg-blue-50 px-2.5 text-blue-800 hover:bg-blue-100 dark:border-blue-700 dark:bg-blue-950/70 dark:text-blue-200 dark:hover:bg-blue-900/80"
-                >
-                  Oxford
-                </button>
-                {current.context ? (
-                  <button
-                    type="button"
-                    onClick={() => setContextCard(current)}
-                    className="btn btn-sm border-2 border-b-[3px] border-amber-300 bg-amber-50 px-2.5 text-amber-900 hover:bg-amber-100 dark:border-amber-700 dark:bg-amber-950/60 dark:text-amber-200 dark:hover:bg-amber-900/70"
-                  >
-                    <span className="hidden sm:inline">📖 </span>Ngữ cảnh
-                  </button>
-                ) : null}
-              </div>
+            {/* Thanh dưới thẻ – 1 dòng: cụm Tra cứu (+ chọn từ khóa nếu là cụm collocation) */}
+            <div className="flex flex-wrap items-center justify-center gap-2 border-t-2 border-dashed border-orange-100 bg-orange-50/50 px-3 py-3 dark:border-slate-700 dark:bg-slate-800/70 sm:px-6">
+              {(() => {
+                const kws = extractLookupKeywords(current.term);
+                const activeKw =
+                  selectedKw && kws.includes(selectedKw)
+                    ? selectedKw
+                    : kws.length > 1
+                    ? kws[kws.length - 1]
+                    : current.term;
+                return (
+                  <>
+                    {kws.length > 1 ? (
+                      <div className="flex flex-wrap items-center justify-center gap-1 text-xs">
+                        <span className="font-semibold text-slate-500 dark:text-slate-300">
+                          Từ khóa:
+                        </span>
+                        {kws.map((kw) => (
+                          <button
+                            key={kw}
+                            type="button"
+                            onClick={() => setSelectedKw(kw)}
+                            className={`rounded-md border px-2 py-0.5 font-semibold transition ${
+                              activeKw === kw
+                                ? "border-sky-600 bg-sky-600 text-white"
+                                : "border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                            }`}
+                          >
+                            {kw}
+                          </button>
+                        ))}
+                      </div>
+                    ) : null}
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setDictTerm(current.term)}
+                        title="Tra từ ngay trên webapp (bấm Back để quay lại)"
+                        className="btn btn-sm border-2 border-b-[3px] border-emerald-300 bg-emerald-50 px-2.5 text-emerald-800 hover:bg-emerald-100 dark:border-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-200 dark:hover:bg-emerald-900/80"
+                      >
+                        Tra từ
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => openDictTab(longmanUrl(activeKw))}
+                        title={`Tra "${activeKw}" trên Longman (Ctrl + Space)`}
+                        className="btn btn-sm border-2 border-b-[3px] border-sky-300 bg-sky-50 px-2.5 text-sky-800 hover:bg-sky-100 dark:border-sky-700 dark:bg-sky-950/70 dark:text-sky-200 dark:hover:bg-sky-900/80"
+                      >
+                        Longman{kws.length > 1 ? ` (${activeKw})` : ""}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => openDictTab(oxfordUrl(activeKw))}
+                        title={`Tra "${activeKw}" trên Oxford (Ctrl + Enter)`}
+                        className="btn btn-sm border-2 border-b-[3px] border-blue-300 bg-blue-50 px-2.5 text-blue-800 hover:bg-blue-100 dark:border-blue-700 dark:bg-blue-950/70 dark:text-blue-200 dark:hover:bg-blue-900/80"
+                      >
+                        Oxford{kws.length > 1 ? ` (${activeKw})` : ""}
+                      </button>
+                      {current.context ? (
+                        <button
+                          type="button"
+                          onClick={() => setContextCard(current)}
+                          className="btn btn-sm border-2 border-b-[3px] border-amber-300 bg-amber-50 px-2.5 text-amber-900 hover:bg-amber-100 dark:border-amber-700 dark:bg-amber-950/60 dark:text-amber-200 dark:hover:bg-amber-900/70"
+                        >
+                          <span className="hidden sm:inline">📖 </span>Ngữ cảnh
+                        </button>
+                      ) : null}
+                    </div>
+                  </>
+                );
+              })()}
             </div>
 
             {flipped ? (

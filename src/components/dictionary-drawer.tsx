@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   cleanTermForLookup,
+  extractLookupKeywords,
   longmanUrl,
   lookupWordOnline,
   openDictTab,
@@ -29,14 +30,20 @@ interface DictionaryModalProps {
  * Hỗ trợ nút Back của trình duyệt/điện thoại (history.pushState) và Esc để quay lại đúng chỗ đang học.
  */
 export function DictionaryModal({ term, onClose, onAddWord }: DictionaryModalProps) {
+  const keywords = useMemo(() => extractLookupKeywords(term), [term]);
+  const [activeQuery, setActiveQuery] = useState(term);
   const [data, setData] = useState<DictLookupResult | null>(null);
   const [loading, setLoading] = useState(true);
   const closedByPop = useRef(false);
 
   useEffect(() => {
+    setActiveQuery(term);
+  }, [term]);
+
+  useEffect(() => {
     let cancelled = false;
     setLoading(true);
-    void lookupWordOnline(term).then((res) => {
+    void lookupWordOnline(activeQuery).then((res) => {
       if (!cancelled) {
         setData(res);
         setLoading(false);
@@ -45,7 +52,7 @@ export function DictionaryModal({ term, onClose, onAddWord }: DictionaryModalPro
     return () => {
       cancelled = true;
     };
-  }, [term]);
+  }, [activeQuery]);
 
   // Hỗ trợ nút Back trình duyệt + Esc
   useEffect(() => {
@@ -74,11 +81,14 @@ export function DictionaryModal({ term, onClose, onAddWord }: DictionaryModalPro
   const playAudio = () => {
     if (data?.audioUrl) {
       const a = new Audio(data.audioUrl);
-      void a.play().catch(() => speakEnglish(term, 1.0));
+      void a.play().catch(() => speakEnglish(activeQuery, 1.0));
     } else {
-      speakEnglish(term, 1.0);
+      speakEnglish(activeQuery, 1.0);
     }
   };
+
+  const externalQuery =
+    activeQuery === term && keywords.length > 1 ? keywords[keywords.length - 1] : activeQuery;
 
   return (
     <div
@@ -92,15 +102,15 @@ export function DictionaryModal({ term, onClose, onAddWord }: DictionaryModalPro
         className="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border-2 border-orange-100 bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-orange-100 bg-orange-50/50 px-4 py-3 sm:px-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-orange-100 bg-orange-50/50 px-4 py-3 dark:border-slate-700 dark:bg-slate-800/80 sm:px-5">
           <div className="min-w-0">
-            <h3 className="truncate font-display text-xl font-extrabold text-slate-800">
-              {data?.term || cleanTermForLookup(term) || term}
+            <h3 className="truncate font-display text-xl font-extrabold text-slate-800 dark:text-white">
+              {data?.term || cleanTermForLookup(activeQuery) || activeQuery}
             </h3>
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              {data?.ipa ? <span className="ipa text-base text-sky-800">{data.ipa}</span> : null}
+              {data?.ipa ? <span className="ipa text-base text-sky-800 dark:text-sky-300">{data.ipa}</span> : null}
               {data?.pos ? (
-                <span className="rounded bg-indigo-50 px-2 py-0.5 font-semibold text-indigo-700">
+                <span className="rounded bg-sky-50 px-2 py-0.5 font-semibold text-sky-700 dark:bg-sky-950/60 dark:text-sky-200">
                   {data.pos}
                 </span>
               ) : null}
@@ -110,15 +120,15 @@ export function DictionaryModal({ term, onClose, onAddWord }: DictionaryModalPro
             <button
               type="button"
               onClick={playAudio}
-              className="btn btn-sm border-2 border-b-[3px] border-sky-300 bg-sky-50 text-sky-800 hover:bg-sky-100"
+              className="btn btn-sm border-2 border-b-[3px] border-sky-300 bg-sky-50 text-sky-800 hover:bg-sky-100 dark:border-sky-700 dark:bg-sky-950/70 dark:text-sky-200 dark:hover:bg-sky-900/80"
               title="Nghe phát âm"
             >
               🔊 Đọc
             </button>
             <button
               type="button"
-              onClick={() => speakEnglish(term, 0.8)}
-              className="btn btn-sm border-2 border-b-[3px] border-teal-300 bg-teal-50 text-teal-800 hover:bg-teal-100"
+              onClick={() => speakEnglish(activeQuery, 0.8)}
+              className="btn btn-sm border-2 border-b-[3px] border-teal-300 bg-teal-50 text-teal-800 hover:bg-teal-100 dark:border-teal-700 dark:bg-teal-950/70 dark:text-teal-200 dark:hover:bg-teal-900/80"
               title="Đọc chậm"
             >
               🐢
@@ -128,6 +138,37 @@ export function DictionaryModal({ term, onClose, onAddWord }: DictionaryModalPro
             </button>
           </div>
         </div>
+
+        {keywords.length > 1 ? (
+          <div className="flex flex-wrap items-center gap-1.5 border-b border-border bg-muted/40 px-4 py-2 text-xs dark:bg-slate-900/90 sm:px-5">
+            <span className="font-semibold text-slate-600 dark:text-slate-300">Tra từ khóa:</span>
+            <button
+              type="button"
+              onClick={() => setActiveQuery(term)}
+              className={`rounded-lg border px-2 py-0.5 font-semibold transition ${
+                activeQuery === term
+                  ? "border-sky-600 bg-sky-600 text-white"
+                  : "border-border bg-background text-slate-700 hover:bg-secondary dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              }`}
+            >
+              Cả cụm
+            </button>
+            {keywords.map((kw) => (
+              <button
+                key={kw}
+                type="button"
+                onClick={() => setActiveQuery(kw)}
+                className={`rounded-lg border px-2 py-0.5 font-semibold transition ${
+                  activeQuery === kw
+                    ? "border-sky-600 bg-sky-600 text-white"
+                    : "border-border bg-background text-slate-700 hover:bg-secondary dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                }`}
+              >
+                {kw}
+              </button>
+            ))}
+          </div>
+        ) : null}
 
         <div className="flex-1 space-y-4 overflow-y-auto p-4 text-sm sm:p-5">
           {loading ? (
@@ -221,21 +262,23 @@ export function DictionaryModal({ term, onClose, onAddWord }: DictionaryModalPro
           ) : null}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t-2 border-orange-100 bg-orange-50/40 px-4 py-3 sm:px-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t-2 border-orange-100 bg-orange-50/40 px-4 py-3 dark:border-slate-700 dark:bg-slate-800/80 sm:px-5">
           <div className="flex items-center gap-1.5">
             <button
               type="button"
-              onClick={() => openDictTab(longmanUrl(term))}
-              className="btn btn-sm border-2 border-b-[3px] border-indigo-300 bg-indigo-50 text-indigo-800 hover:bg-indigo-100"
+              onClick={() => openDictTab(longmanUrl(externalQuery))}
+              title={`Tra "${externalQuery}" trên Longman`}
+              className="btn btn-sm border-2 border-b-[3px] border-sky-300 bg-sky-50 text-sky-800 hover:bg-sky-100 dark:border-sky-700 dark:bg-sky-950/70 dark:text-sky-200 dark:hover:bg-sky-900/80"
             >
-              Longman
+              Longman{keywords.length > 1 ? ` (${externalQuery})` : ""}
             </button>
             <button
               type="button"
-              onClick={() => openDictTab(oxfordUrl(term))}
-              className="btn btn-sm border-2 border-b-[3px] border-blue-300 bg-blue-50 text-blue-800 hover:bg-blue-100"
+              onClick={() => openDictTab(oxfordUrl(externalQuery))}
+              title={`Tra "${externalQuery}" trên Oxford`}
+              className="btn btn-sm border-2 border-b-[3px] border-blue-300 bg-blue-50 text-blue-800 hover:bg-blue-100 dark:border-blue-700 dark:bg-blue-950/70 dark:text-blue-200 dark:hover:bg-blue-900/80"
             >
-              Oxford
+              Oxford{keywords.length > 1 ? ` (${externalQuery})` : ""}
             </button>
           </div>
           {onAddWord ? (

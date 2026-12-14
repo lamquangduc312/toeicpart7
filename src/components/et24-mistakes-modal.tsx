@@ -3,7 +3,13 @@ import { BookOpen, ChevronDown, ChevronUp } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { DictionaryModal } from "@/components/dictionary-drawer";
 import { loadEt24Test } from "@/data/et24";
-import { longmanUrl, openDictTab, oxfordUrl, speakEnglish } from "@/lib/dictionary";
+import {
+  extractLookupKeywords,
+  longmanUrl,
+  openDictTab,
+  oxfordUrl,
+  speakEnglish,
+} from "@/lib/dictionary";
 import {
   ET24_CATEGORIES,
   type Et24PassageGroup,
@@ -36,6 +42,7 @@ export function Et24MistakesModal({
   const [err, setErr] = useState<string | null>(null);
   const [openPassages, setOpenPassages] = useState<Record<number, boolean>>({});
   const [dictTerm, setDictTerm] = useState<string | null>(null);
+  const [selectedKwByKey, setSelectedKwByKey] = useState<Record<string, string>>({});
 
   const sortedRecords = useMemo(
     () =>
@@ -337,6 +344,11 @@ export function Et24MistakesModal({
                         {q.vocab.map((v) => {
                           const savedId = customVocabId("et24", q.no, v.term);
                           const isSaved = !!store.customVocab[savedId];
+                          const keywords = extractLookupKeywords(v.term);
+                          const kwKey = `${q.no}:${v.term}`;
+                          const activeKw =
+                            selectedKwByKey[kwKey] ??
+                            (keywords.length > 1 ? keywords[keywords.length - 1] : v.term);
                           return (
                             <div
                               key={v.term}
@@ -356,12 +368,35 @@ export function Et24MistakesModal({
                                     Collocations: {v.colloc}
                                   </p>
                                 ) : null}
+                                {keywords.length > 1 ? (
+                                  <div className="mt-2 flex flex-wrap items-center gap-1 text-xs">
+                                    <span className="font-semibold text-slate-500 dark:text-slate-400">
+                                      Từ khóa tra:
+                                    </span>
+                                    {keywords.map((kw) => (
+                                      <button
+                                        key={kw}
+                                        type="button"
+                                        onClick={() =>
+                                          setSelectedKwByKey((prev) => ({ ...prev, [kwKey]: kw }))
+                                        }
+                                        className={`rounded-md border px-2 py-0.5 font-semibold transition ${
+                                          activeKw === kw
+                                            ? "border-sky-600 bg-sky-600 text-white"
+                                            : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                                        }`}
+                                      >
+                                        {kw}
+                                      </button>
+                                    ))}
+                                  </div>
+                                ) : null}
                               </div>
                               <div className="flex flex-wrap items-center gap-1.5 pt-1">
                                 <button
                                   type="button"
                                   onClick={() => speakEnglish(v.term, 1.0)}
-                                  title="Nghe phát âm chuẩn"
+                                  title="Nghe phát âm chuẩn cả cụm"
                                   className="btn btn-sm border-2 border-b-[3px] border-sky-300 bg-sky-50 px-2 text-sky-800 hover:bg-sky-100 dark:border-sky-700 dark:bg-sky-950/70 dark:text-sky-200 dark:hover:bg-sky-900/80"
                                 >
                                   🔊 Đọc
@@ -369,7 +404,7 @@ export function Et24MistakesModal({
                                 <button
                                   type="button"
                                   onClick={() => speakEnglish(v.term, 0.8)}
-                                  title="Nghe đọc chậm"
+                                  title="Nghe đọc chậm cả cụm"
                                   className="btn btn-sm border-2 border-b-[3px] border-teal-300 bg-teal-50 px-2 text-teal-800 hover:bg-teal-100 dark:border-teal-700 dark:bg-teal-950/70 dark:text-teal-200 dark:hover:bg-teal-900/80"
                                 >
                                   🐢 Chậm
@@ -384,17 +419,19 @@ export function Et24MistakesModal({
                                 </button>
                                 <button
                                   type="button"
-                                  onClick={() => openDictTab(longmanUrl(v.term))}
+                                  onClick={() => openDictTab(longmanUrl(activeKw))}
+                                  title={`Tra "${activeKw}" trên Longman`}
                                   className="btn btn-sm btn-white"
                                 >
-                                  Longman
+                                  Longman{keywords.length > 1 ? ` (${activeKw})` : ""}
                                 </button>
                                 <button
                                   type="button"
-                                  onClick={() => openDictTab(oxfordUrl(v.term))}
+                                  onClick={() => openDictTab(oxfordUrl(activeKw))}
+                                  title={`Tra "${activeKw}" trên Oxford`}
                                   className="btn btn-sm btn-white"
                                 >
-                                  Oxford
+                                  Oxford{keywords.length > 1 ? ` (${activeKw})` : ""}
                                 </button>
                                 <button
                                   type="button"

@@ -34,6 +34,31 @@ export function openDictTab(url: string): void {
   }, 0);
 }
 
+const DICT_STOP_WORDS = new Set([
+  "a", "an", "the", "in", "on", "at", "to", "for", "of", "with", "by", "from",
+  "and", "or", "as", "into", "onto", "upon", "about", "over", "under",
+  "between", "among", "through", "during", "before", "after", "is", "are",
+  "be", "was", "were", "been", "being", "it", "its", "this", "that", "these",
+  "those", "your", "our", "their", "my", "his", "her",
+]);
+
+/** Tách các từ khóa chính trong cụm collocation (lọc bỏ từ nối/giới từ) để tra từ điển chính xác. */
+export function extractLookupKeywords(raw: string): string[] {
+  const clean = cleanTermForLookup(raw);
+  if (!clean) return [];
+  const words = clean.split(/\s+/).filter(Boolean);
+  if (words.length <= 1) return words;
+  const seen = new Set<string>();
+  const filtered: string[] = [];
+  for (const w of words) {
+    const low = w.toLowerCase();
+    if (DICT_STOP_WORDS.has(low) || seen.has(low)) continue;
+    seen.add(low);
+    filtered.push(w);
+  }
+  return filtered.length > 0 ? filtered : words;
+}
+
 /** Làm sạch chuỗi thuật ngữ (bỏ phần ghi chú trong ngoặc, dấu gạch chéo...) để tra từ điển chính xác. */
 export function cleanTermForLookup(raw: string): string {
   const firstVariant = raw.split("/")[0] ?? raw;
