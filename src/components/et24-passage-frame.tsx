@@ -6,8 +6,8 @@ export interface ClueMark {
   label: string;
 }
 
-const EMAIL_HEADER_RE = /^(To|From|Date|Sent|Subject|Re|Cc|Bcc|Attachments?):\s*(.*)$/i;
-const CHAT_LINE_RE = /^([^:()[\]]+?)\s+([(\[]?\d{1,2}:\d{2}(?:\s*(?:A\.?M\.?|P\.?M\.?))?[)\]]?)\s*:\s*(.+)$/i;
+const EMAIL_HEADER_RE = /^(To|From|Date|Sent|Subject|Re|Cc|Bcc|Attachments?|Đến|Từ|Ngày|Ngày gửi|Gửi|Chủ đề|Đính kèm|Tệp đính kèm|Bản sao):\s*(.*)$/i;
+const CHAT_LINE_RE = /^([^:()[\]]+?)\s+([(\[]?\d{1,2}:\d{2}(?:\s*(?:A\.?M\.?|P\.?M\.?|sáng|chiều|trưa|tối|SA|CH))?[)\]]?)\s*:\s*(.+)$/i;
 const PAIR_ROW_RE = /^(.+?)\s+—\s+(.+)$/;
 const WEB_URL_RE = /^(?:https?:\/\/|www\.)\S+$/i;
 
@@ -57,7 +57,7 @@ function parseEmailSegment(lines: string[]): {
         headers.push({
           label: `${key}:`,
           value: m[2] ?? "",
-          isAttachment: /^attachments?$/i.test(key),
+          isAttachment: /^(attachments?|đính kèm|tệp đính kèm)$/i.test(key),
         });
       }
       if (headers.length >= 2) return { headers, body: lines.slice(1) };
@@ -71,7 +71,7 @@ function parseEmailSegment(lines: string[]): {
     headers.push({
       label: `${key}:`,
       value: m[2] ?? "",
-      isAttachment: /^attachments?$/i.test(key),
+      isAttachment: /^(attachments?|đính kèm|tệp đính kèm)$/i.test(key),
     });
     idx++;
   }
@@ -365,7 +365,11 @@ export function PassageDocumentSegment({
   }
 
   // Online forum posting frame
-  const forumMetaIdx = lines.findIndex((l) => /Posted on:/i.test(l) && /Posted by:/i.test(l));
+  const forumMetaIdx = lines.findIndex(
+    (l) =>
+      (/Posted on:/i.test(l) && /Posted by:/i.test(l)) ||
+      (/(Đăng lúc|Ngày đăng|Đăng ngày):/i.test(l) && /(Đăng bởi|Người đăng):/i.test(l)),
+  );
   if (forumMetaIdx >= 0) {
     const metaParts = lines[forumMetaIdx]!.split("|").map((s) => s.trim());
     return (
@@ -394,8 +398,14 @@ export function PassageDocumentSegment({
     );
   }
 
-  // Newspaper / Magazine article with "Title — By Author"
-  const articleMatch = lines.length >= 2 ? lines[0]!.trim().match(/^(.+?)\s+—\s+(By\s+.+)$/i) : null;
+  // Newspaper / Magazine article with "Title — By Author" (or Vietnamese "Tiêu đề — Author")
+  const articleMatch =
+    lines.length >= 2
+      ? lines[0]!.trim().match(/^(.+?)\s+—\s+(By\s+.+|Tác giả:\s*.+)$/i) ??
+        (/\barticle\b/i.test(header) && !/—\s*(Khách hàng|Client|Ngày|Date):/i.test(lines[0]!)
+          ? lines[0]!.trim().match(/^(.+?)\s+—\s+([^|]{2,45})$/)
+          : null)
+      : null;
   if (articleMatch) {
     return (
       <div className="bg-white p-5 text-[15px] leading-relaxed text-slate-900">
@@ -412,7 +422,9 @@ export function PassageDocumentSegment({
   }
 
   // Invoice frame
-  const hasInvoiceSummary = lines.some((l) => /\b(Subtotal|Grand Total)\s+—/i.test(l));
+  const hasInvoiceSummary = lines.some(
+    (l) => /\b(Subtotal|Grand Total)\s+—/i.test(l) || /(Tạm tính|Tổng cộng)\s+[\d.,]+/i.test(l),
+  );
   if (hasInvoiceSummary) {
     const headerLine = lines[0] ?? "";
     const hdrMatch = headerLine.match(/^(.+?)\s+—\s+(.+)$/);
@@ -425,9 +437,11 @@ export function PassageDocumentSegment({
 
     for (const line of lines.slice(1)) {
       const trimmed = line.trim();
-      if (/\b(Subtotal|Grand Total)\s+—/i.test(trimmed)) {
+      if (/\b(Subtotal|Grand Total)\s+—/i.test(trimmed) || /(Tạm tính|Tổng cộng)\s+[\d.,]+/i.test(trimmed)) {
         for (const part of trimmed.split("|").map((s) => s.trim())) {
-          const m = part.match(PAIR_ROW_RE);
+          const m =
+            part.match(PAIR_ROW_RE) ??
+            part.match(/^(Tạm tính|Giảm giá(?:\s*\([^)]+\))?|Phí giao hàng|Tổng cộng)\s+(.+)$/i);
           if (m) summaryRows.push({ label: m[1]!.trim(), amount: m[2]!.trim() });
         }
       } else if (PAIR_ROW_RE.test(trimmed)) {
@@ -460,8 +474,8 @@ export function PassageDocumentSegment({
 
           <div className="mt-4 w-full max-w-md text-[15px]">
             <div className="grid grid-cols-[1fr_auto] gap-x-6 pb-1 font-bold text-slate-950">
-              <span>Item</span>
-              <span className="text-right">Price</span>
+              <span>{isVi ? "Mặt hàng" : "Item"}</span>
+              <span className="text-right">{isVi ? "Giá" : "Price"}</span>
             </div>
             <div className="space-y-1">
               {itemRows.map((r, idx) => (
@@ -475,8 +489,8 @@ export function PassageDocumentSegment({
             {summaryRows.length > 0 ? (
               <div className="mt-1.5 space-y-1 border-t border-slate-300 pt-1.5">
                 {summaryRows.map((s, idx) => {
-                  const isGrand = /^grand total$/i.test(s.label);
-                  const isDiscount = /^discount/i.test(s.label);
+                  const isGrand = /^(grand total|tổng cộng)$/i.test(s.label);
+                  const isDiscount = /^(discount|giảm giá)/i.test(s.label);
                   return (
                     <div
                       key={idx}
@@ -484,7 +498,11 @@ export function PassageDocumentSegment({
                         isGrand ? "border-t border-slate-300 pt-1 font-semibold" : ""
                       } ${isDiscount ? "pt-2" : ""}`}
                     >
-                      <span className={isDiscount || /^delivery/i.test(s.label) || isGrand ? "pl-10" : ""}>
+                      <span
+                        className={
+                          isDiscount || /^(delivery|phí giao hàng)/i.test(s.label) || isGrand ? "pl-10" : ""
+                        }
+                      >
                         {highlightClues(s.label, revealedClues)}
                       </span>
                       <span className="text-right tabular-nums">{highlightClues(s.amount, revealedClues)}</span>
@@ -528,10 +546,10 @@ export function PassageDocumentSegment({
 /** Hiển thị đoạn văn: giữ highlight manh mối, đồng thời format ô trống Part 6 `---(131)---` (hoặc `(131: ...)` trong bản dịch). */
 export function renderPassageText(text: string, clues: ClueMark[], isVi = false): ReactNode {
   if (isVi) {
-    const parts = text.split(/(\(\d+:\s*[^)]+\))/g);
+    const parts = text.split(/(\(\d+:\s+[^)]+\))/g);
     if (parts.length === 1) return text;
     return parts.map((part, idx) =>
-      /^\(\d+:\s*[^)]+\)$/.test(part) ? (
+      /^\(\d+:\s+[^)]+\)$/.test(part) ? (
         <span key={idx} className="rounded bg-indigo-50 px-1 py-0.5 font-semibold text-indigo-800">
           {part}
         </span>
