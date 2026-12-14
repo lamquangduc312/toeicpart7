@@ -96,24 +96,15 @@ export function Et24MistakesModal({
       aria-label={`Xem lại câu đã từng sai — ${testTitle}`}
     >
       <div className="border-b border-border bg-card shadow-sm">
-        <div className="w-full space-y-2.5 px-3 py-3 sm:px-5">
-          <div className="flex items-center justify-between gap-3">
-            <h2 className="min-w-0 truncate font-display text-lg font-extrabold text-slate-900 dark:text-white sm:text-xl">
-              👀 Câu đã từng sai · {testTitle}
-            </h2>
-            <button
-              type="button"
-              onClick={onClose}
-              className="btn btn-white shrink-0 text-sm"
-            >
-              ✕ Đóng (Esc)
-            </button>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
+        <div className="flex w-full flex-wrap items-center justify-between gap-2.5 px-3 py-2.5 sm:px-5 lg:flex-nowrap">
+          <h2 className="min-w-0 truncate font-display text-base font-extrabold text-slate-900 dark:text-white sm:text-lg">
+            👀 Câu đã từng sai · {testTitle}
+          </h2>
+          <div className="flex shrink-0 flex-wrap items-center gap-2 lg:flex-nowrap">
             <button
               type="button"
               onClick={() => setFilter("still")}
-              className={`rounded-xl border-2 px-3 py-1.5 text-xs font-semibold transition ${
+              className={`whitespace-nowrap rounded-xl border-2 px-3 py-1.5 text-xs font-semibold transition ${
                 filter === "still"
                   ? "border-rose-600 bg-rose-600 text-white"
                   : "border-border bg-background text-foreground hover:bg-secondary"
@@ -124,7 +115,7 @@ export function Et24MistakesModal({
             <button
               type="button"
               onClick={() => setFilter("all")}
-              className={`rounded-xl border-2 px-3 py-1.5 text-xs font-semibold transition ${
+              className={`whitespace-nowrap rounded-xl border-2 px-3 py-1.5 text-xs font-semibold transition ${
                 filter === "all"
                   ? "border-sky-600 bg-sky-600 text-white"
                   : "border-border bg-background text-foreground hover:bg-secondary"
@@ -138,11 +129,18 @@ export function Et24MistakesModal({
                 params={{ testId }}
                 search={{ mode: "wrong" }}
                 onClick={onClose}
-                className="ml-auto btn btn-sm btn-rose"
+                className="btn btn-sm btn-rose whitespace-nowrap"
               >
                 🎯 Làm lại {stillWrong.length} câu còn sai
               </Link>
             ) : null}
+            <button
+              type="button"
+              onClick={onClose}
+              className="btn btn-sm btn-white shrink-0 whitespace-nowrap"
+            >
+              ✕ Đóng (Esc)
+            </button>
           </div>
         </div>
       </div>
