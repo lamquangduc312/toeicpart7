@@ -96,7 +96,7 @@ export function Et24MistakesModal({
       aria-label={`Xem lại câu đã từng sai — ${testTitle}`}
     >
       <div className="border-b border-border bg-card shadow-sm">
-        <div className="mx-auto max-w-6xl space-y-2.5 px-4 py-3 sm:px-6">
+        <div className="w-full space-y-2.5 px-3 py-3 sm:px-5">
           <div className="flex items-center justify-between gap-3">
             <h2 className="min-w-0 truncate font-display text-lg font-extrabold text-slate-900 dark:text-white sm:text-xl">
               👀 Câu đã từng sai · {testTitle}
@@ -148,7 +148,7 @@ export function Et24MistakesModal({
       </div>
 
       <div className="flex-1 overflow-y-auto">
-        <div className="mx-auto max-w-6xl space-y-4 p-4 sm:p-6">
+        <div className="w-full space-y-4 px-3 py-4 sm:px-5">
           {err ? (
             <div className="card p-6 text-center text-sm font-semibold text-rose-600 dark:text-rose-400">
               {err}
@@ -171,8 +171,8 @@ export function Et24MistakesModal({
               const userPick = rec.lastAnswer;
 
               return (
-                <div key={rec.questionNo} className="card space-y-3 p-4 shadow-sm sm:p-5">
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                <div key={rec.questionNo} className="card space-y-3.5 p-4 shadow-sm sm:p-5">
+                  <div className="flex flex-wrap items-center gap-2 text-xs sm:text-[13px]">
                     {rec.correct ? (
                       <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
                         ✅ Đã sửa
@@ -192,17 +192,17 @@ export function Et24MistakesModal({
                   </div>
 
                   <div>
-                    <p className="font-semibold text-slate-900 dark:text-white">
+                    <p className="text-base font-semibold leading-relaxed text-slate-900 dark:text-white sm:text-lg">
                       {q.no}. {q.stem}
                     </p>
                     {q.stemVi ? (
-                      <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+                      <p className="mt-1.5 text-sm leading-relaxed text-slate-700 dark:text-slate-200 sm:text-base">
                         <strong className="text-sky-700 dark:text-sky-300">Dịch:</strong> {q.stemVi}
                       </p>
                     ) : null}
                   </div>
 
-                  <div className="grid gap-2 sm:grid-cols-2">
+                  <div className="grid gap-2.5 sm:grid-cols-2">
                     {q.options.map((opt) => {
                       const isAns = opt.k === q.answer;
                       const isPicked = opt.k === userPick;
@@ -214,20 +214,20 @@ export function Et24MistakesModal({
                       return (
                         <div
                           key={opt.k}
-                          className={`flex items-start gap-2 rounded-xl border px-3 py-2 text-sm ${cls}`}
+                          className={`flex items-start gap-2.5 rounded-xl border px-3.5 py-2.5 text-base sm:text-[17px] ${cls}`}
                         >
                           <span className="font-bold">({opt.k})</span>
                           <span className="flex-1">
                             {opt.text}
                             {opt.textVi ? (
-                              <span className="mt-0.5 block text-xs font-normal opacity-80">
+                              <span className="mt-1 block text-sm font-normal opacity-90 sm:text-[15px]">
                                 {opt.textVi}
                               </span>
                             ) : null}
                           </span>
-                          {isAns ? <span className="shrink-0 text-xs">✅</span> : null}
+                          {isAns ? <span className="shrink-0 text-sm">✅</span> : null}
                           {isPicked && !isAns ? (
-                            <span className="shrink-0 text-xs text-rose-600 dark:text-rose-300">
+                            <span className="shrink-0 text-xs font-semibold text-rose-600 dark:text-rose-300 sm:text-sm">
                               Bạn chọn
                             </span>
                           ) : null}
@@ -254,7 +254,7 @@ export function Et24MistakesModal({
                         )}
                       </button>
                       {isPassageOpen ? (
-                        <div className="mt-2 max-h-72 space-y-2 overflow-y-auto rounded-2xl border border-border bg-slate-50/70 p-3.5 text-xs leading-relaxed text-slate-800 dark:bg-slate-900/80 dark:text-slate-200">
+                        <div className="mt-2 max-h-80 space-y-2.5 overflow-y-auto rounded-2xl border border-border bg-slate-50/70 p-4 text-sm leading-relaxed text-slate-800 dark:bg-slate-900/80 dark:text-slate-200 sm:text-base">
                           {group.enParagraphs.map((p, idx) => (
                             <p key={idx} className="whitespace-pre-line">
                               {p}
@@ -265,7 +265,7 @@ export function Et24MistakesModal({
                     </div>
                   ) : null}
 
-                  <div className="space-y-1.5 rounded-2xl border border-border bg-muted/40 p-3.5 text-xs leading-relaxed text-slate-700 dark:bg-slate-800/60 dark:text-slate-200">
+                  <div className="space-y-2 rounded-2xl border border-border bg-muted/40 p-4 text-sm leading-relaxed text-slate-700 dark:bg-slate-800/60 dark:text-slate-200 sm:text-[15px]">
                     {q.clue && q.clue.length > 0 ? (
                       <p>
                         <strong className="text-amber-700 dark:text-amber-300">🔍 Dấu vết:</strong>{" "}
