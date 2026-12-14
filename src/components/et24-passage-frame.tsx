@@ -265,14 +265,52 @@ function renderDocumentBody(
       }
     }
 
+    // Group consecutive Key: Value lines (3+ lines, e.g. receipt summary Name/Date/Code/Tour/Qty/Total/Payment)
+    if (/^[^•:]{2,35}:\s+\S/.test(trimmedCur) && !/^https?:/i.test(trimmedCur) && !EMAIL_HEADER_RE.test(trimmedCur)) {
+      const kvRows: { key: string; val: string }[] = [];
+      let j = i;
+      while (j < lines.length) {
+        const t = lines[j]!.trim();
+        const m = t.match(/^([^•:]{2,35}:)\s+(.+)$/);
+        if (!m || /^https?:/i.test(m[1]!) || EMAIL_HEADER_RE.test(t)) break;
+        kvRows.push({ key: m[1]!, val: m[2]! });
+        j++;
+      }
+      if (kvRows.length >= 3) {
+        blocks.push(
+          <div key={`kv-${i}`} className="mx-auto my-2 grid w-fit grid-cols-[auto_auto] gap-x-6 gap-y-0.5 text-[15px]">
+            {kvRows.map((row, rIdx) => (
+              <div key={rIdx} className="contents">
+                <span className="font-bold text-slate-950">{renderPassageText(row.key, revealedClues, isVi)}</span>
+                <span className="text-slate-900">{renderPassageText(row.val, revealedClues, isVi)}</span>
+              </div>
+            ))}
+          </div>,
+        );
+        i = j;
+        continue;
+      }
+    }
+
     const bulletColon = trimmedCur.match(/^((?:•\s*)?[^:]{3,65}:)\s+(.+)$/);
     const isStandaloneHeadingColon =
       /^[^•:]{3,70}:$/.test(trimmedCur) && !EMAIL_HEADER_RE.test(trimmedCur) && !/^https?:/i.test(trimmedCur);
+    const prevAllShortTitles = lines
+      .slice(0, i)
+      .every((l) => l.trim().length <= 80 && !/[.,;]$/.test(l.trim()) && !EMAIL_HEADER_RE.test(l.trim()));
     const isTitleLine =
-      (i === 0 || (i === 1 && lines[0]!.trim().length <= 80 && !/[.,;]$/.test(lines[0]!.trim()) && !EMAIL_HEADER_RE.test(lines[0]!.trim()))) &&
+      i <= 2 &&
+      prevAllShortTitles &&
       trimmedCur.length <= 80 &&
       !/[.,;]$/.test(trimmedCur) &&
       !EMAIL_HEADER_RE.test(trimmedCur);
+    const isMidSubheading =
+      i > 0 &&
+      i < lines.length - 1 &&
+      trimmedCur.length <= 45 &&
+      !/[.,;!?:"“”—]$/.test(trimmedCur) &&
+      !EMAIL_HEADER_RE.test(trimmedCur) &&
+      !/^(Sincerely|Best|Best regards|Kind regards|Regards|Trân trọng|Thân mến|Enclosure)/i.test(trimmedCur);
 
     if (bulletColon && !/^https?:/i.test(bulletColon[1]!) && !EMAIL_HEADER_RE.test(trimmedCur)) {
       blocks.push(
@@ -293,7 +331,7 @@ function renderDocumentBody(
             ? "text-center font-semibold tracking-wide"
             : isTitleLine && options?.centerFirstTitle
             ? "text-center font-bold text-slate-950"
-            : isBoldSubheading(cur) || isStandaloneHeadingColon
+            : isBoldSubheading(cur) || isStandaloneHeadingColon || isMidSubheading
             ? "font-bold tracking-wide text-slate-950"
             : isTitleLine
             ? "font-bold text-slate-950"
@@ -776,11 +814,9 @@ export function PassageDocumentSegment({
     );
   }
 
-  // Advertisement with "Brand — Slogan" header
-  const adTitleMatch =
-    /\badvertisement\b/i.test(header) && lines.length >= 2
-      ? lines[0]!.trim().match(/^(.+?)\s+—\s+(.+)$/)
-      : null;
+  // Advertisement with "Brand — Slogan" header, or centered title + optional address/contact lines
+  const isAdHeader = /\badvertisement\b/i.test(header) && lines.length >= 2;
+  const adTitleMatch = isAdHeader ? lines[0]!.trim().match(/^(.+?)\s+—\s+(.+)$/) : null;
   if (adTitleMatch) {
     return (
       <div className="space-y-3 border border-slate-500 bg-white p-5 text-[15px] leading-relaxed text-slate-900 shadow-xs">
@@ -794,8 +830,36 @@ export function PassageDocumentSegment({
       </div>
     );
   }
+  if (isAdHeader && lines[0]!.trim().length <= 80 && !/[.]$/.test(lines[0]!.trim())) {
+    let metaEnd = 1;
+    while (metaEnd < lines.length && metaEnd <= 3) {
+      const t = lines[metaEnd]!.trim();
+      if (t.length <= 65 && !/[.!?]$/.test(t) && (/\|/.test(t) || /\d/.test(t) || /www\./i.test(t))) {
+        metaEnd++;
+      } else {
+        break;
+      }
+    }
+    return (
+      <div className="space-y-3 border border-slate-500 bg-white p-5 text-[15px] leading-relaxed text-slate-900 shadow-xs">
+        <div className="text-center">
+          <p className="font-bold text-slate-950">{renderPassageText(lines[0]!, revealedClues, isVi)}</p>
+          {lines.slice(1, metaEnd).map((m, mIdx) => (
+            <p key={mIdx} className="text-sm text-slate-800">
+              {renderPassageText(m, revealedClues, isVi)}
+            </p>
+          ))}
+        </div>
+        {renderDocumentBody(lines.slice(metaEnd), revealedClues, isVi)}
+      </div>
+    );
+  }
 
   const isLetterSegment = lines.some((l) => /^Dear\s+/i.test(l.trim()) || /^Kính gửi\s+/i.test(l.trim()));
+  const isDatelineArticle =
+    passageType === "single" &&
+    /\barticle\b/i.test(header) &&
+    /^[A-ZÀ-Ỹ\s]+\([^)]+\)\s*—/.test(lines[0]?.trim() ?? "");
   const isUnboxed =
     (passageType === "single" && /\b(notice|product\s+review|review|article|letter|memo)\b/i.test(header)) ||
     (passageType !== "part6" && (isLetterSegment || (/\barticle\b/i.test(header) && lines.length >= 2 && /—/.test(lines[1] ?? ""))));
@@ -804,7 +868,9 @@ export function PassageDocumentSegment({
   return (
     <div
       className={
-        isUnboxed
+        isDatelineArticle
+          ? "space-y-3 border-y-2 border-slate-900 bg-white px-2 py-3 text-[15px] leading-relaxed text-slate-900"
+          : isUnboxed
           ? "space-y-3 bg-white p-5 text-[15px] leading-relaxed text-slate-900"
           : "space-y-3 border border-slate-400 bg-white p-5 text-[15px] leading-relaxed text-slate-900 shadow-xs"
       }
