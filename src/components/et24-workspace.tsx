@@ -546,111 +546,137 @@ export function Et24Workspace({
       </div>
 
       {/* Post-submit Result Summary */}
-      {submitted && summaryBreakdown ? (
-        <div className="mb-8 rounded-3xl border-2 border-emerald-200 bg-gradient-to-br from-emerald-50/70 via-white to-indigo-50/50 p-5 shadow-sm sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
-                <Target className="h-3.5 w-3.5" />
-                Kết quả {test.title}
-              </span>
-              <h2 className="mt-2 font-display text-2xl font-extrabold text-slate-900">
-                Đúng {correctCount}/{activeQuestions.length} câu ({Math.round((correctCount / Math.max(1, activeQuestions.length)) * 100)}%)
-              </h2>
-              <p className="mt-1 text-sm text-slate-600">
-                Thời gian làm bài: <strong>{formatClock(elapsedSec)}</strong>
-                {isFullMock ? (
-                  <>
-                    {" "}· Điểm Reading quy đổi ước tính:{" "}
-                    <strong className="text-indigo-700">{estimatedRc} / 495</strong>{" "}
-                    <span className="text-xs text-slate-500">(Mục tiêu 750 tổng cần ~380+ RC)</span>
-                  </>
-                ) : (
-                  <span className="block text-xs text-slate-500">
-                    Điểm RC quy đổi chỉ tính khi làm trọn đề ở chế độ Full 75p.
-                  </span>
-                )}
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => setShowVi((v) => !v)}
-                className="rounded-xl border border-indigo-200 bg-white px-3.5 py-2 text-xs font-bold text-indigo-700 hover:bg-indigo-50"
-              >
-                {showVi ? "Ẩn dịch tiếng Việt" : "Hiện dịch song ngữ Anh–Việt"}
-              </button>
-              <Link
-                to="/tien-do"
-                className="btn btn-indigo px-4 py-2 text-xs font-bold"
-              >
-                Xem Dashboard 620 → 750
-              </Link>
-            </div>
-          </div>
+      {submitted && summaryBreakdown ? (() => {
+        const activeParts = ([5, 6, 7] as const).filter((p) => summaryBreakdown.byPart[p].total > 0);
+        const wrongInAttempt = activeQuestions.length - correctCount;
+        const partCols =
+          activeParts.length === 1 ? "grid-cols-1" : activeParts.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3";
+        const weakCols =
+          summaryBreakdown.weakCats.length === 1
+            ? "grid-cols-1"
+            : summaryBreakdown.weakCats.length === 2
+            ? "md:grid-cols-2"
+            : "md:grid-cols-2 xl:grid-cols-3";
 
-          {/* Part accuracy + pace */}
-          <div className="mt-5 grid gap-3 sm:grid-cols-3">
-            {([5, 6, 7] as const).map((p) => {
-              const st = summaryBreakdown.byPart[p];
-              if (st.total === 0) return null;
-              const acc = Math.round((st.correct / st.total) * 100);
-              const avg = st.timed > 0 ? Math.round(st.time / st.timed) : null;
-              const bench = PACE_BENCHMARKS[p];
-              return (
-                <div key={p} className="rounded-2xl border border-slate-200 bg-white p-3.5">
-                  <div className="flex items-center justify-between">
-                    <span className="font-display text-sm font-extrabold text-slate-800">Part {p}</span>
-                    <span className="text-xs font-bold text-indigo-600">
-                      {st.correct}/{st.total} ({acc}%)
+        return (
+          <div className="et24-result-card mb-8 rounded-3xl border-2 border-emerald-200 bg-gradient-to-br from-emerald-50/70 via-white to-indigo-50/50 p-5 shadow-sm sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
+                  <Target className="h-3.5 w-3.5" />
+                  Kết quả {test.title}
+                </span>
+                <h2 className="mt-2 font-display text-2xl font-extrabold text-slate-900">
+                  Đúng {correctCount}/{activeQuestions.length} câu ({Math.round((correctCount / Math.max(1, activeQuestions.length)) * 100)}%)
+                </h2>
+                <p className="mt-1 text-sm text-slate-600">
+                  Thời gian làm bài: <strong>{formatClock(elapsedSec)}</strong>
+                  {isFullMock ? (
+                    <>
+                      {" "}· Điểm Reading quy đổi ước tính:{" "}
+                      <strong className="text-indigo-700">{estimatedRc} / 495</strong>{" "}
+                      <span className="text-xs text-slate-500">(Mục tiêu 750 tổng cần ~380+ RC)</span>
+                    </>
+                  ) : (
+                    <span className="ml-2 text-xs text-slate-500">
+                      (Điểm RC quy đổi tính khi làm trọn đề Full 75p)
                     </span>
-                  </div>
-                  <p className="mt-1 text-xs text-slate-500">
-                    Tốc độ TB:{" "}
-                    {avg !== null ? (
-                      <span className={avg <= bench.targetSec ? "font-bold text-emerald-600" : "font-bold text-amber-600"}>
-                        {avg}s/câu (mục tiêu ≤{bench.targetSec}s)
-                      </span>
-                    ) : (
-                      "Chưa đo"
-                    )}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Weak categories in this test */}
-          {summaryBreakdown.weakCats.length > 0 ? (
-            <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50/70 p-4">
-              <h3 className="flex items-center gap-1.5 text-sm font-extrabold text-amber-900">
-                <AlertTriangle className="h-4 w-4 text-amber-600" />
-                Chủ điểm sai nhiều cần ôn ngay
-              </h3>
-              <div className="mt-3 grid gap-3 md:grid-cols-2">
-                {summaryBreakdown.weakCats.map(([cid, stats]) => {
-                  const meta = ET24_CATEGORIES[cid];
-                  return (
-                    <div key={cid} className="rounded-xl border border-amber-200 bg-white p-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-extrabold text-slate-900">{meta.name}</span>
-                        <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[11px] font-bold text-rose-700">
-                          Sai {stats.wrong}/{stats.total}
-                        </span>
-                      </div>
-                      <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-slate-600">
-                        {meta.studyTips.slice(0, 2).map((tip) => (
-                          <li key={tip}>{tip}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  );
-                })}
+                  )}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                {wrongInAttempt > 0 ? (
+                  <button
+                    type="button"
+                    onClick={() => resetSession("wrong")}
+                    className="btn btn-rose px-3.5 py-2 text-xs font-bold"
+                  >
+                    🎯 Ôn {wrongInAttempt} câu sai
+                  </button>
+                ) : null}
+                <Link
+                  to="/tien-do"
+                  className="btn btn-indigo px-4 py-2 text-xs font-bold"
+                >
+                  Xem Dashboard 620 → 750
+                </Link>
               </div>
             </div>
-          ) : null}
-        </div>
-      ) : null}
+
+            {/* Part accuracy + pace */}
+            <div className={`mt-4 grid gap-3 ${partCols}`}>
+              {activeParts.map((p) => {
+                const st = summaryBreakdown.byPart[p];
+                const acc = Math.round((st.correct / st.total) * 100);
+                const avg = st.timed > 0 ? Math.round(st.time / st.timed) : null;
+                const bench = PACE_BENCHMARKS[p];
+                return (
+                  <div key={p} className="rounded-2xl border border-slate-200 bg-white p-3.5">
+                    <div className="flex items-center justify-between">
+                      <span className="font-display text-sm font-extrabold text-slate-800">Part {p}</span>
+                      <span className="text-xs font-bold text-indigo-600">
+                        {st.correct}/{st.total} ({acc}%)
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs text-slate-500">
+                      Tốc độ TB:{" "}
+                      {avg !== null ? (
+                        <span className={avg <= bench.targetSec ? "font-bold text-emerald-600" : "font-bold text-amber-600"}>
+                          {avg}s/câu (mục tiêu ≤{bench.targetSec}s)
+                        </span>
+                      ) : (
+                        "Chưa đo"
+                      )}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Weak categories in this test */}
+            {summaryBreakdown.weakCats.length > 0 ? (
+              <div className="et24-weak-box mt-4 rounded-2xl border border-amber-200 bg-amber-50/70 p-4">
+                <h3 className="flex items-center gap-1.5 text-sm font-extrabold text-amber-900">
+                  <AlertTriangle className="h-4 w-4 text-amber-600" />
+                  Chủ điểm sai nhiều cần ôn ngay
+                </h3>
+                <div className={`mt-3 grid gap-3 ${weakCols}`}>
+                  {summaryBreakdown.weakCats.map(([cid, stats]) => {
+                    const meta = ET24_CATEGORIES[cid];
+                    return (
+                      <div key={cid} className="flex flex-col justify-between rounded-xl border border-amber-200 bg-white p-3.5">
+                        <div>
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs font-extrabold text-slate-900">{meta.name}</span>
+                            <span className="shrink-0 rounded-full bg-rose-100 px-2 py-0.5 text-[11px] font-bold text-rose-700">
+                              Sai {stats.wrong}/{stats.total}
+                            </span>
+                          </div>
+                          <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-slate-600">
+                            {meta.studyTips.slice(0, 2).map((tip) => (
+                              <li key={tip}>{tip}</li>
+                            ))}
+                          </ul>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedCategory(cid);
+                            resetSession("category");
+                          }}
+                          className="mt-3 self-start text-xs font-bold text-indigo-600 hover:underline"
+                        >
+                          Luyện chủ điểm này →
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            ) : null}
+          </div>
+        );
+      })() : null}
 
       {activeQuestions.length === 0 ? (
         <div className="card p-8 text-center text-sm text-slate-600">
