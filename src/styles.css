@@ -78,7 +78,7 @@
   --card-foreground: oklch(0.279 0.041 260);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.279 0.041 260);
-  --primary: oklch(0.511 0.262 276.966); /* indigo-600 */
+  --primary: oklch(0.546 0.195 245); /* ocean blue (sky/blue-600) */
   --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.962 0.03 80); /* kem cam rất nhạt */
   --secondary-foreground: oklch(0.372 0.044 257);
@@ -92,7 +92,7 @@
   --destructive-foreground: oklch(1 0 0);
   --border: oklch(0.93 0.035 75); /* viền kem cam */
   --input: oklch(0.9 0.035 75);
-  --ring: oklch(0.585 0.233 277.117); /* indigo-500 */
+  --ring: oklch(0.588 0.158 241.966); /* sky-500 */
   --chart-1: oklch(0.585 0.233 277.117);
   --chart-2: oklch(0.656 0.241 354.308);
   --chart-3: oklch(0.705 0.213 47.604);
@@ -109,25 +109,25 @@
 }
 
 .dark {
-  --background: oklch(0.129 0.042 264.695);
+  --background: oklch(0.145 0.032 258);
   --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
+  --card: oklch(0.205 0.036 260);
   --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
+  --popover: oklch(0.205 0.036 260);
   --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
+  --primary: oklch(0.715 0.143 215.221); /* sky-400 – dễ đọc trên nền tối */
+  --primary-foreground: oklch(0.145 0.032 258);
+  --secondary: oklch(0.265 0.036 258);
   --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
+  --muted: oklch(0.265 0.036 258);
+  --muted-foreground: oklch(0.82 0.025 255); /* slate-300 – tương phản cao trên nền tối */
   --accent: oklch(0.279 0.041 260.031);
   --accent-foreground: oklch(0.984 0.003 247.858);
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.685 0.169 237.323);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
@@ -166,7 +166,7 @@
   }
 
   .dark body {
-    background-color: #030712;
+    background-color: #0b1120;
     color: #f8fafc;
     background-image: radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.08) 1.2px, transparent 0);
   }
@@ -229,7 +229,7 @@
     @apply rounded-lg border-b-[3px] px-2.5 py-1 text-xs active:translate-y-[2px];
   }
   .btn-indigo {
-    @apply border-indigo-800 bg-indigo-600 text-white hover:bg-indigo-500;
+    @apply border-sky-800 bg-sky-600 text-white hover:bg-sky-500;
   }
   .btn-pink {
     @apply border-pink-700 bg-pink-500 text-white hover:bg-pink-400;
@@ -238,20 +238,20 @@
     @apply border-orange-700 bg-orange-500 text-white hover:bg-orange-400;
   }
   .btn-emerald {
-    @apply border-emerald-700 bg-emerald-500 text-white hover:bg-emerald-400;
+    @apply border-emerald-700 bg-emerald-600 text-white hover:bg-emerald-500;
   }
   .btn-rose {
     @apply border-rose-800 bg-rose-600 text-white hover:bg-rose-500;
   }
-  /* Nút dịu (pastel): dùng khi nhiều nút đứng cạnh nhau, ví dụ chân thẻ chuyên đề – bớt gắt hơn nút nền đậm */
+  /* Nút dịu (pastel ở nền sáng, dịu mắt & tương phản cao ở nền tối) */
   .btn-soft-indigo {
-    @apply border-2 border-b-4 border-indigo-200 bg-indigo-50 text-indigo-700 hover:border-indigo-300 hover:bg-indigo-100;
+    @apply border-2 border-b-4 border-sky-200 bg-sky-50 text-sky-800 hover:border-sky-300 hover:bg-sky-100;
   }
   .btn-soft-teal {
-    @apply border-2 border-b-4 border-teal-200 bg-teal-50 text-teal-700 hover:border-teal-300 hover:bg-teal-100;
+    @apply border-2 border-b-4 border-teal-200 bg-teal-50 text-teal-800 hover:border-teal-300 hover:bg-teal-100;
   }
   .btn-soft-rose {
-    @apply border-2 border-b-4 border-rose-200 bg-rose-50 text-rose-700 hover:border-rose-300 hover:bg-rose-100;
+    @apply border-2 border-b-4 border-rose-200 bg-rose-50 text-rose-800 hover:border-rose-300 hover:bg-rose-100;
   }
   .btn-white {
     @apply border-2 border-b-4 border-orange-100 bg-white text-slate-700 hover:bg-orange-50;
@@ -319,6 +319,48 @@
   box-shadow: none !important;
 }
 
+.dark .btn-indigo {
+  background-color: #0284c7 !important; /* sky-600 */
+  border-color: #075985 !important; /* sky-800 */
+  color: #ffffff !important;
+}
+.dark .btn-indigo:hover {
+  background-color: #0ea5e9 !important; /* sky-500 */
+}
+
+.dark .btn-soft-indigo {
+  background-color: rgba(14, 165, 233, 0.18) !important;
+  border-color: rgba(56, 189, 248, 0.45) !important;
+  color: #bae6fd !important;
+}
+.dark .btn-soft-indigo:hover {
+  background-color: rgba(14, 165, 233, 0.3) !important;
+  border-color: #38bdf8 !important;
+  color: #ffffff !important;
+}
+
+.dark .btn-soft-teal {
+  background-color: rgba(20, 184, 166, 0.18) !important;
+  border-color: rgba(45, 212, 191, 0.45) !important;
+  color: #99f6e4 !important;
+}
+.dark .btn-soft-teal:hover {
+  background-color: rgba(20, 184, 166, 0.3) !important;
+  border-color: #2dd4bf !important;
+  color: #ffffff !important;
+}
+
+.dark .btn-soft-rose {
+  background-color: rgba(244, 63, 94, 0.2) !important;
+  border-color: rgba(251, 113, 133, 0.45) !important;
+  color: #fecdd3 !important;
+}
+.dark .btn-soft-rose:hover {
+  background-color: rgba(244, 63, 94, 0.32) !important;
+  border-color: #fb7185 !important;
+  color: #ffffff !important;
+}
+
 .dark .btn-white {
   background-color: #1e293b !important;
   border-color: #475569 !important;
@@ -327,11 +369,13 @@
 
 .dark .btn-white:hover {
   background-color: #334155 !important;
+  border-color: #64748b !important;
+  color: #ffffff !important;
 }
 
 .dark .et24-dark,
 .et24-dark {
-  background-color: #030712;
+  background-color: #0b1120;
   color: #f8fafc;
 }
 
@@ -354,8 +398,20 @@
 .dark .bg-slate-50\/50,
 .dark .bg-slate-50\/80,
 .dark .bg-slate-50\/70,
-.dark .bg-slate-100 {
+.dark .bg-slate-100,
+.dark .bg-orange-50\/50 {
   background-color: #1e293b !important;
+}
+
+.dark .bg-orange-50 {
+  background-color: rgba(234, 88, 12, 0.18) !important;
+}
+
+.dark .hover\:bg-orange-50:hover,
+.dark .hover\:bg-orange-50\/40:hover,
+.dark .hover\:bg-slate-50:hover,
+.dark .hover\:bg-white:hover {
+  background-color: #273549 !important;
 }
 
 .dark .bg-slate-200\/80,
@@ -367,6 +423,7 @@
 }
 
 .dark .border-orange-100,
+.dark .border-orange-200,
 .dark .border-slate-100,
 .dark .border-slate-200,
 .dark .border-slate-300,
@@ -375,8 +432,10 @@
 .dark .border-slate-700,
 .dark .border-slate-800,
 .dark .border-slate-900,
-.dark .border-indigo-200 {
-  border-color: #475569 !important;
+.dark .border-indigo-100,
+.dark .border-indigo-200,
+.dark .border-indigo-300 {
+  border-color: #334155 !important;
 }
 
 .dark .text-slate-950,
@@ -391,15 +450,33 @@
   color: #cbd5e1 !important;
 }
 
+.dark .text-indigo-950,
+.dark .text-indigo-900,
+.dark .text-indigo-800,
 .dark .text-indigo-700,
 .dark .text-indigo-600 {
-  color: #8ab4ff !important;
+  color: #7dd3fc !important; /* sky-300 – dịu mắt, tương phản cao trên nền tối */
+}
+
+.dark .bg-indigo-600 {
+  background-color: #0284c7 !important; /* sky-600 thay tím gắt */
 }
 
 .dark .bg-indigo-100,
 .dark .bg-indigo-50,
-.dark .bg-indigo-50\/40 {
-  background-color: rgba(37, 99, 235, 0.24) !important;
+.dark .bg-indigo-50\/40,
+.dark .bg-indigo-50\/50 {
+  background-color: rgba(14, 165, 233, 0.2) !important;
+}
+
+.dark .hover\:bg-indigo-50\/60:hover,
+.dark .hover\:bg-indigo-100:hover {
+  background-color: rgba(14, 165, 233, 0.28) !important;
+}
+
+.dark .hover\:border-indigo-300:hover,
+.dark .hover\:border-indigo-400:hover {
+  border-color: #38bdf8 !important;
 }
 
 .dark .et24-vi-box,
@@ -510,4 +587,56 @@
 
 .dark .text-amber-600 {
   color: #fbbf24 !important;
+}
+
+.dark .text-orange-700,
+.dark .text-orange-600 {
+  color: #fdba74 !important;
+}
+
+.dark .bg-orange-100 {
+  background-color: rgba(234, 88, 12, 0.25) !important;
+}
+
+.dark .bg-sky-50,
+.dark .bg-sky-50\/80,
+.dark .bg-blue-50 {
+  background-color: rgba(14, 165, 233, 0.2) !important;
+}
+
+.dark .text-sky-900,
+.dark .text-sky-800,
+.dark .text-sky-700,
+.dark .text-blue-800 {
+  color: #bae6fd !important;
+}
+
+.dark .border-sky-100,
+.dark .border-sky-200,
+.dark .border-sky-300,
+.dark .border-blue-300 {
+  border-color: rgba(56, 189, 248, 0.45) !important;
+}
+
+.dark .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.2) !important;
+}
+
+.dark .border-emerald-200 {
+  border-color: rgba(52, 211, 153, 0.45) !important;
+}
+
+.dark .border-teal-200,
+.dark .border-teal-300 {
+  border-color: rgba(45, 212, 191, 0.45) !important;
+}
+
+.dark .border-rose-100,
+.dark .border-rose-200,
+.dark .border-rose-300 {
+  border-color: rgba(251, 113, 133, 0.45) !important;
+}
+
+.dark .text-rose-800 {
+  color: #fecdd3 !important;
 }

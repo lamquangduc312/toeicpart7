@@ -231,8 +231,10 @@ function VocabPage() {
   const totalGroupReview = Object.values(groupReviewCount).reduce((a, b) => a + b, 0);
 
   const chipCls = (active: boolean) =>
-    `inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-xl border-2 px-2.5 py-1 text-xs font-semibold transition ${
-      active ? "border-teal-600 bg-teal-500 text-white" : "border-orange-100 bg-white hover:bg-orange-50"
+    `inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-xl border-2 px-3 py-1.5 text-xs font-semibold transition ${
+      active
+        ? "border-teal-600 bg-teal-600 text-white shadow-sm"
+        : "border-orange-100 bg-white text-slate-700 hover:bg-orange-50 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:border-slate-500 dark:hover:bg-slate-700 dark:hover:text-white"
     }`;
   const badge = (n: number, active: boolean) =>
     n > 0 ? (
@@ -254,15 +256,17 @@ function VocabPage() {
 
   return (
     <Page>
-      <section className="mx-auto max-w-6xl space-y-4 px-4 py-6">
-        <div className="grid w-full grid-cols-3 rounded-2xl border-2 border-orange-100 bg-white p-1 text-xs sm:inline-grid sm:w-auto sm:text-sm">
+      <section className="mx-auto max-w-6xl space-y-4 px-3 py-5 sm:px-6 sm:py-6 lg:px-8">
+        <div className="grid w-full grid-cols-3 rounded-2xl border-2 border-orange-100 bg-white p-1 text-xs dark:border-slate-700 dark:bg-slate-900 sm:inline-grid sm:w-auto sm:text-sm">
           {TABS.map(([k, label, on]) => (
             <button
               key={k}
               type="button"
               onClick={() => setTab(k)}
-              className={`whitespace-nowrap rounded-xl px-2 py-1.5 font-semibold transition sm:px-3 ${
-                tab === k ? `${on} text-white shadow-sm` : "text-muted-foreground hover:bg-orange-50"
+              className={`whitespace-nowrap rounded-xl px-2.5 py-1.5 font-semibold transition sm:px-3.5 ${
+                tab === k
+                  ? `${on} text-white shadow-sm`
+                  : "text-slate-600 hover:bg-orange-50 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
               }`}
             >
               {label}

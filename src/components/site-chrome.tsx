@@ -47,14 +47,14 @@ export function SiteHeader({ slot }: { slot?: ReactNode } = {}) {
     et24: "border-amber-700 bg-amber-500 text-white",
     vocab: "border-teal-700 bg-teal-500 text-white",
     progress: "border-emerald-700 bg-emerald-500 text-white",
-    method: "border-indigo-800 bg-indigo-600 text-white",
+    method: "border-sky-800 bg-sky-600 text-white",
   } as const;
 
   const tabCls = (tab: keyof typeof TAB_ACTIVE) =>
-    `whitespace-nowrap rounded-xl border-b-[3px] px-1 py-1 font-display text-[12px] font-bold min-[400px]:px-1.5 transition-all active:translate-y-[2px] active:border-b sm:px-3 sm:py-1.5 sm:text-[15px] ${
+    `whitespace-nowrap rounded-xl border-b-[3px] px-1.5 py-1.5 font-display text-[12px] font-bold min-[400px]:px-2 transition-all active:translate-y-[2px] active:border-b sm:px-3.5 sm:py-1.5 sm:text-[15px] ${
       activeTab === tab
         ? TAB_ACTIVE[tab]
-        : "border-transparent text-slate-500 hover:bg-orange-50 hover:text-slate-800"
+        : "border-transparent text-slate-600 hover:bg-orange-50 hover:text-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white"
     }`;
 
   return (
@@ -66,8 +66,8 @@ export function SiteHeader({ slot }: { slot?: ReactNode } = {}) {
             P7
           </span>
           <span className={`hidden min-w-0 leading-tight ${slot ? "2xl:block" : "md:block"}`}>
-            <span className="block truncate font-display text-lg font-extrabold leading-none text-slate-800">
-              TOEIC <span className="text-indigo-600">Part 7</span>
+            <span className="block truncate font-display text-lg font-extrabold leading-none text-slate-800 dark:text-white">
+              TOEIC <span className="text-sky-600 dark:text-sky-400">Part 7</span>
             </span>
           </span>
         </Link>
@@ -86,7 +86,7 @@ export function SiteHeader({ slot }: { slot?: ReactNode } = {}) {
           <Link to="/tien-do" className={`inline-flex items-center gap-1 sm:gap-1.5 ${tabCls("progress")}`}>
             <span>Tiến độ</span>
             {wrongCount > 0 ? (
-              <span className="rounded-full bg-rose-500 px-1.5 py-0.5 font-sans text-[10px] font-bold leading-none text-white ring-2 ring-white sm:text-[11px]">
+              <span className="rounded-full bg-rose-500 px-1.5 py-0.5 font-sans text-[10px] font-bold leading-none text-white ring-2 ring-white dark:ring-slate-900 sm:text-[11px]">
                 {wrongCount}
               </span>
             ) : null}

@@ -3,8 +3,8 @@ import { TONES, TOPIC_TONE } from "@/components/score-level";
 import type { TopicMeta } from "@/data/topics";
 import { getTopicProgress, isVocabDue, useProgress } from "@/lib/progress";
 
-// Mỗi chuyên đề một màu số thứ tự cho vui mắt (xoay vòng)
-const NUM_COLORS = ["text-pink-500", "text-orange-500", "text-indigo-500", "text-teal-500", "text-violet-500", "text-sky-500"];
+// Mỗi chuyên đề một màu số thứ tự cho vui mắt (xoay vòng, bỏ tím gắt)
+const NUM_COLORS = ["text-pink-500 dark:text-pink-400", "text-orange-500 dark:text-amber-400", "text-sky-500 dark:text-sky-400", "text-teal-500 dark:text-teal-400", "text-emerald-500 dark:text-emerald-400", "text-cyan-500 dark:text-cyan-400"];
 
 export function TopicCard({ topic, index }: { topic: TopicMeta; index: number }) {
   const s = topic.stats;
@@ -22,7 +22,7 @@ export function TopicCard({ topic, index }: { topic: TopicMeta; index: number })
 
   return (
     <div
-      className={`@container group flex h-full min-w-0 flex-col justify-between rounded-3xl border-2 p-4 shadow-[0_12px_30px_-18px_rgba(234,88,12,0.45)] transition hover:-translate-y-1 hover:border-indigo-300 hover:shadow-[0_18px_36px_-18px_rgba(79,70,229,0.45)] sm:p-5 ${tone.card}`}
+      className={`@container group flex h-full min-w-0 flex-col justify-between rounded-3xl border-2 p-4 shadow-[0_12px_30px_-18px_rgba(234,88,12,0.45)] transition hover:-translate-y-1 hover:border-sky-400 hover:shadow-[0_18px_36px_-18px_rgba(2,132,199,0.4)] dark:hover:border-sky-400 dark:hover:shadow-none sm:p-5 ${tone.card}`}
     >
       <div>
         <div className="flex items-start justify-between gap-2">
@@ -63,7 +63,7 @@ export function TopicCard({ topic, index }: { topic: TopicMeta; index: number })
                 </span>
               )}
             </div>
-            <div className="h-2 w-full overflow-hidden rounded-full bg-orange-100">
+            <div className="h-2 w-full overflow-hidden rounded-full bg-orange-100 dark:bg-slate-800">
               <div className={`h-full transition-all ${tone.bar}`} style={{ width: `${pct}%` }} />
             </div>
           </div>
@@ -72,11 +72,11 @@ export function TopicCard({ topic, index }: { topic: TopicMeta; index: number })
 
       {/* Chân thẻ: số bài/câu + nút hành động – luôn 1 dòng.
           Thẻ hẹp (< 19–21rem, vd. lưới 2–3 cột, điện thoại) tự rút gọn nhãn theo bề rộng CỦA THẺ (container query). */}
-      <div className="mt-4 flex items-center gap-1.5 whitespace-nowrap border-t-2 border-dashed border-orange-100 pt-3 text-xs">
-        <span className="chip min-w-0 shrink truncate bg-orange-50 px-2 text-orange-700" title={`${s.lessons} bài · ${totalQ} câu`}>
+      <div className="mt-4 flex items-center gap-1.5 whitespace-nowrap border-t-2 border-dashed border-orange-100 pt-3 text-xs dark:border-slate-700/80">
+        <span className="chip min-w-0 shrink truncate bg-orange-50 px-2.5 text-orange-700 dark:bg-slate-800 dark:text-amber-300" title={`${s.lessons} bài · ${totalQ} câu`}>
           {s.lessons} bài
           <span className="hidden @[19rem]:inline-flex @[19rem]:gap-1">
-            <span className="text-orange-300">·</span>
+            <span className="text-orange-300 dark:text-slate-500">·</span>
             {totalQ} câu
           </span>
         </span>

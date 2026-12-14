@@ -160,7 +160,7 @@ function ProgressPage() {
                       : o.k === p
                       ? "border-rose-400 bg-rose-50 text-rose-900 dark:bg-rose-950/30 dark:text-rose-200"
                       : "border-border opacity-70"
-                    : "border-orange-100 bg-white hover:border-indigo-300 hover:bg-indigo-50/60";
+                    : "border-orange-100 bg-white hover:border-sky-400 hover:bg-sky-50/60 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100 dark:hover:border-sky-400 dark:hover:bg-sky-950/50";
                   return (
                     <button
                       key={o.k}
@@ -222,12 +222,12 @@ function ProgressPage() {
 
   return (
     <Page>
-      <section className="mx-auto max-w-6xl px-4 py-6 space-y-6">
+      <section className="mx-auto max-w-6xl space-y-6 px-3 py-5 sm:px-6 sm:py-6 lg:px-8">
         <div className="flex items-center justify-end gap-2">
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
             <Link
               to="/tu-vung"
-              className="btn btn-white text-sm text-indigo-700"
+              className="btn btn-white text-sm text-sky-700 dark:text-sky-300"
             >
               📚 <span className="sm:hidden">Từ vựng</span><span className="hidden sm:inline">Ôn từ vựng</span> ({Object.keys(store.vocab).length}<span className="hidden sm:inline"> đã ghi nhận</span>)
             </Link>
@@ -293,13 +293,13 @@ function ProgressPage() {
         </div>
 
         {/* ET24 Reading (620 -> 750) */}
-        <div className="rounded-3xl border-2 border-amber-200 bg-gradient-to-br from-amber-50/60 via-white to-indigo-50/40 p-5 space-y-4">
+        <div className="space-y-4 rounded-3xl border-2 border-amber-200 bg-gradient-to-br from-amber-50/60 via-white to-sky-50/40 p-4 dark:border-slate-700 dark:from-slate-900 dark:via-slate-900 dark:to-sky-950/40 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="font-display text-lg font-extrabold text-slate-900 sm:text-xl">
+              <h2 className="font-display text-lg font-extrabold text-slate-900 dark:text-white sm:text-xl">
                 🎯 Tiến độ Luyện đề ET24 Reading (620 → 750)
               </h2>
-              <p className="text-xs text-slate-600">
+              <p className="mt-1 text-xs text-slate-600 dark:text-slate-300 sm:text-sm">
                 Theo dõi điểm RC quy đổi (5–495), tốc độ từng Part và chủ điểm sai nhiều (dành riêng cho tài khoản Gmail).
               </p>
             </div>
@@ -309,17 +309,17 @@ function ProgressPage() {
           </div>
 
           {!gmailOk ? (
-            <div className="rounded-2xl border border-amber-200 bg-white p-4 text-xs text-slate-600">
+            <div className="rounded-2xl border border-amber-200 bg-white p-4 text-xs text-slate-600 dark:border-amber-700/60 dark:bg-slate-800/80 dark:text-slate-200 sm:text-sm">
               Bạn chưa đăng nhập bằng tài khoản <strong>@gmail.com</strong>. Hãy vào mục{" "}
-              <Link to="/et24" className="font-bold text-indigo-600 underline">
+              <Link to="/et24" className="font-bold text-sky-600 underline dark:text-sky-300">
                 ET24
               </Link>{" "}
               và đăng nhập Gmail để mở khóa luyện đề và phân tích điểm yếu.
             </div>
           ) : et24.totalAnswered === 0 ? (
-            <div className="rounded-2xl border border-slate-200 bg-white p-4 text-xs text-slate-600">
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 text-xs text-slate-600 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 sm:text-sm">
               Bạn chưa làm câu nào trong bộ đề ET24. Hãy bắt đầu với{" "}
-              <Link to="/et24/$testId" params={{ testId: "test-04" }} className="font-bold text-indigo-600 underline">
+              <Link to="/et24/$testId" params={{ testId: "test-04" }} className="font-bold text-sky-600 underline dark:text-sky-300">
                 ET24 Reading — Test 04 (100 câu)
               </Link>{" "}
               để hệ thống đo điểm RC và tốc độ ban đầu!
@@ -327,9 +327,9 @@ function ProgressPage() {
           ) : (
             <div className="space-y-4">
               <div className="grid gap-3 sm:grid-cols-4">
-                <div className="rounded-2xl border border-indigo-200 bg-white p-3.5">
-                  <p className="text-[11px] font-bold uppercase text-slate-500">Điểm RC cao nhất</p>
-                  <p className="mt-1 font-display text-2xl font-extrabold text-indigo-700">
+                <div className="rounded-2xl border border-sky-200 bg-white p-3.5 dark:border-sky-800/60 dark:bg-slate-800/80">
+                  <p className="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-300">Điểm RC cao nhất</p>
+                  <p className="mt-1 font-display text-2xl font-extrabold text-sky-700 dark:text-sky-300">
                     {et24.bestRcScore > 0 ? et24.bestRcScore : "—"}
                     <span className="text-xs font-normal text-slate-400"> /495</span>
                   </p>
@@ -338,17 +338,17 @@ function ProgressPage() {
                   const ps = et24.partStats[p];
                   const bench = PACE_BENCHMARKS[p];
                   return (
-                    <div key={p} className="rounded-2xl border border-slate-200 bg-white p-3.5">
+                    <div key={p} className="rounded-2xl border border-slate-200 bg-white p-3.5 dark:border-slate-700 dark:bg-slate-800/80">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-extrabold text-slate-800">Part {p}</span>
-                        <span className="text-xs font-bold text-indigo-600">
+                        <span className="text-xs font-extrabold text-slate-800 dark:text-white sm:text-sm">Part {p}</span>
+                        <span className="text-xs font-bold text-sky-600 dark:text-sky-300">
                           {ps.answered > 0 ? `${ps.accuracy}%` : "—"}
                         </span>
                       </div>
-                      <p className="mt-1 text-[11px] text-slate-500">
+                      <p className="mt-1 text-xs text-slate-500 dark:text-slate-300">
                         {ps.answered} câu · Tốc độ:{" "}
                         {ps.avgTimeSec !== null ? (
-                          <strong className={ps.avgTimeSec <= bench.targetSec ? "text-emerald-600" : "text-amber-600"}>
+                          <strong className={ps.avgTimeSec <= bench.targetSec ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400"}>
                             {ps.avgTimeSec}s/câu
                           </strong>
                         ) : (
@@ -361,8 +361,8 @@ function ProgressPage() {
               </div>
 
               {et24.categoryStats.filter((c) => c.wrong > 0).length > 0 ? (
-                <div className="rounded-2xl border border-rose-200 bg-white p-4">
-                  <h3 className="text-xs font-extrabold uppercase tracking-wide text-rose-700">
+                <div className="rounded-2xl border border-rose-200 bg-white p-4 dark:border-rose-900/60 dark:bg-slate-800/60">
+                  <h3 className="text-xs font-extrabold uppercase tracking-wide text-rose-700 dark:text-rose-300">
                     Chủ điểm hay sai cần ôn tập
                   </h3>
                   <div className="mt-3 grid gap-3 md:grid-cols-2">
@@ -373,18 +373,18 @@ function ProgressPage() {
                         const meta = ET24_CATEGORIES[c.category as Et24CategoryId];
                         if (!meta) return null;
                         return (
-                          <div key={c.category} className="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+                          <div key={c.category} className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-700 dark:bg-slate-900/80">
                             <div className="flex items-center justify-between gap-2">
-                              <span className="text-xs font-extrabold text-slate-900">{meta.name}</span>
-                              <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-700">
+                              <span className="text-xs font-extrabold text-slate-900 dark:text-white sm:text-sm">{meta.name}</span>
+                              <span className="shrink-0 rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-700 dark:bg-rose-950/70 dark:text-rose-200">
                                 Sai {c.wrong}/{c.answered} ({c.accuracy}%)
                               </span>
                             </div>
-                            <p className="mt-1 text-[11px] text-slate-600">{meta.studyTips[0]}</p>
+                            <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">{meta.studyTips[0]}</p>
                             <Link
                               to="/et24/chu-de/$cat"
                               params={{ cat: meta.id }}
-                              className="mt-2 inline-block text-[11px] font-bold text-indigo-600 hover:underline"
+                              className="mt-2.5 inline-block text-xs font-bold text-sky-600 hover:underline dark:text-sky-300"
                             >
                               Ôn ngay chủ điểm này →
                             </Link>

@@ -222,12 +222,12 @@ export function PracticeWorkspace({
                 onClick={() => setLessonIdx(k)}
                 className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border-2 border-b-4 px-2.5 py-1.5 text-xs font-medium transition active:translate-y-[2px] active:border-b-2 sm:text-sm ${
                   isActive
-                    ? "border-indigo-800 bg-indigo-600 text-white"
+                    ? "border-sky-800 bg-sky-600 text-white"
                     : hasWrong
                     ? "border-rose-300 bg-rose-50/70 text-rose-800 hover:bg-rose-100 dark:border-rose-900 dark:bg-rose-950/30 dark:text-rose-200"
                     : round
                     ? "border-emerald-300 bg-emerald-50/70 text-emerald-800 hover:bg-emerald-100 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-200"
-                    : "border-orange-100 bg-white hover:bg-orange-50"
+                    : "border-orange-100 bg-white hover:bg-orange-50 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:bg-slate-700"
                 }`}
               >
                 <span>
@@ -633,12 +633,12 @@ function SplitQuestionSession({
                       onClick={() => onSelectQIdx(idx)}
                       className={`grid h-8 min-w-8 place-items-center rounded-xl border-2 border-b-4 px-1.5 font-display text-sm font-bold transition active:translate-y-[2px] active:border-b-2 ${
                         isCur
-                          ? "border-indigo-800 bg-indigo-600 text-white"
+                          ? "border-sky-800 bg-sky-600 text-white"
                           : isOk
                           ? "border-emerald-500 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
                           : isBad
                           ? "border-rose-400 bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300"
-                          : "border-orange-100 bg-white hover:bg-orange-50"
+                          : "border-orange-100 bg-white hover:bg-orange-50 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:bg-slate-700"
                       }`}
                     >
                       {q.no}
@@ -683,8 +683,8 @@ function SplitQuestionSession({
                         ? "border-emerald-500 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-200"
                         : o.k === p
                         ? "border-rose-400 bg-rose-50 text-rose-900 dark:bg-rose-950/30 dark:text-rose-200"
-                        : "border-orange-100 bg-white opacity-60"
-                      : "border-orange-100 bg-white hover:border-indigo-300 hover:bg-indigo-50/60";
+                        : "border-orange-100 bg-white opacity-60 dark:border-slate-700 dark:bg-slate-800/50"
+                      : "border-orange-100 bg-white hover:border-sky-400 hover:bg-sky-50/60 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100 dark:hover:border-sky-400 dark:hover:bg-sky-950/50";
                     return (
                       <button
                         key={o.k}
@@ -693,7 +693,7 @@ function SplitQuestionSession({
                         onClick={() => handlePick(q, o.k)}
                         className={`group/opt flex min-h-[44px] items-start gap-2.5 rounded-2xl border-2 border-b-4 px-3.5 py-2.5 text-left read-opt transition enabled:active:translate-y-[2px] enabled:active:border-b-2 ${state}`}
                       >
-                        <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-indigo-100 font-display text-sm font-bold text-indigo-700">
+                        <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-sky-100 font-display text-sm font-bold text-sky-700 dark:bg-sky-900/70 dark:text-sky-200">
                           {o.k}
                         </span>
                         <span>{o.t}</span>

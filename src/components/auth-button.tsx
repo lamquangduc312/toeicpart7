@@ -119,7 +119,7 @@ export function HeaderAuthButton() {
       onClick={() => void handleLogin()}
       aria-label="Đăng nhập"
       title="Đăng nhập để lưu & đồng bộ tiến độ lên Firebase"
-      className="btn btn-white h-8 w-8 shrink-0 !p-0 text-indigo-600 disabled:opacity-50 sm:h-9 sm:w-9"
+      className="btn btn-white h-8 w-8 shrink-0 !p-0 text-sky-600 disabled:opacity-50 dark:text-sky-400 sm:h-9 sm:w-9"
     >
       {busy ? <span className="text-xs font-semibold">...</span> : <LogIn className="h-4 w-4" />}
     </button>

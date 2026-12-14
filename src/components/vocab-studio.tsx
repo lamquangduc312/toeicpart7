@@ -70,11 +70,11 @@ export function HighlightText({ text, query }: { text: string; query: string }) 
 }
 
 const STATUS_META: Record<VocabStatus, { label: string; cls: string }> = {
-  new: { label: "🆕 Mới", cls: "bg-slate-100 text-slate-600" },
-  weak: { label: "💪 Hay quên", cls: "bg-rose-100 text-rose-700" },
-  due: { label: "🔥 Đến hạn", cls: "bg-orange-100 text-orange-700" },
-  learning: { label: "⏳ Đang nhớ", cls: "bg-sky-100 text-sky-700" },
-  mastered: { label: "🌟 Vững", cls: "bg-emerald-100 text-emerald-700" },
+  new: { label: "🆕 Mới", cls: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200" },
+  weak: { label: "💪 Hay quên", cls: "bg-rose-100 text-rose-700 dark:bg-rose-950/70 dark:text-rose-200" },
+  due: { label: "🔥 Đến hạn", cls: "bg-orange-100 text-orange-700 dark:bg-orange-950/70 dark:text-orange-200" },
+  learning: { label: "⏳ Đang nhớ", cls: "bg-sky-100 text-sky-700 dark:bg-sky-950/70 dark:text-sky-200" },
+  mastered: { label: "🌟 Vững", cls: "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-200" },
 };
 const STATUS_ORDER: Record<VocabStatus, number> = { weak: 0, due: 1, new: 2, learning: 3, mastered: 4 };
 
@@ -89,7 +89,7 @@ function SynonymList({ synonyms }: { synonyms: { term: string; meaning?: string 
   const num = (i: number) => (
     <span
       className={`grid h-5 w-5 shrink-0 place-items-center rounded-full font-display text-[11px] font-bold ${
-        i < 3 ? "bg-indigo-600 text-white" : "bg-slate-200 text-slate-600"
+        i < 3 ? "bg-sky-600 text-white" : "bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200"
       }`}
     >
       {i + 1}
@@ -100,7 +100,7 @@ function SynonymList({ synonyms }: { synonyms: { term: string; meaning?: string 
     speakEnglish(term, 1.0);
   };
   return (
-    <div className="rounded-2xl border-2 border-indigo-100 bg-indigo-50/50 p-3">
+    <div className="rounded-2xl border-2 border-sky-100 bg-sky-50/50 p-3 dark:border-sky-800/60 dark:bg-sky-950/35">
       {withMeaning ? (
         <ol className="space-y-1">
           {top.map((s, i) => (
@@ -109,10 +109,10 @@ function SynonymList({ synonyms }: { synonyms: { term: string; meaning?: string 
                 type="button"
                 onClick={(e) => speak(e, s.term)}
                 title="Bấm để nghe"
-                className="flex w-full items-start gap-2 rounded-lg px-1.5 py-1 text-left transition hover:bg-white"
+                className="flex w-full items-start gap-2 rounded-lg px-2 py-1.5 text-left transition hover:bg-white dark:hover:bg-slate-800/80"
               >
                 {num(i)}
-                <span className={`shrink-0 font-semibold ${i < 3 ? "text-indigo-900" : "text-slate-700"}`}>{s.term}</span>
+                <span className={`shrink-0 font-semibold ${i < 3 ? "text-sky-900 dark:text-sky-200" : "text-slate-700 dark:text-slate-200"}`}>{s.term}</span>
                 {s.meaning ? <span className="min-w-0 text-sm text-muted-foreground">– {s.meaning}</span> : null}
               </button>
             </li>
@@ -131,8 +131,8 @@ function SynonymList({ synonyms }: { synonyms: { term: string; meaning?: string 
                 type="button"
                 onClick={(e) => speak(e, s.term)}
                 title="Bấm để nghe"
-                className={`inline-flex items-center gap-1.5 rounded-full border-2 bg-white px-2 py-1 text-left text-sm font-semibold transition hover:border-indigo-400 ${
-                  i < 3 ? "border-indigo-200 text-indigo-900" : "border-slate-200 text-slate-600"
+                className={`inline-flex items-center gap-1.5 rounded-full border-2 bg-white px-2.5 py-1 text-left text-sm font-semibold transition hover:border-sky-400 dark:bg-slate-800/90 dark:hover:border-sky-400 ${
+                  i < 3 ? "border-sky-200 text-sky-900 dark:border-sky-700 dark:text-sky-200" : "border-slate-200 text-slate-700 dark:border-slate-600 dark:text-slate-200"
                 }`}
               >
                 {num(i)}
@@ -174,7 +174,7 @@ function ExampleLines({ example, label = "Ví dụ:" }: { example: string; label
 function AntonymList({ antonyms }: { antonyms: string[] }) {
   if (!antonyms.length) return null;
   return (
-    <div className="rounded-2xl border-2 border-rose-100 bg-rose-50/50 p-3">
+    <div className="rounded-2xl border-2 border-rose-100 bg-rose-50/50 p-3 dark:border-rose-800/60 dark:bg-rose-950/35">
       <div className="flex flex-wrap gap-1.5">
         {antonyms.map((a) => (
           <button
@@ -185,9 +185,9 @@ function AntonymList({ antonyms }: { antonyms: string[] }) {
               speakEnglish(a, 1.0);
             }}
             title="Từ trái nghĩa · Bấm để nghe"
-            className="inline-flex items-center gap-1 rounded-full border-2 border-rose-200 bg-white px-2.5 py-0.5 text-sm font-semibold text-rose-800 transition hover:border-rose-400"
+            className="inline-flex items-center gap-1 rounded-full border-2 border-rose-200 bg-white px-2.5 py-0.5 text-sm font-semibold text-rose-800 transition hover:border-rose-400 dark:border-rose-700/70 dark:bg-slate-800/90 dark:text-rose-200 dark:hover:border-rose-400"
           >
-            <span className="text-xs font-bold text-rose-500">≠</span>
+            <span className="text-xs font-bold text-rose-500 dark:text-rose-400">≠</span>
             <span>{a}</span>
           </button>
         ))}
@@ -509,21 +509,21 @@ export function VocabStudio({
   return (
     <div className="space-y-3">
       {/* Thanh điều khiển: tổng quan trạng thái + phạm vi + chế độ */}
-      <div className="card flex flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5">
+      <div className="card flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-5">
         <div className="min-w-0">
           <h3 className="truncate font-display text-base font-extrabold sm:text-lg">{title}</h3>
           <p className="mt-0.5 flex flex-wrap gap-x-2.5 gap-y-0.5 text-xs text-muted-foreground">
             <span>{cards.length} từ</span>
-            {counts.weak > 0 ? <span className="font-semibold text-rose-600">💪 {counts.weak} hay quên</span> : null}
-            <span className="font-semibold text-orange-600">🔥 {counts.due} đến hạn</span>
+            {counts.weak > 0 ? <span className="font-semibold text-rose-600 dark:text-rose-400">💪 {counts.weak} hay quên</span> : null}
+            <span className="font-semibold text-orange-600 dark:text-amber-400">🔥 {counts.due} đến hạn</span>
             <span>🆕 {counts.new} mới</span>
-            <span className="font-semibold text-emerald-600">🌟 {counts.mastered} vững</span>
+            <span className="font-semibold text-emerald-600 dark:text-emerald-400">🌟 {counts.mastered} vững</span>
           </p>
         </div>
 
         <div className="grid w-full gap-2 sm:flex sm:w-auto sm:items-center">
           {mode !== "table" ? (
-            <div className="grid grid-cols-2 rounded-xl border-2 border-orange-100 bg-white p-0.5 text-xs">
+            <div className="grid grid-cols-2 rounded-xl border-2 border-orange-100 bg-white p-0.5 text-xs dark:border-slate-700 dark:bg-slate-900">
               {(
                 [
                   ["today", `Hôm nay (${scope === "today" ? queue.length : reviewCount + Math.min(counts.new, DAILY_NEW_VOCAB)})`],
@@ -535,7 +535,9 @@ export function VocabStudio({
                   type="button"
                   onClick={() => setScope(k)}
                   className={`whitespace-nowrap rounded-lg px-2.5 py-1.5 font-semibold transition ${
-                    scope === k ? "bg-orange-500 text-white shadow-sm" : "text-muted-foreground hover:bg-orange-50"
+                    scope === k
+                      ? "bg-orange-500 text-white shadow-sm"
+                      : "text-slate-600 hover:bg-orange-50 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
                   }`}
                   title={k === "today" ? "Từ hay quên → đến hạn → tối đa 10 từ mới/ngày" : "Toàn bộ từ theo thứ tự bài"}
                 >
@@ -545,7 +547,7 @@ export function VocabStudio({
             </div>
           ) : null}
 
-          <div className="grid grid-cols-3 rounded-xl border-2 border-orange-100 bg-white p-0.5 text-xs">
+          <div className="grid grid-cols-3 rounded-xl border-2 border-orange-100 bg-white p-0.5 text-xs dark:border-slate-700 dark:bg-slate-900">
             {(
               [
                 ["flashcard", "Flashcard"],
@@ -562,7 +564,9 @@ export function VocabStudio({
                   setQuizPicked(null);
                 }}
                 className={`whitespace-nowrap rounded-lg px-2.5 py-1.5 font-semibold transition ${
-                  mode === k ? "bg-indigo-600 text-white shadow-sm" : "text-muted-foreground hover:bg-orange-50"
+                  mode === k
+                    ? "bg-sky-600 text-white shadow-sm"
+                    : "text-slate-600 hover:bg-orange-50 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
                 }`}
               >
                 {label}
@@ -573,15 +577,15 @@ export function VocabStudio({
       </div>
 
       {cards.length === 0 ? (
-        <div className="rounded-3xl border-2 border-orange-200 bg-orange-50 p-8 text-center">
-          <p className="font-display text-lg font-extrabold text-orange-700">{emptyMessage}</p>
+        <div className="rounded-3xl border-2 border-orange-200 bg-orange-50 p-8 text-center dark:border-amber-700/60 dark:bg-slate-800/80">
+          <p className="font-display text-lg font-extrabold text-orange-700 dark:text-amber-300">{emptyMessage}</p>
         </div>
       ) : mode !== "table" && (queue.length === 0 || finished) ? (
-        <div className="animate-pop rounded-3xl border-2 border-emerald-300 bg-emerald-50 p-6 text-center sm:p-8">
-          <p className="font-display text-xl font-extrabold text-emerald-700">
+        <div className="animate-pop rounded-3xl border-2 border-emerald-300 bg-emerald-50 p-6 text-center dark:border-emerald-700/70 dark:bg-emerald-950/35 sm:p-8">
+          <p className="font-display text-xl font-extrabold text-emerald-700 dark:text-emerald-300">
             {finished ? `🎉 Xong buổi ôn: ${reviewedCount} lượt chấm` : "✅ Hôm nay không còn từ cần ôn"}
           </p>
-          <p className="mt-1 text-sm text-emerald-800/80">
+          <p className="mt-1 text-sm text-emerald-800/80 dark:text-emerald-200/90">
             {reviewCount > 0
               ? `Còn ${reviewCount} từ đến hạn (từ vừa bấm Quên sẽ quay lại sau 5 phút).`
               : newLeftTotal > 0
@@ -635,7 +639,7 @@ export function VocabStudio({
                         ) : null}
                       </div>
                       {c.ipa ? (
-                        <div className="ipa text-sm text-sky-800">{c.ipa}</div>
+                        <div className="ipa text-sm text-sky-800 dark:text-sky-300">{c.ipa}</div>
                       ) : null}
                       {c.groupLabel ? (
                         <span className="mt-1 inline-block rounded bg-secondary px-1.5 py-0.5 text-[10px] font-medium text-secondary-foreground">
@@ -651,12 +655,12 @@ export function VocabStudio({
                         </p>
                       ) : null}
                       {!c.paraphrases && c.synonyms && c.synonyms.length > 0 ? (
-                        <p className="text-xs text-indigo-700">
+                        <p className="text-xs text-sky-700 dark:text-sky-300">
                           <b>≈</b> {c.synonyms.slice(0, 4).map((s) => s.term).join(" · ")}
                         </p>
                       ) : null}
                       {c.antonyms && c.antonyms.length > 0 ? (
-                        <p className="text-xs text-rose-700">
+                        <p className="text-xs text-rose-700 dark:text-rose-300">
                           <b>≠</b> {c.antonyms.slice(0, 4).join(" · ")}
                         </p>
                       ) : null}
@@ -684,7 +688,7 @@ export function VocabStudio({
                         <button
                           type="button"
                           onClick={() => setDictTerm(c.term)}
-                          className="btn btn-sm btn-white text-emerald-700"
+                          className="btn btn-sm btn-white text-emerald-700 dark:text-emerald-300"
                           title="Tra từ ngay trên webapp"
                         >
                           Tra từ
@@ -709,7 +713,7 @@ export function VocabStudio({
                           <button
                             type="button"
                             onClick={() => setContextCard(c)}
-                            className="btn btn-sm btn-white text-indigo-700"
+                            className="btn btn-sm btn-white text-sky-700 dark:text-sky-300"
                           >
                             Ngữ cảnh
                           </button>
@@ -736,7 +740,11 @@ export function VocabStudio({
                 onClick={toggleAutoSpeak}
                 aria-pressed={autoSpeak}
                 title={autoSpeak ? "Đang tự đọc khi sang từ mới – bấm để tắt" : "Bấm để tự đọc khi sang từ mới"}
-                className={`btn btn-sm ${autoSpeak ? "border-2 border-b-[3px] border-sky-300 bg-sky-50 text-sky-800" : "btn-white text-slate-400"}`}
+                className={`btn btn-sm ${
+                  autoSpeak
+                    ? "border-2 border-b-[3px] border-sky-300 bg-sky-50 text-sky-800 hover:bg-sky-100 dark:border-sky-600 dark:bg-sky-950/70 dark:text-sky-200 dark:hover:bg-sky-900/80"
+                    : "btn-white text-slate-500 dark:text-slate-300"
+                }`}
               >
                 {autoSpeak ? "🔊" : "🔇"}<span className="hidden sm:inline"> Tự đọc</span>
               </button>
@@ -774,14 +782,14 @@ export function VocabStudio({
               aria-label={flipped ? "Ẩn nghĩa" : "Lật thẻ xem nghĩa"}
               aria-expanded={flipped}
               onClick={() => setFlipped((f) => !f)}
-              className="cursor-pointer select-none px-5 pb-5 pt-5 text-center transition hover:bg-orange-50/40 sm:px-8 sm:pt-7"
+              className="cursor-pointer select-none px-5 pb-6 pt-6 text-center transition hover:bg-orange-50/40 dark:hover:bg-slate-800/40 sm:px-8 sm:pt-8"
             >
               <h4 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
                 {current.term}
               </h4>
-              <div className="mt-2 flex flex-wrap items-center justify-center gap-2 text-sm">
+              <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-sm">
                 {current.ipa ? (
-                  <span className="ipa rounded-lg border-2 border-sky-100 bg-sky-50 px-2.5 py-0.5 text-lg text-slate-800 sm:text-xl">
+                  <span className="ipa rounded-lg border-2 border-sky-200 bg-sky-50 px-3 py-0.5 text-lg text-slate-800 dark:border-sky-700/70 dark:bg-sky-950/70 dark:text-sky-100 sm:text-xl">
                     {current.ipa}
                   </span>
                 ) : null}
@@ -797,7 +805,7 @@ export function VocabStudio({
                     e.stopPropagation();
                     speakEnglish(current.term, 1.0);
                   }}
-                  className="btn btn-sm border-2 border-b-[3px] border-sky-300 bg-sky-50 px-2 text-sky-800 hover:bg-sky-100"
+                  className="btn btn-sm border-2 border-b-[3px] border-sky-300 bg-sky-50 px-2.5 text-sky-800 hover:bg-sky-100 dark:border-sky-600 dark:bg-sky-950/70 dark:text-sky-200 dark:hover:bg-sky-900/80"
                   title="Đọc (Space)"
                   aria-label="Đọc"
                 >
@@ -809,7 +817,7 @@ export function VocabStudio({
                     e.stopPropagation();
                     speakEnglish(current.term, 0.8);
                   }}
-                  className="btn btn-sm border-2 border-b-[3px] border-teal-300 bg-teal-50 px-2 text-teal-800 hover:bg-teal-100"
+                  className="btn btn-sm border-2 border-b-[3px] border-teal-300 bg-teal-50 px-2.5 text-teal-800 hover:bg-teal-100 dark:border-teal-600 dark:bg-teal-950/70 dark:text-teal-200 dark:hover:bg-teal-900/80"
                   title="Đọc chậm (Shift + Space)"
                   aria-label="Đọc chậm"
                 >
@@ -831,7 +839,7 @@ export function VocabStudio({
                   {current.synonyms && current.synonyms.length > 0 ? (
                     <SynonymList synonyms={current.synonyms} />
                   ) : current.paraphrases ? (
-                    <div className="rounded-lg border border-sky-200 bg-sky-50/80 p-3 text-sm text-sky-900">
+                    <div className="rounded-lg border border-sky-200 bg-sky-50/80 p-3 text-sm text-sky-900 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-100">
                       <b>Paraphrase ETS:</b> {current.paraphrases}
                     </div>
                   ) : null}
@@ -850,20 +858,20 @@ export function VocabStudio({
                   ) : null}
                 </div>
               ) : (
-                <p className="mt-4 text-xs font-medium text-muted-foreground/75">
-                  Nhấn vào thẻ hoặc phím <kbd className="rounded border border-orange-200 bg-white px-1 py-0.5 text-[10px] font-bold text-slate-600">Enter</kbd> để xem nghĩa
+                <p className="mt-5 text-xs font-medium text-slate-500 dark:text-slate-300 sm:text-sm">
+                  Nhấn vào thẻ hoặc phím <kbd className="rounded border border-orange-200 bg-white px-1.5 py-0.5 text-[11px] font-bold text-slate-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100">Enter</kbd> để xem nghĩa
                 </p>
               )}
             </div>
 
             {/* Thanh dưới thẻ – 1 dòng: cụm Tra cứu */}
-            <div className="flex flex-nowrap items-center justify-center gap-1.5 overflow-x-auto whitespace-nowrap [scrollbar-width:none] border-t-2 border-dashed border-orange-100 bg-orange-50/50 px-3 py-2.5 sm:px-6">
-              <div className="flex shrink-0 items-center gap-1">
+            <div className="flex flex-nowrap items-center justify-center gap-1.5 overflow-x-auto whitespace-nowrap [scrollbar-width:none] border-t-2 border-dashed border-orange-100 bg-orange-50/50 px-3 py-3 dark:border-slate-700 dark:bg-slate-800/70 sm:px-6">
+              <div className="flex shrink-0 items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => setDictTerm(current.term)}
                   title="Tra từ ngay trên webapp (bấm Back để quay lại)"
-                  className="btn btn-sm border-2 border-b-[3px] border-emerald-300 bg-emerald-50 px-2.5 text-emerald-800 hover:bg-emerald-100"
+                  className="btn btn-sm border-2 border-b-[3px] border-emerald-300 bg-emerald-50 px-2.5 text-emerald-800 hover:bg-emerald-100 dark:border-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-200 dark:hover:bg-emerald-900/80"
                 >
                   Tra từ
                 </button>
@@ -871,7 +879,7 @@ export function VocabStudio({
                   type="button"
                   onClick={() => openDictTab(longmanUrl(current.term))}
                   title="Tra Longman (Ctrl + Space)"
-                  className="btn btn-sm border-2 border-b-[3px] border-indigo-300 bg-indigo-50 px-2 text-indigo-800 hover:bg-indigo-100"
+                  className="btn btn-sm border-2 border-b-[3px] border-sky-300 bg-sky-50 px-2.5 text-sky-800 hover:bg-sky-100 dark:border-sky-700 dark:bg-sky-950/70 dark:text-sky-200 dark:hover:bg-sky-900/80"
                 >
                   Longman
                 </button>
@@ -879,7 +887,7 @@ export function VocabStudio({
                   type="button"
                   onClick={() => openDictTab(oxfordUrl(current.term))}
                   title="Tra Oxford (Ctrl + Enter)"
-                  className="btn btn-sm border-2 border-b-[3px] border-blue-300 bg-blue-50 px-2 text-blue-800 hover:bg-blue-100"
+                  className="btn btn-sm border-2 border-b-[3px] border-blue-300 bg-blue-50 px-2.5 text-blue-800 hover:bg-blue-100 dark:border-blue-700 dark:bg-blue-950/70 dark:text-blue-200 dark:hover:bg-blue-900/80"
                 >
                   Oxford
                 </button>
@@ -887,7 +895,7 @@ export function VocabStudio({
                   <button
                     type="button"
                     onClick={() => setContextCard(current)}
-                    className="btn btn-sm border-2 border-b-[3px] border-amber-300 bg-amber-50 px-2 text-amber-900 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-200"
+                    className="btn btn-sm border-2 border-b-[3px] border-amber-300 bg-amber-50 px-2.5 text-amber-900 hover:bg-amber-100 dark:border-amber-700 dark:bg-amber-950/60 dark:text-amber-200 dark:hover:bg-amber-900/70"
                   >
                     <span className="hidden sm:inline">📖 </span>Ngữ cảnh
                   </button>
@@ -918,10 +926,10 @@ export function VocabStudio({
               </div>
             ) : null}
           </div>
-          <div className="hidden items-center justify-center gap-x-3 whitespace-nowrap text-[11px] text-muted-foreground lg:flex">
+          <div className="hidden items-center justify-center gap-x-3 whitespace-nowrap text-xs text-slate-600 dark:text-slate-300 lg:flex">
             {VOCAB_SHORTCUTS.map(([k, label]) => (
               <span key={k} className="inline-flex items-center gap-1">
-                <kbd className="rounded border border-orange-200 bg-white px-1 font-sans text-[10px] font-bold text-slate-600">
+                <kbd className="rounded border border-orange-200 bg-white px-1.5 py-0.5 font-sans text-[10px] font-bold text-slate-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100">
                   {k}
                 </kbd>
                 {label}
@@ -970,20 +978,20 @@ export function VocabStudio({
             <h4 className="mt-1 font-display text-2xl font-extrabold text-foreground">
               {current.term}{" "}
               {current.ipa ? (
-                <span className="ipa text-base font-normal text-sky-800">{current.ipa}</span>
+                <span className="ipa text-base font-normal text-sky-800 dark:text-sky-300">{current.ipa}</span>
               ) : null}
             </h4>
           </div>
 
-          <div className="mt-4 grid gap-2">
+          <div className="mt-4 grid gap-2.5">
             {quizOptions.map((o) => {
               const cls = quizPicked
                 ? o.isCorrect
-                  ? "border-emerald-500 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-200"
+                  ? "border-emerald-500 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/35 dark:text-emerald-200"
                   : o.key === quizPicked
-                  ? "border-rose-400 bg-rose-50 text-rose-900 dark:bg-rose-950/30 dark:text-rose-200"
+                  ? "border-rose-400 bg-rose-50 text-rose-900 dark:bg-rose-950/35 dark:text-rose-200"
                   : "border-border opacity-60"
-                : "border-orange-100 bg-white hover:border-indigo-300 hover:bg-indigo-50/60";
+                : "border-orange-100 bg-white hover:border-sky-400 hover:bg-sky-50/60 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100 dark:hover:border-sky-400 dark:hover:bg-sky-950/50";
               return (
                 <button
                   key={o.key}
@@ -1016,7 +1024,7 @@ export function VocabStudio({
                   <button
                     type="button"
                     onClick={() => setContextCard(current)}
-                    className="btn btn-sm btn-white text-indigo-700"
+                    className="btn btn-sm btn-white text-sky-700 dark:text-sky-300"
                   >
                     📖 Xem ngữ cảnh ({current.context.lessonTitle})
                   </button>

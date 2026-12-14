@@ -329,8 +329,8 @@ export function Et24Workspace({
                 onClick={() => resetSession("part5")}
                 className={`whitespace-nowrap rounded-xl px-2 py-1.5 text-xs font-bold transition ${
                   mode === "part5"
-                    ? "bg-indigo-600 text-white"
-                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                    ? "bg-sky-600 text-white"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                 }`}
               >
                 P5 ({test.part5.length})
@@ -342,8 +342,8 @@ export function Et24Workspace({
                 onClick={() => resetSession("part6")}
                 className={`whitespace-nowrap rounded-xl px-2 py-1.5 text-xs font-bold transition ${
                   mode === "part6"
-                    ? "bg-indigo-600 text-white"
-                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                    ? "bg-sky-600 text-white"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                 }`}
               >
                 P6 ({test.part6.reduce((s, g) => s + g.questions.length, 0)})
@@ -355,8 +355,8 @@ export function Et24Workspace({
                 onClick={() => resetSession("part7")}
                 className={`whitespace-nowrap rounded-xl px-2 py-1.5 text-xs font-bold transition ${
                   mode === "part7"
-                    ? "bg-indigo-600 text-white"
-                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                    ? "bg-sky-600 text-white"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                 }`}
               >
                 P7 ({test.part7.reduce((s, g) => s + g.questions.length, 0)})
@@ -905,12 +905,12 @@ function QuestionCard({
         {q.options.map((opt) => {
           const selected = picked === opt.k;
           const isAns = opt.k === q.answer;
-          let cls = "border-slate-300 bg-white text-slate-900 hover:bg-slate-50";
+          let cls = "border-slate-300 bg-white text-slate-900 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100 dark:hover:border-slate-500 dark:hover:bg-slate-700";
           if (reveal) {
-            if (isAns) cls = "border-emerald-500 bg-emerald-100/80 text-emerald-950 font-semibold";
-            else if (selected && !isAns) cls = "border-rose-400 bg-rose-100/80 text-rose-900";
+            if (isAns) cls = "border-emerald-500 bg-emerald-100/80 text-emerald-950 font-semibold dark:bg-emerald-950/50 dark:text-emerald-200";
+            else if (selected && !isAns) cls = "border-rose-400 bg-rose-100/80 text-rose-900 dark:bg-rose-950/50 dark:text-rose-200";
           } else if (selected) {
-            cls = "border-indigo-500 bg-indigo-50 text-indigo-950 font-semibold";
+            cls = "border-sky-500 bg-sky-50 text-sky-950 font-semibold dark:border-sky-400 dark:bg-sky-950/60 dark:text-white";
           }
 
           return (

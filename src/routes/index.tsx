@@ -33,10 +33,10 @@ const STEPS = [
 ];
 
 const STEP_COLORS = [
-  "border-pink-200 bg-pink-50 text-pink-600",
-  "border-orange-200 bg-orange-50 text-orange-600",
-  "border-teal-200 bg-teal-50 text-teal-600",
-  "border-indigo-200 bg-indigo-50 text-indigo-600",
+  "border-pink-200 bg-pink-50 text-pink-600 dark:border-pink-800/60 dark:bg-pink-950/35 dark:text-pink-300",
+  "border-orange-200 bg-orange-50 text-orange-600 dark:border-amber-800/60 dark:bg-amber-950/35 dark:text-amber-300",
+  "border-teal-200 bg-teal-50 text-teal-600 dark:border-teal-800/60 dark:bg-teal-950/35 dark:text-teal-300",
+  "border-sky-200 bg-sky-50 text-sky-600 dark:border-sky-800/60 dark:bg-sky-950/35 dark:text-sky-300",
 ];
 
 const WHY_ICONS = ["🗂️", "🏢", "🪤"];
@@ -58,19 +58,19 @@ function Index() {
         </div>
       </section>
 
-      <section id="cach-hoc" className="scroll-mt-20 border-y-2 border-orange-100 bg-white/80 py-12 md:py-16">
+      <section id="cach-hoc" className="scroll-mt-20 border-y-2 border-orange-100 bg-white/80 py-12 dark:border-slate-800 dark:bg-slate-900/60 md:py-16">
         <div className="mx-auto w-full max-w-[1720px] px-3 sm:px-6 lg:px-8 xl:px-10">
           <h2 className="font-display text-2xl font-extrabold leading-tight sm:text-3xl md:text-4xl">
-            4 bước trong <span className="text-indigo-600">mỗi bài học</span>
+            4 bước trong <span className="text-sky-600 dark:text-sky-400">mỗi bài học</span>
           </h2>
           <ol className="mt-8 grid gap-6 md:mt-10 md:grid-cols-4">
             {STEPS.map((s, i) => (
               <li key={s.t} className={`rounded-3xl border-2 p-5 ${STEP_COLORS[i]}`}>
-                <span className="grid h-10 w-10 place-items-center rounded-2xl bg-white font-display text-xl font-extrabold shadow-sm">
+                <span className="grid h-10 w-10 place-items-center rounded-2xl bg-white font-display text-xl font-extrabold shadow-sm dark:bg-slate-800 dark:text-white">
                   {i + 1}
                 </span>
-                <h3 className="mt-3 font-display text-lg font-extrabold text-slate-800">{s.t}</h3>
-                <p className="mt-1.5 text-sm text-slate-600">{s.d}</p>
+                <h3 className="mt-3 font-display text-lg font-extrabold text-slate-800 dark:text-white">{s.t}</h3>
+                <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300">{s.d}</p>
               </li>
             ))}
           </ol>
