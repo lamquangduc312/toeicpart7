@@ -929,6 +929,43 @@ function QuestionCard({
   const catMeta = ET24_CATEGORIES[q.category];
   const hasViContent = showVi && (Boolean(q.stemVi) || q.options.some((opt) => Boolean(opt.textVi)));
 
+  const renderOptionButton = (opt: Et24Question["options"][number]) => {
+    const selected = picked === opt.k;
+    const isAns = opt.k === q.answer;
+    let cls =
+      "border-slate-300 bg-white text-slate-900 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100 dark:hover:border-slate-500 dark:hover:bg-slate-700";
+    if (reveal) {
+      if (isAns)
+        cls = "border-emerald-500 bg-emerald-100/80 text-emerald-950 font-semibold dark:bg-emerald-950/50 dark:text-emerald-200";
+      else if (selected && !isAns)
+        cls = "border-rose-400 bg-rose-100/80 text-rose-900 dark:bg-rose-950/50 dark:text-rose-200";
+    } else if (selected) {
+      cls = "border-amber-400 bg-amber-50 text-amber-950 font-semibold dark:border-amber-400 dark:bg-amber-950/40 dark:text-amber-100";
+    }
+
+    return (
+      <button
+        key={opt.k}
+        type="button"
+        disabled={reveal}
+        onClick={() => onPick(opt.k)}
+        className={`read-opt flex items-start gap-2 rounded-xl border px-3 py-2 text-left transition ${cls}`}
+      >
+        <span className="font-extrabold">({opt.k})</span>
+        <span className="flex-1">
+          <span>{opt.text}</span>
+          {reveal && !isAns && q.traps?.[opt.k] ? (
+            <span className="mt-1 block text-[11px] font-normal text-rose-700">
+              <span className="font-bold">Bẫy:</span> {q.traps[opt.k]}
+            </span>
+          ) : null}
+        </span>
+        {reveal && isAns ? <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" /> : null}
+        {reveal && selected && !isAns ? <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rose-600" /> : null}
+      </button>
+    );
+  };
+
   return (
     <div
       className={`rounded-2xl border-2 p-4 transition ${
@@ -939,81 +976,43 @@ function QuestionCard({
           : "border-slate-200 bg-white"
       }`}
     >
-      <div className={hasViContent ? "grid gap-4 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:items-start" : undefined}>
-        {/* Left: Question stem on top + 4 options stacked vertically below */}
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-start justify-between gap-2">
-            <p className="read-q font-medium leading-relaxed text-slate-900">
-              <span className="mr-1.5 inline-block rounded-md bg-slate-900 px-1.5 py-0.5 text-xs font-extrabold text-white">
-                {q.label ?? q.no}
-              </span>
-              {reveal && q.part === 5 && q.clue ? highlightClues(q.stem, q.clue.map((text) => ({ text, label: "" }))) : q.stem}
-            </p>
-            <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600">
-              {catMeta.name}
+      <div className={hasViContent ? "grid gap-x-4 gap-y-2 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:items-stretch" : "space-y-3"}>
+        {/* Row 1 Left: English question stem */}
+        <div className="min-w-0 flex flex-wrap items-start justify-between gap-2">
+          <p className="read-q font-medium leading-relaxed text-slate-900">
+            <span className="mr-1.5 inline-block rounded-md bg-slate-900 px-1.5 py-0.5 text-xs font-extrabold text-white">
+              {q.label ?? q.no}
             </span>
-          </div>
-
-          <div className="mt-3 flex flex-col gap-2">
-            {q.options.map((opt) => {
-              const selected = picked === opt.k;
-              const isAns = opt.k === q.answer;
-              let cls = "border-slate-300 bg-white text-slate-900 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100 dark:hover:border-slate-500 dark:hover:bg-slate-700";
-              if (reveal) {
-                if (isAns) cls = "border-emerald-500 bg-emerald-100/80 text-emerald-950 font-semibold dark:bg-emerald-950/50 dark:text-emerald-200";
-                else if (selected && !isAns) cls = "border-rose-400 bg-rose-100/80 text-rose-900 dark:bg-rose-950/50 dark:text-rose-200";
-              } else if (selected) {
-                cls = "border-amber-400 bg-amber-50 text-amber-950 font-semibold dark:border-amber-400 dark:bg-amber-950/40 dark:text-amber-100";
-              }
-
-              return (
-                <button
-                  key={opt.k}
-                  type="button"
-                  disabled={reveal}
-                  onClick={() => onPick(opt.k)}
-                  className={`read-opt flex items-start gap-2 rounded-xl border px-3 py-2 text-left transition ${cls}`}
-                >
-                  <span className="font-extrabold">({opt.k})</span>
-                  <span className="flex-1">
-                    <span>{opt.text}</span>
-                    {reveal && !isAns && q.traps?.[opt.k] ? (
-                      <span className="mt-1 block text-[11px] font-normal text-rose-700">
-                        <span className="font-bold">Bẫy:</span> {q.traps[opt.k]}
-                      </span>
-                    ) : null}
-                  </span>
-                  {reveal && isAns ? <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" /> : null}
-                  {reveal && selected && !isAns ? <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rose-600" /> : null}
-                </button>
-              );
-            })}
-          </div>
+            {reveal && q.part === 5 && q.clue ? highlightClues(q.stem, q.clue.map((text) => ({ text, label: "" }))) : q.stem}
+          </p>
+          <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600">
+            {catMeta.name}
+          </span>
         </div>
 
-        {/* Rightmost: Vietnamese translation of question & 4 options */}
+        {/* Row 1 Right: Vietnamese question stem */}
         {hasViContent ? (
-          <div className="et24-vi-box min-w-0 rounded-xl border border-teal-200/80 bg-teal-50/40 p-3 text-[13px] leading-relaxed text-slate-700 dark:border-teal-800/60 dark:bg-teal-950/30 dark:text-slate-200">
-            <p className="et24-vi-label mb-1.5 text-[11px] font-bold uppercase tracking-wide text-teal-700 dark:text-teal-300">
-              Dịch câu {q.label ?? q.no}
-            </p>
-            {q.stemVi ? (
-              <p className="et24-vi-text font-medium text-slate-800 dark:text-slate-100">
-                {q.stemVi}
-              </p>
-            ) : null}
-            {q.options.some((opt) => Boolean(opt.textVi)) ? (
-              <div className="mt-2.5 flex flex-col gap-1.5 border-t border-teal-200/70 pt-2 dark:border-teal-800/50">
-                {q.options.map((opt) => (
-                  <div key={opt.k} className="et24-vi-text flex items-start gap-1.5 text-xs text-slate-700 dark:text-slate-300">
-                    <span className="shrink-0 font-bold text-slate-800 dark:text-slate-200">({opt.k})</span>
-                    <span>{opt.textVi ?? "—"}</span>
-                  </div>
-                ))}
-              </div>
-            ) : null}
+          <div className="et24-vi-box et24-vi-text min-w-0 flex items-start rounded-xl border border-teal-200/80 bg-teal-50/40 px-3 py-2 text-[13px] font-medium leading-relaxed text-slate-800 dark:border-teal-800/60 dark:bg-teal-950/30 dark:text-slate-100">
+            <span>{q.stemVi ?? ""}</span>
           </div>
         ) : null}
+
+        {/* Rows 2-5: Each option paired horizontally with its Vietnamese translation */}
+        {hasViContent ? (
+          q.options.map((opt) => (
+            <div key={opt.k} className="contents">
+              {renderOptionButton(opt)}
+              <div className="et24-vi-box et24-vi-text min-w-0 flex items-start gap-1.5 rounded-xl border border-teal-200/70 bg-teal-50/30 px-3 py-2 text-[13px] leading-relaxed text-slate-700 dark:border-teal-800/50 dark:bg-teal-950/25 dark:text-slate-200">
+                <span className="shrink-0 font-bold text-slate-800 dark:text-slate-200">({opt.k})</span>
+                <span>{opt.textVi ?? "—"}</span>
+              </div>
+            </div>
+          ))
+        ) : (
+          <div className="flex flex-col gap-2">
+            {q.options.map((opt) => renderOptionButton(opt))}
+          </div>
+        )}
       </div>
 
       {reveal ? (
