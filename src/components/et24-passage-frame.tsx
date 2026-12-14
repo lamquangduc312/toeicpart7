@@ -10,6 +10,7 @@ const EMAIL_HEADER_RE = /^(To|From|Date|Sent|Subject|Re|Cc|Bcc|Attachments?|Đ�
 const CHAT_LINE_RE = /^([^:()[\]]+?)\s+([(\[]?\d{1,2}:\d{2}(?:\s*(?:A\.?M\.?|P\.?M\.?|sáng|chiều|trưa|tối|SA|CH))?[)\]]?)\s*:\s*(.+)$/i;
 const PAIR_ROW_RE = /^(.+?)\s+—\s+(.+)$/;
 const WEB_URL_RE = /^(?:https?:\/\/|www\.)\S+$/i;
+const WEB_URL_WITH_TITLE_RE = /^((?:https?:\/\/|www\.)\S+)\s+—\s+(.+)$/i;
 
 export function isCenteredPassageHeading(p: string, idx: number): boolean {
   const trimmed = p.trim();
@@ -118,6 +119,50 @@ function renderDocumentBody(
         i++;
       }
       if (rows.length >= 2) {
+        // Multi-column slash table (e.g. "Flavour — Taste / Texture / Sweetness / Colour")
+        const isSlashTable =
+          rows[0]!.right.includes("/") &&
+          rows.every((r) => r.right.split("/").length === rows[0]!.right.split("/").length);
+        if (isSlashTable) {
+          const headerCols = rows[0]!.right.split("/").map((s) => s.trim());
+          blocks.push(
+            <div key={`tbl-${i}`} className="my-2 overflow-x-auto">
+              <table className="w-full border-collapse border border-slate-500 text-sm">
+                <thead>
+                  <tr className="bg-slate-50">
+                    <th className="border border-slate-500 px-2.5 py-1.5 text-left font-bold text-slate-950">
+                      {renderScheduleCell(rows[0]!.left, revealedClues)}
+                    </th>
+                    {headerCols.map((col, cIdx) => (
+                      <th key={cIdx} className="border border-slate-500 px-2.5 py-1.5 text-center font-bold text-slate-950">
+                        {renderScheduleCell(col, revealedClues)}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.slice(1).map((r, rIdx) => {
+                    const vals = r.right.split("/").map((s) => s.trim());
+                    return (
+                      <tr key={rIdx}>
+                        <td className="border border-slate-500 px-2.5 py-1 text-left text-slate-900">
+                          {renderScheduleCell(r.left, revealedClues)}
+                        </td>
+                        {vals.map((v, vIdx) => (
+                          <td key={vIdx} className="border border-slate-500 px-2.5 py-1 text-center tabular-nums text-slate-900">
+                            {renderScheduleCell(v, revealedClues)}
+                          </td>
+                        ))}
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>,
+          );
+          continue;
+        }
+
         const firstIsHeader = !/\d/.test(rows[0]!.left) && !/\d/.test(rows[0]!.right);
         const isCurrencyTable =
           !firstIsHeader && rows.some((r) => /(?:S?\$|SGD|USD|EUR|VND)\s*[\d,.]+|[\d,.]+\s*(?:SGD|USD|đ)/i.test(r.right));
@@ -179,6 +224,30 @@ function renderDocumentBody(
     }
 
     const trimmedCur = cur.trim();
+
+    // Pipe-separated Key: Value metadata line (e.g. "Date: 24 January | Company: Karabel Industries | Participant number: 54")
+    if (trimmedCur.includes("|") && !EMAIL_HEADER_RE.test(trimmedCur.split("|")[0]!.trim())) {
+      const pipeParts = trimmedCur.split("|").map((s) => s.trim());
+      if (pipeParts.length >= 2 && pipeParts.every((p) => /^[^:]{2,40}:\s+\S/.test(p) || /^[☐☑]/.test(p))) {
+        blocks.push(
+          <div key={`p-${i}`} className="flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-slate-900">
+            {pipeParts.map((part, pIdx) => {
+              const kv = part.match(/^([^:]{2,40}:)\s*(.+)$/);
+              if (!kv) return <span key={pIdx}>{renderPassageText(part, revealedClues, isVi)}</span>;
+              return (
+                <span key={pIdx}>
+                  <strong className="font-bold text-slate-950">{kv[1]}</strong>{" "}
+                  <span className="border-b border-slate-400 pb-0.5">{renderPassageText(kv[2]!, revealedClues, isVi)}</span>
+                </span>
+              );
+            })}
+          </div>,
+        );
+        i++;
+        continue;
+      }
+    }
+
     const bulletColon = trimmedCur.match(/^((?:•\s*)?[^:]{3,65}:)\s+(.+)$/);
     const isStandaloneHeadingColon =
       /^[^•:]{3,70}:$/.test(trimmedCur) && !EMAIL_HEADER_RE.test(trimmedCur) && !/^https?:/i.test(trimmedCur);
@@ -344,9 +413,11 @@ export function PassageDocumentSegment({
     );
   }
 
-  // Web page browser frame (starts with URL)
-  if (lines.length >= 2 && WEB_URL_RE.test(lines[0]!.trim())) {
-    const url = lines[0]!.trim();
+  // Web page browser frame (starts with URL, or "URL — Page Title")
+  const urlWithTitle = lines.length >= 2 ? lines[0]!.trim().match(WEB_URL_WITH_TITLE_RE) : null;
+  if (lines.length >= 2 && (WEB_URL_RE.test(lines[0]!.trim()) || urlWithTitle)) {
+    const url = urlWithTitle ? urlWithTitle[1]! : lines[0]!.trim();
+    const pageTitle = urlWithTitle ? urlWithTitle[2]!.trim() : null;
     return (
       <div className="overflow-hidden border border-slate-500 bg-slate-200/85 shadow-xs">
         <div className="border-b border-slate-400 bg-slate-200/90 px-3 py-2">
@@ -355,6 +426,9 @@ export function PassageDocumentSegment({
           </div>
         </div>
         <div className="m-2 space-y-3 border border-slate-400 bg-white p-4 text-[15px] leading-relaxed text-slate-900">
+          {pageTitle ? (
+            <p className="text-center font-bold text-slate-950">{renderPassageText(pageTitle, revealedClues, isVi)}</p>
+          ) : null}
           {renderDocumentBody(lines.slice(1), revealedClues, isVi)}
         </div>
       </div>
@@ -455,9 +529,99 @@ export function PassageDocumentSegment({
     );
   }
 
+  // 4-column Receipt table (e.g. "Printer paper — $8.00/500 sheets — Quantity 10 — $80.00")
+  const has4ColReceipt = lines.some((l) => /^.+?\s+—\s+.+?\s+—\s+(?:Quantity|SL)\s+\d+\s+—\s+.+$/i.test(l.trim()));
+  if (has4ColReceipt) {
+    const headerLine = lines[0] ?? "";
+    const hdrMatch = headerLine.match(/^(.+?)\s+—\s+(.+)$/);
+    const company = hdrMatch ? hdrMatch[1]!.trim() : headerLine;
+    const metaParts = hdrMatch ? hdrMatch[2]!.split("|").map((s) => s.trim()) : [];
+    const receiptRows: { item: string; price: string; qty: string; total: string }[] = [];
+    let grandTotal: { label: string; amount: string } | null = null;
+    const footerLines: string[] = [];
+
+    for (const line of lines.slice(1)) {
+      const trimmed = line.trim();
+      const row4 = trimmed.match(/^(.+?)\s+—\s+(.+?)\s+—\s+(?:Quantity|SL)\s+(\d+)\s+—\s+(.+)$/i);
+      const gt = trimmed.match(/^(GRAND TOTAL|TỔNG CỘNG)\s+—\s+(.+)$/i);
+      if (row4) {
+        receiptRows.push({ item: row4[1]!.trim(), price: row4[2]!.trim(), qty: row4[3]!.trim(), total: row4[4]!.trim() });
+      } else if (gt) {
+        grandTotal = { label: gt[1]!.trim(), amount: gt[2]!.trim() };
+      } else {
+        footerLines.push(line);
+      }
+    }
+
+    return (
+      <div className="space-y-3 border border-slate-500 bg-white p-5 text-[15px] leading-relaxed text-slate-900 shadow-xs">
+        <div>
+          <p className="font-display text-lg font-extrabold text-slate-950">{highlightClues(company, revealedClues)}</p>
+          {metaParts.map((m, mIdx) => {
+            const kv = m.match(/^([^:]+:)\s*(.+)$/);
+            return (
+              <p key={mIdx} className="text-sm text-slate-900">
+                {kv ? (
+                  <>
+                    <strong className="font-bold">{kv[1]}</strong> {highlightClues(kv[2]!, revealedClues)}
+                  </>
+                ) : (
+                  highlightClues(m, revealedClues)
+                )}
+              </p>
+            );
+          })}
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse border border-slate-500 text-sm">
+            <thead>
+              <tr className="bg-slate-50">
+                <th className="border border-slate-500 px-2.5 py-1.5 text-left font-bold text-slate-950">
+                  {isVi ? "Mặt hàng" : "Item"}
+                </th>
+                <th className="border border-slate-500 px-2.5 py-1.5 text-left font-bold text-slate-950">
+                  {isVi ? "Đơn giá" : "Price"}
+                </th>
+                <th className="border border-slate-500 px-2.5 py-1.5 text-center font-bold text-slate-950">
+                  {isVi ? "SL" : "Quantity"}
+                </th>
+                <th className="border border-slate-500 px-2.5 py-1.5 text-right font-bold text-slate-950">
+                  {isVi ? "Thành tiền" : "Total"}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {receiptRows.map((r, rIdx) => (
+                <tr key={rIdx}>
+                  <td className="border border-slate-500 px-2.5 py-1 text-slate-900">{highlightClues(r.item, revealedClues)}</td>
+                  <td className="border border-slate-500 px-2.5 py-1 text-slate-900">{highlightClues(r.price, revealedClues)}</td>
+                  <td className="border border-slate-500 px-2.5 py-1 text-center tabular-nums text-slate-900">{r.qty}</td>
+                  <td className="border border-slate-500 px-2.5 py-1 text-right tabular-nums text-slate-900">{highlightClues(r.total, revealedClues)}</td>
+                </tr>
+              ))}
+              {grandTotal ? (
+                <tr className="font-bold text-slate-950">
+                  <td colSpan={3} className="border border-slate-500 px-2.5 py-1.5">
+                    {grandTotal.label}
+                  </td>
+                  <td className="border border-slate-500 px-2.5 py-1.5 text-right tabular-nums">
+                    {highlightClues(grandTotal.amount, revealedClues)}
+                  </td>
+                </tr>
+              ) : null}
+            </tbody>
+          </table>
+        </div>
+
+        {footerLines.length > 0 ? <div className="space-y-2">{renderDocumentBody(footerLines, revealedClues, isVi)}</div> : null}
+      </div>
+    );
+  }
+
   // Invoice frame
   const hasInvoiceSummary = lines.some(
-    (l) => /\b(Subtotal|Grand Total)\s+—/i.test(l) || /(Tạm tính|Tổng cộng)\s+[\d.,]+/i.test(l),
+    (l) => /\b(Sub\s*Total|Grand Total|TOTAL)\s+—/i.test(l) || /(Tạm tính|Tổng cộng|TỔNG)\s+[\d.,]+/i.test(l),
   );
   if (hasInvoiceSummary) {
     const headerLine = lines[0] ?? "";
@@ -471,11 +635,11 @@ export function PassageDocumentSegment({
 
     for (const line of lines.slice(1)) {
       const trimmed = line.trim();
-      if (/\b(Subtotal|Grand Total)\s+—/i.test(trimmed) || /(Tạm tính|Tổng cộng)\s+[\d.,]+/i.test(trimmed)) {
+      if (/\b(Sub\s*Total|Grand Total|TOTAL)\s+—/i.test(trimmed) || /(Tạm tính|Tổng cộng|TỔNG)\s+[\d.,]+/i.test(trimmed)) {
         for (const part of trimmed.split("|").map((s) => s.trim())) {
           const m =
             part.match(PAIR_ROW_RE) ??
-            part.match(/^(Tạm tính|Giảm giá(?:\s*\([^)]+\))?|Phí giao hàng|Tổng cộng)\s+(.+)$/i);
+            part.match(/^(Tạm tính|Giảm giá(?:\s*\([^)]+\)|:\s*\d+%?)?|Phí giao hàng|Tổng cộng|TỔNG)\s*:?\s+(.+)$/i);
           if (m) summaryRows.push({ label: m[1]!.trim(), amount: m[2]!.trim() });
         }
       } else if (PAIR_ROW_RE.test(trimmed)) {
@@ -523,8 +687,8 @@ export function PassageDocumentSegment({
             {summaryRows.length > 0 ? (
               <div className="mt-1.5 space-y-1 border-t border-slate-300 pt-1.5">
                 {summaryRows.map((s, idx) => {
-                  const isGrand = /^(grand total|tổng cộng)$/i.test(s.label);
-                  const isDiscount = /^(discount|giảm giá)/i.test(s.label);
+                const isGrand = /^(grand total|total|tổng cộng|tổng)$/i.test(s.label);
+                const isDiscount = /^(discount|less\s+\d+%|giảm giá)/i.test(s.label);
                   return (
                     <div
                       key={idx}
@@ -611,8 +775,10 @@ export function PassageDocumentSegment({
     );
   }
 
+  const isLetterSegment = lines.some((l) => /^Dear\s+/i.test(l.trim()) || /^Kính gửi\s+/i.test(l.trim()));
   const isUnboxed =
-    passageType === "single" && /\b(notice|product\s+review|review|article|letter|memo)\b/i.test(header);
+    (passageType === "single" && /\b(notice|product\s+review|review|article|letter|memo)\b/i.test(header)) ||
+    (passageType !== "part6" && (isLetterSegment || (/\barticle\b/i.test(header) && lines.length >= 2 && /—/.test(lines[1] ?? ""))));
   const centerFirstTitle = /\barticle\b/i.test(header);
 
   return (
