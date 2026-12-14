@@ -728,7 +728,7 @@ function renderScheduleCell(raw: string, revealedClues: ClueMark[]): ReactNode {
   return hasUnderline ? <span className="underline decoration-1 underline-offset-4">{content}</span> : content;
 }
 
-function renderDocumentBody(lines: string[], revealedClues: ClueMark[]): ReactNode {
+function renderDocumentBody(lines: string[], revealedClues: ClueMark[], isVi = false): ReactNode {
   const blocks: ReactNode[] = [];
   let i = 0;
   while (i < lines.length) {
@@ -784,8 +784,8 @@ function renderDocumentBody(lines: string[], revealedClues: ClueMark[]): ReactNo
     if (bulletColon && !/^https?:/i.test(bulletColon[1]!) && !EMAIL_HEADER_RE.test(trimmedCur)) {
       blocks.push(
         <p key={`p-${i}`} className={trimmedCur.startsWith("•") ? "pl-2" : undefined}>
-          <strong className="font-bold text-slate-950">{highlightClues(bulletColon[1]!, revealedClues)}</strong>{" "}
-          {highlightClues(bulletColon[2]!, revealedClues)}
+          <strong className="font-bold text-slate-950">{renderPassageText(bulletColon[1]!, revealedClues, isVi)}</strong>{" "}
+          {renderPassageText(bulletColon[2]!, revealedClues, isVi)}
         </p>,
       );
       i++;
@@ -805,7 +805,7 @@ function renderDocumentBody(lines: string[], revealedClues: ClueMark[]): ReactNo
             : undefined
         }
       >
-        {highlightClues(cur, revealedClues)}
+        {renderPassageText(cur, revealedClues, isVi)}
       </p>,
     );
     i++;
@@ -818,12 +818,22 @@ function PassageDocumentSegment({
   header,
   passageType,
   revealedClues,
+  isVi = false,
 }: {
   lines: string[];
   header: string;
   passageType: Et24PassageGroup["passageType"];
   revealedClues: ClueMark[];
+  isVi?: boolean;
 }) {
+  if (passageType === "part6") {
+    return (
+      <div className="space-y-3 border border-slate-400 bg-white p-5 text-[15px] leading-relaxed text-slate-900 shadow-xs">
+        {renderDocumentBody(lines, revealedClues, isVi)}
+      </div>
+    );
+  }
+
   const email = parseEmailSegment(lines);
   if (email) {
     return (
@@ -1210,17 +1220,18 @@ function PassageGroupView({
             />
           ))}
           {displayVi && group.viParagraphs.length > 0 ? (
-            <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-600">
-              <p className="font-bold uppercase tracking-wide text-indigo-600">Bản dịch tiếng Việt</p>
-              {group.viParagraphs.map((p, idx) =>
-                /^─+$/.test(p.trim()) ? (
-                  <hr key={idx} className="my-3 border-slate-200" />
-                ) : (
-                  <p key={idx} className={isCenteredPassageHeading(p, idx) ? "text-center font-semibold" : undefined}>
-                    {p}
-                  </p>
-                ),
-              )}
+            <div className="space-y-3 pt-1">
+              <p className="text-xs font-bold uppercase tracking-wide text-indigo-600">Bản dịch tiếng Việt</p>
+              {splitPassageSegments(group.viParagraphs).map((seg, sIdx) => (
+                <PassageDocumentSegment
+                  key={`vi-${sIdx}`}
+                  lines={seg}
+                  header={group.header}
+                  passageType={group.passageType}
+                  revealedClues={[]}
+                  isVi
+                />
+              ))}
             </div>
           ) : null}
         </div>
@@ -1246,6 +1257,36 @@ function PassageGroupView({
 interface ClueMark {
   text: string;
   label: string;
+}
+
+/** Hiển thị đoạn văn: giữ highlight manh mối, đồng thời format ô trống Part 6 `---(131)---` (hoặc `(131: ...)` trong bản dịch). */
+function renderPassageText(text: string, clues: ClueMark[], isVi = false): ReactNode {
+  if (isVi) {
+    const parts = text.split(/(\(\d+:\s*[^)]+\))/g);
+    if (parts.length === 1) return text;
+    return parts.map((part, idx) =>
+      /^\(\d+:\s*[^)]+\)$/.test(part) ? (
+        <span key={idx} className="rounded bg-indigo-50 px-1 py-0.5 font-semibold text-indigo-800">
+          {part}
+        </span>
+      ) : (
+        <span key={idx}>{part}</span>
+      ),
+    );
+  }
+
+  const parts = text.split(/(---\(\d+\)---)/g);
+  if (parts.length === 1) return highlightClues(text, clues);
+  return parts.map((part, idx) => {
+    const m = part.match(/^---\((\d+)\)---$/);
+    if (!m) return <span key={idx}>{highlightClues(part, clues)}</span>;
+    return (
+      <span key={idx} className="mx-1 inline-flex flex-col items-center align-text-top leading-none">
+        <span className="tracking-tight text-slate-900">-------</span>
+        <span className="mt-0.5 text-[11px] font-bold text-slate-900">{m[1]}.</span>
+      </span>
+    );
+  });
 }
 
 /** Tô vàng các đoạn manh mối (khớp nguyên văn, không phân biệt hoa thường) trong một đoạn văn. */
@@ -1314,7 +1355,7 @@ function QuestionCard({
       }`}
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <p className="text-sm font-semibold leading-snug text-slate-900">
+        <p className="text-[15px] font-medium leading-relaxed text-slate-900">
           <span className="mr-1.5 inline-block rounded-md bg-slate-900 px-1.5 py-0.5 text-xs font-extrabold text-white">
             {q.label ?? q.no}
           </span>
@@ -1326,14 +1367,17 @@ function QuestionCard({
       </div>
 
       {showVi && q.stemVi ? (
-        <p className="mt-1.5 text-xs italic text-slate-500">{q.stemVi}</p>
+        <p className="mt-2 rounded-lg border border-slate-200 bg-slate-50/80 px-3 py-1.5 text-[13px] leading-relaxed text-slate-700">
+          <span className="mr-1.5 font-bold text-indigo-700">Dịch:</span>
+          {q.stemVi}
+        </p>
       ) : null}
 
       <div className="mt-3 grid gap-2 sm:grid-cols-2">
         {q.options.map((opt) => {
           const selected = picked === opt.k;
           const isAns = opt.k === q.answer;
-          let cls = "border-slate-200 bg-slate-50/60 text-slate-800 hover:bg-slate-100";
+          let cls = "border-slate-300 bg-white text-slate-900 hover:bg-slate-50";
           if (reveal) {
             if (isAns) cls = "border-emerald-500 bg-emerald-100/80 text-emerald-950 font-semibold";
             else if (selected && !isAns) cls = "border-rose-400 bg-rose-100/80 text-rose-900";
@@ -1347,13 +1391,13 @@ function QuestionCard({
               type="button"
               disabled={reveal}
               onClick={() => onPick(opt.k)}
-              className={`flex items-start gap-2 rounded-xl border px-3 py-2 text-left text-xs transition ${cls}`}
+              className={`flex items-start gap-2 rounded-xl border px-3 py-2.5 text-left text-sm transition ${cls}`}
             >
               <span className="font-extrabold">({opt.k})</span>
               <span className="flex-1">
                 <span>{opt.text}</span>
                 {showVi && opt.textVi ? (
-                  <span className="mt-0.5 block text-[11px] font-normal text-slate-500">
+                  <span className="mt-0.5 block text-xs font-normal text-slate-600">
                     {opt.textVi}
                   </span>
                 ) : null}
