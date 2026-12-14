@@ -513,15 +513,18 @@
   border-color: #38bdf8 !important;
 }
 
-.dark .et24-vi-box,
-.dark .et24-vi-box p,
-.dark .et24-vi-box span,
+.dark .et24-vi-box {
+  color: #f8fafc !important;
+  border-left: 3px solid #14b8a6;
+  padding-left: 0.75rem;
+}
+
 .dark .et24-vi-text {
-  color: #f3e3b5 !important;
+  color: #e2e8f0 !important;
 }
 
 .dark .et24-vi-label {
-  color: #8ab4ff !important;
+  color: #5eead4 !important;
 }
 
 .dark .et24-vi-box mark,

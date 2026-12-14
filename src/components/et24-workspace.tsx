@@ -877,7 +877,7 @@ function PassageGroupView({
           ))}
           {displayVi && group.viParagraphs.length > 0 ? (
             <div className="et24-vi-box space-y-3 pt-1">
-              <p className="et24-vi-label text-xs font-bold uppercase tracking-wide text-indigo-600">
+              <p className="et24-vi-label text-xs font-bold uppercase tracking-wide text-teal-700">
                 Bản dịch tiếng Việt
               </p>
               {splitPassageSegments(group.viParagraphs).map((seg, sIdx) => (

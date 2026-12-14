@@ -550,7 +550,10 @@ export function renderPassageText(text: string, clues: ClueMark[], isVi = false)
     if (parts.length === 1) return text;
     return parts.map((part, idx) =>
       /^\(\d+:\s+[^)]+\)$/.test(part) ? (
-        <span key={idx} className="rounded bg-indigo-50 px-1 py-0.5 font-semibold text-indigo-800">
+        <span
+          key={idx}
+          className="rounded border border-teal-200 bg-teal-50 px-1.5 py-0.5 font-medium text-teal-800 dark:border-teal-700/60 dark:bg-teal-950/60 dark:text-teal-200"
+        >
           {part}
         </span>
       ) : (
