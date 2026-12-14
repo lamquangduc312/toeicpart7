@@ -218,14 +218,6 @@
     font-size: clamp(15px, calc(14px + 0.15625vw), 16px);
     line-height: 1.65;
   }
-  /* Khung đoạn văn ET24: cho phép tăng/giảm cỡ chữ --read-fs ghi đè text-[15px]/text-sm bên trong */
-  .et24-passage-scale {
-    font-size: var(--read-fs, 16px);
-  }
-  .et24-passage-scale .text-\[15px\],
-  .et24-passage-scale .text-sm {
-    font-size: inherit;
-  }
 }
 
 @layer components {
@@ -317,6 +309,16 @@
   .btn {
     transition: none;
   }
+}
+
+/* Khung đoạn văn ET24: đặt ngoài @layer để luôn thắng @layer utilities của Tailwind v4 */
+.et24-passage-scale {
+  font-size: var(--read-fs, 16px);
+}
+.et24-passage-scale .text-\[15px\],
+.et24-passage-scale .text-sm,
+.et24-passage-scale .text-base {
+  font-size: var(--read-fs, 16px) !important;
 }
 
 /* Global Dark Mode across all pages (WCAG >= 4.5:1) */
