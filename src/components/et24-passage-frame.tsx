@@ -154,13 +154,23 @@ function renderDocumentBody(
       }
     }
 
-    if (PAIR_ROW_RE.test(cur.trim()) && !/^—\s*\[\d+\]\s*—$/.test(cur.trim())) {
+    const isPairTableCandidate = (line: string) => {
+      const t = line.trim();
+      if (!t || /\[\d+\]/.test(t)) return null;
+      const m = t.match(PAIR_ROW_RE);
+      if (!m) return null;
+      const left = m[1]!.trim();
+      const right = m[2]!.trim();
+      if (left.length > 75 && !right.includes("/")) return null;
+      return { left, right, raw: t };
+    };
+
+    if (isPairTableCandidate(cur)) {
       const rows: { left: string; right: string; raw: string }[] = [];
       while (i < lines.length) {
-        const line = lines[i]!.trim();
-        const m = line.match(PAIR_ROW_RE);
-        if (!m || /^—\s*\[\d+\]\s*—$/.test(line)) break;
-        rows.push({ left: m[1]!.trim(), right: m[2]!.trim(), raw: line });
+        const parsed = isPairTableCandidate(lines[i]!);
+        if (!parsed) break;
+        rows.push(parsed);
         i++;
       }
       if (rows.length >= 2) {
