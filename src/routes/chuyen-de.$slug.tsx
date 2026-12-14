@@ -72,7 +72,13 @@ function TopicPage() {
   const meta = getTopicMeta(slug);
   const topic = useMemo(() => parseTopic(data), [data]);
   const [activeTab, setActiveTab] = useState<"landing" | "react" | "vocab">(
-    search.tab === "practice" ? "react" : search.tab === "vocab" ? "vocab" : "landing"
+    search.tab === "practice"
+      ? "react"
+      : search.tab === "vocab"
+      ? "vocab"
+      : meta?.landingUrl
+      ? "landing"
+      : "react"
   );
   const store = useProgress();
   // Mặc định tab Từ vựng: bài được chỉ định (?lesson=) → TẤT CẢ các bài của chuyên đề
@@ -246,12 +252,21 @@ function TopicPage() {
 
       {/* Chuyển đổi giao diện */}
       <div className="flex whitespace-nowrap rounded-xl border-2 border-orange-100 bg-white p-0.5 text-xs">
+        {landingUrl ? (
+          <button
+            type="button"
+            onClick={() => setActiveTab("landing")}
+            className="rounded-lg bg-indigo-600 px-2.5 py-1 font-semibold text-white shadow-sm transition sm:px-3"
+          >
+            Landing Page
+          </button>
+        ) : null}
         <button
           type="button"
-          onClick={() => setActiveTab("landing")}
-          className="rounded-lg bg-indigo-600 px-2.5 py-1 font-semibold text-white shadow-sm transition sm:px-3"
+          onClick={() => setActiveTab("react")}
+          className="rounded-lg px-2.5 py-1 font-medium text-muted-foreground transition hover:bg-orange-50 hover:text-foreground sm:px-3"
         >
-          Landing Page
+          Luyện đề ({topic.lessons.length})
         </button>
         <button
           type="button"
@@ -265,7 +280,7 @@ function TopicPage() {
     </>
   );
 
-  if (activeTab === "landing") {
+  if (activeTab === "landing" && landingUrl) {
     return (
       <div className="relative flex h-screen h-[100dvh] w-full flex-col overflow-hidden bg-background font-sans text-foreground">
         {/* Nút nổi tinh tế mở lại 2 dòng đầu khi đang bị ẩn */}
@@ -343,12 +358,25 @@ function TopicPage() {
 
           <div className="flex shrink-0 items-center gap-2">
             <div className="flex min-w-0 flex-1 whitespace-nowrap rounded-2xl border-2 border-orange-100 bg-white p-1 text-xs sm:flex-none sm:text-sm">
+              {landingUrl ? (
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("landing")}
+                  className="flex-1 rounded-xl px-3 py-1 font-semibold text-muted-foreground transition hover:bg-orange-50 hover:text-foreground sm:flex-none"
+                >
+                  Landing Page
+                </button>
+              ) : null}
               <button
                 type="button"
-                onClick={() => setActiveTab("landing")}
-                className="flex-1 rounded-xl px-3 py-1 font-semibold text-muted-foreground transition hover:bg-orange-50 hover:text-foreground sm:flex-none"
+                onClick={() => setActiveTab("react")}
+                className={`flex-1 rounded-xl px-3 py-1 font-semibold transition sm:flex-none ${
+                  activeTab === "react"
+                    ? "bg-indigo-600 text-white shadow-sm"
+                    : "text-muted-foreground hover:bg-orange-50 hover:text-foreground"
+                }`}
               >
-                Landing Page
+                Luyện đề ({topic.lessons.length})
               </button>
               <button
                 type="button"

@@ -10,15 +10,13 @@ import {
   Maximize2,
   Minimize2,
   Moon,
-  Paperclip,
   RotateCcw,
   Sun,
   Target,
-  User,
-  Users,
   XCircle,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { PassageDocumentSegment, highlightClues, splitPassageSegments } from "@/components/et24-passage-frame";
 import {
   ET24_CATEGORIES,
   PACE_BENCHMARKS,
@@ -312,34 +310,34 @@ export function Et24Workspace({
       <div
         className={`et24-sticky-bar sticky ${
           isFullscreen ? "top-0" : "top-[var(--header-h,0px)]"
-        } z-20 mb-6 rounded-2xl border-2 border-amber-200 bg-white/95 p-3 shadow-sm backdrop-blur`}
+        } z-20 mb-6 rounded-2xl border-2 border-amber-200 bg-white/95 px-3 py-2.5 shadow-sm backdrop-blur`}
       >
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
+        <div className="flex items-center justify-between gap-2 overflow-x-auto [scrollbar-width:none]">
+          <div className="flex shrink-0 items-center gap-2">
             <Link
               to="/et24"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
               title="Quay lại danh sách đề ET24"
             >
               <ArrowLeft className="h-4 w-4" />
             </Link>
-            <div>
-              <h1 className="font-display text-base font-extrabold text-slate-900 sm:text-lg">
+            <div className="leading-tight">
+              <h1 className="whitespace-nowrap font-display text-sm font-extrabold text-slate-900 sm:text-base">
                 {test.title}
               </h1>
-              <p className="text-xs text-slate-500">
+              <p className="whitespace-nowrap text-[11px] text-slate-500">
                 Đã chọn {answeredCount}/{activeQuestions.length} câu
               </p>
             </div>
           </div>
 
           {/* Mode pills */}
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1">
             {!isPooled && test.part5.length > 0 && test.part6.length > 0 && test.part7.length > 0 ? (
               <button
                 type="button"
                 onClick={() => resetSession("full")}
-                className={`rounded-xl px-2.5 py-1.5 text-xs font-bold transition ${
+                className={`whitespace-nowrap rounded-xl px-2 py-1.5 text-xs font-bold transition ${
                   mode === "full"
                     ? "bg-amber-500 text-white"
                     : "bg-slate-100 text-slate-700 hover:bg-slate-200"
@@ -352,71 +350,71 @@ export function Et24Workspace({
               <button
                 type="button"
                 onClick={() => resetSession("part5")}
-                className={`rounded-xl px-2.5 py-1.5 text-xs font-bold transition ${
+                className={`whitespace-nowrap rounded-xl px-2 py-1.5 text-xs font-bold transition ${
                   mode === "part5"
                     ? "bg-indigo-600 text-white"
                     : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                 }`}
               >
-                Part 5 ({test.part5.length})
+                P5 ({test.part5.length})
               </button>
             ) : null}
             {test.part6.length > 0 ? (
               <button
                 type="button"
                 onClick={() => resetSession("part6")}
-                className={`rounded-xl px-2.5 py-1.5 text-xs font-bold transition ${
+                className={`whitespace-nowrap rounded-xl px-2 py-1.5 text-xs font-bold transition ${
                   mode === "part6"
                     ? "bg-indigo-600 text-white"
                     : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                 }`}
               >
-                Part 6 ({test.part6.reduce((s, g) => s + g.questions.length, 0)})
+                P6 ({test.part6.reduce((s, g) => s + g.questions.length, 0)})
               </button>
             ) : null}
             {test.part7.length > 0 ? (
               <button
                 type="button"
                 onClick={() => resetSession("part7")}
-                className={`rounded-xl px-2.5 py-1.5 text-xs font-bold transition ${
+                className={`whitespace-nowrap rounded-xl px-2 py-1.5 text-xs font-bold transition ${
                   mode === "part7"
                     ? "bg-indigo-600 text-white"
                     : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                 }`}
               >
-                Part 7 ({test.part7.reduce((s, g) => s + g.questions.length, 0)})
+                P7 ({test.part7.reduce((s, g) => s + g.questions.length, 0)})
               </button>
             ) : null}
             {wrongSet.size > 0 ? (
               <button
                 type="button"
                 onClick={() => resetSession("wrong")}
-                className={`rounded-xl px-2.5 py-1.5 text-xs font-bold transition ${
+                className={`whitespace-nowrap rounded-xl px-2 py-1.5 text-xs font-bold transition ${
                   mode === "wrong"
                     ? "bg-rose-600 text-white"
                     : "bg-rose-50 text-rose-700 hover:bg-rose-100"
                 }`}
               >
-                Câu sai ({wrongSet.size})
+                Sai ({wrongSet.size})
               </button>
             ) : null}
             <button
               type="button"
               onClick={() => resetSession("category")}
-              className={`rounded-xl px-2.5 py-1.5 text-xs font-bold transition ${
+              className={`whitespace-nowrap rounded-xl px-2 py-1.5 text-xs font-bold transition ${
                 mode === "category"
                   ? "bg-teal-600 text-white"
                   : "bg-teal-50 text-teal-700 hover:bg-teal-100"
               }`}
             >
-              {isPooled ? `Cả lượt (${allQuestions.length})` : "Theo chủ điểm"}
+              {isPooled ? `Cả lượt (${allQuestions.length})` : "Chủ điểm"}
             </button>
           </div>
 
-          {/* Timer + Pace + Submit */}
-          <div className="flex flex-wrap items-center gap-2">
+          {/* Timer + Pace + Tools + Submit */}
+          <div className="flex shrink-0 items-center gap-1.5">
             <div
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold ${
+              className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-xl border px-2.5 py-1.5 text-xs font-bold ${
                 mode === "full" && fullDurationSec - elapsedSec < 300
                   ? "border-rose-300 bg-rose-50 text-rose-700"
                   : "border-slate-200 bg-slate-50 text-slate-700"
@@ -433,7 +431,7 @@ export function Et24Workspace({
 
             {answeredCount > 0 ? (
               <div
-                className={`hidden items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold sm:inline-flex ${
+                className={`hidden shrink-0 items-center gap-1 whitespace-nowrap rounded-xl border px-2.5 py-1.5 text-xs font-bold xl:inline-flex ${
                   avgSecPerQ <= targetSec
                     ? "border-emerald-200 bg-emerald-50 text-emerald-700"
                     : "border-amber-200 bg-amber-50 text-amber-800"
@@ -441,9 +439,7 @@ export function Et24Workspace({
                 title={`Mục tiêu tốc độ: ≤ ${targetSec}s/câu`}
               >
                 <Gauge className="h-3.5 w-3.5" />
-                <span>
-                  {avgSecPerQ}s/câu (mục tiêu ≤{targetSec}s)
-                </span>
+                <span>{avgSecPerQ}s/câu</span>
               </div>
             ) : null}
 
@@ -451,14 +447,14 @@ export function Et24Workspace({
               type="button"
               onClick={() => setShowVi((v) => !v)}
               title="Bật/tắt bản dịch tiếng Việt cho toàn bộ bài làm"
-              className={`inline-flex items-center gap-1 whitespace-nowrap rounded-xl border px-2.5 py-1.5 text-xs font-semibold ${
+              className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-xl border px-2.5 py-1.5 text-xs font-semibold ${
                 showVi
                   ? "border-indigo-300 bg-indigo-50 text-indigo-700"
                   : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
               }`}
             >
               <BookOpen className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">{showVi ? "Ẩn dịch" : "Dịch toàn bộ"}</span>
+              <span className="hidden lg:inline">{showVi ? "Ẩn dịch" : "Dịch toàn bộ"}</span>
             </button>
 
             <button
@@ -466,7 +462,7 @@ export function Et24Workspace({
               onClick={toggleDarkMode}
               title={darkMode ? "Chuyển sang nền sáng" : "Chuyển sang nền tối (dễ nhìn ban đêm)"}
               aria-label={darkMode ? "Chuyển sang nền sáng" : "Chuyển sang nền tối"}
-              className="inline-flex items-center gap-1 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+              className="inline-flex shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white p-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"
             >
               {darkMode ? <Sun className="h-3.5 w-3.5 text-amber-400" /> : <Moon className="h-3.5 w-3.5" />}
             </button>
@@ -476,28 +472,29 @@ export function Et24Workspace({
               onClick={() => void toggleFullscreen()}
               title={isFullscreen ? "Thoát toàn màn hình (Esc)" : "Mở toàn màn hình tập trung làm bài"}
               aria-label={isFullscreen ? "Thoát toàn màn hình" : "Mở toàn màn hình"}
-              className={`inline-flex items-center gap-1 whitespace-nowrap rounded-xl border px-2.5 py-1.5 text-xs font-semibold ${
+              className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-xl border px-2.5 py-1.5 text-xs font-semibold ${
                 isFullscreen
                   ? "border-indigo-300 bg-indigo-50 text-indigo-700"
                   : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
               }`}
             >
               {isFullscreen ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
-              <span className="hidden md:inline">{isFullscreen ? "Thu nhỏ" : "Toàn màn hình"}</span>
+              <span className="hidden xl:inline">{isFullscreen ? "Thu nhỏ" : "Toàn màn hình"}</span>
             </button>
 
             {mode !== "full" ? (
               <button
                 type="button"
                 onClick={() => setInstantExplain((v) => !v)}
-                className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-semibold ${
+                title="Hiện đáp án & giải thích ngay khi chọn"
+                className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-xl border px-2.5 py-1.5 text-xs font-semibold ${
                   instantExplain
                     ? "border-indigo-300 bg-indigo-50 text-indigo-700"
                     : "border-slate-200 bg-white text-slate-600"
                 }`}
               >
                 <Eye className="h-3.5 w-3.5" />
-                <span>Đáp án ngay</span>
+                <span className="hidden lg:inline">Đáp án ngay</span>
               </button>
             ) : null}
 
@@ -506,15 +503,15 @@ export function Et24Workspace({
                 type="button"
                 onClick={handleSubmit}
                 disabled={activeQuestions.length === 0}
-                className="btn btn-indigo px-4 py-1.5 text-xs font-bold"
+                className="btn btn-indigo shrink-0 whitespace-nowrap px-3.5 py-1.5 text-xs font-bold"
               >
-                Nộp bài & Chấm điểm
+                Nộp bài
               </button>
             ) : (
               <button
                 type="button"
                 onClick={() => resetSession()}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-200"
+                className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-xl border border-slate-200 bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-200"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Làm lại</span>
@@ -741,20 +738,6 @@ export function Et24Workspace({
   );
 }
 
-function isCenteredPassageHeading(p: string, idx: number): boolean {
-  const trimmed = p.trim();
-  if (!trimmed || trimmed.length > 60) return false;
-  if (/^(To|From|Date|Subject|Attachment):/i.test(trimmed)) return false;
-  if (idx !== 0) return false;
-  return /[A-Z]/.test(trimmed) && !/[a-z]/.test(trimmed);
-}
-
-function isBoldSubheading(p: string): boolean {
-  const trimmed = p.trim();
-  if (!trimmed || trimmed.length > 60) return false;
-  return /[A-Z]/.test(trimmed) && !/[a-z]/.test(trimmed);
-}
-
 function renderPassageHeader(header: string): ReactNode {
   const m = header.match(/^(Questions?\s+\d+(?:\s*[-–]\s*\d+)?)(\s+.*)$/i);
   if (!m) return header;
@@ -763,508 +746,6 @@ function renderPassageHeader(header: string): ReactNode {
       <strong className="font-bold text-slate-900">{m[1]}</strong>
       <span className="font-normal text-slate-700">{m[2]}</span>
     </>
-  );
-}
-
-const EMAIL_HEADER_RE = /^(To|From|Date|Sent|Subject|Re|Cc|Bcc|Attachments?):\s*(.*)$/i;
-const CHAT_LINE_RE = /^([^:()[\]]+?)\s+([(\[]?\d{1,2}:\d{2}(?:\s*(?:A\.?M\.?|P\.?M\.?))?[)\]]?)\s*:\s*(.+)$/i;
-const PAIR_ROW_RE = /^(.+?)\s+—\s+(.+)$/;
-const WEB_URL_RE = /^(?:https?:\/\/|www\.)\S+$/i;
-
-function splitPassageSegments(paragraphs: string[]): string[][] {
-  const segments: string[][] = [];
-  let cur: string[] = [];
-  for (const p of paragraphs) {
-    if (/^─+$/.test(p.trim())) {
-      if (cur.length > 0) {
-        segments.push(cur);
-        cur = [];
-      }
-    } else {
-      cur.push(p);
-    }
-  }
-  if (cur.length > 0) segments.push(cur);
-  return segments;
-}
-
-function parseEmailSegment(lines: string[]): {
-  headers: { label: string; value: string; isAttachment: boolean }[];
-  body: string[];
-} | null {
-  const headers: { label: string; value: string; isAttachment: boolean }[] = [];
-  let idx = 0;
-  if (lines.length > 0 && lines[0]!.includes("|") && EMAIL_HEADER_RE.test(lines[0]!.split("|")[0]!.trim())) {
-    const parts = lines[0]!.split("|").map((s) => s.trim());
-    if (parts.every((part) => EMAIL_HEADER_RE.test(part))) {
-      for (const part of parts) {
-        const m = part.match(EMAIL_HEADER_RE)!;
-        const key = m[1]!;
-        headers.push({
-          label: `${key}:`,
-          value: m[2] ?? "",
-          isAttachment: /^attachments?$/i.test(key),
-        });
-      }
-      if (headers.length >= 2) return { headers, body: lines.slice(1) };
-      headers.length = 0;
-    }
-  }
-  while (idx < lines.length) {
-    const m = lines[idx]!.trim().match(EMAIL_HEADER_RE);
-    if (!m) break;
-    const key = m[1]!;
-    headers.push({
-      label: `${key}:`,
-      value: m[2] ?? "",
-      isAttachment: /^attachments?$/i.test(key),
-    });
-    idx++;
-  }
-  if (headers.length < 2) return null;
-  return { headers, body: lines.slice(idx) };
-}
-
-function parseChatSegment(lines: string[]): { sender?: string; time?: string; text: string }[] | null {
-  if (lines.length < 2) return null;
-  const parsed = lines.map((line) => {
-    const m = line.trim().match(CHAT_LINE_RE);
-    if (!m) return { text: line };
-    return { sender: m[1]!.trim(), time: m[2]!.trim(), text: m[3]!.trim() };
-  });
-  const matchedCount = parsed.filter((x) => x.sender).length;
-  if (matchedCount < 2 || matchedCount < Math.ceil(lines.length * 0.7)) return null;
-  return parsed;
-}
-
-function renderScheduleCell(raw: string, revealedClues: ClueMark[]): ReactNode {
-  const hasUnderline = /\(underlined\)/i.test(raw);
-  const clean = raw.replace(/\s*\(underlined\)/gi, "").trim();
-  const content = highlightClues(clean, revealedClues);
-  return hasUnderline ? <span className="underline decoration-1 underline-offset-4">{content}</span> : content;
-}
-
-function renderDocumentBody(lines: string[], revealedClues: ClueMark[], isVi = false): ReactNode {
-  const blocks: ReactNode[] = [];
-  let i = 0;
-  while (i < lines.length) {
-    const cur = lines[i]!;
-    if (PAIR_ROW_RE.test(cur.trim()) && !/^—\s*\[\d+\]\s*—$/.test(cur.trim())) {
-      const rows: { left: string; right: string; raw: string }[] = [];
-      while (i < lines.length) {
-        const line = lines[i]!.trim();
-        const m = line.match(PAIR_ROW_RE);
-        if (!m || /^—\s*\[\d+\]\s*—$/.test(line)) break;
-        rows.push({ left: m[1]!.trim(), right: m[2]!.trim(), raw: line });
-        i++;
-      }
-      if (rows.length >= 2) {
-        const firstIsHeader = !/\d/.test(rows[0]!.left) && !/\d/.test(rows[0]!.right);
-        blocks.push(
-          <div
-            key={`tbl-${i}`}
-            className="mx-auto my-2 grid w-fit grid-cols-[auto_auto_auto] items-center gap-x-5 gap-y-1 text-[15px]"
-          >
-            {rows.map((r, rIdx) => {
-              const isHdr = firstIsHeader && rIdx === 0;
-              return (
-                <div key={rIdx} className="contents">
-                  <div className={isHdr ? "font-bold text-slate-900" : "text-center text-slate-900"}>
-                    {renderScheduleCell(r.left, revealedClues)}
-                  </div>
-                  <div className="text-center text-slate-600">{isHdr ? "" : "—"}</div>
-                  <div className={isHdr ? "font-bold text-slate-900" : "text-center text-slate-900"}>
-                    {renderScheduleCell(r.right, revealedClues)}
-                  </div>
-                </div>
-              );
-            })}
-          </div>,
-        );
-        continue;
-      }
-      // Single row only -> render normally
-      blocks.push(
-        <p key={`p-${i - 1}`} className={isCenteredPassageHeading(cur, i - 1) ? "text-center font-semibold tracking-wide" : undefined}>
-          {highlightClues(cur, revealedClues)}
-        </p>,
-      );
-      continue;
-    }
-
-    const trimmedCur = cur.trim();
-    const bulletColon = trimmedCur.match(/^((?:•\s*)?[^:]{3,65}:)\s+(.+)$/);
-    const isTitleLine =
-      i === 0 && trimmedCur.length <= 80 && !/[.,;]$/.test(trimmedCur) && !EMAIL_HEADER_RE.test(trimmedCur);
-
-    if (bulletColon && !/^https?:/i.test(bulletColon[1]!) && !EMAIL_HEADER_RE.test(trimmedCur)) {
-      blocks.push(
-        <p key={`p-${i}`} className={trimmedCur.startsWith("•") ? "pl-2" : undefined}>
-          <strong className="font-bold text-slate-950">{renderPassageText(bulletColon[1]!, revealedClues, isVi)}</strong>{" "}
-          {renderPassageText(bulletColon[2]!, revealedClues, isVi)}
-        </p>,
-      );
-      i++;
-      continue;
-    }
-
-    blocks.push(
-      <p
-        key={`p-${i}`}
-        className={
-          isCenteredPassageHeading(cur, i)
-            ? "text-center font-semibold tracking-wide"
-            : isBoldSubheading(cur)
-            ? "font-bold tracking-wide text-slate-950"
-            : isTitleLine
-            ? "font-bold text-slate-950"
-            : undefined
-        }
-      >
-        {renderPassageText(cur, revealedClues, isVi)}
-      </p>,
-    );
-    i++;
-  }
-  return blocks;
-}
-
-function PassageDocumentSegment({
-  lines,
-  header,
-  passageType,
-  revealedClues,
-  isVi = false,
-}: {
-  lines: string[];
-  header: string;
-  passageType: Et24PassageGroup["passageType"];
-  revealedClues: ClueMark[];
-  isVi?: boolean;
-}) {
-  if (passageType === "part6") {
-    return (
-      <div className="space-y-3 border border-slate-400 bg-white p-5 text-[15px] leading-relaxed text-slate-900 shadow-xs">
-        {renderDocumentBody(lines, revealedClues, isVi)}
-      </div>
-    );
-  }
-
-  const email = parseEmailSegment(lines);
-  if (email) {
-    return (
-      <div className="overflow-hidden border border-slate-400 bg-slate-200/80 shadow-xs">
-        <div className="flex items-center justify-between border-b border-slate-400 bg-slate-300/75 px-2.5 py-1 text-xs font-bold text-slate-900">
-          <span className="inline-block h-3 w-3 border border-slate-500 bg-slate-200" aria-hidden="true" />
-          <span className="tracking-wide">*E-mail*</span>
-          <span className="inline-block h-3 w-3 border border-slate-500 bg-slate-200" aria-hidden="true" />
-        </div>
-
-        <div className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1.5 px-3 py-2.5 text-sm">
-          {email.headers.map((h, i) => (
-            <div key={i} className="contents">
-              <span className="font-medium text-slate-800">{h.label}</span>
-              <div className="flex items-center gap-1.5 border border-slate-400 bg-white px-2.5 py-0.5 text-slate-900">
-                {h.isAttachment ? <Paperclip className="h-3.5 w-3.5 shrink-0 text-slate-500" /> : null}
-                <span className="min-w-0 break-words">{highlightClues(h.value, revealedClues)}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mx-2.5 mb-2.5 space-y-3 border border-slate-400 bg-white p-4 text-[15px] leading-relaxed text-slate-900">
-          {renderDocumentBody(email.body, revealedClues)}
-        </div>
-      </div>
-    );
-  }
-
-  const chat = parseChatSegment(lines);
-  if (chat) {
-    const isOnlineChat =
-      /online\s+chat|chat\s+discussion/i.test(header) ||
-      chat.some((m) => m.time && !/^[(\[]/.test(m.time));
-
-    if (isOnlineChat) {
-      return (
-        <div className="overflow-hidden border border-slate-500 bg-white shadow-xs">
-          <div className="flex items-center gap-0 border-b border-slate-500 bg-white px-4 py-2" aria-hidden="true">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-900 text-white">
-              <User className="h-3.5 w-3.5" />
-            </span>
-            <span className="h-0.5 w-3 bg-slate-900" />
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-900 text-white">
-              <Users className="h-3.5 w-3.5" />
-            </span>
-            <span className="h-0.5 w-3 bg-slate-900" />
-            <span className="flex h-6 w-6 items-center justify-center rounded-full border border-slate-900 bg-white text-slate-900">
-              <Users className="h-3.5 w-3.5" />
-            </span>
-          </div>
-
-          <div className="grid grid-cols-[1fr_14px]">
-            <div className="space-y-3 p-4 text-[15px] leading-relaxed text-slate-900">
-              {chat.map((msg, idx) => (
-                <div key={idx}>
-                  {msg.sender ? (
-                    <div className="font-bold text-slate-900">
-                      {msg.sender} {msg.time}
-                    </div>
-                  ) : null}
-                  <div>{highlightClues(msg.text, revealedClues)}</div>
-                </div>
-              ))}
-            </div>
-            <div className="flex flex-col justify-between border-l border-slate-500 bg-slate-50" aria-hidden="true">
-              <span className="h-3.5 border-b border-slate-400" />
-              <span className="h-3.5 border-t border-slate-400" />
-            </div>
-          </div>
-        </div>
-      );
-    }
-
-    return (
-      <div className="mx-auto max-w-md rounded-[2rem] border-[3px] border-slate-800 bg-white px-3.5 py-3 shadow-sm">
-        <div className="mb-2.5 flex flex-col items-center gap-1.5" aria-hidden="true">
-          <span className="h-2 w-2 rounded-full bg-slate-800" />
-          <span className="h-1.5 w-12 rounded-full bg-slate-800" />
-        </div>
-
-        <div className="space-y-3.5 border-2 border-slate-700 bg-white p-4 text-[15px] leading-relaxed text-slate-900">
-          {chat.map((msg, idx) => (
-            <div key={idx}>
-              {msg.sender ? (
-                <div className="font-bold text-slate-900">
-                  {msg.sender} {msg.time}
-                </div>
-              ) : null}
-              <div>{highlightClues(msg.text, revealedClues)}</div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-2.5 flex justify-center" aria-hidden="true">
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-800">
-            <span className="h-3 w-3 rounded-[2px] border border-white" />
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  // Web page browser frame (starts with URL)
-  if (lines.length >= 2 && WEB_URL_RE.test(lines[0]!.trim())) {
-    const url = lines[0]!.trim();
-    return (
-      <div className="overflow-hidden border border-slate-500 bg-slate-200/85 shadow-xs">
-        <div className="border-b border-slate-400 bg-slate-200/90 px-3 py-2">
-          <div className="rounded-md border border-slate-400 bg-white px-3 py-1 text-sm text-slate-900">
-            {highlightClues(url, revealedClues)}
-          </div>
-        </div>
-        <div className="m-2 space-y-3 border border-slate-400 bg-white p-4 text-[15px] leading-relaxed text-slate-900">
-          {renderDocumentBody(lines.slice(1), revealedClues)}
-        </div>
-      </div>
-    );
-  }
-
-  // Ticket / Pass frame
-  const isTicket =
-    /\bticket\b/i.test(header) ||
-    lines.some((l) => /^(Date of Issuance|Passenger Name|Boarding Pass|Departing|Ticket No)/i.test(l.trim()));
-  if (isTicket) {
-    return (
-      <div className="mx-auto max-w-lg rounded-2xl border-[4px] border-slate-900 bg-white p-5 text-[15px] leading-relaxed text-slate-900 shadow-xs">
-        <div className="space-y-2.5">
-          {lines.map((line, idx) => {
-            const trimmed = line.trim();
-            if (idx === 0 && trimmed.length <= 60 && !trimmed.includes(":")) {
-              return (
-                <p key={idx} className="pb-1 text-center font-display text-lg font-extrabold text-slate-950">
-                  {highlightClues(line, revealedClues)}
-                </p>
-              );
-            }
-            const kv = trimmed.match(/^([^:]{2,32}:)\s+(.+)$/);
-            if (kv) {
-              return (
-                <div key={idx} className="grid grid-cols-[auto_1fr] gap-x-3">
-                  <span className="font-medium text-slate-800">{highlightClues(kv[1]!, revealedClues)}</span>
-                  <span className="text-slate-900">{highlightClues(kv[2]!, revealedClues)}</span>
-                </div>
-              );
-            }
-            return (
-              <p key={idx} className="pt-1 text-slate-900">
-                {highlightClues(line, revealedClues)}
-              </p>
-            );
-          })}
-        </div>
-      </div>
-    );
-  }
-
-  // Online forum posting frame
-  const forumMetaIdx = lines.findIndex((l) => /Posted on:/i.test(l) && /Posted by:/i.test(l));
-  if (forumMetaIdx >= 0) {
-    const metaParts = lines[forumMetaIdx]!.split("|").map((s) => s.trim());
-    return (
-      <div className="overflow-hidden border border-slate-500 bg-white shadow-xs">
-        <div className="h-2.5 border-b border-slate-500 bg-slate-300" aria-hidden="true" />
-        <div className="space-y-3 p-4 text-[15px] leading-relaxed text-slate-900">
-          {lines.slice(0, forumMetaIdx).map((t, idx) => (
-            <p key={idx} className="font-bold text-slate-950">
-              {highlightClues(t, revealedClues)}
-            </p>
-          ))}
-          <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-slate-900">
-            {metaParts.map((part, pIdx) => {
-              const kv = part.match(/^([^:]+:)\s*(.+)$/);
-              if (!kv) return <span key={pIdx}>{highlightClues(part, revealedClues)}</span>;
-              return (
-                <span key={pIdx}>
-                  <strong className="font-bold">{kv[1]}</strong> {highlightClues(kv[2]!, revealedClues)}
-                </span>
-              );
-            })}
-          </div>
-          {renderDocumentBody(lines.slice(forumMetaIdx + 1), revealedClues)}
-        </div>
-      </div>
-    );
-  }
-
-  // Newspaper / Magazine article with "Title — By Author"
-  const articleMatch = lines.length >= 2 ? lines[0]!.trim().match(/^(.+?)\s+—\s+(By\s+.+)$/i) : null;
-  if (articleMatch) {
-    return (
-      <div className="bg-white p-5 text-[15px] leading-relaxed text-slate-900">
-        <p className="pb-1.5 text-center font-display text-lg font-extrabold text-slate-950">
-          {highlightClues(articleMatch[1]!, revealedClues)}
-        </p>
-        <div className="border-t-2 border-slate-900 pt-1.5">
-          <p className="pb-3 italic text-slate-800">{highlightClues(articleMatch[2]!, revealedClues)}</p>
-          <div className="space-y-3">{renderDocumentBody(lines.slice(1), revealedClues)}</div>
-        </div>
-        <div className="mt-4 border-t-2 border-slate-900" aria-hidden="true" />
-      </div>
-    );
-  }
-
-  // Invoice frame (e.g. Q196-200)
-  const hasInvoiceSummary = lines.some((l) => /\b(Subtotal|Grand Total)\s+—/i.test(l));
-  if (hasInvoiceSummary) {
-    const headerLine = lines[0] ?? "";
-    const hdrMatch = headerLine.match(/^(.+?)\s+—\s+(.+)$/);
-    const company = hdrMatch ? hdrMatch[1]!.trim() : headerLine;
-    const metaParts = hdrMatch ? hdrMatch[2]!.split("|").map((s) => s.trim()) : [];
-
-    const itemRows: { item: string; price: string }[] = [];
-    const summaryRows: { label: string; amount: string }[] = [];
-    const footerLines: string[] = [];
-
-    for (const line of lines.slice(1)) {
-      const trimmed = line.trim();
-      if (/\b(Subtotal|Grand Total)\s+—/i.test(trimmed)) {
-        for (const part of trimmed.split("|").map((s) => s.trim())) {
-          const m = part.match(PAIR_ROW_RE);
-          if (m) summaryRows.push({ label: m[1]!.trim(), amount: m[2]!.trim() });
-        }
-      } else if (PAIR_ROW_RE.test(trimmed)) {
-        const m = trimmed.match(PAIR_ROW_RE)!;
-        itemRows.push({ item: m[1]!.trim(), price: m[2]!.trim() });
-      } else {
-        footerLines.push(line);
-      }
-    }
-
-    return (
-      <div className="overflow-hidden border border-slate-400 bg-white shadow-xs">
-        <div className="border-b-4 border-slate-300 p-5 text-[15px] text-slate-900">
-          <p className="font-display text-lg font-extrabold text-slate-950">
-            {highlightClues(company, revealedClues)}
-          </p>
-          {metaParts.length > 0 ? (
-            <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm">
-              {metaParts.map((part, idx) => {
-                const kv = part.match(/^([^:]+:)\s*(.+)$/);
-                if (!kv) return <span key={idx}>{highlightClues(part, revealedClues)}</span>;
-                return (
-                  <span key={idx}>
-                    <strong className="font-bold">{kv[1]}</strong> {highlightClues(kv[2]!, revealedClues)}
-                  </span>
-                );
-              })}
-            </div>
-          ) : null}
-
-          <div className="mt-4 w-full max-w-md text-[15px]">
-            <div className="grid grid-cols-[1fr_auto] gap-x-6 pb-1 font-bold text-slate-950">
-              <span>Item</span>
-              <span className="text-right">Price</span>
-            </div>
-            <div className="space-y-1">
-              {itemRows.map((r, idx) => (
-                <div key={idx} className="grid grid-cols-[1fr_auto] gap-x-6">
-                  <span>{highlightClues(r.item, revealedClues)}</span>
-                  <span className="text-right tabular-nums">{highlightClues(r.price, revealedClues)}</span>
-                </div>
-              ))}
-            </div>
-
-            {summaryRows.length > 0 ? (
-              <div className="mt-1.5 space-y-1 border-t border-slate-300 pt-1.5">
-                {summaryRows.map((s, idx) => {
-                  const isGrand = /^grand total$/i.test(s.label);
-                  const isDiscount = /^discount/i.test(s.label);
-                  return (
-                    <div
-                      key={idx}
-                      className={`grid grid-cols-[1fr_auto] gap-x-6 ${
-                        isGrand ? "border-t border-slate-300 pt-1 font-semibold" : ""
-                      } ${isDiscount ? "pt-2" : ""}`}
-                    >
-                      <span className={isDiscount || /^delivery/i.test(s.label) || isGrand ? "pl-10" : ""}>
-                        {highlightClues(s.label, revealedClues)}
-                      </span>
-                      <span className="text-right tabular-nums">{highlightClues(s.amount, revealedClues)}</span>
-                    </div>
-                  );
-                })}
-              </div>
-            ) : null}
-          </div>
-        </div>
-
-        {footerLines.length > 0 ? (
-          <div className="bg-slate-50 px-5 py-2.5 text-sm text-slate-900">
-            {footerLines.map((f, idx) => (
-              <p key={idx} className="border-b border-slate-300 pb-0.5 last:border-b-0 last:pb-0">
-                {highlightClues(f, revealedClues)}
-              </p>
-            ))}
-          </div>
-        ) : null}
-      </div>
-    );
-  }
-
-  const isUnboxed =
-    passageType === "single" && /\b(notice|product\s+review|review|article|letter|memo)\b/i.test(header);
-
-  return (
-    <div
-      className={
-        isUnboxed
-          ? "space-y-3 bg-white p-5 text-[15px] leading-relaxed text-slate-900"
-          : "space-y-3 border border-slate-400 bg-white p-5 text-[15px] leading-relaxed text-slate-900 shadow-xs"
-      }
-    >
-      {renderDocumentBody(lines, revealedClues)}
-    </div>
   );
 }
 
@@ -1370,80 +851,6 @@ function PassageGroupView({
       </div>
     </div>
   );
-}
-
-interface ClueMark {
-  text: string;
-  label: string;
-}
-
-/** Hiển thị đoạn văn: giữ highlight manh mối, đồng thời format ô trống Part 6 `---(131)---` (hoặc `(131: ...)` trong bản dịch). */
-function renderPassageText(text: string, clues: ClueMark[], isVi = false): ReactNode {
-  if (isVi) {
-    const parts = text.split(/(\(\d+:\s*[^)]+\))/g);
-    if (parts.length === 1) return text;
-    return parts.map((part, idx) =>
-      /^\(\d+:\s*[^)]+\)$/.test(part) ? (
-        <span key={idx} className="rounded bg-indigo-50 px-1 py-0.5 font-semibold text-indigo-800">
-          {part}
-        </span>
-      ) : (
-        <span key={idx}>{part}</span>
-      ),
-    );
-  }
-
-  const parts = text.split(/(---\(\d+\)---)/g);
-  if (parts.length === 1) return highlightClues(text, clues);
-  return parts.map((part, idx) => {
-    const m = part.match(/^---\((\d+)\)---$/);
-    if (!m) return <span key={idx}>{highlightClues(part, clues)}</span>;
-    return (
-      <span key={idx} className="mx-1 inline-flex flex-col items-center align-text-top leading-none">
-        <span className="tracking-tight text-slate-900">-------</span>
-        <span className="mt-0.5 text-[11px] font-bold text-slate-900">{m[1]}.</span>
-      </span>
-    );
-  });
-}
-
-/** Tô vàng các đoạn manh mối (khớp nguyên văn, không phân biệt hoa thường) trong một đoạn văn. */
-function highlightClues(text: string, clues: ClueMark[]): ReactNode {
-  if (clues.length === 0) return text;
-  const lower = text.toLowerCase();
-  const ranges: { start: number; end: number; label: string }[] = [];
-  for (const c of clues) {
-    const needle = c.text.toLowerCase();
-    if (!needle) continue;
-    let from = 0;
-    for (;;) {
-      const i = lower.indexOf(needle, from);
-      if (i < 0) break;
-      ranges.push({ start: i, end: i + needle.length, label: c.label });
-      from = i + needle.length;
-    }
-  }
-  if (ranges.length === 0) return text;
-  ranges.sort((a, b) => a.start - b.start);
-  const out: ReactNode[] = [];
-  let pos = 0;
-  ranges.forEach((r, i) => {
-    if (r.start < pos) return; // bỏ phần chồng lấn
-    if (r.start > pos) out.push(text.slice(pos, r.start));
-    out.push(
-      <mark
-        key={i}
-        title={`Manh mối câu ${r.label}`}
-        className="rounded bg-amber-200/80 px-0.5 text-slate-900"
-      >
-        {text.slice(r.start, r.end)}
-        <sup className="ml-0.5 text-[9px] font-bold text-amber-800">{r.label}</sup>
-      </mark>,
-    );
-    pos = r.end;
-  });
-  if (pos < text.length) out.push(text.slice(pos));
-  return out;
 }
 
 function QuestionCard({

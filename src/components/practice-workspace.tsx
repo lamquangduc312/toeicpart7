@@ -12,6 +12,7 @@ import {
   recordLessonRound,
   useProgress,
 } from "@/lib/progress";
+import { PassageDocumentSegment, splitPassageSegments } from "@/components/et24-passage-frame";
 import { passageItems, type Answer, type Lesson, type ParsedTopic, type Question } from "@/lib/topic-parser";
 
 interface PracticeWorkspaceProps {
@@ -835,6 +836,27 @@ function Lines({
 }) {
   const cls = variant === "passage" ? "read-passage" : variant === "vi" ? "read-vi" : "read-body space-y-2";
   const stripDocTag = (s: string) => s.replace(/\s*\(DOCUMENT\s+\d+\s+OF\s+\d+\)/gi, "").trim();
+
+  // Nếu là bài đọc ET24 (hoặc có dấu phân cách ────────) và không đang tìm highlight từ vựng → dùng khung đề thi TOEIC
+  if (variant === "passage" && !highlightTerm && items.every((x) => typeof x === "string")) {
+    const cleanLines = (items as string[])
+      .map(stripDocTag)
+      .filter((s) => s.length > 0 && !/^\[ORIGINAL ETS PASSAGES/i.test(s));
+    if (cleanLines.some((l) => /^─+$/.test(l))) {
+      const segs = splitPassageSegments(cleanLines);
+      return (
+        <div className="space-y-4">
+          {segs.map((seg, idx) => (
+            <PassageDocumentSegment
+              key={idx}
+              lines={seg}
+              passageType={segs.length >= 3 ? "triple" : segs.length === 2 ? "double" : "single"}
+            />
+          ))}
+        </div>
+      );
+    }
+  }
   return (
     <div className={cls}>
       {items.map((x, k) => {
