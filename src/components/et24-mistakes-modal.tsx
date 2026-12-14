@@ -280,11 +280,32 @@ export function Et24MistakesModal({
                       <strong className="text-emerald-700 dark:text-emerald-300">💡 Giải thích:</strong>{" "}
                       {q.explanation}
                     </p>
-                    {q.traps && userPick && !rec.correct && q.traps[userPick as "A" | "B" | "C" | "D"] ? (
-                      <p>
-                        <strong className="text-rose-700 dark:text-rose-300">⚠️ Bẫy ({userPick}):</strong>{" "}
-                        {q.traps[userPick as "A" | "B" | "C" | "D"]}
-                      </p>
+                    {q.traps && Object.keys(q.traps).length > 0 ? (
+                      <div className="space-y-1 pt-1">
+                        <p className="font-bold text-rose-700 dark:text-rose-300">
+                          ⚠️ Phân tích bẫy các phương án sai:
+                        </p>
+                        {(["A", "B", "C", "D"] as const).map((k) => {
+                          const trap = q.traps?.[k];
+                          if (!trap) return null;
+                          const isUserWrong = k === userPick && !rec.correct;
+                          return (
+                            <p
+                              key={k}
+                              className={
+                                isUserWrong
+                                  ? "rounded-lg bg-rose-100/70 px-2.5 py-1 text-rose-900 dark:bg-rose-950/50 dark:text-rose-200"
+                                  : "pl-2 text-slate-700 dark:text-slate-300"
+                              }
+                            >
+                              <strong className={isUserWrong ? "text-rose-700 dark:text-rose-300" : "text-amber-700 dark:text-amber-300"}>
+                                ({k}){isUserWrong ? " [Bạn chọn]" : ""}:
+                              </strong>{" "}
+                              {trap}
+                            </p>
+                          );
+                        })}
+                      </div>
                     ) : null}
                   </div>
                 </div>
