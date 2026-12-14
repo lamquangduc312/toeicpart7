@@ -210,8 +210,9 @@
      số liệu 1 hàng, 9 bài thành nút nhỏ 1 dòng (số + tên, bỏ mã câu) */
   var H = ".hero-band ";
   var cssHero =
-    H + ".hero{padding-block:8px!important;gap:10px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important}" +
-    H + ".hero>div:first-child{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 auto}" +
+    H + ".hero{padding-block:8px!important;gap:8px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none}" +
+    H + ".hero::-webkit-scrollbar{display:none}" +
+    H + ".hero>div:first-child{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto}" +
     // bỏ dòng "Chuyên đề…", mô tả phương pháp và hàng số liệu (9 bài · 45 câu hỏi · …)
     H + ".eyebrow," + H + ".en-sub," + H + ".stats," + H + ".hero h1{display:none!important}" +
     H + ".yard{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:4px!important;padding:3px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);max-width:none!important;width:auto!important;overflow-x:auto!important}" +
@@ -222,9 +223,10 @@
     H + ".box.on .n{color:#2563EB!important}" +
     H + ".box .qr{display:none!important}" +
     H + ".box .code{display:none!important}" +
-    H + ".box.on .code{display:block!important;-webkit-line-clamp:unset!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:175px;font-size:12.5px!important;font-weight:700!important;color:#0f172a!important}" +
+    H + ".box.on .code{display:block!important;-webkit-line-clamp:unset!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px;font-size:12px!important;font-weight:700!important;color:#0f172a!important}" +
     H + ".box.rx-adj{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.22)!important}" +
-    H + ".box.rx-adj .code{display:block!important;-webkit-line-clamp:unset!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:125px;font-size:12px!important;color:rgba(255,255,255,.9)!important}" +
+    H + ".box.rx-adj .code{display:none!important}" +
+    "@media (min-width:1540px){" + H + ".box.rx-adj .code{display:block!important;-webkit-line-clamp:unset!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:105px;font-size:12px!important;color:rgba(255,255,255,.9)!important}}" +
     // căn lề 2 bên gọn tối đa để bài đọc và 2 cột câu hỏi rộng rãi hơn
     ".wrap{max-width:100%!important;padding-left:12px!important;padding-right:12px!important}" +
     // bỏ thanh tab lặp lại bên dưới banner; gộp Song ngữ / Che bản dịch + Sáng/Tối lên banner
@@ -234,7 +236,7 @@
     ".rx-hero-ctrls .mode button{color:rgba(255,255,255,.85);padding:4px 10px;font-size:12px}" +
     ".rx-hero-ctrls .mode button[aria-pressed=\"true\"]{background:#fff;color:var(--navy);font-weight:700}" +
     ".rx-hero-ctrls .rx-theme{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#fff;padding:4px 10px;font-size:12px}" +
-    ".rx-hero-ctrls .rx-para-btn{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer}" +
+    ".rx-hero-ctrls .rx-para-btn{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}" +
     ".rx-hero-ctrls .rx-para-btn:hover{background:rgba(255,255,255,.22)}" +
     "@media (min-width:960px){.rx-in-iframe " + H + ".hero h1{display:none!important}}" +
     H + ".hero .rx-tools{margin-left:auto;gap:5px;flex:0 0 auto}" +

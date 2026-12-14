@@ -275,31 +275,6 @@ function TopicPage() {
   if (activeTab === "landing" && landingUrl) {
     return (
       <div className="relative flex h-screen h-[100dvh] w-full flex-col overflow-hidden bg-background font-sans text-foreground">
-        {/* Nút nổi tinh tế mở lại 2 dòng đầu khi đang bị ẩn */}
-        {isHeaderHidden && (
-          <button
-            type="button"
-            onClick={() => setIsHeaderHidden(false)}
-            className="fixed top-2 right-4 z-50 flex items-center gap-1.5 rounded-full border border-border/80 bg-background/95 px-3 py-1 text-xs font-semibold text-foreground shadow-md backdrop-blur transition hover:bg-secondary hover:scale-105"
-            title="Bấm để hiện lại thanh điều hướng chuyên đề"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="m6 9 6 6 6-6" />
-            </svg>
-            <span>Hiện menu</span>
-          </button>
-        )}
-
         {/* Khối 2 dòng đầu: SiteHeader + Thanh chuyên đề (Cuộn mượt mà ẩn đi khi kéo bài đọc lên) */}
         <div
           ref={headerRef}
