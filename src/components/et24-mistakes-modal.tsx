@@ -169,7 +169,12 @@ export function Et24MistakesModal({
               const userPick = rec.lastAnswer;
 
               return (
-                <div key={rec.questionNo} className="card space-y-3.5 p-4 shadow-sm sm:p-5">
+                <div
+                  key={rec.questionNo}
+                  className={`card space-y-3.5 p-4 shadow-sm sm:p-5 ${
+                    q.part === 5 ? "mx-auto w-full max-w-4xl" : "w-full"
+                  }`}
+                >
                   <div className="flex flex-wrap items-center gap-2 text-xs sm:text-[13px]">
                     {rec.correct ? (
                       <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
