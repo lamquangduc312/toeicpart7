@@ -7,8 +7,12 @@ import {
   Clock,
   Eye,
   Gauge,
+  Maximize2,
+  Minimize2,
+  Moon,
   Paperclip,
   RotateCcw,
+  Sun,
   Target,
   User,
   Users,
@@ -66,8 +70,68 @@ export function Et24Workspace({
   const [submitted, setSubmitted] = useState(false);
   const [showVi, setShowVi] = useState(false);
   const [instantExplain, setInstantExplain] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [darkMode, setDarkMode] = useState(false);
   const [elapsedSec, setElapsedSec] = useState(0);
   const lastPickTimeRef = useRef(0);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem("et24-dark-mode") === "1") setDarkMode(true);
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const toggleDarkMode = () => {
+    setDarkMode((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem("et24-dark-mode", next ? "1" : "0");
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
+
+  useEffect(() => {
+    const onFsChange = () => {
+      if (!document.fullscreenElement) setIsFullscreen(false);
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && isFullscreen && !document.fullscreenElement) {
+        setIsFullscreen(false);
+      }
+    };
+    document.addEventListener("fullscreenchange", onFsChange);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("fullscreenchange", onFsChange);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isFullscreen]);
+
+  const toggleFullscreen = async () => {
+    if (!isFullscreen) {
+      setIsFullscreen(true);
+      try {
+        if (!document.fullscreenElement && rootRef.current?.requestFullscreen) {
+          await rootRef.current.requestFullscreen();
+        }
+      } catch {
+        // fallback to in-page fullscreen overlay
+      }
+    } else {
+      setIsFullscreen(false);
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+      } catch {
+        // ignore
+      }
+    }
+  };
 
   const fullDurationSec = 75 * 60;
   const isPooled = Boolean(test.pooledCategory);
@@ -235,9 +299,21 @@ export function Et24Workspace({
     : [];
 
   return (
-    <div className="mx-auto w-full max-w-[1440px] px-3 pb-16 pt-4 sm:px-6 lg:px-8">
+    <div
+      ref={rootRef}
+      className={`${darkMode ? "dark et24-dark min-h-screen " : ""}${
+        isFullscreen
+          ? "fixed inset-0 z-50 overflow-y-auto px-3 pb-16 pt-4 sm:px-6 lg:px-8"
+          : "mx-auto w-full max-w-[1440px] px-3 pb-16 pt-4 sm:px-6 lg:px-8"
+      }${!darkMode && isFullscreen ? " bg-[#fff9ef]" : ""}`}
+    >
+      <div className={isFullscreen ? "mx-auto w-full max-w-[1600px]" : ""}>
       {/* Top sticky control bar */}
-      <div className="sticky top-[var(--header-h,0px)] z-20 mb-6 rounded-2xl border-2 border-amber-200 bg-white/95 p-3 shadow-sm backdrop-blur">
+      <div
+        className={`et24-sticky-bar sticky ${
+          isFullscreen ? "top-0" : "top-[var(--header-h,0px)]"
+        } z-20 mb-6 rounded-2xl border-2 border-amber-200 bg-white/95 p-3 shadow-sm backdrop-blur`}
+      >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <Link
@@ -370,6 +446,45 @@ export function Et24Workspace({
                 </span>
               </div>
             ) : null}
+
+            <button
+              type="button"
+              onClick={() => setShowVi((v) => !v)}
+              title="Bật/tắt bản dịch tiếng Việt cho toàn bộ bài làm"
+              className={`inline-flex items-center gap-1 whitespace-nowrap rounded-xl border px-2.5 py-1.5 text-xs font-semibold ${
+                showVi
+                  ? "border-indigo-300 bg-indigo-50 text-indigo-700"
+                  : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+              }`}
+            >
+              <BookOpen className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">{showVi ? "Ẩn dịch" : "Dịch toàn bộ"}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleDarkMode}
+              title={darkMode ? "Chuyển sang nền sáng" : "Chuyển sang nền tối (dễ nhìn ban đêm)"}
+              aria-label={darkMode ? "Chuyển sang nền sáng" : "Chuyển sang nền tối"}
+              className="inline-flex items-center gap-1 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+            >
+              {darkMode ? <Sun className="h-3.5 w-3.5 text-amber-400" /> : <Moon className="h-3.5 w-3.5" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => void toggleFullscreen()}
+              title={isFullscreen ? "Thoát toàn màn hình (Esc)" : "Mở toàn màn hình tập trung làm bài"}
+              aria-label={isFullscreen ? "Thoát toàn màn hình" : "Mở toàn màn hình"}
+              className={`inline-flex items-center gap-1 whitespace-nowrap rounded-xl border px-2.5 py-1.5 text-xs font-semibold ${
+                isFullscreen
+                  ? "border-indigo-300 bg-indigo-50 text-indigo-700"
+                  : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+              }`}
+            >
+              {isFullscreen ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
+              <span className="hidden md:inline">{isFullscreen ? "Thu nhỏ" : "Toàn màn hình"}</span>
+            </button>
 
             {mode !== "full" ? (
               <button
@@ -621,6 +736,7 @@ export function Et24Workspace({
           ))}
         </section>
       ) : null}
+      </div>
     </div>
   );
 }
@@ -1220,8 +1336,10 @@ function PassageGroupView({
             />
           ))}
           {displayVi && group.viParagraphs.length > 0 ? (
-            <div className="space-y-3 pt-1">
-              <p className="text-xs font-bold uppercase tracking-wide text-indigo-600">Bản dịch tiếng Việt</p>
+            <div className="et24-vi-box space-y-3 pt-1">
+              <p className="et24-vi-label text-xs font-bold uppercase tracking-wide text-indigo-600">
+                Bản dịch tiếng Việt
+              </p>
               {splitPassageSegments(group.viParagraphs).map((seg, sIdx) => (
                 <PassageDocumentSegment
                   key={`vi-${sIdx}`}
@@ -1367,8 +1485,8 @@ function QuestionCard({
       </div>
 
       {showVi && q.stemVi ? (
-        <p className="mt-2 rounded-lg border border-slate-200 bg-slate-50/80 px-3 py-1.5 text-[13px] leading-relaxed text-slate-700">
-          <span className="mr-1.5 font-bold text-indigo-700">Dịch:</span>
+        <p className="et24-vi-text mt-2 rounded-lg border border-slate-200 bg-slate-50/80 px-3 py-1.5 text-[13px] leading-relaxed text-slate-700">
+          <span className="et24-vi-label mr-1.5 font-bold text-indigo-700">Dịch:</span>
           {q.stemVi}
         </p>
       ) : null}
@@ -1397,7 +1515,7 @@ function QuestionCard({
               <span className="flex-1">
                 <span>{opt.text}</span>
                 {showVi && opt.textVi ? (
-                  <span className="mt-0.5 block text-xs font-normal text-slate-600">
+                  <span className="et24-vi-text mt-0.5 block text-xs font-normal text-slate-600">
                     {opt.textVi}
                   </span>
                 ) : null}

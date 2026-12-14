@@ -297,3 +297,108 @@
     transition: none;
   }
 }
+
+/* ET24 Workspace Dark Mode (WCAG >= 4.5:1, bảng màu Section 5e) */
+.et24-dark {
+  background-color: #030712;
+  color: #f8fafc;
+}
+
+.et24-dark .et24-sticky-bar {
+  background-color: rgba(17, 24, 39, 0.96);
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+.et24-dark .bg-white,
+.et24-dark .bg-white\/95,
+.et24-dark .bg-white\/90 {
+  background-color: #111827 !important;
+}
+
+.et24-dark .bg-slate-50,
+.et24-dark .bg-slate-50\/80,
+.et24-dark .bg-slate-50\/70,
+.et24-dark .bg-slate-100 {
+  background-color: #1e293b !important;
+}
+
+.et24-dark .bg-slate-200\/80,
+.et24-dark .bg-slate-200\/85,
+.et24-dark .bg-slate-200\/90,
+.et24-dark .bg-slate-300,
+.et24-dark .bg-slate-300\/75 {
+  background-color: #1f2937 !important;
+}
+
+.et24-dark .border-slate-100,
+.et24-dark .border-slate-200,
+.et24-dark .border-slate-300,
+.et24-dark .border-slate-400,
+.et24-dark .border-slate-500,
+.et24-dark .border-slate-700,
+.et24-dark .border-slate-800,
+.et24-dark .border-slate-900 {
+  border-color: #475569 !important;
+}
+
+.et24-dark .text-slate-950,
+.et24-dark .text-slate-900,
+.et24-dark .text-slate-800 {
+  color: #f8fafc !important;
+}
+
+.et24-dark .text-slate-700,
+.et24-dark .text-slate-600,
+.et24-dark .text-slate-500 {
+  color: #cbd5e1 !important;
+}
+
+.et24-dark .text-indigo-700,
+.et24-dark .text-indigo-600 {
+  color: #8ab4ff !important;
+}
+
+.et24-dark .bg-indigo-100,
+.et24-dark .bg-indigo-50 {
+  background-color: rgba(37, 99, 235, 0.24) !important;
+}
+
+.et24-dark .et24-vi-box,
+.et24-dark .et24-vi-box p,
+.et24-dark .et24-vi-box span,
+.et24-dark .et24-vi-text {
+  color: #f3e3b5 !important;
+}
+
+.et24-dark .et24-vi-label {
+  color: #8ab4ff !important;
+}
+
+.et24-dark .et24-vi-box mark,
+.et24-dark mark {
+  background-color: #fde68a !important;
+  color: #0f172a !important;
+}
+
+.et24-dark .bg-emerald-100\/80 {
+  background-color: #047857 !important;
+  border-color: #34d399 !important;
+  color: #ecfdf5 !important;
+}
+
+.et24-dark .bg-rose-100\/80,
+.et24-dark .bg-rose-50\/30 {
+  background-color: rgba(159, 18, 57, 0.35) !important;
+  color: #ffe4e6 !important;
+}
+
+.et24-dark .text-rose-700,
+.et24-dark .text-rose-600 {
+  color: #ff7a93 !important;
+}
+
+.et24-dark .text-emerald-600,
+.et24-dark .text-emerald-700 {
+  color: #34d399 !important;
+}
