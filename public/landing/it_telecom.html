@@ -26,15 +26,15 @@
   --shadow:0 1px 2px rgba(17,24,39,.05),0 6px 20px -8px rgba(17,24,39,.15);
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#030712; --surface:#111827; --surface-2:#0B1120; --ink:#F9FAFB; --muted:#9CA3AF; --line:#1F2937;
-  --vi:#9DBDF5; --paper:#111827; --navy-ink:#C9D7F4;
+  --bg:#030712; --surface:#111827; --surface-2:#0B1120; --ink:#F8FAFC; --muted:#CBD5E1; --line:#1F2937;
+  --vi:#F8FAFC; --paper:#111827; --navy-ink:#F8FAFC;
   --brand:var(--cobalt-2); --brand-soft:#132A55; --ochre-soft:#33220B;
   --ok:var(--emerald-2); --bad:var(--magenta-2);
   --red:#FF3B5F; --red-soft:#3B0A16; --green:#8BCF45; --green-soft:#1C2E0E;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -10px rgba(0,0,0,.6); color-scheme:dark }}
 :root[data-theme="dark"]{
-  --bg:#030712; --surface:#111827; --surface-2:#0B1120; --ink:#F9FAFB; --muted:#9CA3AF; --line:#1F2937;
-  --vi:#9DBDF5; --paper:#111827; --navy-ink:#C9D7F4;
+  --bg:#030712; --surface:#111827; --surface-2:#0B1120; --ink:#F8FAFC; --muted:#CBD5E1; --line:#1F2937;
+  --vi:#F8FAFC; --paper:#111827; --navy-ink:#F8FAFC;
   --brand:var(--cobalt-2); --brand-soft:#132A55; --ochre-soft:#33220B;
   --ok:var(--emerald-2); --bad:var(--magenta-2);
   --red:#FF3B5F; --red-soft:#3B0A16; --green:#8BCF45; --green-soft:#1C2E0E;
@@ -296,8 +296,7 @@ th{text-align:left;font-family:var(--f-mono);font-weight:500;font-size:11px;lett
 td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 tr:last-child td{border-bottom:0}
 td.n{font-family:var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums;width:52px}
-td.t{font-weight:600}
-td.p{color:var(--muted)}
+td.t{font-weight:400;color:var(--ink)} td.p{color:var(--ink);font-weight:400} .ipa-txt{font-style:italic;font-weight:400;font-size:0.88em;color:var(--muted);margin-left:4px}
 td.m{color:var(--vi)}
 tbody tr:hover td{background:var(--surface-2)}
 
@@ -830,18 +829,13 @@ function splitPart1(subs){
 
 function renderParaphrase(){
   const root=el('div'); root.style.setProperty('--c','var(--red)');
-  const head=el('div','lesson-head'); head.style.setProperty('--c','var(--c1)');
-  const bn=el('div','big-n'); add(bn,el('small',null,'TỔNG HỢP'),document.createTextNode(String(NFIN)));
-  const ht=el('div'); add(ht,el('h2',null,finalTitle.replace(/^BẢNG TỔNG HỢP 50 CẶP TỪ /,'').replace(/^(PHẦN TỔNG KẾT|PHAN TONG KET)\s*:\s*/i,'') || finalTitle));
-  ht.appendChild(el('div','en-t',`Bảng tổng hợp ${FINLABEL.replace(/^\d+ /,NFIN+' ')} · Nạp Anki`));
-  add(head,bn,ht); root.appendChild(head);
-  const sec=el('section','part'); sec.style.marginTop='28px';
+  const sec=el('section','part'); sec.style.marginTop='0';
   const tools=el('div','pp-tools'); const inp=el('input'); inp.type='search'; inp.id='pp-search'; inp.placeholder='Tìm cụm từ, paraphrase hoặc nghĩa…'; inp.setAttribute('aria-label','Tìm trong '+FINLABEL);
   const cnt=el('span','score'); add(tools,inp,cnt); sec.appendChild(tools);
   const w=el('div','tbl-w'); const t=el('table'); const th=el('thead'); const tr=el('tr');
   const hdr=finalTable?finalTable.rows[0].map(c=>c.join(' ')):[]; hdr.forEach(x=>tr.appendChild(el('th',null,x))); th.appendChild(tr); t.appendChild(th);
   const tb=el('tbody'); const rows=[];
-  (finalTable?finalTable.rows.slice(1):[]).forEach(r=>{ const row=el('tr'); ['n','t','p','m'].forEach((k,i)=>row.appendChild(el('td',k,(r[i]||[]).join(' ')))); tb.appendChild(row); rows.push([row,row.textContent.toLowerCase()]); });
+  (finalTable?finalTable.rows.slice(1):[]).forEach(r=>{ const row=el('tr'); ['n','t','p','m'].forEach((k,i)=>{ const txt=(r[i]||[]).join(' '); const td=el('td',k); if(k==='t'){ const m=txt.match(/^(.*?)(\/[^\/]+\/)(.*)$/); if(m){ td.appendChild(document.createTextNode(m[1])); td.appendChild(el('span','ipa-txt',m[2])); if(m[3]) td.appendChild(document.createTextNode(m[3])); } else { td.textContent=txt; } } else { td.textContent=txt; } row.appendChild(td); }); tb.appendChild(row); rows.push([row,row.textContent.toLowerCase()]); });
   t.appendChild(tb); w.appendChild(t); sec.appendChild(w);
   const f=()=>{ const q=inp.value.trim().toLowerCase(); let k=0; rows.forEach(([r,tx])=>{ const show=!q||tx.includes(q); r.hidden=!show; if(show)k++; }); cnt.textContent=`${k}/${rows.length} cặp từ`; };
   inp.addEventListener('input',f); f();
