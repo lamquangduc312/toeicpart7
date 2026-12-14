@@ -1,10 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Clock, Layers, Target } from "lucide-react";
+import { useState } from "react";
 import { Et24GmailGate } from "@/components/et24-gmail-gate";
+import { Et24MistakesModal } from "@/components/et24-mistakes-modal";
 import { Page } from "@/components/site-chrome";
 import { ET24_CATEGORY_COUNTS, ET24_TESTS } from "@/data/et24";
 import { ET24_CATEGORIES, type Et24CategoryId } from "@/lib/et24";
-import { getEt24Analytics, useProgress } from "@/lib/progress";
+import { getEt24Analytics, useProgress, type QuestionRecord } from "@/lib/progress";
 
 export const Route = createFileRoute("/et24/")({
   head: () => ({
@@ -22,6 +24,11 @@ export const Route = createFileRoute("/et24/")({
 function Et24IndexPage() {
   const store = useProgress();
   const analytics = getEt24Analytics(store);
+  const [reviewingTest, setReviewingTest] = useState<{
+    id: string;
+    title: string;
+    records: QuestionRecord[];
+  } | null>(null);
 
   return (
     <Page>
@@ -85,6 +92,7 @@ function Et24IndexPage() {
                   (q) => q.slug === `et24:${t.id}`
                 );
                 const wrongCount = testRecords.filter((q) => !q.correct).length;
+                const everWrongRecords = testRecords.filter((q) => q.everWrong);
 
                 return (
                   <div
@@ -137,7 +145,7 @@ function Et24IndexPage() {
                       ) : null}
                     </div>
 
-                    <div className="mt-4 flex items-center gap-2">
+                    <div className="mt-4 flex items-center gap-1.5">
                       <Link
                         to="/et24/$testId"
                         params={{ testId: t.id }}
@@ -152,10 +160,27 @@ function Et24IndexPage() {
                           to="/et24/$testId"
                           params={{ testId: t.id }}
                           search={{ mode: "wrong" }}
+                          title="Làm lại các câu hiện đang sai"
                           className="rounded-xl border-2 border-rose-200 bg-rose-50 px-2.5 py-2 text-xs font-bold text-rose-700 hover:bg-rose-100 dark:border-rose-700/70 dark:bg-rose-950/60 dark:text-rose-200 dark:hover:bg-rose-900/70"
                         >
                           Sai ({wrongCount})
                         </Link>
+                      ) : null}
+                      {everWrongRecords.length > 0 ? (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setReviewingTest({
+                              id: t.id,
+                              title: t.title,
+                              records: everWrongRecords,
+                            })
+                          }
+                          title={`Xem lại ${everWrongRecords.length} câu đã từng sai`}
+                          className="btn btn-sm btn-white shrink-0 py-2 text-xs font-bold"
+                        >
+                          👀 {everWrongRecords.length}
+                        </button>
                       ) : null}
                     </div>
                   </div>
@@ -223,6 +248,14 @@ function Et24IndexPage() {
             </div>
           </section>
         </div>
+        {reviewingTest ? (
+          <Et24MistakesModal
+            testId={reviewingTest.id}
+            testTitle={reviewingTest.title}
+            records={reviewingTest.records}
+            onClose={() => setReviewingTest(null)}
+          />
+        ) : null}
       </Et24GmailGate>
     </Page>
   );
