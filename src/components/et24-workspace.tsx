@@ -15,7 +15,7 @@ import {
   Target,
   XCircle,
 } from "lucide-react";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { PassageDocumentSegment, highlightClues, splitPassageSegments } from "@/components/et24-passage-frame";
 import {
   ET24_CATEGORIES,
@@ -73,9 +73,31 @@ export function Et24Workspace({
   const [instantExplain, setInstantExplain] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const { darkMode, toggleDarkMode } = useThemeMode();
+  const [passagePct, setPassagePct] = useState(50);
   const [elapsedSec, setElapsedSec] = useState(0);
   const lastPickTimeRef = useRef(0);
   const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    try {
+      const saved = Number(localStorage.getItem("et24-split-pct"));
+      if (Number.isFinite(saved) && saved >= 30 && saved <= 70) {
+        setPassagePct(saved);
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const updatePassagePct = (next: number) => {
+    const clamped = Math.min(70, Math.max(30, next));
+    setPassagePct(clamped);
+    try {
+      localStorage.setItem("et24-split-pct", String(clamped));
+    } catch {
+      // ignore
+    }
+  };
 
   useEffect(() => {
     const onFsChange = () => {
@@ -529,6 +551,38 @@ export function Et24Workspace({
                   A+
                 </button>
               </div>
+              <div
+                className="hidden items-center gap-1 rounded-xl border border-slate-200 bg-white px-2 py-1 text-[11px] font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 lg:inline-flex"
+                title="Điều chỉnh tỷ lệ cột Đề / Câu hỏi (bấm số ở giữa để về 50/50)"
+              >
+                <span className="text-slate-500 dark:text-slate-400">Cột</span>
+                <button
+                  type="button"
+                  disabled={passagePct <= 30}
+                  onClick={() => updatePassagePct(passagePct - 5)}
+                  aria-label="Thu hẹp cột đề, mở rộng cột câu hỏi"
+                  className="rounded px-1 font-bold hover:bg-slate-100 disabled:opacity-40 dark:hover:bg-slate-700"
+                >
+                  −
+                </button>
+                <button
+                  type="button"
+                  onClick={() => updatePassagePct(50)}
+                  title="Đặt lại tỷ lệ 50/50"
+                  className="rounded px-1 tabular-nums text-[11px] font-bold hover:bg-slate-100 dark:hover:bg-slate-700"
+                >
+                  {passagePct}/{100 - passagePct}
+                </button>
+                <button
+                  type="button"
+                  disabled={passagePct >= 70}
+                  onClick={() => updatePassagePct(passagePct + 5)}
+                  aria-label="Mở rộng cột đề, thu hẹp cột câu hỏi"
+                  className="rounded px-1 font-bold hover:bg-slate-100 disabled:opacity-40 dark:hover:bg-slate-700"
+                >
+                  +
+                </button>
+              </div>
             </div>
 
             {!submitted ? (
@@ -763,6 +817,7 @@ export function Et24Workspace({
               submitted={submitted}
               instantExplain={instantExplain}
               showVi={showVi}
+              passagePct={passagePct}
               onPick={handlePick}
             />
           ))}
@@ -787,6 +842,7 @@ export function Et24Workspace({
               submitted={submitted}
               instantExplain={instantExplain}
               showVi={showVi}
+              passagePct={passagePct}
               onPick={handlePick}
             />
           ))}
@@ -815,6 +871,7 @@ function PassageGroupView({
   submitted,
   instantExplain,
   showVi,
+  passagePct,
   onPick,
 }: {
   group: Et24PassageGroup;
@@ -823,6 +880,7 @@ function PassageGroupView({
   submitted: boolean;
   instantExplain: boolean;
   showVi: boolean;
+  passagePct: number;
   onPick: (qNo: number, opt: "A" | "B" | "C" | "D") => void;
 }) {
   const [localVi, setLocalVi] = useState(false);
@@ -863,7 +921,15 @@ function PassageGroupView({
         ) : null}
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div
+        className="grid gap-5 lg:grid-cols-[minmax(0,var(--et24-split-l))_minmax(0,var(--et24-split-r))]"
+        style={
+          {
+            "--et24-split-l": `${passagePct}fr`,
+            "--et24-split-r": `${100 - passagePct}fr`,
+          } as CSSProperties
+        }
+      >
         {/* Left: Passage */}
         <div className="et24-passage-scale space-y-4 self-start">
           {splitPassageSegments(group.enParagraphs).map((seg, sIdx) => (
