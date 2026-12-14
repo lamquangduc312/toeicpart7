@@ -18,6 +18,14 @@
   if (window.__readingEnhance) return;
   window.__readingEnhance = true;
 
+  // Đồng bộ font chữ với ET24 / Chuyên đề / Từ vựng / Tiến độ (Be Vietnam Pro + Baloo 2)
+  if (document.head && !document.querySelector('link[href*="Baloo+2"]')) {
+    var fontLink = document.createElement("link");
+    fontLink.rel = "stylesheet";
+    fontLink.href = "https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap";
+    document.head.appendChild(fontLink);
+  }
+
   var FS_KEY = "rx-fs", QFS_KEY = "rx-qfs", VIEW_KEY = "rx-view", QUIZ_KEY = "rx-quiz", SPLIT_KEY = "rx-split", THEME_KEY = "rx-theme";
   // mặc định theo màn hình (phương án A): iPhone 17/17, iPad·Laptop 18/17, Desktop 19/18
   var FS_MIN = 14, FS_MAX = 28;
@@ -210,6 +218,7 @@
      số liệu 1 hàng, 9 bài thành nút nhỏ 1 dòng (số + tên, bỏ mã câu) */
   var H = ".hero-band ";
   var cssHero =
+    ":root{--f-display:\"Baloo 2\",\"Be Vietnam Pro\",ui-sans-serif,system-ui,sans-serif;--f-body:\"Be Vietnam Pro\",ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",sans-serif}" +
     H + ".hero{padding-block:8px!important;gap:8px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none}" +
     H + ".hero::-webkit-scrollbar{display:none}" +
     H + ".hero>div:first-child{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto}" +
