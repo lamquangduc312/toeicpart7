@@ -329,7 +329,7 @@ export function Et24Workspace({
                 onClick={() => resetSession("part5")}
                 className={`whitespace-nowrap rounded-xl px-2 py-1.5 text-xs font-bold transition ${
                   mode === "part5"
-                    ? "bg-sky-600 text-white"
+                    ? "bg-amber-400 text-slate-950 font-extrabold"
                     : "bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                 }`}
               >
@@ -342,7 +342,7 @@ export function Et24Workspace({
                 onClick={() => resetSession("part6")}
                 className={`whitespace-nowrap rounded-xl px-2 py-1.5 text-xs font-bold transition ${
                   mode === "part6"
-                    ? "bg-sky-600 text-white"
+                    ? "bg-amber-400 text-slate-950 font-extrabold"
                     : "bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                 }`}
               >
@@ -355,7 +355,7 @@ export function Et24Workspace({
                 onClick={() => resetSession("part7")}
                 className={`whitespace-nowrap rounded-xl px-2 py-1.5 text-xs font-bold transition ${
                   mode === "part7"
-                    ? "bg-sky-600 text-white"
+                    ? "bg-amber-400 text-slate-950 font-extrabold"
                     : "bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                 }`}
               >
@@ -480,7 +480,7 @@ export function Et24Workspace({
                 type="button"
                 onClick={handleSubmit}
                 disabled={activeQuestions.length === 0}
-                className="btn btn-indigo shrink-0 whitespace-nowrap px-3.5 py-1.5 text-xs font-bold"
+                className="btn btn-amber shrink-0 whitespace-nowrap px-3.5 py-1.5 text-xs font-extrabold"
               >
                 Nộp bài
               </button>
@@ -910,7 +910,7 @@ function QuestionCard({
             if (isAns) cls = "border-emerald-500 bg-emerald-100/80 text-emerald-950 font-semibold dark:bg-emerald-950/50 dark:text-emerald-200";
             else if (selected && !isAns) cls = "border-rose-400 bg-rose-100/80 text-rose-900 dark:bg-rose-950/50 dark:text-rose-200";
           } else if (selected) {
-            cls = "border-sky-500 bg-sky-50 text-sky-950 font-semibold dark:border-sky-400 dark:bg-sky-950/60 dark:text-white";
+            cls = "border-amber-400 bg-amber-50 text-amber-950 font-semibold dark:border-amber-400 dark:bg-amber-950/40 dark:text-amber-100";
           }
 
           return (

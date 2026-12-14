@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { DictionaryModal } from "@/components/dictionary-drawer";
 import { cleanTermForLookup, longmanUrl, openDictTab, oxfordUrl, speakEnglish } from "@/lib/dictionary";
 import { optionKey, typingTarget } from "@/lib/keys";
@@ -46,6 +46,8 @@ interface VocabStudioProps {
   emptyMessage?: string;
   /** Khóa để nhớ chế độ & phạm vi lần trước (localStorage). */
   storageKey?: string;
+  /** Thanh tab/nút bổ sung đặt ở bên trái trên cùng 1 dòng với thanh điều khiển. */
+  headerLeft?: ReactNode;
 }
 
 /** Tô sáng (highlight) từ khóa trong đoạn văn bằng thẻ <mark>. */
@@ -264,6 +266,7 @@ export function VocabStudio({
   defaultScope = "today",
   emptyMessage = "Chưa có từ vựng nào trong phạm vi đã chọn.",
   storageKey,
+  headerLeft,
 }: VocabStudioProps) {
   const store = useProgress();
   const [mode, setMode] = useState<Mode>(() => readUiPref(storageKey).mode ?? defaultMode);
@@ -508,11 +511,13 @@ export function VocabStudio({
 
   return (
     <div className="space-y-3">
-      {/* Thanh điều khiển: tổng quan trạng thái + phạm vi + chế độ */}
-      <div className="card flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-5">
-        <div className="min-w-0">
-          <h3 className="truncate font-display text-base font-extrabold sm:text-lg">{title}</h3>
-          <p className="mt-0.5 flex flex-wrap gap-x-2.5 gap-y-0.5 text-xs text-muted-foreground">
+      {/* Thanh điều khiển: toàn bộ trên 1 dòng, kéo full chiều ngang */}
+      <div className="card flex w-full flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5 xl:flex-nowrap xl:gap-3 xl:px-5">
+        {headerLeft ? <div className="shrink-0">{headerLeft}</div> : null}
+
+        <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3 gap-y-0.5 xl:flex-nowrap">
+          <h3 className="truncate font-display text-sm font-extrabold sm:text-base">{title}</h3>
+          <p className="flex shrink-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground">
             <span>{cards.length} từ</span>
             {counts.weak > 0 ? <span className="font-semibold text-rose-600 dark:text-rose-400">💪 {counts.weak} hay quên</span> : null}
             <span className="font-semibold text-orange-600 dark:text-amber-400">🔥 {counts.due} đến hạn</span>
@@ -521,7 +526,7 @@ export function VocabStudio({
           </p>
         </div>
 
-        <div className="grid w-full gap-2 sm:flex sm:w-auto sm:items-center">
+        <div className="flex w-full shrink-0 flex-wrap items-center justify-end gap-2 sm:w-auto sm:flex-nowrap">
           {mode !== "table" ? (
             <div className="grid grid-cols-2 rounded-xl border-2 border-orange-100 bg-white p-0.5 text-xs dark:border-slate-700 dark:bg-slate-900">
               {(

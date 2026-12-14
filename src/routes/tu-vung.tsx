@@ -254,29 +254,34 @@ function VocabPage() {
     ["groups", `Nhóm từ (${VOCAB_GROUPS.length})`, "bg-teal-500"],
   ];
 
+  const tabsBar = (
+    <div className="grid w-full grid-cols-3 rounded-xl border-2 border-orange-100 bg-white p-0.5 text-xs dark:border-slate-700 dark:bg-slate-900 sm:inline-grid sm:w-auto">
+      {TABS.map(([k, label, on]) => (
+        <button
+          key={k}
+          type="button"
+          onClick={() => setTab(k)}
+          className={`whitespace-nowrap rounded-lg px-2.5 py-1.5 font-semibold transition ${
+            tab === k
+              ? `${on} text-white shadow-sm`
+              : "text-slate-600 hover:bg-orange-50 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+          }`}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+
   return (
     <Page>
-      <section className="mx-auto max-w-6xl space-y-4 px-3 py-5 sm:px-6 sm:py-6 lg:px-8">
-        <div className="grid w-full grid-cols-3 rounded-2xl border-2 border-orange-100 bg-white p-1 text-xs dark:border-slate-700 dark:bg-slate-900 sm:inline-grid sm:w-auto sm:text-sm">
-          {TABS.map(([k, label, on]) => (
-            <button
-              key={k}
-              type="button"
-              onClick={() => setTab(k)}
-              className={`whitespace-nowrap rounded-xl px-2.5 py-1.5 font-semibold transition sm:px-3.5 ${
-                tab === k
-                  ? `${on} text-white shadow-sm`
-                  : "text-slate-600 hover:bg-orange-50 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-
+      <section className="mx-auto w-full max-w-[1720px] space-y-4 px-3 py-5 sm:px-6 sm:py-6 lg:px-8 xl:px-10">
         {tab === "today" ? (
           loadingToday ? (
-            <div className="card p-8 text-center text-sm text-muted-foreground">Đang tổng hợp từ vựng…</div>
+            <div className="space-y-4">
+              <div className="card p-3">{tabsBar}</div>
+              <div className="card p-8 text-center text-sm text-muted-foreground">Đang tổng hợp từ vựng…</div>
+            </div>
           ) : (
             <VocabStudio
               title={
@@ -287,6 +292,7 @@ function VocabPage() {
               cards={todayCards}
               defaultMode="flashcard"
               storageKey="tu-vung-today"
+              headerLeft={tabsBar}
             />
           )
         ) : tab === "topics" ? (
@@ -307,13 +313,17 @@ function VocabPage() {
               ))}
             </div>
             {loadingTopic ? (
-              <div className="card p-8 text-center text-sm text-muted-foreground">Đang tải từ vựng chuyên đề…</div>
+              <div className="space-y-4">
+                <div className="card p-3">{tabsBar}</div>
+                <div className="card p-8 text-center text-sm text-muted-foreground">Đang tải từ vựng chuyên đề…</div>
+              </div>
             ) : (
               <VocabStudio
                 title={`Từ vựng · ${activeTopic?.name ?? ""}`}
                 cards={topicCards}
                 defaultMode="flashcard"
                 storageKey="topic"
+                headerLeft={tabsBar}
               />
             )}
           </div>
@@ -347,6 +357,7 @@ function VocabPage() {
               cards={groupCards}
               defaultMode="flashcard"
               storageKey="tu-vung-groups"
+              headerLeft={tabsBar}
             />
           </div>
         )}

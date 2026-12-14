@@ -222,21 +222,56 @@ function ProgressPage() {
 
   return (
     <Page>
-      <section className="mx-auto max-w-6xl space-y-6 px-3 py-5 sm:px-6 sm:py-6 lg:px-8">
-        <div className="flex items-center justify-end gap-2">
-          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+      <section className="w-full space-y-5 px-3 py-5 sm:px-5 lg:px-6">
+        {/* Thống kê nhanh + nút hành động trên 1 dòng ngang full màn hình */}
+        <div className="flex flex-col gap-3 xl:flex-row xl:items-stretch">
+          <div className="grid flex-1 grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="card flex items-center justify-between gap-2 px-4 py-3">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground sm:text-xs">
+                Tổng câu đã làm
+              </p>
+              <p className="font-display text-2xl font-extrabold sm:text-3xl">{totalAnswered}</p>
+            </div>
+            <div className="card flex items-center justify-between gap-2 px-4 py-3">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground sm:text-xs">
+                Tỉ lệ đúng
+              </p>
+              <p className="font-display text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 sm:text-3xl">
+                {totalAnswered > 0 ? `${accuracy}%` : "—"}
+              </p>
+            </div>
+            <div className="card flex items-center justify-between gap-2 px-4 py-3">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground sm:text-xs">
+                Câu còn sai
+              </p>
+              <p className="font-display text-2xl font-extrabold text-rose-600 dark:text-rose-400 sm:text-3xl">
+                {allWrong.length}
+              </p>
+            </div>
+            <div className="card flex items-center justify-between gap-2 px-4 py-3">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground sm:text-xs">
+                Hôm nay
+              </p>
+              <p className="font-display text-2xl font-extrabold sm:text-3xl">
+                {store.daily.count}
+                <span className="text-sm font-normal text-muted-foreground">/{DAILY_GOAL}</span>
+              </p>
+            </div>
+          </div>
+
+          <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 xl:flex-nowrap">
             <Link
               to="/tu-vung"
-              className="btn btn-white text-sm text-sky-700 dark:text-sky-300"
+              className="btn btn-white whitespace-nowrap text-sm text-sky-700 dark:text-sky-300"
             >
-              📚 <span className="sm:hidden">Từ vựng</span><span className="hidden sm:inline">Ôn từ vựng</span> ({Object.keys(store.vocab).length}<span className="hidden sm:inline"> đã ghi nhận</span>)
+              📚 <span className="sm:hidden">Từ vựng</span><span className="hidden sm:inline">Ôn từ vựng</span> ({Object.keys(store.vocab).length}<span className="hidden 2xl:inline"> đã ghi nhận</span>)
             </Link>
             {allWrong.length > 0 ? (
               <button
                 type="button"
                 disabled={loadingFix}
                 onClick={startGlobalFix}
-                className="btn btn-rose text-sm disabled:opacity-60"
+                className="btn btn-rose whitespace-nowrap text-sm disabled:opacity-60"
               >
                 {loadingFix ? "Đang tải..." : `🎯 Ôn ${allWrong.length} câu sai`}
               </button>
@@ -249,46 +284,11 @@ function ProgressPage() {
                     clearProgress();
                   }
                 }}
-                className="btn btn-sm btn-white text-muted-foreground"
+                className="btn btn-sm btn-white whitespace-nowrap text-muted-foreground"
               >
                 Đặt lại<span className="hidden sm:inline"> tiến độ</span>
               </button>
             ) : null}
-          </div>
-        </div>
-
-        {/* Thống kê nhanh */}
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          <div className="card p-3 sm:p-4">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground sm:text-xs sm:tracking-wider">
-              Tổng câu đã làm
-            </p>
-            <p className="mt-1 font-display text-2xl font-extrabold sm:text-3xl">{totalAnswered}</p>
-          </div>
-          <div className="card p-3 sm:p-4">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground sm:text-xs sm:tracking-wider">
-              Tỉ lệ đúng hiện tại
-            </p>
-            <p className="mt-1 font-display text-2xl font-extrabold sm:text-3xl text-emerald-600 dark:text-emerald-400">
-              {totalAnswered > 0 ? `${accuracy}%` : "—"}
-            </p>
-          </div>
-          <div className="card p-3 sm:p-4">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground sm:text-xs sm:tracking-wider">
-              Câu còn sai
-            </p>
-            <p className="mt-1 font-display text-2xl font-extrabold sm:text-3xl text-rose-600 dark:text-rose-400">
-              {allWrong.length}
-            </p>
-          </div>
-          <div className="card p-3 sm:p-4">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground sm:text-xs sm:tracking-wider">
-              Hôm nay
-            </p>
-            <p className="mt-1 font-display text-2xl font-extrabold sm:text-3xl">
-              {store.daily.count}
-              <span className="text-base font-normal text-muted-foreground">/{DAILY_GOAL} câu</span>
-            </p>
           </div>
         </div>
 

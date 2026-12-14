@@ -78,7 +78,7 @@ export function SiteHeader({ slot }: { slot?: ReactNode } = {}) {
             Chuyên đề
           </Link>
           <Link to="/et24" className={tabCls("et24")}>
-            ET24
+            Test
           </Link>
           <Link to="/tu-vung" className={tabCls("vocab")}>
             Từ vựng
@@ -108,13 +108,7 @@ export function SiteHeader({ slot }: { slot?: ReactNode } = {}) {
 }
 
 export function SiteFooter() {
-  return (
-    <footer className="mt-20 border-t-2 border-orange-100 bg-white/70">
-      <div className="mx-auto w-full max-w-[1720px] px-4 py-8 text-sm text-muted-foreground sm:px-6 lg:px-8">
-        TOEIC ETS Part 7 theo chuyên đề — học đọc hiểu qua tình huống doanh nghiệp thật.
-      </div>
-    </footer>
-  );
+  return null;
 }
 
 export function Page({ children, hideHeader = false }: { children: ReactNode; hideHeader?: boolean }) {

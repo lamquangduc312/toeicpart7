@@ -243,9 +243,15 @@
   .btn-rose {
     @apply border-rose-800 bg-rose-600 text-white hover:bg-rose-500;
   }
+  .btn-amber {
+    @apply border-amber-600 bg-amber-400 text-slate-950 hover:bg-amber-300;
+  }
   /* Nút dịu (pastel ở nền sáng, dịu mắt & tương phản cao ở nền tối) */
   .btn-soft-indigo {
     @apply border-2 border-b-4 border-sky-200 bg-sky-50 text-sky-800 hover:border-sky-300 hover:bg-sky-100;
+  }
+  .btn-soft-amber {
+    @apply border-2 border-b-4 border-amber-300 bg-amber-50 text-amber-900 hover:border-amber-400 hover:bg-amber-100;
   }
   .btn-soft-teal {
     @apply border-2 border-b-4 border-teal-200 bg-teal-50 text-teal-800 hover:border-teal-300 hover:bg-teal-100;
@@ -336,6 +342,26 @@
 .dark .btn-soft-indigo:hover {
   background-color: rgba(14, 165, 233, 0.3) !important;
   border-color: #38bdf8 !important;
+  color: #ffffff !important;
+}
+
+.dark .btn-amber {
+  background-color: #fbbf24 !important; /* amber-400 */
+  border-color: #d97706 !important; /* amber-600 */
+  color: #0f172a !important;
+}
+.dark .btn-amber:hover {
+  background-color: #fcd34d !important; /* amber-300 */
+}
+
+.dark .btn-soft-amber {
+  background-color: rgba(245, 158, 11, 0.18) !important;
+  border-color: rgba(251, 191, 36, 0.5) !important;
+  color: #fde68a !important;
+}
+.dark .btn-soft-amber:hover {
+  background-color: rgba(245, 158, 11, 0.3) !important;
+  border-color: #fbbf24 !important;
   color: #ffffff !important;
 }
 

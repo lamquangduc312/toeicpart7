@@ -96,7 +96,7 @@ export function TopicCard({ topic, index }: { topic: TopicMeta; index: number })
               to="/chuyen-de/$slug"
               params={{ slug: topic.slug }}
               search={{ tab: "practice" }}
-              className="btn btn-sm btn-soft-indigo"
+              className="btn btn-sm btn-soft-amber"
             >
               Luyện đề
             </Link>
