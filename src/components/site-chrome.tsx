@@ -1,11 +1,14 @@
 import { Link, useRouterState } from "@tanstack/react-router";
+import { Moon, Sun } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
 import { HeaderAuthButton } from "@/components/auth-button";
 import { getAllWrongItems, useProgress } from "@/lib/progress";
+import { useThemeMode } from "@/lib/theme";
 
 export function SiteHeader({ slot }: { slot?: ReactNode } = {}) {
   const store = useProgress();
   const wrongCount = getAllWrongItems(store).length;
+  const { darkMode, toggleDarkMode } = useThemeMode();
 
   // Ghi chiều cao Header vào biến CSS --header-h → các thanh dính (làm bài, ôn câu sai) đặt ngay bên dưới,
   // không bị Header che khi cuộn (Header đổi cao theo màn hình nên phải đo, không cố định).
@@ -88,6 +91,15 @@ export function SiteHeader({ slot }: { slot?: ReactNode } = {}) {
               </span>
             ) : null}
           </Link>
+          <button
+            type="button"
+            onClick={toggleDarkMode}
+            title={darkMode ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"}
+            aria-label={darkMode ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"}
+            className="ml-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-orange-100 bg-white text-slate-600 transition hover:bg-orange-50 dark:border-slate-700 dark:bg-slate-800 dark:text-amber-300 dark:hover:bg-slate-700"
+          >
+            {darkMode ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4" />}
+          </button>
           <HeaderAuthButton />
         </nav>
       </div>
@@ -106,6 +118,7 @@ export function SiteFooter() {
 }
 
 export function Page({ children, hideHeader = false }: { children: ReactNode; hideHeader?: boolean }) {
+  useThemeMode();
   return (
     <div className="min-h-screen font-sans text-foreground">
       {hideHeader ? null : <SiteHeader />}

@@ -27,6 +27,7 @@ import {
   type Et24Test,
 } from "@/lib/et24";
 import { recordEt24AnswersBatch, recordEt24Round, useProgress, type Et24AnswerEntry } from "@/lib/progress";
+import { useThemeMode } from "@/lib/theme";
 
 export type Et24Mode = "full" | "part5" | "part6" | "part7" | "wrong" | "category";
 
@@ -69,30 +70,10 @@ export function Et24Workspace({
   const [showVi, setShowVi] = useState(false);
   const [instantExplain, setInstantExplain] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [darkMode, setDarkMode] = useState(false);
+  const { darkMode, toggleDarkMode } = useThemeMode();
   const [elapsedSec, setElapsedSec] = useState(0);
   const lastPickTimeRef = useRef(0);
   const rootRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    try {
-      if (window.localStorage.getItem("et24-dark-mode") === "1") setDarkMode(true);
-    } catch {
-      // ignore storage errors
-    }
-  }, []);
-
-  const toggleDarkMode = () => {
-    setDarkMode((prev) => {
-      const next = !prev;
-      try {
-        window.localStorage.setItem("et24-dark-mode", next ? "1" : "0");
-      } catch {
-        // ignore storage errors
-      }
-      return next;
-    });
-  };
 
   useEffect(() => {
     const onFsChange = () => {
