@@ -301,11 +301,11 @@ export function Et24Workspace({
       ref={rootRef}
       className={`${darkMode ? "dark et24-dark min-h-screen " : ""}${
         isFullscreen
-          ? "fixed inset-0 z-50 overflow-y-auto px-3 pb-16 pt-4 sm:px-6 lg:px-8"
-          : "mx-auto w-full max-w-[1440px] px-3 pb-16 pt-4 sm:px-6 lg:px-8"
+          ? "fixed inset-0 z-50 overflow-y-auto px-3 pb-16 pt-3 sm:px-5 lg:px-6"
+          : "w-full px-3 pb-16 pt-3 sm:px-5 lg:px-6"
       }${!darkMode && isFullscreen ? " bg-[#fff9ef]" : ""}`}
     >
-      <div className={isFullscreen ? "mx-auto w-full max-w-[1600px]" : ""}>
+      <div className="w-full">
       {/* Top sticky control bar */}
       <div className="et24-sticky-bar sticky top-0 z-20 mb-6 rounded-2xl border-2 border-amber-200 bg-white/95 px-3 py-2.5 shadow-sm backdrop-blur">
         <div className="flex items-center justify-between gap-2 overflow-x-auto [scrollbar-width:none]">
