@@ -90,7 +90,7 @@ function Et24IndexPage() {
                 return (
                   <div
                     key={t.id}
-                    className="card flex flex-col justify-between border-slate-200 p-4 transition hover:border-amber-300"
+                    className="card group flex flex-col justify-between border-slate-200 p-4 transition-all duration-200 hover:-translate-y-1.5 hover:border-amber-400 hover:shadow-lg active:translate-y-0"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
@@ -178,7 +178,7 @@ function Et24IndexPage() {
                 return (
                   <div
                     key={cid}
-                    className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/50 p-4"
+                    className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/50 p-4 transition-all duration-200 hover:-translate-y-1 hover:border-teal-400 hover:bg-white hover:shadow-md active:translate-y-0"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
@@ -203,7 +203,7 @@ function Et24IndexPage() {
                       <Link
                         to="/et24/chu-de/$cat"
                         params={{ cat: cid }}
-                        className="inline-flex items-center gap-1 text-xs font-bold text-teal-700 hover:underline"
+                        className="inline-flex items-center gap-1 text-xs font-bold text-teal-700 transition-transform group-hover:translate-x-0.5 hover:underline"
                       >
                         <Target className="h-3.5 w-3.5" />
                         <span>Luyện chủ điểm này ({ET24_CATEGORY_COUNTS[cid]} câu · 10 đề) →</span>
