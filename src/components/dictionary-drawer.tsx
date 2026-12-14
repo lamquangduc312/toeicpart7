@@ -99,7 +99,7 @@ export function DictionaryModal({ term, onClose, onAddWord }: DictionaryModalPro
       onClick={onClose}
     >
       <div
-        className="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border-2 border-orange-100 bg-white shadow-2xl"
+        className="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border-2 border-orange-100 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-orange-100 bg-orange-50/50 px-4 py-3 dark:border-slate-700 dark:bg-slate-800/80 sm:px-5">
@@ -176,18 +176,18 @@ export function DictionaryModal({ term, onClose, onAddWord }: DictionaryModalPro
           ) : data ? (
             <>
               {data.viMeaning || data.viDetails.length > 0 ? (
-                <div className="rounded-2xl border-2 border-emerald-200 bg-emerald-50/70 p-3.5">
-                  <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                <div className="rounded-2xl border-2 border-emerald-200 bg-emerald-50/70 p-4 dark:border-emerald-700/60 dark:bg-emerald-950/35">
+                  <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
                     Nghĩa tiếng Việt
                   </p>
                   {data.viMeaning ? (
-                    <p className="mt-1 text-base font-bold text-emerald-950">{data.viMeaning}</p>
+                    <p className="mt-1 text-lg font-bold text-emerald-950 dark:text-white">{data.viMeaning}</p>
                   ) : null}
                   {data.viDetails.length > 0 ? (
-                    <div className="mt-1.5 space-y-1 text-xs text-emerald-900">
+                    <div className="mt-1.5 space-y-1 text-sm text-emerald-900 dark:text-emerald-100">
                       {data.viDetails.map((g, idx) => (
                         <p key={idx}>
-                          {g.pos ? <span className="mr-1 font-semibold">[{g.pos}]</span> : null}
+                          {g.pos ? <span className="mr-1 font-semibold text-emerald-700 dark:text-emerald-300">[{g.pos}]</span> : null}
                           {g.meanings.join(", ")}
                         </p>
                       ))}
@@ -197,22 +197,22 @@ export function DictionaryModal({ term, onClose, onAddWord }: DictionaryModalPro
               ) : null}
 
               {data.definitions.length > 0 ? (
-                <div className="space-y-2">
+                <div className="space-y-2.5">
                   <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                     Nghĩa tiếng Anh
                   </p>
                   {data.definitions.map((d, i) => (
-                    <div key={i} className="rounded-xl border border-orange-100 bg-orange-50/30 p-3">
-                      <p className="text-slate-800">
+                    <div key={i} className="rounded-xl border border-orange-100 bg-orange-50/30 p-3.5 dark:border-slate-700 dark:bg-slate-800/80">
+                      <p className="text-[15px] leading-relaxed text-slate-800 dark:text-white">
                         {d.pos ? (
-                          <span className="mr-1.5 rounded bg-white px-1.5 py-0.5 text-[11px] font-semibold text-indigo-700">
+                          <span className="mr-2 rounded bg-white px-2 py-0.5 text-xs font-semibold text-sky-700 dark:bg-slate-900 dark:text-sky-300">
                             {d.pos}
                           </span>
                         ) : null}
                         {d.text}
                       </p>
                       {d.example ? (
-                        <p className="mt-1 text-xs italic text-muted-foreground">"{d.example}"</p>
+                        <p className="mt-1.5 text-sm italic text-slate-600 dark:text-slate-300">"{d.example}"</p>
                       ) : null}
                     </div>
                   ))}
@@ -224,15 +224,15 @@ export function DictionaryModal({ term, onClose, onAddWord }: DictionaryModalPro
               )}
 
               {data.synonyms.length > 0 ? (
-                <div className="rounded-2xl border-2 border-indigo-100 bg-indigo-50/50 p-3">
-                  <p className="mb-1.5 text-xs font-bold text-indigo-700">≈ Đồng nghĩa</p>
+                <div className="rounded-2xl border-2 border-sky-100 bg-sky-50/50 p-3.5 dark:border-sky-800/60 dark:bg-sky-950/35">
+                  <p className="mb-2 text-xs font-bold text-sky-700 dark:text-sky-300">≈ Đồng nghĩa</p>
                   <div className="flex flex-wrap gap-1.5">
                     {data.synonyms.map((s) => (
                       <button
                         key={s}
                         type="button"
                         onClick={() => speakEnglish(s, 1.0)}
-                        className="rounded-full border border-indigo-200 bg-white px-2.5 py-0.5 text-xs font-semibold text-indigo-900 hover:border-indigo-400"
+                        className="rounded-full border border-sky-200 bg-white px-3 py-1 text-xs font-semibold text-sky-900 transition hover:border-sky-400 dark:border-sky-700 dark:bg-slate-800 dark:text-sky-200 dark:hover:border-sky-400"
                       >
                         {s}
                       </button>
@@ -242,15 +242,15 @@ export function DictionaryModal({ term, onClose, onAddWord }: DictionaryModalPro
               ) : null}
 
               {data.antonyms.length > 0 ? (
-                <div className="rounded-2xl border-2 border-rose-100 bg-rose-50/50 p-3">
-                  <p className="mb-1.5 text-xs font-bold text-rose-700">≠ Trái nghĩa</p>
+                <div className="rounded-2xl border-2 border-rose-100 bg-rose-50/50 p-3.5 dark:border-rose-800/60 dark:bg-rose-950/35">
+                  <p className="mb-2 text-xs font-bold text-rose-700 dark:text-rose-300">≠ Trái nghĩa</p>
                   <div className="flex flex-wrap gap-1.5">
                     {data.antonyms.map((a) => (
                       <button
                         key={a}
                         type="button"
                         onClick={() => speakEnglish(a, 1.0)}
-                        className="rounded-full border border-rose-200 bg-white px-2.5 py-0.5 text-xs font-semibold text-rose-900 hover:border-rose-400"
+                        className="rounded-full border border-rose-200 bg-white px-3 py-1 text-xs font-semibold text-rose-900 transition hover:border-rose-400 dark:border-rose-700 dark:bg-slate-800 dark:text-rose-200 dark:hover:border-rose-400"
                       >
                         {a}
                       </button>
