@@ -98,7 +98,12 @@ function renderScheduleCell(raw: string, revealedClues: ClueMark[]): ReactNode {
   return hasUnderline ? <span className="underline decoration-1 underline-offset-4">{content}</span> : content;
 }
 
-function renderDocumentBody(lines: string[], revealedClues: ClueMark[], isVi = false): ReactNode {
+function renderDocumentBody(
+  lines: string[],
+  revealedClues: ClueMark[],
+  isVi = false,
+  options?: { centerFirstTitle?: boolean },
+): ReactNode {
   const blocks: ReactNode[] = [];
   let i = 0;
   while (i < lines.length) {
@@ -114,6 +119,31 @@ function renderDocumentBody(lines: string[], revealedClues: ClueMark[], isVi = f
       }
       if (rows.length >= 2) {
         const firstIsHeader = !/\d/.test(rows[0]!.left) && !/\d/.test(rows[0]!.right);
+        const isCurrencyTable =
+          !firstIsHeader && rows.some((r) => /(?:S?\$|SGD|USD|EUR|VND)\s*[\d,.]+|[\d,.]+\s*(?:SGD|USD|đ)/i.test(r.right));
+
+        if (isCurrencyTable) {
+          blocks.push(
+            <div key={`tbl-${i}`} className="my-2 w-full max-w-sm space-y-1 text-[15px]">
+              {rows.map((r, rIdx) => {
+                const isTotal = /^(total|tổng)/i.test(r.left);
+                return (
+                  <div
+                    key={rIdx}
+                    className={`flex items-baseline justify-between gap-6 ${
+                      isTotal ? "border-t border-slate-500 pt-1 text-slate-950" : "text-slate-900"
+                    }`}
+                  >
+                    <span>{renderScheduleCell(r.left, revealedClues)}</span>
+                    <span className="text-right tabular-nums">{renderScheduleCell(r.right, revealedClues)}</span>
+                  </div>
+                );
+              })}
+            </div>,
+          );
+          continue;
+        }
+
         blocks.push(
           <div
             key={`tbl-${i}`}
@@ -150,12 +180,14 @@ function renderDocumentBody(lines: string[], revealedClues: ClueMark[], isVi = f
 
     const trimmedCur = cur.trim();
     const bulletColon = trimmedCur.match(/^((?:•\s*)?[^:]{3,65}:)\s+(.+)$/);
+    const isStandaloneHeadingColon =
+      /^[^•:]{3,70}:$/.test(trimmedCur) && !EMAIL_HEADER_RE.test(trimmedCur) && !/^https?:/i.test(trimmedCur);
     const isTitleLine =
       i === 0 && trimmedCur.length <= 80 && !/[.,;]$/.test(trimmedCur) && !EMAIL_HEADER_RE.test(trimmedCur);
 
     if (bulletColon && !/^https?:/i.test(bulletColon[1]!) && !EMAIL_HEADER_RE.test(trimmedCur)) {
       blocks.push(
-        <p key={`p-${i}`} className={trimmedCur.startsWith("•") ? "pl-2" : undefined}>
+        <p key={`p-${i}`} className={`whitespace-pre-line ${trimmedCur.startsWith("•") ? "pl-2" : ""}`}>
           <strong className="font-bold text-slate-950">{renderPassageText(bulletColon[1]!, revealedClues, isVi)}</strong>{" "}
           {renderPassageText(bulletColon[2]!, revealedClues, isVi)}
         </p>,
@@ -167,15 +199,17 @@ function renderDocumentBody(lines: string[], revealedClues: ClueMark[], isVi = f
     blocks.push(
       <p
         key={`p-${i}`}
-        className={
+        className={`whitespace-pre-line ${
           isCenteredPassageHeading(cur, i)
             ? "text-center font-semibold tracking-wide"
-            : isBoldSubheading(cur)
+            : isTitleLine && options?.centerFirstTitle
+            ? "text-center font-bold text-slate-950"
+            : isBoldSubheading(cur) || isStandaloneHeadingColon
             ? "font-bold tracking-wide text-slate-950"
             : isTitleLine
             ? "font-bold text-slate-950"
-            : undefined
-        }
+            : ""
+        }`.trim()}
       >
         {renderPassageText(cur, revealedClues, isVi)}
       </p>,
@@ -245,7 +279,7 @@ export function PassageDocumentSegment({
     if (isOnlineChat) {
       return (
         <div className="overflow-hidden border border-slate-500 bg-white shadow-xs">
-          <div className="flex items-center gap-0 border-b border-slate-500 bg-white px-4 py-2" aria-hidden="true">
+          <div className="flex items-center justify-end gap-0 border-b border-slate-500 bg-white px-4 py-2" aria-hidden="true">
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-900 text-white">
               <User className="h-3.5 w-3.5" />
             </span>
@@ -288,9 +322,9 @@ export function PassageDocumentSegment({
           <span className="h-1.5 w-12 rounded-full bg-slate-800" />
         </div>
 
-        <div className="space-y-3.5 border-2 border-slate-700 bg-white p-4 text-[15px] leading-relaxed text-slate-900">
+        <div className="space-y-2 rounded-sm border-2 border-slate-700 bg-slate-200/75 p-2.5 text-[14.5px] leading-relaxed text-slate-900">
           {chat.map((msg, idx) => (
-            <div key={idx}>
+            <div key={idx} className="rounded-2xl border border-slate-400 bg-white px-3.5 py-2 shadow-2xs">
               {msg.sender ? (
                 <div className="font-bold text-slate-900">
                   {msg.sender} {msg.time}
@@ -558,8 +592,28 @@ export function PassageDocumentSegment({
     );
   }
 
+  // Advertisement with "Brand — Slogan" header
+  const adTitleMatch =
+    /\badvertisement\b/i.test(header) && lines.length >= 2
+      ? lines[0]!.trim().match(/^(.+?)\s+—\s+(.+)$/)
+      : null;
+  if (adTitleMatch) {
+    return (
+      <div className="space-y-3 border border-slate-500 bg-white p-5 text-[15px] leading-relaxed text-slate-900 shadow-xs">
+        <div className="pb-1 text-center">
+          <p className="font-display text-2xl font-extrabold tracking-tight text-slate-950">
+            {highlightClues(adTitleMatch[1]!, revealedClues)}
+          </p>
+          <p className="mt-0.5 text-sm text-slate-800">{highlightClues(adTitleMatch[2]!, revealedClues)}</p>
+        </div>
+        {renderDocumentBody(lines.slice(1), revealedClues, isVi)}
+      </div>
+    );
+  }
+
   const isUnboxed =
     passageType === "single" && /\b(notice|product\s+review|review|article|letter|memo)\b/i.test(header);
+  const centerFirstTitle = /\barticle\b/i.test(header);
 
   return (
     <div
@@ -569,7 +623,7 @@ export function PassageDocumentSegment({
           : "space-y-3 border border-slate-400 bg-white p-5 text-[15px] leading-relaxed text-slate-900 shadow-xs"
       }
     >
-      {renderDocumentBody(lines, revealedClues, isVi)}
+      {renderDocumentBody(lines, revealedClues, isVi, { centerFirstTitle })}
     </div>
   );
 }
