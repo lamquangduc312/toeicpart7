@@ -31,7 +31,7 @@ export function Et24MistakesModal({
   const sortedRecords = useMemo(
     () =>
       [...records].sort(
-        (a, b) => Number(a.correct) - Number(b.correct) || a.questionNo - b.questionNo
+        (a, b) => Number(a.correct) - Number(b.correct) || Number(a.questionNo) - Number(b.questionNo)
       ),
     [records]
   );
@@ -163,11 +163,12 @@ export function Et24MistakesModal({
             </div>
           ) : (
             list.map((rec) => {
-              const found = questionLookup.get(rec.questionNo);
+              const found = questionLookup.get(Number(rec.questionNo));
               if (!found) return null;
               const { q, group } = found;
               const catName = ET24_CATEGORIES[q.category]?.name ?? q.category;
               const isPassageOpen = !!openPassages[q.no];
+              const userPick = rec.lastAnswer;
 
               return (
                 <div key={rec.questionNo} className="card space-y-3 p-4 shadow-sm sm:p-5">
@@ -204,7 +205,7 @@ export function Et24MistakesModal({
                   <div className="grid gap-2 sm:grid-cols-2">
                     {q.options.map((opt) => {
                       const isAns = opt.k === q.answer;
-                      const isPicked = opt.k === rec.picked;
+                      const isPicked = opt.k === userPick;
                       const cls = isAns
                         ? "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold dark:border-emerald-500 dark:bg-emerald-950/50 dark:text-emerald-200"
                         : isPicked && !rec.correct
@@ -281,10 +282,10 @@ export function Et24MistakesModal({
                       <strong className="text-emerald-700 dark:text-emerald-300">💡 Giải thích:</strong>{" "}
                       {q.explanation}
                     </p>
-                    {q.traps && rec.picked && !rec.correct && q.traps[rec.picked as "A" | "B" | "C" | "D"] ? (
+                    {q.traps && userPick && !rec.correct && q.traps[userPick as "A" | "B" | "C" | "D"] ? (
                       <p>
-                        <strong className="text-rose-700 dark:text-rose-300">⚠️ Bẫy ({rec.picked}):</strong>{" "}
-                        {q.traps[rec.picked as "A" | "B" | "C" | "D"]}
+                        <strong className="text-rose-700 dark:text-rose-300">⚠️ Bẫy ({userPick}):</strong>{" "}
+                        {q.traps[userPick as "A" | "B" | "C" | "D"]}
                       </p>
                     ) : null}
                   </div>
