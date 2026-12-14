@@ -1850,6 +1850,11 @@
     var paraTab = document.getElementById("tab-paraphrase");
     if (heroLeft && !heroLeft.querySelector(".rx-hero-ctrls")) {
       var ctrls = el("div", "rx-hero-ctrls");
+      if (window.parent !== window) {
+        var backBtn = btn("rx-para-btn", "← Chuyên đề", "Quay lại danh sách chuyên đề");
+        backBtn.onclick = function () { window.parent.postMessage({ type: "landing-go-topics" }, "*"); };
+        ctrls.appendChild(backBtn);
+      }
       if (modeEl) ctrls.appendChild(modeEl);
       ctrls.appendChild(themeBtn());
       if (paraTab) {

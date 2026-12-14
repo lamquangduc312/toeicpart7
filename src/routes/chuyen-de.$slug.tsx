@@ -1,4 +1,4 @@
-import { createFileRoute, notFound, Link } from "@tanstack/react-router";
+import { createFileRoute, notFound, Link, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState, useRef, useEffect } from "react";
 import { Page, SiteHeader } from "@/components/site-chrome";
 import { PracticeWorkspace } from "@/components/practice-workspace";
@@ -67,6 +67,7 @@ export const Route = createFileRoute("/chuyen-de/$slug")({
 
 function TopicPage() {
   const { slug } = Route.useParams();
+  const navigate = useNavigate();
   const search = Route.useSearch();
   const data = Route.useLoaderData();
   const meta = getTopicMeta(slug);
@@ -130,7 +131,7 @@ function TopicPage() {
   // Tự động cuộn và ẩn 2 dòng đầu khi đọc bài, chỉ giữ lại thanh bài học
   const headerRef = useRef<HTMLDivElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
-  const [isHeaderHidden, setIsHeaderHidden] = useState(false);
+  const [isHeaderHidden, setIsHeaderHidden] = useState(true);
   const [headerHeight, setHeaderHeight] = useState(108);
 
   useEffect(() => {
@@ -161,10 +162,6 @@ function TopicPage() {
             if (currentScrollY > 40 && deltaY > 5) {
               setIsHeaderHidden(true);
             }
-            // Kéo ngược lên hoặc về gần đầu trang: Hiện lại 2 dòng đầu
-            else if (deltaY < -15 || currentScrollY <= 20) {
-              setIsHeaderHidden(false);
-            }
 
             lastScrollY = currentScrollY;
           } catch (e) {
@@ -191,13 +188,8 @@ function TopicPage() {
 
     // Lắng nghe sự kiện postMessage từ landing page HTML
     const handleMessage = (e: MessageEvent) => {
-      if (e.data?.type === "landing-scroll") {
-        const { scrollY, deltaY } = e.data;
-        if (scrollY > 40 && deltaY > 5) {
-          setIsHeaderHidden(true);
-        } else if (deltaY < -15 || scrollY <= 20) {
-          setIsHeaderHidden(false);
-        }
+      if (e.data?.type === "landing-go-topics") {
+        void navigate({ to: "/chuyen-de" });
       }
     };
     window.addEventListener("message", handleMessage);
@@ -340,7 +332,7 @@ function TopicPage() {
   }
 
   return (
-    <Page>
+    <Page hideHeader>
       <section className="mx-auto max-w-6xl px-4 py-3 sm:py-4">
         <div className="flex flex-col gap-2.5 border-b border-border pb-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0">
