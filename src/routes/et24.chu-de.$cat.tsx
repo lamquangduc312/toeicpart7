@@ -76,29 +76,29 @@ function Et24CategoryPage() {
           </div>
         ) : (
           <>
-            <div className="mx-auto w-full max-w-[1440px] px-3 pt-4 sm:px-6 lg:px-8">
-              <div className="rounded-2xl border-2 border-teal-200 bg-teal-50/60 p-3">
+            <div className="w-full px-3 pt-4 sm:px-6 lg:px-8">
+              <div className="rounded-2xl border-2 border-teal-200 bg-teal-50/60 p-3.5 dark:border-slate-700 dark:bg-slate-900/95">
                 <div className="flex flex-wrap items-center gap-2">
-                  <Layers className="h-4 w-4 text-teal-700" />
-                  <span className="text-sm font-extrabold text-slate-900">
+                  <Layers className="h-4 w-4 text-teal-700 dark:text-teal-400" />
+                  <span className="text-sm font-extrabold text-slate-900 dark:text-white">
                     {ET24_CATEGORIES[validCat].name}
                   </span>
-                  <span className="text-xs text-slate-600">
+                  <span className="text-xs text-slate-600 dark:text-slate-300">
                     {ET24_CATEGORY_COUNTS[validCat]} câu từ 10 đề · chia {sets.length} lượt
                   </span>
                 </div>
                 <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                  <span className="text-xs font-bold text-slate-600">Lượt:</span>
+                  <span className="text-xs font-bold text-slate-600 dark:text-slate-200">Lượt:</span>
                   {sets.map((s, i) => (
                     <Link
                       key={i}
                       to="/et24/chu-de/$cat"
                       params={{ cat: validCat }}
                       search={{ set: i + 1 }}
-                      className={`rounded-lg px-2 py-1 text-[11px] font-bold transition ${
+                      className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
                         i === setIdx
                           ? "bg-teal-600 text-white"
-                          : "bg-white text-slate-700 hover:bg-teal-100"
+                          : "bg-white text-slate-700 hover:bg-teal-100 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
                       }`}
                       title={s.title}
                     >
@@ -106,18 +106,18 @@ function Et24CategoryPage() {
                     </Link>
                   ))}
                 </div>
-                <div className="mt-2 flex flex-wrap items-center gap-1.5 border-t border-teal-100 pt-2">
-                  <span className="text-xs font-bold text-slate-600">Đổi chủ điểm:</span>
+                <div className="mt-2 flex flex-wrap items-center gap-1.5 border-t border-teal-100 pt-2 dark:border-slate-700/80">
+                  <span className="text-xs font-bold text-slate-600 dark:text-slate-200">Đổi chủ điểm:</span>
                   {(Object.keys(ET24_CATEGORIES) as Et24CategoryId[]).map((cid) => (
                     <Link
                       key={cid}
                       to="/et24/chu-de/$cat"
                       params={{ cat: cid }}
                       search={{}}
-                      className={`rounded-lg px-2 py-1 text-[11px] font-semibold transition ${
+                      className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition ${
                         cid === validCat
-                          ? "bg-slate-900 text-white"
-                          : "bg-white text-slate-700 hover:bg-slate-100"
+                          ? "bg-slate-900 text-white dark:bg-teal-600 dark:text-white"
+                          : "bg-white text-slate-700 hover:bg-slate-100 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
                       }`}
                     >
                       {ET24_CATEGORIES[cid].name} ({ET24_CATEGORY_COUNTS[cid]})
