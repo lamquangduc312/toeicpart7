@@ -376,15 +376,43 @@
 }
 
 .et24-dark .et24-vi-box mark,
-.et24-dark mark {
-  background-color: #fde68a !important;
-  color: #0f172a !important;
+.et24-dark mark,
+.et24-dark mark * {
+  background-color: #92400e !important;
+  color: #fef3c7 !important;
+}
+
+.et24-dark .bg-amber-50,
+.et24-dark .bg-amber-50\/70 {
+  background-color: rgba(120, 53, 15, 0.35) !important;
+  border-color: #b45309 !important;
+}
+
+.et24-dark .text-amber-950 {
+  color: #fef3c7 !important;
+}
+
+.et24-dark .text-teal-700,
+.et24-dark .text-teal-600 {
+  color: #5eead4 !important;
+}
+
+.et24-dark .bg-emerald-50\/30 {
+  background-color: rgba(6, 78, 59, 0.16) !important;
+}
+
+.et24-dark .border-emerald-300 {
+  border-color: #059669 !important;
 }
 
 .et24-dark .bg-emerald-100\/80 {
-  background-color: #047857 !important;
+  background-color: #065f46 !important;
   border-color: #34d399 !important;
   color: #ecfdf5 !important;
+}
+
+.et24-dark .bg-emerald-100\/80 .et24-vi-text {
+  color: #d1fae5 !important;
 }
 
 .et24-dark .bg-rose-100\/80,
