@@ -225,6 +225,23 @@ function renderDocumentBody(
 
     const trimmedCur = cur.trim();
 
+    // Group consecutive email header lines (e.g. Part 6 emails: To/From/Date/Subject/Attachment) tightly
+    if (EMAIL_HEADER_RE.test(trimmedCur)) {
+      const hdrLines: string[] = [];
+      while (i < lines.length && EMAIL_HEADER_RE.test(lines[i]!.trim())) {
+        hdrLines.push(lines[i]!.trim());
+        i++;
+      }
+      blocks.push(
+        <div key={`ehdr-${i}`} className="space-y-0.5">
+          {hdrLines.map((h, hIdx) => (
+            <p key={hIdx}>{renderPassageText(h, revealedClues, isVi)}</p>
+          ))}
+        </div>,
+      );
+      continue;
+    }
+
     // Pipe-separated Key: Value metadata line (e.g. "Date: 24 January | Company: Karabel Industries | Participant number: 54")
     if (trimmedCur.includes("|") && !EMAIL_HEADER_RE.test(trimmedCur.split("|")[0]!.trim())) {
       const pipeParts = trimmedCur.split("|").map((s) => s.trim());
@@ -252,7 +269,10 @@ function renderDocumentBody(
     const isStandaloneHeadingColon =
       /^[^•:]{3,70}:$/.test(trimmedCur) && !EMAIL_HEADER_RE.test(trimmedCur) && !/^https?:/i.test(trimmedCur);
     const isTitleLine =
-      i === 0 && trimmedCur.length <= 80 && !/[.,;]$/.test(trimmedCur) && !EMAIL_HEADER_RE.test(trimmedCur);
+      (i === 0 || (i === 1 && lines[0]!.trim().length <= 80 && !/[.,;]$/.test(lines[0]!.trim()) && !EMAIL_HEADER_RE.test(lines[0]!.trim()))) &&
+      trimmedCur.length <= 80 &&
+      !/[.,;]$/.test(trimmedCur) &&
+      !EMAIL_HEADER_RE.test(trimmedCur);
 
     if (bulletColon && !/^https?:/i.test(bulletColon[1]!) && !EMAIL_HEADER_RE.test(trimmedCur)) {
       blocks.push(
