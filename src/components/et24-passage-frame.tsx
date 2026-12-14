@@ -471,6 +471,25 @@ export function PassageDocumentSegment({
     );
   }
 
+  // Single text message (e.g. "From Rambling River Festival, Sep 8, 9:14 A.M.")
+  if (
+    /\btext\s+message\b/i.test(header) &&
+    !/\bchain\b/i.test(header) &&
+    lines.length >= 2 &&
+    /^(From|Từ)\s+.+\d{1,2}:\d{2}/i.test(lines[0]!.trim())
+  ) {
+    return (
+      <div className="mx-auto max-w-lg rounded-[2rem] border-[3px] border-slate-800 bg-white px-4 py-3 shadow-sm">
+        <div className="space-y-3 border-2 border-slate-700 bg-white p-4 text-[15px] leading-relaxed text-slate-900">
+          <p className="border-b border-slate-400 pb-2 text-sm text-slate-700">
+            {renderPassageText(lines[0]!, revealedClues, isVi)}
+          </p>
+          {renderDocumentBody(lines.slice(1), revealedClues, isVi)}
+        </div>
+      </div>
+    );
+  }
+
   // Web page browser frame (starts with URL, or "URL — Page Title")
   const urlWithTitle = lines.length >= 2 ? lines[0]!.trim().match(WEB_URL_WITH_TITLE_RE) : null;
   if (lines.length >= 2 && (WEB_URL_RE.test(lines[0]!.trim()) || urlWithTitle)) {
@@ -564,7 +583,7 @@ export function PassageDocumentSegment({
     );
   }
 
-  // Newspaper / Magazine article with "Title — By Author" (or Vietnamese "Tiêu đề — Author")
+  // Newspaper / Magazine article with "Title — By Author" or 2-line "Title" + "By Author"
   const articleMatch =
     lines.length >= 2
       ? lines[0]!.trim().match(/^(.+?)\s+—\s+(By\s+.+|Tác giả:\s*.+)$/i) ??
@@ -572,15 +591,25 @@ export function PassageDocumentSegment({
           ? lines[0]!.trim().match(/^(.+?)\s+—\s+([^|]{2,45})$/)
           : null)
       : null;
-  if (articleMatch) {
+  const twoLineArticle =
+    !articleMatch &&
+    /\barticle\b/i.test(header) &&
+    lines.length >= 3 &&
+    lines[0]!.trim().length <= 70 &&
+    !/[.,;]$/.test(lines[0]!.trim()) &&
+    (/^By\s+.+$/i.test(lines[1]!.trim()) || (lines[1]!.trim().length <= 35 && !/[.,;]$/.test(lines[1]!.trim()) && /^[A-ZÀ-Ỹ]/.test(lines[1]!.trim())));
+  if (articleMatch || twoLineArticle) {
+    const artTitle = articleMatch ? articleMatch[1]! : lines[0]!.trim();
+    const artAuthor = articleMatch ? articleMatch[2]! : lines[1]!.trim();
+    const artBody = articleMatch ? lines.slice(1) : lines.slice(2);
     return (
       <div className="bg-white p-5 text-[15px] leading-relaxed text-slate-900">
         <p className="pb-1.5 text-center font-display text-lg font-extrabold text-slate-950">
-          {highlightClues(articleMatch[1]!, revealedClues)}
+          {highlightClues(artTitle, revealedClues)}
         </p>
         <div className="border-t-2 border-slate-900 pt-1.5">
-          <p className="pb-3 italic text-slate-800">{highlightClues(articleMatch[2]!, revealedClues)}</p>
-          <div className="space-y-3">{renderDocumentBody(lines.slice(1), revealedClues, isVi)}</div>
+          <p className="pb-3 italic text-slate-800">{highlightClues(artAuthor, revealedClues)}</p>
+          <div className="space-y-3">{renderDocumentBody(artBody, revealedClues, isVi)}</div>
         </div>
         <div className="mt-4 border-t-2 border-slate-900" aria-hidden="true" />
       </div>
@@ -687,22 +716,28 @@ export function PassageDocumentSegment({
     const company = hdrMatch ? hdrMatch[1]!.trim() : headerLine;
     const metaParts = hdrMatch ? hdrMatch[2]!.split("|").map((s) => s.trim()) : [];
 
+    const preTableLines: string[] = [];
     const itemRows: { item: string; price: string }[] = [];
     const summaryRows: { label: string; amount: string }[] = [];
     const footerLines: string[] = [];
+    let seenTableRow = false;
 
     for (const line of lines.slice(1)) {
       const trimmed = line.trim();
       if (/\b(Sub\s*Total|Grand Total|TOTAL)\s+—/i.test(trimmed) || /(Tạm tính|Tổng cộng|TỔNG)\s+[\d.,]+/i.test(trimmed)) {
+        seenTableRow = true;
         for (const part of trimmed.split("|").map((s) => s.trim())) {
           const m =
             part.match(PAIR_ROW_RE) ??
             part.match(/^(Tạm tính|Giảm giá(?:\s*\([^)]+\)|:\s*\d+%?)?|Phí giao hàng|Tổng cộng|TỔNG)\s*:?\s+(.+)$/i);
           if (m) summaryRows.push({ label: m[1]!.trim(), amount: m[2]!.trim() });
         }
-      } else if (PAIR_ROW_RE.test(trimmed)) {
+      } else if (PAIR_ROW_RE.test(trimmed) && !/^Payment Method:/i.test(trimmed) && !/^Phương thức thanh toán:/i.test(trimmed)) {
+        seenTableRow = true;
         const m = trimmed.match(PAIR_ROW_RE)!;
         itemRows.push({ item: m[1]!.trim(), price: m[2]!.trim() });
+      } else if (!seenTableRow) {
+        preTableLines.push(line);
       } else {
         footerLines.push(line);
       }
@@ -711,7 +746,7 @@ export function PassageDocumentSegment({
     return (
       <div className="overflow-hidden border border-slate-400 bg-white shadow-xs">
         <div className="border-b-4 border-slate-300 p-5 text-[15px] text-slate-900">
-          <p className="font-display text-lg font-extrabold text-slate-950">
+          <p className={`font-display text-lg font-extrabold text-slate-950 ${!hdrMatch ? "text-center" : ""}`}>
             {highlightClues(company, revealedClues)}
           </p>
           {metaParts.length > 0 ? (
@@ -726,6 +761,9 @@ export function PassageDocumentSegment({
                 );
               })}
             </div>
+          ) : null}
+          {preTableLines.length > 0 ? (
+            <div className="mt-3 space-y-1 text-sm">{renderDocumentBody(preTableLines, revealedClues, isVi)}</div>
           ) : null}
 
           <div className="mt-4 w-full max-w-md text-[15px]">
@@ -863,7 +901,7 @@ export function PassageDocumentSegment({
   const isUnboxed =
     (passageType === "single" && /\b(notice|product\s+review|review|article|letter|memo)\b/i.test(header)) ||
     (passageType !== "part6" && (isLetterSegment || (/\barticle\b/i.test(header) && lines.length >= 2 && /—/.test(lines[1] ?? ""))));
-  const centerFirstTitle = /\barticle\b/i.test(header);
+  const centerFirstTitle = /\b(article|report)\b/i.test(header) || (!isUnboxed && /\bnotice\b/i.test(header));
 
   return (
     <div
