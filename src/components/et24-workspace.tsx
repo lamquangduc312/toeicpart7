@@ -847,7 +847,7 @@ export function Et24Workspace({
             <span className="text-xs font-semibold text-slate-500">Mục tiêu: ≤ 22 giây/câu</span>
           </div>
           <div
-            className={`grid gap-4 ${
+            className={`grid gap-3 ${
               contentWidth === "narrow" || (viMode === "side" && (showVi || submitted || instantExplain))
                 ? ""
                 : "lg:grid-cols-2"
@@ -1077,7 +1077,7 @@ function PassageGroupView({
         ) : null}
 
         {/* Right: Questions */}
-        <div className="space-y-4">
+        <div className="space-y-2.5">
           {qs.map((q) => (
             <QuestionCard
               key={q.no}
@@ -1134,7 +1134,7 @@ function QuestionCard({
         type="button"
         disabled={reveal}
         onClick={() => onPick(opt.k)}
-        className={`read-opt flex min-h-[44px] items-start gap-2 rounded-xl border px-3 py-2 sm:min-h-0 text-left transition ${cls}`}
+        className={`read-opt flex min-h-[42px] items-start gap-2 rounded-xl border px-3 py-1.5 sm:min-h-0 text-left transition ${cls}`}
       >
         <span className="font-extrabold">({opt.k})</span>
         <span className="flex-1">
@@ -1153,7 +1153,7 @@ function QuestionCard({
 
   return (
     <div
-      className={`rounded-2xl border-2 p-4 transition ${
+      className={`rounded-2xl border-2 p-3.5 transition ${
         reveal
           ? isCorrect
             ? "border-emerald-300 bg-emerald-50/30"
@@ -1164,13 +1164,13 @@ function QuestionCard({
       <div className={
           hasViContent
             ? viSide
-              ? "grid gap-x-4 gap-y-2 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] xl:items-stretch"
-              : "grid gap-y-2"
-            : "space-y-3"
+              ? "grid gap-x-4 gap-y-1.5 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] xl:items-stretch"
+              : "grid gap-y-1.5"
+            : "space-y-2"
         }>
         {/* Row 1 Left: English question stem */}
-        <div className="min-w-0 flex flex-wrap items-start justify-between gap-2">
-          <p className="read-q font-medium leading-relaxed text-slate-900">
+        <div className="min-w-0 flex flex-wrap items-start justify-between gap-1.5">
+          <p className="read-q font-medium leading-[1.35] text-slate-900">
             <span className="mr-1.5 inline-block rounded-md bg-slate-900 px-1.5 py-0.5 text-xs font-extrabold text-white">
               {q.label ?? q.no}
             </span>
@@ -1183,7 +1183,7 @@ function QuestionCard({
 
         {/* Row 1 Right: Vietnamese question stem */}
         {hasViContent ? (
-          <div className="et24-vi-box et24-vi-text min-w-0 flex items-start rounded-xl border border-teal-200/80 bg-teal-50/40 px-3 py-2 text-[13px] font-medium leading-relaxed text-slate-800 dark:border-teal-800/60 dark:bg-teal-950/30 dark:text-slate-100">
+          <div className="et24-vi-box et24-vi-text min-w-0 flex items-start rounded-xl border border-teal-200/80 bg-teal-50/40 px-3 py-1.5 text-[13px] font-medium leading-snug text-slate-800 dark:border-teal-800/60 dark:bg-teal-950/30 dark:text-slate-100">
             <span>{q.stemVi ?? ""}</span>
           </div>
         ) : null}
@@ -1200,7 +1200,7 @@ function QuestionCard({
             </div>
           ))
         ) : (
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-1.5">
             {q.options.map((opt) => renderOptionButton(opt))}
           </div>
         )}
