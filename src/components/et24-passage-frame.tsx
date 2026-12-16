@@ -449,6 +449,34 @@ export function PassageDocumentSegment({
     );
   }
 
+  // MEMO frame (solid black "MEMO" badge + clean 2-column headers + body)
+  if (
+    lines.length >= 3 &&
+    /^(?:MEMO|МЕМ[OО]|THÔNG BÁO NỘI BỘ|BẢN GHI NHỚ)$/i.test(lines[0]!.trim())
+  ) {
+    const memoParsed = parseEmailSegment(lines.slice(1));
+    if (memoParsed) {
+      return (
+        <div className="space-y-4 border border-slate-500 bg-white p-5 text-[15px] leading-relaxed text-slate-900 shadow-xs">
+          <div>
+            <span className="inline-block bg-slate-950 px-3 py-0.5 font-display text-lg font-extrabold tracking-wider text-white">
+              {lines[0]!.trim().replace(/[М]/g, "M").replace(/[Е]/g, "E").replace(/[О]/g, "O")}
+            </span>
+          </div>
+          <div className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-0.5 text-[15px]">
+            {memoParsed.headers.map((h, i) => (
+              <div key={i} className="contents">
+                <span className="font-medium text-slate-800">{h.label}</span>
+                <span className="min-w-0 break-words text-slate-900">{highlightClues(h.value, revealedClues)}</span>
+              </div>
+            ))}
+          </div>
+          <div className="space-y-3">{renderDocumentBody(memoParsed.body, revealedClues, isVi)}</div>
+        </div>
+      );
+    }
+  }
+
   const email = parseEmailSegment(lines);
   if (email) {
     return (
@@ -1068,11 +1096,114 @@ export function PassageDocumentSegment({
     );
   }
 
+  // Bank / Application Form frame (gray header banner with centered white pill title + subtitle + bold field labels)
+  if (
+    /\bform\b/i.test(header) &&
+    lines.length >= 4 &&
+    lines[0]!.trim().length <= 50 &&
+    !/^PURCHASE ORDER$/i.test(lines[0]!.trim()) &&
+    !lines[0]!.includes("|") &&
+    lines.slice(2).some((l) => /:|____|\bX\b/.test(l))
+  ) {
+    return (
+      <div className="overflow-hidden border border-slate-500 bg-white text-[15px] leading-relaxed text-slate-900 shadow-xs">
+        <div className="border-b border-slate-400 bg-slate-200/80 px-4 py-2 text-center">
+          <span className="inline-block rounded-full bg-white px-5 py-0.5 font-display text-base font-extrabold text-slate-950 shadow-2xs">
+            {highlightClues(lines[0]!.trim(), revealedClues)}
+          </span>
+        </div>
+        <div className="border-b border-slate-500 bg-white px-4 py-2 text-center text-sm text-slate-900">
+          {renderPassageText(lines[1]!.trim(), revealedClues, isVi)}
+        </div>
+        <div className="space-y-2.5 p-5">
+          {lines.slice(2).map((line, idx) => {
+            const trimmed = line.trim();
+            const qMatch = trimmed.match(/^(.+?\?)\s+(.+)$/);
+            const kvMatch = !qMatch ? trimmed.match(/^([^:]{2,55}:)\s*(.*)$/) : null;
+            if (qMatch) {
+              return (
+                <p key={idx}>
+                  <strong className="font-bold text-slate-950">{highlightClues(qMatch[1]!, revealedClues)}</strong>{" "}
+                  <span>{highlightClues(qMatch[2]!, revealedClues)}</span>
+                </p>
+              );
+            }
+            if (kvMatch) {
+              return (
+                <p key={idx}>
+                  <strong className="font-bold text-slate-950">{highlightClues(kvMatch[1]!, revealedClues)}</strong>{" "}
+                  <span className="underline decoration-slate-500 underline-offset-4">
+                    {highlightClues(kvMatch[2]!, revealedClues)}
+                  </span>
+                </p>
+              );
+            }
+            return <p key={idx}>{renderPassageText(line, revealedClues, isVi)}</p>;
+          })}
+        </div>
+      </div>
+    );
+  }
+
   const isLetterSegment = lines.some((l) => /^Dear\s+/i.test(l.trim()) || /^Kính gửi\s+/i.test(l.trim()));
-  const isDatelineArticle =
-    passageType === "single" &&
-    /\barticle\b/i.test(header) &&
-    /^[A-ZÀ-Ỹ\s]+\([^)]+\)\s*—/.test(lines[0]?.trim() ?? "");
+  const datelineLine0 = /^[A-ZÀ-Ỹ\s]+\([^)]+\)\s*[—-]/.test(lines[0]?.trim() ?? "");
+  const datelineLine1 =
+    lines.length >= 2 &&
+    lines[0]!.trim().length <= 80 &&
+    !/[.,;]$/.test(lines[0]!.trim()) &&
+    /^[A-ZÀ-Ỹ\s]+\([^)]+\)\s*[—-]/.test(lines[1]?.trim() ?? "");
+  const isDatelineArticle = /\barticle\b/i.test(header) && (datelineLine0 || datelineLine1);
+  if (isDatelineArticle) {
+    const headline = datelineLine1 ? lines[0]!.trim() : null;
+    const articleBody = datelineLine1 ? lines.slice(1) : lines;
+    return (
+      <div className="bg-white p-4 text-[15px] leading-relaxed text-slate-900">
+        {headline ? (
+          <p className="pb-2 text-center font-display text-lg font-extrabold text-slate-950">
+            {renderPassageText(headline, revealedClues, isVi)}
+          </p>
+        ) : null}
+        <div className="space-y-3 border-y-2 border-slate-900 px-1 py-3">
+          {renderDocumentBody(articleBody, revealedClues, isVi)}
+        </div>
+      </div>
+    );
+  }
+
+  // Brochure / Policy / Flyer with centered title + subtitle/URL + optional "Page N" footer
+  const isCenteredDoc =
+    /\b(brochure|policy|flyer)\b/i.test(header) &&
+    lines.length >= 3 &&
+    lines[0]!.trim().length <= 60 &&
+    !/[.,;]$/.test(lines[0]!.trim()) &&
+    !isLetterSegment;
+  if (isCenteredDoc) {
+    const hasSub =
+      lines[1]!.trim().length <= 60 &&
+      (!/[.,;]$/.test(lines[1]!.trim()) || /^www\./i.test(lines[1]!.trim()));
+    const hasPageFooter = /^(?:Page|Trang)\s+\d+$/i.test(lines[lines.length - 1]!.trim());
+    const bodyStart = hasSub ? 2 : 1;
+    const bodyEnd = hasPageFooter ? lines.length - 1 : lines.length;
+    return (
+      <div className="space-y-3 border border-slate-500 bg-white p-5 text-[15px] leading-relaxed text-slate-900 shadow-xs">
+        <div className="text-center">
+          <p className="font-display text-lg font-extrabold text-slate-950">
+            {renderPassageText(lines[0]!.trim(), revealedClues, isVi)}
+          </p>
+          {hasSub ? (
+            <p className="text-sm font-bold text-slate-900">
+              {renderPassageText(lines[1]!.trim(), revealedClues, isVi)}
+            </p>
+          ) : null}
+        </div>
+        {renderDocumentBody(lines.slice(bodyStart, bodyEnd), revealedClues, isVi)}
+        {hasPageFooter ? (
+          <p className="pt-1 text-right text-sm text-slate-700">{lines[lines.length - 1]!.trim()}</p>
+        ) : null}
+      </div>
+    );
+  }
+
   const isUnboxed =
     (passageType === "single" && /\b(notice|product\s+review|review|article|letter|memo)\b/i.test(header)) ||
     (passageType !== "part6" && (isLetterSegment || (/\barticle\b/i.test(header) && lines.length >= 2 && /—/.test(lines[1] ?? ""))));
@@ -1081,9 +1212,7 @@ export function PassageDocumentSegment({
   return (
     <div
       className={
-        isDatelineArticle
-          ? "space-y-3 border-y-2 border-slate-900 bg-white px-2 py-3 text-[15px] leading-relaxed text-slate-900"
-          : isUnboxed
+        isUnboxed
           ? "space-y-3 bg-white p-5 text-[15px] leading-relaxed text-slate-900"
           : "space-y-3 border border-slate-400 bg-white p-5 text-[15px] leading-relaxed text-slate-900 shadow-xs"
       }
