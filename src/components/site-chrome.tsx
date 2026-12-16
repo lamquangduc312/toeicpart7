@@ -30,7 +30,7 @@ export function SiteHeader({ slot }: { slot?: ReactNode } = {}) {
   const pathname = location.pathname;
   const hash = location.hash;
 
-  const activeTab = pathname.startsWith("/et24")
+  const activeTab = pathname.startsWith("/et24") || pathname.startsWith("/et26")
     ? "et24"
     : pathname.startsWith("/tu-vung")
     ? "vocab"

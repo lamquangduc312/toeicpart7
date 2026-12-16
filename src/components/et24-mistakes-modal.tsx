@@ -3,6 +3,7 @@ import { BookOpen, ChevronDown, ChevronUp } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { DictionaryModal } from "@/components/dictionary-drawer";
 import { loadEt24Test } from "@/data/et24";
+import { loadEt26Test } from "@/data/et26";
 import {
   extractLookupKeywords,
   longmanUrl,
@@ -21,18 +22,21 @@ import {
   saveCustomVocab,
   useProgress,
   type QuestionRecord,
+  type TestSeries,
 } from "@/lib/progress";
 
 interface Et24MistakesModalProps {
   testId: string;
+  series?: TestSeries | undefined;
   testTitle: string;
   records: QuestionRecord[];
   onClose: () => void;
 }
 
-/** Cửa sổ toàn màn hình xem lại các câu đã từng sai trong một đề ET24. */
+/** Cửa sổ toàn màn hình xem lại các câu đã từng sai trong một đề ET24 / ET26. */
 export function Et24MistakesModal({
   testId,
+  series = "et24",
   testTitle,
   records,
   onClose,
@@ -62,7 +66,8 @@ export function Et24MistakesModal({
 
   useEffect(() => {
     let active = true;
-    loadEt24Test(testId)
+    const loader = series === "et26" ? loadEt26Test : loadEt24Test;
+    loader(testId)
       .then((data) => {
         if (active) setTest(data);
       })
@@ -72,7 +77,7 @@ export function Et24MistakesModal({
     return () => {
       active = false;
     };
-  }, [testId]);
+  }, [testId, series]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -141,7 +146,7 @@ export function Et24MistakesModal({
             </button>
             {stillWrong.length > 0 ? (
               <Link
-                to="/et24/$testId"
+                to={series === "et26" ? "/et26/$testId" : "/et24/$testId"}
                 params={{ testId }}
                 search={{ mode: "wrong" }}
                 onClick={onClose}

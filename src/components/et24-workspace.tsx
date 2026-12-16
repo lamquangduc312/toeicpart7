@@ -28,7 +28,7 @@ import {
   type Et24Question,
   type Et24Test,
 } from "@/lib/et24";
-import { recordEt24AnswersBatch, recordEt24Round, useProgress, type Et24AnswerEntry } from "@/lib/progress";
+import { recordEt24AnswersBatch, recordEt24Round, useProgress, type Et24AnswerEntry, type TestSeries } from "@/lib/progress";
 import { READ_FS_MAX, READ_FS_MIN, useReadSize } from "@/lib/read-size";
 import { useThemeMode } from "@/lib/theme";
 
@@ -36,6 +36,7 @@ export type Et24Mode = "full" | "part5" | "part6" | "part7" | "wrong" | "categor
 
 interface Et24WorkspaceProps {
   test: Et24Test;
+  series?: TestSeries | undefined;
   initialMode?: Et24Mode | undefined;
   initialCategory?: Et24CategoryId | undefined;
 }
@@ -49,6 +50,7 @@ function formatClock(sec: number): string {
 
 export function Et24Workspace({
   test,
+  series = "et24",
   initialMode,
   initialCategory,
 }: Et24WorkspaceProps) {
@@ -261,11 +263,11 @@ export function Et24Workspace({
   const wrongSet = useMemo(() => {
     const wrongKeys = new Set<string>();
     for (const rec of Object.values(store.questions)) {
-      if (rec.slug.startsWith("et24:") && !rec.correct) wrongKeys.add(`${rec.slug}#${rec.questionNo}`);
+      if (rec.slug.startsWith(`${series}:`) && !rec.correct) wrongKeys.add(`${rec.slug}#${rec.questionNo}`);
     }
     const s = new Set<number>();
     for (const q of allQuestions) {
-      if (wrongKeys.has(`et24:${q.srcTestId ?? test.id}#${q.srcNo ?? q.no}`)) s.add(q.no);
+      if (wrongKeys.has(`${series}:${q.srcTestId ?? test.id}#${q.srcNo ?? q.no}`)) s.add(q.no);
     }
     return s;
   }, [store.questions, allQuestions, test.id]);
@@ -332,10 +334,10 @@ export function Et24Workspace({
       });
       byTest.set(srcId, list);
     }
-    for (const [srcId, entries] of byTest) recordEt24AnswersBatch(srcId, entries);
+    for (const [srcId, entries] of byTest) recordEt24AnswersBatch(srcId, entries, series);
     // Điểm RC chỉ có ý nghĩa khi làm trọn đề 100 câu; các chế độ luyện lẻ chỉ lưu tỷ lệ đúng.
     const rcScore = isFullMock ? estimateRcScore(correctCount, activeQuestions.length) : 0;
-    recordEt24Round(test.id, mode, correctCount, activeQuestions.length, rcScore, elapsedSec);
+    recordEt24Round(test.id, mode, correctCount, activeQuestions.length, rcScore, elapsedSec, series);
     setSubmitted(true);
     setShowVi(true);
     window.scrollTo({ top: 0, behavior: "smooth" });

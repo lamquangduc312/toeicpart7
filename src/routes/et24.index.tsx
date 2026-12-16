@@ -5,8 +5,9 @@ import { Et24GmailGate } from "@/components/et24-gmail-gate";
 import { Et24MistakesModal } from "@/components/et24-mistakes-modal";
 import { Page } from "@/components/site-chrome";
 import { ET24_CATEGORY_COUNTS, ET24_TESTS } from "@/data/et24";
+import { ET26_TESTS } from "@/data/et26";
 import { ET24_CATEGORIES, type Et24CategoryId } from "@/lib/et24";
-import { getEt24Analytics, useProgress, type QuestionRecord } from "@/lib/progress";
+import { getEt24Analytics, useProgress, type QuestionRecord, type TestSeries } from "@/lib/progress";
 
 export const Route = createFileRoute("/et24/")({
   head: () => ({
@@ -23,12 +24,15 @@ export const Route = createFileRoute("/et24/")({
 
 function Et24IndexPage() {
   const store = useProgress();
-  const analytics = getEt24Analytics(store);
+  const analytics = getEt24Analytics(store, "all");
+  const [activeSeries, setActiveSeries] = useState<TestSeries>("et24");
   const [reviewingTest, setReviewingTest] = useState<{
     id: string;
+    series: TestSeries;
     title: string;
     records: QuestionRecord[];
   } | null>(null);
+  const seriesTests = activeSeries === "et26" ? ET26_TESTS : ET24_TESTS;
 
   return (
     <Page>
@@ -76,20 +80,42 @@ function Et24IndexPage() {
             </Link>
           </section>
 
-          {/* 10 Test Cards */}
+          {/* Test Cards (ET24 | ET26) */}
           <section>
-            <div className="mb-3 flex items-center justify-between">
-              <h2 className="font-display text-xl font-extrabold text-slate-900">
-                Danh sách 10 đề ET24 Reading
-              </h2>
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <h2 className="font-display text-xl font-extrabold text-slate-900 dark:text-white">
+                  Danh sách đề {activeSeries.toUpperCase()} Reading
+                </h2>
+                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                  {seriesTests.length} đề
+                </span>
+              </div>
+              <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100/80 p-1 dark:border-slate-700 dark:bg-slate-800">
+                {(["et24", "et26"] as const).map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    onClick={() => setActiveSeries(s)}
+                    className={`rounded-lg px-3.5 py-1.5 font-display text-xs font-extrabold transition ${
+                      activeSeries === s
+                        ? "bg-white text-sky-700 shadow-xs dark:bg-slate-900 dark:text-sky-300"
+                        : "text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
+                    }`}
+                  >
+                    {s.toUpperCase()}
+                  </button>
+                ))}
+              </div>
             </div>
             <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
-              {ET24_TESTS.map((t) => {
+              {seriesTests.map((t) => {
+                const prefix = `${activeSeries}:${t.id}`;
                 const round = analytics.et24Rounds
-                  .filter((r) => r.key.startsWith(`et24:${t.id}:`))
+                  .filter((r) => r.key.startsWith(`${prefix}:`))
                   .reduce((mx, r) => Math.max(mx, r.rcScore ?? 0), 0);
                 const testRecords = Object.values(store.questions).filter(
-                  (q) => q.slug === `et24:${t.id}`
+                  (q) => q.slug === prefix
                 );
                 const wrongCount = testRecords.filter((q) => !q.correct).length;
                 const everWrongRecords = testRecords.filter((q) => q.everWrong);
@@ -147,7 +173,7 @@ function Et24IndexPage() {
 
                     <div className="mt-4 flex items-center gap-1.5">
                       <Link
-                        to="/et24/$testId"
+                        to={activeSeries === "et26" ? "/et26/$testId" : "/et24/$testId"}
                         params={{ testId: t.id }}
                         className={`btn flex-1 py-2 text-center text-xs font-bold ${
                           testRecords.length > 0 ? "btn-emerald" : "btn-indigo"
@@ -157,7 +183,7 @@ function Et24IndexPage() {
                       </Link>
                       {wrongCount > 0 ? (
                         <Link
-                          to="/et24/$testId"
+                          to={activeSeries === "et26" ? "/et26/$testId" : "/et24/$testId"}
                           params={{ testId: t.id }}
                           search={{ mode: "wrong" }}
                           title="Làm lại các câu hiện đang sai"
@@ -172,6 +198,7 @@ function Et24IndexPage() {
                           onClick={() =>
                             setReviewingTest({
                               id: t.id,
+                              series: activeSeries,
                               title: t.title,
                               records: everWrongRecords,
                             })
@@ -251,6 +278,7 @@ function Et24IndexPage() {
         {reviewingTest ? (
           <Et24MistakesModal
             testId={reviewingTest.id}
+            series={reviewingTest.series}
             testTitle={reviewingTest.title}
             records={reviewingTest.records}
             onClose={() => setReviewingTest(null)}

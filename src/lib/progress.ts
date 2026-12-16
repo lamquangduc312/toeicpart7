@@ -558,7 +558,7 @@ export function getTopicProgress(store: ProgressStore, slug: string): TopicProgr
 
 export function getAllWrongItems(store: ProgressStore): QuestionRecord[] {
   return Object.values(store.questions)
-    .filter((q) => !q.correct && !q.slug.startsWith("et24:"))
+    .filter((q) => !q.correct && !q.slug.startsWith("et24:") && !q.slug.startsWith("et26:"))
     .sort(
       (a, b) =>
         a.slug.localeCompare(b.slug) ||
@@ -576,9 +576,15 @@ export interface Et24AnswerEntry {
   timeSec?: number | undefined;
 }
 
-export function recordEt24AnswersBatch(testId: string, entries: Et24AnswerEntry[]): ProgressStore {
+export type TestSeries = "et24" | "et26";
+
+export function recordEt24AnswersBatch(
+  testId: string,
+  entries: Et24AnswerEntry[],
+  series: TestSeries = "et24"
+): ProgressStore {
   const store = loadProgress();
-  const slug = `et24:${testId}`;
+  const slug = `${series}:${testId}`;
   const now = Date.now();
   for (const e of entries) {
     const qStr = String(e.questionNo);
@@ -614,11 +620,12 @@ export function recordEt24Round(
   correctCount: number,
   totalCount: number,
   rcScore: number,
-  durationSec: number
+  durationSec: number,
+  series: TestSeries = "et24"
 ): ProgressStore {
   if (totalCount <= 0) return loadProgress();
   const store = loadProgress();
-  const key = `et24:${testId}:${mode}`;
+  const key = `${series}:${testId}:${mode}`;
   const score10 = Math.round((correctCount / totalCount) * 100) / 10;
   const prev = store.rounds[key];
   store.rounds[key] = prev
@@ -651,8 +658,10 @@ export interface Et24PartStat {
   avgTimeSec: number | null;
 }
 
-export function getEt24Analytics(store: ProgressStore) {
-  const records = Object.values(store.questions).filter((q) => q.slug.startsWith("et24:"));
+export function getEt24Analytics(store: ProgressStore, scope: "all" | TestSeries = "all") {
+  const matchPrefix = (s: string) =>
+    scope === "all" ? s.startsWith("et24:") || s.startsWith("et26:") : s.startsWith(`${scope}:`);
+  const records = Object.values(store.questions).filter((q) => matchPrefix(q.slug));
   const wrongItems = records
     .filter((q) => !q.correct)
     .sort((a, b) => b.wrongCount - a.wrongCount || b.updatedAt - a.updatedAt);
@@ -708,7 +717,7 @@ export function getEt24Analytics(store: ProgressStore) {
     .sort((a, b) => b.wrong - a.wrong || a.accuracy - b.accuracy);
 
   const et24Rounds = Object.entries(store.rounds)
-    .filter(([k]) => k.startsWith("et24:"))
+    .filter(([k]) => matchPrefix(k))
     .map(([key, summary]) => ({ key, ...summary }));
 
   // Chỉ lượt làm trọn đề (chế độ Full) mới có điểm RC đáng tin; lượt luyện lẻ vài câu sẽ thổi phồng điểm.
