@@ -49,8 +49,12 @@ function parseEmailSegment(lines: string[]): {
 } | null {
   const headers: { label: string; value: string; isAttachment: boolean }[] = [];
   let idx = 0;
-  if (lines.length > 0 && lines[0]!.includes("|") && EMAIL_HEADER_RE.test(lines[0]!.split("|")[0]!.trim())) {
-    const parts = lines[0]!.split("|").map((s) => s.trim());
+  // Skip optional "*E-mail*" or "E-Mail Message" banner line before headers
+  if (lines.length > 1 && /^\*?e-?mail(?:\s+message)?\*?$/i.test(lines[0]!.trim())) {
+    idx = 1;
+  }
+  if (idx < lines.length && lines[idx]!.includes("|") && EMAIL_HEADER_RE.test(lines[idx]!.split("|")[0]!.trim())) {
+    const parts = lines[idx]!.split("|").map((s) => s.trim());
     if (parts.every((part) => EMAIL_HEADER_RE.test(part))) {
       for (const part of parts) {
         const m = part.match(EMAIL_HEADER_RE)!;
@@ -61,7 +65,7 @@ function parseEmailSegment(lines: string[]): {
           isAttachment: /^(attachments?|đính kèm|tệp đính kèm)$/i.test(key),
         });
       }
-      if (headers.length >= 2) return { headers, body: lines.slice(1) };
+      if (headers.length >= 2) return { headers, body: lines.slice(idx + 1) };
       headers.length = 0;
     }
   }
@@ -80,8 +84,30 @@ function parseEmailSegment(lines: string[]): {
   return { headers, body: lines.slice(idx) };
 }
 
+const CHAT_HEADER_ONLY_RE = /^([^:()[\]]+?)\s+([(\[]?\d{1,2}:\d{2}(?:\s*(?:A\.?M\.?|P\.?M\.?|sáng|chiều|trưa|tối|SA|CH))?[)\]]?)$/i;
+
 function parseChatSegment(lines: string[]): { sender?: string; time?: string; text: string }[] | null {
   if (lines.length < 2) return null;
+
+  // Support 2-line format: "Sender (10:22 A.M.)" followed by message text on next line
+  const twoLineItems: { sender?: string; time?: string; text: string }[] = [];
+  let twoLineHeaders = 0;
+  let k = 0;
+  while (k < lines.length) {
+    const hm = lines[k]!.trim().match(CHAT_HEADER_ONLY_RE);
+    if (hm && k + 1 < lines.length) {
+      twoLineHeaders++;
+      twoLineItems.push({ sender: hm[1]!.trim(), time: hm[2]!.trim(), text: lines[k + 1]! });
+      k += 2;
+    } else {
+      twoLineItems.push({ text: lines[k]! });
+      k++;
+    }
+  }
+  if (twoLineHeaders >= 2 && twoLineHeaders * 2 >= Math.ceil(lines.length * 0.7)) {
+    return twoLineItems;
+  }
+
   const parsed = lines.map((line) => {
     const m = line.trim().match(CHAT_LINE_RE);
     if (!m) return { text: line };
@@ -550,6 +576,55 @@ export function PassageDocumentSegment({
   if (lines.length >= 2 && (WEB_URL_RE.test(lines[0]!.trim()) || urlWithTitle)) {
     const url = urlWithTitle ? urlWithTitle[1]! : lines[0]!.trim();
     const pageTitle = urlWithTitle ? urlWithTitle[2]!.trim() : null;
+    let bodyStart = 1;
+
+    // Detect browser navigation tabs on line 1 (e.g. "Basics | Photos | Resources | News")
+    let navTabs: string[] | null = null;
+    if (lines.length >= 3 && lines[1]!.includes("|")) {
+      const candidateTabs = lines[1]!.split("|").map((s) => s.trim()).filter(Boolean);
+      const nextIsPipeRow = lines[2]!.includes("|") && lines[2]!.split("|").length === candidateTabs.length;
+      if (
+        !nextIsPipeRow &&
+        candidateTabs.length >= 2 &&
+        candidateTabs.length <= 6 &&
+        candidateTabs.every((t) => t.length <= 28 && !/[.!?]$/.test(t))
+      ) {
+        navTabs = candidateTabs;
+        bodyStart = 2;
+      }
+    }
+
+    // Detect bottom action bar (e.g. "Accept Invitation | Ignore Invitation | Reply to Don")
+    let bodyEnd = lines.length;
+    let actionBar: string[] | null = null;
+    if (bodyEnd - bodyStart >= 2 && lines[bodyEnd - 1]!.includes("|")) {
+      const candidateActions = lines[bodyEnd - 1]!.split("|").map((s) => s.trim()).filter(Boolean);
+      if (
+        candidateActions.length >= 2 &&
+        candidateActions.length <= 5 &&
+        candidateActions.every((a) => a.length <= 32 && !/[.!?]$/.test(a))
+      ) {
+        actionBar = candidateActions;
+        bodyEnd -= 1;
+      }
+    }
+
+    const innerLines = lines.slice(bodyStart, bodyEnd);
+    let innerHeading: string | null = null;
+    if (
+      !pageTitle &&
+      innerLines.length >= 2 &&
+      innerLines[0]!.trim().length <= 65 &&
+      !/[.,;]$/.test(innerLines[0]!.trim()) &&
+      !EMAIL_HEADER_RE.test(innerLines[0]!.trim()) &&
+      !innerLines[0]!.includes("|") &&
+      !/^(Dear|Kính gửi|Posted on|Đăng lúc|http)/i.test(innerLines[0]!.trim()) &&
+      !isBoldSubheading(innerLines[0]!)
+    ) {
+      innerHeading = innerLines[0]!.trim();
+    }
+    const bodyLines = innerHeading ? innerLines.slice(1) : innerLines;
+
     return (
       <div className="overflow-hidden border border-slate-500 bg-slate-200/85 shadow-xs">
         <div className="border-b border-slate-400 bg-slate-200/90 px-3 py-2">
@@ -557,11 +632,54 @@ export function PassageDocumentSegment({
             {highlightClues(url, revealedClues)}
           </div>
         </div>
-        <div className="m-2 space-y-3 border border-slate-400 bg-white p-4 text-[15px] leading-relaxed text-slate-900">
-          {pageTitle ? (
-            <p className="text-center font-bold text-slate-950">{renderPassageText(pageTitle, revealedClues, isVi)}</p>
+        <div className="m-2 border border-slate-400 bg-white">
+          {navTabs ? (
+            <div className="grid border-b border-slate-400 bg-slate-100/90 text-center text-sm" style={{ gridTemplateColumns: `repeat(${navTabs.length}, minmax(0, 1fr))` }}>
+              {navTabs.map((tab, tIdx) => {
+                const isActive = /^\*.*\*/.test(tab) || (!navTabs!.some((x) => /^\*.*\*/.test(x)) && tIdx === 0);
+                const label = tab.replace(/^\*|\*$/g, "").trim();
+                return (
+                  <div
+                    key={tIdx}
+                    className={
+                      isActive
+                        ? "-mb-px border-b border-white border-r border-slate-400 bg-white px-2 py-1.5 font-bold text-slate-950 last:border-r-0"
+                        : "border-r border-slate-400 px-2 py-1.5 text-slate-800 last:border-r-0"
+                    }
+                  >
+                    {highlightClues(label, revealedClues)}
+                  </div>
+                );
+              })}
+            </div>
           ) : null}
-          {renderDocumentBody(lines.slice(1), revealedClues, isVi)}
+          <div className="grid grid-cols-[1fr_12px]">
+            <div className="min-w-0 space-y-3 p-4 text-[15px] leading-relaxed text-slate-900">
+              {pageTitle ? (
+                <p className="text-center font-bold text-slate-950">{renderPassageText(pageTitle, revealedClues, isVi)}</p>
+              ) : null}
+              {innerHeading ? (
+                <p className="font-bold text-slate-950">{renderPassageText(innerHeading, revealedClues, isVi)}</p>
+              ) : null}
+              {renderDocumentBody(bodyLines, revealedClues, isVi)}
+              {actionBar ? (
+                <div
+                  className="mt-3 grid border border-slate-400 bg-slate-50/70 text-center text-sm font-medium text-slate-900"
+                  style={{ gridTemplateColumns: `repeat(${actionBar.length}, minmax(0, 1fr))` }}
+                >
+                  {actionBar.map((act, aIdx) => (
+                    <div key={aIdx} className="border-r border-slate-400 px-2 py-1.5 last:border-r-0">
+                      {highlightClues(act, revealedClues)}
+                    </div>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+            <div className="flex flex-col justify-between border-l border-slate-400 bg-slate-100" aria-hidden="true">
+              <span className="h-3 border-b border-slate-400 bg-slate-300/80" />
+              <span className="h-3 border-t border-slate-400 bg-slate-300/80" />
+            </div>
+          </div>
         </div>
       </div>
     );
