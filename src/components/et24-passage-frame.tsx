@@ -1170,6 +1170,21 @@ export function PassageDocumentSegment({
     );
   }
 
+  // Coupon frame (dashed border + centered brand title)
+  if (/\bcoupon\b/i.test(header) && lines.length >= 2) {
+    const hasSub = lines[0]!.trim().length <= 50 && !/[.,;]$/.test(lines[0]!.trim());
+    return (
+      <div className="space-y-3 border-2 border-dashed border-slate-700 bg-white p-5 text-[15px] leading-relaxed text-slate-900 shadow-xs">
+        {hasSub ? (
+          <p className="text-center font-display text-xl font-extrabold text-slate-950">
+            {renderPassageText(lines[0]!.trim(), revealedClues, isVi)}
+          </p>
+        ) : null}
+        {renderDocumentBody(hasSub ? lines.slice(1) : lines, revealedClues, isVi)}
+      </div>
+    );
+  }
+
   // Brochure / Policy / Flyer with centered title + subtitle/URL + optional "Page N" footer
   const isCenteredDoc =
     /\b(brochure|policy|flyer)\b/i.test(header) &&
