@@ -1169,16 +1169,19 @@ function QuestionCard({
             : "space-y-2"
         }>
         {/* Row 1 Left: English question stem */}
-        <div className="min-w-0 flex flex-wrap items-start justify-between gap-1.5">
+        <div className="min-w-0">
           <p className="read-q font-medium leading-[1.35] text-slate-900">
             <span className="mr-1.5 inline-block rounded-md bg-slate-900 px-1.5 py-0.5 text-xs font-extrabold text-white">
               {q.label ?? q.no}
             </span>
             {reveal && q.part === 5 && q.clue ? highlightClues(q.stem, q.clue.map((text) => ({ text, label: "" }))) : q.stem}
+            <span
+              title={catMeta.name}
+              className="ml-1.5 inline-block align-middle rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-slate-500 dark:bg-slate-800 dark:text-slate-400"
+            >
+              {catMeta.shortName}
+            </span>
           </p>
-          <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600">
-            {catMeta.name}
-          </span>
         </div>
 
         {/* Row 1 Right: Vietnamese question stem */}
@@ -1210,6 +1213,7 @@ function QuestionCard({
         <div className="mt-3 rounded-xl border border-slate-200 bg-white/90 p-3 text-xs text-slate-700">
           <p className="font-bold text-slate-900">
             Đáp án đúng: <span className="text-emerald-700">({q.answer})</span>
+            <span className="ml-2 font-medium text-slate-500">· {catMeta.name}</span>
           </p>
           {q.clue && q.clue.length > 0 ? (
             <div className="mt-2 rounded-lg border border-amber-200 bg-amber-50/70 p-2">

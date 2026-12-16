@@ -77,6 +77,7 @@ export interface Et24Test {
 export interface Et24CategoryMeta {
   id: Et24CategoryId;
   name: string;
+  shortName: string;
   partGroup: "Part 5–6" | "Part 7";
   targetTimeSec: number;
   description: string;
@@ -87,6 +88,7 @@ export const ET24_CATEGORIES: Record<Et24CategoryId, Et24CategoryMeta> = {
   "word-form": {
     id: "word-form",
     name: "Từ loại (N / V / Adj / Adv)",
+    shortName: "Từ loại",
     partGroup: "Part 5–6",
     targetTimeSec: 15,
     description: "Chọn đúng danh từ, động từ, tính từ hoặc trạng từ dựa vào vị trí trong câu.",
@@ -99,6 +101,7 @@ export const ET24_CATEGORIES: Record<Et24CategoryId, Et24CategoryMeta> = {
   "verb-tense-voice": {
     id: "verb-tense-voice",
     name: "Thì, Thể & Dạng động từ",
+    shortName: "Động từ",
     partGroup: "Part 5–6",
     targetTimeSec: 20,
     description: "Chia thì, câu bị động, rút gọn mệnh đề quan hệ, To-V và V-ing.",
@@ -111,6 +114,7 @@ export const ET24_CATEGORIES: Record<Et24CategoryId, Et24CategoryMeta> = {
   "pronouns-determiners": {
     id: "pronouns-determiners",
     name: "Đại từ & Hạn định từ",
+    shortName: "Đại từ",
     partGroup: "Part 5–6",
     targetTimeSec: 15,
     description: "Phân biệt đại từ nhân xưng, tân ngữ, tính từ sở hữu, đại từ sở hữu/phản thân và lượng từ.",
@@ -123,6 +127,7 @@ export const ET24_CATEGORIES: Record<Et24CategoryId, Et24CategoryMeta> = {
   "prep-conj": {
     id: "prep-conj",
     name: "Giới từ & Liên từ",
+    shortName: "Giới / Liên từ",
     partGroup: "Part 5–6",
     targetTimeSec: 22,
     description: "Phân biệt giới từ (+ cụm N/V-ing) với liên từ (+ mệnh đề S + V) và trạng từ liên kết.",
@@ -135,6 +140,7 @@ export const ET24_CATEGORIES: Record<Et24CategoryId, Et24CategoryMeta> = {
   "vocab-collocation": {
     id: "vocab-collocation",
     name: "Từ vựng & Collocations",
+    shortName: "Từ vựng",
     partGroup: "Part 5–6",
     targetTimeSec: 25,
     description: "Chọn từ đúng nghĩa theo ngữ cảnh công sở và cụm từ kết hợp tự nhiên.",
@@ -147,6 +153,7 @@ export const ET24_CATEGORIES: Record<Et24CategoryId, Et24CategoryMeta> = {
   "p6-sentence": {
     id: "p6-sentence",
     name: "Điền câu vào đoạn văn (Part 6)",
+    shortName: "Điền câu",
     partGroup: "Part 5–6",
     targetTimeSec: 40,
     description: "Chọn câu hoàn chỉnh phù hợp với mạch logic giữa câu trước và câu sau.",
@@ -159,6 +166,7 @@ export const ET24_CATEGORIES: Record<Et24CategoryId, Et24CategoryMeta> = {
   "p7-main-idea": {
     id: "p7-main-idea",
     name: "Ý chính & Mục đích văn bản",
+    shortName: "Ý chính",
     partGroup: "Part 7",
     targetTimeSec: 45,
     description: "Xác định mục đích email, thông báo, bài báo (Main purpose / Why written).",
@@ -171,6 +179,7 @@ export const ET24_CATEGORIES: Record<Et24CategoryId, Et24CategoryMeta> = {
   "p7-detail-paraphrase": {
     id: "p7-detail-paraphrase",
     name: "Tìm chi tiết & Paraphrase",
+    shortName: "Chi tiết",
     partGroup: "Part 7",
     targetTimeSec: 55,
     description: "Tìm thông tin cụ thể trong đoạn đơn bằng kỹ năng quét từ khóa và nhận diện cách diễn đạt tương đương.",
@@ -183,6 +192,7 @@ export const ET24_CATEGORIES: Record<Et24CategoryId, Et24CategoryMeta> = {
   "p7-not-true": {
     id: "p7-not-true",
     name: "Câu hỏi phủ định (NOT / TRUE)",
+    shortName: "NOT / TRUE",
     partGroup: "Part 7",
     targetTimeSec: 70,
     description: "Tìm phương án KHÔNG được nhắc đến hoặc SAI so với nội dung bài đọc.",
@@ -195,6 +205,7 @@ export const ET24_CATEGORIES: Record<Et24CategoryId, Et24CategoryMeta> = {
   "p7-inference": {
     id: "p7-inference",
     name: "Suy luận & Ngụ ý (Inference)",
+    shortName: "Suy luận",
     partGroup: "Part 7",
     targetTimeSec: 65,
     description: "Suy ra thông tin được gợi ý (suggested, implied, most likely) từ dữ kiện bài đọc.",
@@ -207,6 +218,7 @@ export const ET24_CATEGORIES: Record<Et24CategoryId, Et24CategoryMeta> = {
   "p7-vocab-insert": {
     id: "p7-vocab-insert",
     name: "Từ vựng ngữ cảnh & Chèn câu [1]-[4]",
+    shortName: "Từ / Chèn câu",
     partGroup: "Part 7",
     targetTimeSec: 50,
     description: "Tìm từ đồng nghĩa gần nhất trong ngữ cảnh hoặc chọn vị trí [1]–[4] để chèn câu.",
@@ -218,6 +230,7 @@ export const ET24_CATEGORIES: Record<Et24CategoryId, Et24CategoryMeta> = {
   "p7-cross-ref": {
     id: "p7-cross-ref",
     name: "Liên kết đa văn bản (Double / Triple)",
+    shortName: "Đa văn bản",
     partGroup: "Part 7",
     targetTimeSec: 75,
     description: "Tổng hợp thông tin từ 2 hoặc 3 văn bản liên quan (email + hóa đơn + lịch trình).",
