@@ -4,10 +4,10 @@ import { useState } from "react";
 import { Et24GmailGate } from "@/components/et24-gmail-gate";
 import { Et24MistakesModal } from "@/components/et24-mistakes-modal";
 import { Page } from "@/components/site-chrome";
-import { ET24_CATEGORY_COUNTS, ET24_TESTS } from "@/data/et24";
+import { ET24_CATEGORY_COUNTS, ET24_TESTS, type Et24TestMeta } from "@/data/et24";
 import { ET26_TESTS } from "@/data/et26";
 import { ET24_CATEGORIES, type Et24CategoryId } from "@/lib/et24";
-import { getEt24Analytics, useProgress, type QuestionRecord, type TestSeries } from "@/lib/progress";
+import { getEt24Analytics, useProgress, type ProgressStore, type QuestionRecord, type TestSeries } from "@/lib/progress";
 
 export const Route = createFileRoute("/et24/")({
   head: () => ({
@@ -25,14 +25,12 @@ export const Route = createFileRoute("/et24/")({
 function Et24IndexPage() {
   const store = useProgress();
   const analytics = getEt24Analytics(store, "all");
-  const [activeSeries, setActiveSeries] = useState<TestSeries>("et24");
   const [reviewingTest, setReviewingTest] = useState<{
     id: string;
     series: TestSeries;
     title: string;
     records: QuestionRecord[];
   } | null>(null);
-  const seriesTests = activeSeries === "et26" ? ET26_TESTS : ET24_TESTS;
 
   return (
     <Page>
@@ -80,141 +78,24 @@ function Et24IndexPage() {
             </Link>
           </section>
 
-          {/* Test Cards (ET24 | ET26) */}
-          <section>
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2">
-                <h2 className="font-display text-xl font-extrabold text-slate-900 dark:text-white">
-                  Danh sách đề {activeSeries.toUpperCase()} Reading
-                </h2>
-                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                  {seriesTests.length} đề
-                </span>
-              </div>
-              <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100/80 p-1 dark:border-slate-700 dark:bg-slate-800">
-                {(["et24", "et26"] as const).map((s) => (
-                  <button
-                    key={s}
-                    type="button"
-                    onClick={() => setActiveSeries(s)}
-                    className={`rounded-lg px-3.5 py-1.5 font-display text-xs font-extrabold transition ${
-                      activeSeries === s
-                        ? "bg-white text-sky-700 shadow-xs dark:bg-slate-900 dark:text-sky-300"
-                        : "text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
-                    }`}
-                  >
-                    {s.toUpperCase()}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
-              {seriesTests.map((t) => {
-                const prefix = `${activeSeries}:${t.id}`;
-                const round = analytics.et24Rounds
-                  .filter((r) => r.key.startsWith(`${prefix}:`))
-                  .reduce((mx, r) => Math.max(mx, r.rcScore ?? 0), 0);
-                const testRecords = Object.values(store.questions).filter(
-                  (q) => q.slug === prefix
-                );
-                const wrongCount = testRecords.filter((q) => !q.correct).length;
-                const everWrongRecords = testRecords.filter((q) => q.everWrong);
-
-                return (
-                  <div
-                    key={t.id}
-                    className={`card group flex flex-col justify-between p-4 transition-all duration-200 hover:-translate-y-1.5 hover:shadow-lg active:translate-y-0 ${
-                      testRecords.length > 0
-                        ? "border-emerald-300 bg-emerald-50/35 hover:border-emerald-400 dark:border-emerald-600/60 dark:bg-emerald-950/20 dark:hover:border-emerald-400"
-                        : "border-slate-200 hover:border-sky-400 dark:border-slate-700 dark:hover:border-sky-400"
-                    }`}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span
-                          className={`rounded-xl px-2.5 py-1 font-display text-xs font-extrabold ${
-                            testRecords.length > 0
-                              ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200"
-                              : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-sky-300"
-                          }`}
-                        >
-                          Test {String(t.testNumber).padStart(2, "0")}
-                        </span>
-                        {round > 0 ? (
-                          <span className="rounded-full bg-emerald-500 px-2.5 py-0.5 font-display text-xs font-extrabold text-white shadow-sm">
-                            {round} RC
-                          </span>
-                        ) : t.totalCount !== 100 ? (
-                          <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                            {t.totalCount} câu
-                          </span>
-                        ) : null}
-                      </div>
-                      <h3 className="mt-2.5 font-display text-base font-extrabold text-slate-900 dark:text-white">
-                        {t.title}
-                      </h3>
-                      <p className="mt-1 text-xs text-slate-500 dark:text-slate-300">
-                        {t.part5Count > 0 ? `P5: ${t.part5Count} · ` : ""}
-                        {t.part6Count > 0 ? `P6: ${t.part6Count} · ` : ""}
-                        P7: {t.part7Count} câu
-                      </p>
-
-                      {testRecords.length > 0 ? (
-                        <div className="mt-3 flex items-center justify-between rounded-xl border border-emerald-200/80 bg-white/80 px-2.5 py-1.5 text-xs dark:border-emerald-800/50 dark:bg-slate-800/80">
-                          <span className="font-semibold text-emerald-700 dark:text-emerald-300">
-                            ✅ Đã làm {testRecords.length} câu
-                          </span>
-                          {wrongCount === 0 ? (
-                            <span className="font-bold text-emerald-600 dark:text-emerald-400">Hết sai</span>
-                          ) : null}
-                        </div>
-                      ) : null}
-                    </div>
-
-                    <div className="mt-4 flex items-center gap-1.5">
-                      <Link
-                        to={activeSeries === "et26" ? "/et26/$testId" : "/et24/$testId"}
-                        params={{ testId: t.id }}
-                        className={`btn flex-1 py-2 text-center text-xs font-bold ${
-                          testRecords.length > 0 ? "btn-emerald" : "btn-indigo"
-                        }`}
-                      >
-                        ▶ {testRecords.length > 0 ? "Làm tiếp / Thi lại" : "Bắt đầu làm đề"}
-                      </Link>
-                      {wrongCount > 0 ? (
-                        <Link
-                          to={activeSeries === "et26" ? "/et26/$testId" : "/et24/$testId"}
-                          params={{ testId: t.id }}
-                          search={{ mode: "wrong" }}
-                          title="Làm lại các câu hiện đang sai"
-                          className="rounded-xl border-2 border-rose-200 bg-rose-50 px-2.5 py-2 text-xs font-bold text-rose-700 hover:bg-rose-100 dark:border-rose-700/70 dark:bg-rose-950/60 dark:text-rose-200 dark:hover:bg-rose-900/70"
-                        >
-                          Sai ({wrongCount})
-                        </Link>
-                      ) : null}
-                      {everWrongRecords.length > 0 ? (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setReviewingTest({
-                              id: t.id,
-                              series: activeSeries,
-                              title: t.title,
-                              records: everWrongRecords,
-                            })
-                          }
-                          title={`Xem lại ${everWrongRecords.length} câu đã từng sai`}
-                          className="btn btn-sm btn-white shrink-0 py-2 text-xs font-bold"
-                        >
-                          👀 {everWrongRecords.length}
-                        </button>
-                      ) : null}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
+          {/* Test Cards: ET26 trên, ET24 dưới */}
+          <TestSeriesSection
+            series="et26"
+            title="Danh sách đề ET26 Reading"
+            badge="Mới nhất"
+            tests={ET26_TESTS}
+            store={store}
+            rounds={analytics.et24Rounds}
+            onReview={setReviewingTest}
+          />
+          <TestSeriesSection
+            series="et24"
+            title="Danh sách đề ET24 Reading"
+            tests={ET24_TESTS}
+            store={store}
+            rounds={analytics.et24Rounds}
+            onReview={setReviewingTest}
+          />
 
           {/* 12 Chủ điểm ôn tập chuẩn bị sẵn */}
           <section className="rounded-3xl border-2 border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900/90 sm:p-6">
@@ -286,5 +167,145 @@ function Et24IndexPage() {
         ) : null}
       </Et24GmailGate>
     </Page>
+  );
+}
+
+function TestSeriesSection({
+  series,
+  title,
+  badge,
+  tests,
+  store,
+  rounds,
+  onReview,
+}: {
+  series: TestSeries;
+  title: string;
+  badge?: string;
+  tests: Et24TestMeta[];
+  store: ProgressStore;
+  rounds: { key: string; rcScore?: number | undefined }[];
+  onReview: (item: { id: string; series: TestSeries; title: string; records: QuestionRecord[] }) => void;
+}) {
+  return (
+    <section>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <h2 className="font-display text-xl font-extrabold text-slate-900 dark:text-white">{title}</h2>
+          <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+            {tests.length} đề
+          </span>
+          {badge ? (
+            <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-bold text-sky-700 dark:bg-sky-900/60 dark:text-sky-300">
+              {badge}
+            </span>
+          ) : null}
+        </div>
+      </div>
+      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
+        {tests.map((t) => {
+          const prefix = `${series}:${t.id}`;
+          const round = rounds
+            .filter((r) => r.key.startsWith(`${prefix}:`))
+            .reduce((mx, r) => Math.max(mx, r.rcScore ?? 0), 0);
+          const testRecords = Object.values(store.questions).filter((q) => q.slug === prefix);
+          const wrongCount = testRecords.filter((q) => !q.correct).length;
+          const everWrongRecords = testRecords.filter((q) => q.everWrong);
+
+          return (
+            <div
+              key={t.id}
+              className={`card group flex flex-col justify-between p-4 transition-all duration-200 hover:-translate-y-1.5 hover:shadow-lg active:translate-y-0 ${
+                testRecords.length > 0
+                  ? "border-emerald-300 bg-emerald-50/35 hover:border-emerald-400 dark:border-emerald-600/60 dark:bg-emerald-950/20 dark:hover:border-emerald-400"
+                  : "border-slate-200 hover:border-sky-400 dark:border-slate-700 dark:hover:border-sky-400"
+              }`}
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className={`rounded-xl px-2.5 py-1 font-display text-xs font-extrabold ${
+                      testRecords.length > 0
+                        ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200"
+                        : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-sky-300"
+                    }`}
+                  >
+                    Test {String(t.testNumber).padStart(2, "0")}
+                  </span>
+                  {round > 0 ? (
+                    <span className="rounded-full bg-emerald-500 px-2.5 py-0.5 font-display text-xs font-extrabold text-white shadow-sm">
+                      {round} RC
+                    </span>
+                  ) : t.totalCount !== 100 ? (
+                    <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                      {t.totalCount} câu
+                    </span>
+                  ) : null}
+                </div>
+                <h3 className="mt-2.5 font-display text-base font-extrabold text-slate-900 dark:text-white">
+                  {t.title}
+                </h3>
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-300">
+                  {t.part5Count > 0 ? `P5: ${t.part5Count} · ` : ""}
+                  {t.part6Count > 0 ? `P6: ${t.part6Count} · ` : ""}
+                  P7: {t.part7Count} câu
+                </p>
+
+                {testRecords.length > 0 ? (
+                  <div className="mt-3 flex items-center justify-between rounded-xl border border-emerald-200/80 bg-white/80 px-2.5 py-1.5 text-xs dark:border-emerald-800/50 dark:bg-slate-800/80">
+                    <span className="font-semibold text-emerald-700 dark:text-emerald-300">
+                      ✅ Đã làm {testRecords.length} câu
+                    </span>
+                    {wrongCount === 0 ? (
+                      <span className="font-bold text-emerald-600 dark:text-emerald-400">Hết sai</span>
+                    ) : null}
+                  </div>
+                ) : null}
+              </div>
+
+              <div className="mt-4 flex items-center gap-1.5">
+                <Link
+                  to={series === "et26" ? "/et26/$testId" : "/et24/$testId"}
+                  params={{ testId: t.id }}
+                  className={`btn flex-1 py-2 text-center text-xs font-bold ${
+                    testRecords.length > 0 ? "btn-emerald" : "btn-indigo"
+                  }`}
+                >
+                  ▶ {testRecords.length > 0 ? "Làm tiếp / Thi lại" : "Bắt đầu làm đề"}
+                </Link>
+                {wrongCount > 0 ? (
+                  <Link
+                    to={series === "et26" ? "/et26/$testId" : "/et24/$testId"}
+                    params={{ testId: t.id }}
+                    search={{ mode: "wrong" }}
+                    title="Làm lại các câu hiện đang sai"
+                    className="rounded-xl border-2 border-rose-200 bg-rose-50 px-2.5 py-2 text-xs font-bold text-rose-700 hover:bg-rose-100 dark:border-rose-700/70 dark:bg-rose-950/60 dark:text-rose-200 dark:hover:bg-rose-900/70"
+                  >
+                    Sai ({wrongCount})
+                  </Link>
+                ) : null}
+                {everWrongRecords.length > 0 ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onReview({
+                        id: t.id,
+                        series,
+                        title: t.title,
+                        records: everWrongRecords,
+                      })
+                    }
+                    title={`Xem lại ${everWrongRecords.length} câu đã từng sai`}
+                    className="btn btn-sm btn-white shrink-0 py-2 text-xs font-bold"
+                  >
+                    👀 {everWrongRecords.length}
+                  </button>
+                ) : null}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
   );
 }
