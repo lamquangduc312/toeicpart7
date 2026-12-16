@@ -4,6 +4,8 @@ import {
   ArrowLeft,
   BookOpen,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Clock,
   Eye,
   Gauge,
@@ -79,6 +81,78 @@ export function Et24Workspace({
   const [elapsedSec, setElapsedSec] = useState(0);
   const lastPickTimeRef = useRef(0);
   const rootRef = useRef<HTMLDivElement>(null);
+  const toolbarScrollRef = useRef<HTMLDivElement>(null);
+  const dragStateRef = useRef<{ active: boolean; startX: number; scrollLeft: number; dragged: boolean }>({
+    active: false,
+    startX: 0,
+    scrollLeft: 0,
+    dragged: false,
+  });
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+
+  const syncToolbarScroll = () => {
+    const el = toolbarScrollRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  };
+
+  useEffect(() => {
+    syncToolbarScroll();
+    const el = toolbarScrollRef.current;
+    if (!el) return;
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(syncToolbarScroll) : null;
+    ro?.observe(el);
+    window.addEventListener("resize", syncToolbarScroll);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener("resize", syncToolbarScroll);
+    };
+  }, [contentWidth, mode, submitted, answeredCount, isFullscreen]);
+
+  const handleToolbarMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    const el = toolbarScrollRef.current;
+    if (!el || el.scrollWidth <= el.clientWidth) return;
+    dragStateRef.current = {
+      active: true,
+      startX: e.clientX,
+      scrollLeft: el.scrollLeft,
+      dragged: false,
+    };
+    const onMove = (ev: MouseEvent) => {
+      const st = dragStateRef.current;
+      if (!st.active) return;
+      const dx = ev.clientX - st.startX;
+      if (Math.abs(dx) > 5) st.dragged = true;
+      if (st.dragged) {
+        el.scrollLeft = st.scrollLeft - dx;
+      }
+    };
+    const onUp = () => {
+      dragStateRef.current.active = false;
+      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("mouseup", onUp);
+      setTimeout(() => {
+        dragStateRef.current.dragged = false;
+      }, 0);
+    };
+    window.addEventListener("mousemove", onMove);
+    window.addEventListener("mouseup", onUp);
+  };
+
+  const handleToolbarWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    const el = toolbarScrollRef.current;
+    if (!el || el.scrollWidth <= el.clientWidth) return;
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      el.scrollLeft += e.deltaY;
+    }
+  };
+
+  const scrollToolbarBy = (delta: number) => {
+    toolbarScrollRef.current?.scrollBy({ left: delta, behavior: "smooth" });
+  };
 
   useEffect(() => {
     try {
@@ -345,7 +419,42 @@ export function Et24Workspace({
       <div className="mx-auto w-full" style={{ maxWidth: CONTENT_MAX[contentWidth] }}>
       {/* Top sticky control bar */}
       <div className="et24-sticky-bar sticky top-0 z-20 mb-6 rounded-2xl border-2 border-amber-200 bg-white/95 px-3 py-2.5 shadow-sm backdrop-blur">
-        <div className="flex items-center justify-between gap-2 overflow-x-auto [scrollbar-width:none]">
+        <div className="relative">
+          {canScrollLeft ? (
+            <button
+              type="button"
+              onClick={() => scrollToolbarBy(-220)}
+              aria-label="Cuộn thanh công cụ sang trái"
+              className="absolute left-0 top-1/2 z-10 -translate-y-1/2 inline-flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 bg-white/95 text-slate-700 shadow-sm hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800/95 dark:text-slate-200"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+          ) : null}
+          {canScrollRight ? (
+            <button
+              type="button"
+              onClick={() => scrollToolbarBy(220)}
+              aria-label="Cuộn thanh công cụ sang phải"
+              className="absolute right-0 top-1/2 z-10 -translate-y-1/2 inline-flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 bg-white/95 text-slate-700 shadow-sm hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800/95 dark:text-slate-200"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          ) : null}
+          <div
+            ref={toolbarScrollRef}
+            onScroll={syncToolbarScroll}
+            onMouseDown={handleToolbarMouseDown}
+            onWheel={handleToolbarWheel}
+            onClickCapture={(e) => {
+              if (dragStateRef.current.dragged) {
+                e.preventDefault();
+                e.stopPropagation();
+              }
+            }}
+            className={`flex select-none items-center justify-between gap-2 overflow-x-auto touch-pan-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+              canScrollLeft || canScrollRight ? "cursor-grab active:cursor-grabbing px-1" : ""
+            }`}
+          >
           <div className="flex shrink-0 items-center gap-2">
             <Link
               to="/et24"
@@ -667,6 +776,7 @@ export function Et24Workspace({
               </button>
             )}
           </div>
+        </div>
         </div>
 
         {/* Category selector when in category mode */}
