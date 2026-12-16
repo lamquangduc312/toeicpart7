@@ -74,6 +74,8 @@ export function Et24Workspace({
   const [isFullscreen, setIsFullscreen] = useState(false);
   const { darkMode, toggleDarkMode } = useThemeMode();
   const [passagePct, setPassagePct] = useState(50);
+  const [contentWidth, setContentWidth] = useState<ContentWidth>("medium");
+  const [viMode, setViMode] = useState<"below" | "side">("below");
   const [elapsedSec, setElapsedSec] = useState(0);
   const lastPickTimeRef = useRef(0);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -88,6 +90,36 @@ export function Et24Workspace({
       // ignore
     }
   }, []);
+
+  useEffect(() => {
+    try {
+      const w = localStorage.getItem("et24-content-width");
+      if (w === "narrow" || w === "medium" || w === "wide" || w === "full") setContentWidth(w);
+      const v = localStorage.getItem("et24-vi-mode");
+      if (v === "below" || v === "side") setViMode(v);
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const updateContentWidth = (next: ContentWidth) => {
+    setContentWidth(next);
+    try {
+      localStorage.setItem("et24-content-width", next);
+    } catch {
+      // ignore
+    }
+  };
+
+  const toggleViMode = () => {
+    const next = viMode === "below" ? "side" : "below";
+    setViMode(next);
+    try {
+      localStorage.setItem("et24-vi-mode", next);
+    } catch {
+      // ignore
+    }
+  };
 
   const updatePassagePct = (next: number) => {
     const clamped = Math.min(70, Math.max(30, next));
@@ -310,7 +342,7 @@ export function Et24Workspace({
           : "w-full px-3 pb-16 pt-3 sm:px-5 lg:px-6"
       }${!darkMode && isFullscreen ? " bg-[#fff9ef]" : ""}`}
     >
-      <div className="w-full">
+      <div className="mx-auto w-full" style={{ maxWidth: CONTENT_MAX[contentWidth] }}>
       {/* Top sticky control bar */}
       <div className="et24-sticky-bar sticky top-0 z-20 mb-6 rounded-2xl border-2 border-amber-200 bg-white/95 px-3 py-2.5 shadow-sm backdrop-blur">
         <div className="flex items-center justify-between gap-2 overflow-x-auto [scrollbar-width:none]">
@@ -585,6 +617,36 @@ export function Et24Workspace({
               </div>
             </div>
 
+            <div
+              className="hidden items-center gap-0.5 rounded-xl border border-slate-200 bg-white px-1.5 py-1 text-[11px] font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 md:inline-flex"
+              title="Độ rộng khung làm bài (căn giữa màn hình)"
+            >
+              <span className="mr-1 text-slate-500 dark:text-slate-400">Khung</span>
+              {CONTENT_WIDTH_OPTIONS.map((o) => (
+                <button
+                  key={o.id}
+                  type="button"
+                  onClick={() => updateContentWidth(o.id)}
+                  aria-pressed={contentWidth === o.id}
+                  className={`rounded-md px-1.5 py-0.5 ${
+                    contentWidth === o.id
+                      ? "bg-amber-400 text-slate-950"
+                      : "hover:bg-slate-100 dark:hover:bg-slate-700"
+                  }`}
+                >
+                  {o.label}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={toggleViMode}
+              title="Cách hiển thị bản dịch trên màn hình rộng (điện thoại/tablet luôn chèn dưới)"
+              className="hidden shrink-0 items-center gap-1 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 xl:inline-flex"
+            >
+              Dịch: {viMode === "below" ? "Chèn dưới" : "Song song"}
+            </button>
+
             {!submitted ? (
               <button
                 type="button"
@@ -784,7 +846,13 @@ export function Et24Workspace({
             </h2>
             <span className="text-xs font-semibold text-slate-500">Mục tiêu: ≤ 22 giây/câu</span>
           </div>
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div
+            className={`grid gap-4 ${
+              contentWidth === "narrow" || (viMode === "side" && (showVi || submitted || instantExplain))
+                ? ""
+                : "lg:grid-cols-2"
+            }`}
+          >
             {visiblePart5.map((q) => (
               <QuestionCard
                 key={q.no}
@@ -792,6 +860,7 @@ export function Et24Workspace({
                 picked={answers[q.no]}
                 reveal={submitted || (instantExplain && Boolean(answers[q.no]))}
                 showVi={showVi || submitted || (instantExplain && Boolean(answers[q.no]))}
+                viSide={viMode === "side"}
                 onPick={(opt) => handlePick(q.no, opt)}
               />
             ))}
@@ -818,6 +887,8 @@ export function Et24Workspace({
               instantExplain={instantExplain}
               showVi={showVi}
               passagePct={passagePct}
+              stacked={contentWidth === "narrow"}
+              viSide={viMode === "side"}
               onPick={handlePick}
             />
           ))}
@@ -843,6 +914,8 @@ export function Et24Workspace({
               instantExplain={instantExplain}
               showVi={showVi}
               passagePct={passagePct}
+              stacked={contentWidth === "narrow"}
+              viSide={viMode === "side"}
               onPick={handlePick}
             />
           ))}
@@ -852,6 +925,20 @@ export function Et24Workspace({
     </div>
   );
 }
+
+type ContentWidth = "narrow" | "medium" | "wide" | "full";
+const CONTENT_MAX: Record<ContentWidth, string> = {
+  narrow: "880px",
+  medium: "1120px",
+  wide: "1440px",
+  full: "none",
+};
+const CONTENT_WIDTH_OPTIONS: { id: ContentWidth; label: string }[] = [
+  { id: "narrow", label: "Hẹp" },
+  { id: "medium", label: "Vừa" },
+  { id: "wide", label: "Rộng" },
+  { id: "full", label: "Full" },
+];
 
 function renderPassageHeader(header: string): ReactNode {
   const m = header.match(/^(Questions?\s+\d+(?:\s*[-–]\s*\d+)?)(\s+.*)$/i);
@@ -872,6 +959,8 @@ function PassageGroupView({
   instantExplain,
   showVi,
   passagePct,
+  stacked,
+  viSide,
   onPick,
 }: {
   group: Et24PassageGroup;
@@ -881,11 +970,14 @@ function PassageGroupView({
   instantExplain: boolean;
   showVi: boolean;
   passagePct: number;
+  stacked: boolean;
+  viSide: boolean;
   onPick: (qNo: number, opt: "A" | "B" | "C" | "D") => void;
 }) {
   const [localVi, setLocalVi] = useState(false);
   const displayVi = showVi || localVi;
   const qs = group.questions.filter((q) => activeNoSet.has(q.no));
+  const sideLayout = viSide && (showVi || localVi) && group.viParagraphs.length > 0;
   // Manh mối chỉ tô sáng trong đoạn văn khi câu tương ứng đã được chấm / xem đáp án
   const revealedClues = qs
     .filter((q) => submitted || (instantExplain && Boolean(answers[q.no])))
@@ -922,7 +1014,13 @@ function PassageGroupView({
       </div>
 
       <div
-        className="grid gap-5 lg:grid-cols-[minmax(0,var(--et24-split-l))_minmax(0,var(--et24-split-r))]"
+        className={
+          sideLayout
+            ? "grid gap-5 xl:grid-cols-2 xl:[&>*:last-child]:col-span-2"
+            : stacked
+            ? "grid gap-5"
+            : "grid gap-5 lg:grid-cols-[minmax(0,var(--et24-split-l))_minmax(0,var(--et24-split-r))]"
+        }
         style={
           {
             "--et24-split-l": `${passagePct}fr`,
@@ -941,7 +1039,7 @@ function PassageGroupView({
               revealedClues={revealedClues}
             />
           ))}
-          {displayVi && group.viParagraphs.length > 0 ? (
+          {displayVi && !sideLayout && group.viParagraphs.length > 0 ? (
             <div className="et24-vi-box space-y-3 pt-1">
               <p className="et24-vi-label text-xs font-bold uppercase tracking-wide text-teal-700">
                 Bản dịch tiếng Việt
@@ -960,6 +1058,24 @@ function PassageGroupView({
           ) : null}
         </div>
 
+        {sideLayout ? (
+          <div className="et24-passage-scale et24-vi-box space-y-3 self-start">
+            <p className="et24-vi-label text-xs font-bold uppercase tracking-wide text-teal-700">
+              Bản dịch tiếng Việt
+            </p>
+            {splitPassageSegments(group.viParagraphs).map((seg, sIdx) => (
+              <PassageDocumentSegment
+                key={`vi-side-${sIdx}`}
+                lines={seg}
+                header={group.header}
+                passageType={group.passageType}
+                revealedClues={[]}
+                isVi
+              />
+            ))}
+          </div>
+        ) : null}
+
         {/* Right: Questions */}
         <div className="space-y-4">
           {qs.map((q) => (
@@ -969,6 +1085,7 @@ function PassageGroupView({
               picked={answers[q.no]}
               reveal={submitted || (instantExplain && Boolean(answers[q.no]))}
               showVi={displayVi || submitted || (instantExplain && Boolean(answers[q.no]))}
+              viSide={sideLayout}
               onPick={(opt) => onPick(q.no, opt)}
             />
           ))}
@@ -982,12 +1099,14 @@ function QuestionCard({
   q,
   picked,
   reveal,
+  viSide = false,
   showVi,
   onPick,
 }: {
   q: Et24Question;
   picked?: "A" | "B" | "C" | "D" | undefined;
   reveal: boolean;
+  viSide?: boolean;
   showVi: boolean;
   onPick: (opt: "A" | "B" | "C" | "D") => void;
 }) {
@@ -1015,7 +1134,7 @@ function QuestionCard({
         type="button"
         disabled={reveal}
         onClick={() => onPick(opt.k)}
-        className={`read-opt flex items-start gap-2 rounded-xl border px-3 py-2 text-left transition ${cls}`}
+        className={`read-opt flex min-h-[44px] items-start gap-2 rounded-xl border px-3 py-2 sm:min-h-0 text-left transition ${cls}`}
       >
         <span className="font-extrabold">({opt.k})</span>
         <span className="flex-1">
@@ -1042,7 +1161,13 @@ function QuestionCard({
           : "border-slate-200 bg-white"
       }`}
     >
-      <div className={hasViContent ? "grid gap-x-4 gap-y-2 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:items-stretch" : "space-y-3"}>
+      <div className={
+          hasViContent
+            ? viSide
+              ? "grid gap-x-4 gap-y-2 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] xl:items-stretch"
+              : "grid gap-y-2"
+            : "space-y-3"
+        }>
         {/* Row 1 Left: English question stem */}
         <div className="min-w-0 flex flex-wrap items-start justify-between gap-2">
           <p className="read-q font-medium leading-relaxed text-slate-900">
@@ -1068,7 +1193,7 @@ function QuestionCard({
           q.options.map((opt) => (
             <div key={opt.k} className="contents">
               {renderOptionButton(opt)}
-              <div className="et24-vi-box et24-vi-text min-w-0 flex items-start gap-1.5 rounded-xl border border-teal-200/70 bg-teal-50/30 px-3 py-2 text-[13px] leading-relaxed text-slate-700 dark:border-teal-800/50 dark:bg-teal-950/25 dark:text-slate-200">
+              <div className={`${viSide ? "ml-5 xl:ml-0" : "ml-5"} et24-vi-box et24-vi-text min-w-0 flex items-start gap-1.5 rounded-xl border border-teal-200/70 bg-teal-50/30 px-3 py-2 text-[13px] leading-relaxed text-slate-700 dark:border-teal-800/50 dark:bg-teal-950/25 dark:text-slate-200`}>
                 <span className="shrink-0 font-bold text-slate-800 dark:text-slate-200">({opt.k})</span>
                 <span>{opt.textVi ?? "—"}</span>
               </div>
