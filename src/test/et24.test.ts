@@ -120,9 +120,17 @@ describe("ET24 Gmail gate & scoring", () => {
         ...test.part7.flatMap((g) => g.questions),
       ];
       expect(qs.length).toBe(meta.totalCount);
+      for (const g of [...test.part6, ...test.part7]) {
+        expect(typeof g.header, `${meta.id} ${g.id} header`).toBe("string");
+        expect(["part6", "single", "double", "triple"]).toContain(g.passageType);
+      }
       for (const q of qs) {
         expect(ET24_CATEGORIES[q.category]).toBeDefined();
         expect(["A", "B", "C", "D"]).toContain(q.answer);
+        for (const v of q.vocab ?? []) {
+          expect(typeof v.term, `${meta.id} Q${q.no} vocab.term`).toBe("string");
+          expect(typeof v.meaning, `${meta.id} Q${q.no} vocab.meaning`).toBe("string");
+        }
       }
     }
   });

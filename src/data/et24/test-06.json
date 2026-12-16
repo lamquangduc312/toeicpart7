@@ -44,14 +44,12 @@
       },
       "vocab": [
         {
-          "word": "policy",
-          "pos": "n",
-          "vi": "chính sách"
+          "term": "policy (n)",
+          "meaning": "chính sách"
         },
         {
-          "word": "certain conditions",
-          "pos": "n",
-          "vi": "những điều kiện nhất định"
+          "term": "certain conditions (n)",
+          "meaning": "những điều kiện nhất định"
         }
       ]
     },
@@ -96,14 +94,12 @@
       },
       "vocab": [
         {
-          "word": "sales projection",
-          "pos": "n",
-          "vi": "dự báo doanh số"
+          "term": "sales projection (n)",
+          "meaning": "dự báo doanh số"
         },
         {
-          "word": "current",
-          "pos": "adj",
-          "vi": "hiện tại"
+          "term": "current (adj)",
+          "meaning": "hiện tại"
         }
       ]
     },
@@ -148,14 +144,12 @@
       },
       "vocab": [
         {
-          "word": "applicant",
-          "pos": "n",
-          "vi": "ứng viên"
+          "term": "applicant (n)",
+          "meaning": "ứng viên"
         },
         {
-          "word": "standard business hours",
-          "pos": "n",
-          "vi": "giờ làm việc tiêu chuẩn"
+          "term": "standard business hours (n)",
+          "meaning": "giờ làm việc tiêu chuẩn"
         }
       ]
     },
@@ -200,14 +194,12 @@
       },
       "vocab": [
         {
-          "word": "commercial",
-          "pos": "adj",
-          "vi": "thuộc thương mại"
+          "term": "commercial (adj)",
+          "meaning": "thuộc thương mại"
         },
         {
-          "word": "warmth",
-          "pos": "n",
-          "vi": "hơi ấm"
+          "term": "warmth (n)",
+          "meaning": "hơi ấm"
         }
       ]
     },
@@ -252,14 +244,12 @@
       },
       "vocab": [
         {
-          "word": "editorial team",
-          "pos": "n",
-          "vi": "nhóm biên tập"
+          "term": "editorial team (n)",
+          "meaning": "nhóm biên tập"
         },
         {
-          "word": "publication process",
-          "pos": "n",
-          "vi": "quy trình xuất bản"
+          "term": "publication process (n)",
+          "meaning": "quy trình xuất bản"
         }
       ]
     },
@@ -304,14 +294,12 @@
       },
       "vocab": [
         {
-          "word": "search committee",
-          "pos": "n",
-          "vi": "ủy ban tìm kiếm (nhân sự)"
+          "term": "search committee (n)",
+          "meaning": "ủy ban tìm kiếm (nhân sự)"
         },
         {
-          "word": "nominate",
-          "pos": "v",
-          "vi": "đề cử"
+          "term": "nominate (v)",
+          "meaning": "đề cử"
         }
       ]
     },
@@ -356,14 +344,12 @@
       },
       "vocab": [
         {
-          "word": "delay",
-          "pos": "n",
-          "vi": "sự trì hoãn"
+          "term": "delay (n)",
+          "meaning": "sự trì hoãn"
         },
         {
-          "word": "carpeting",
-          "pos": "n",
-          "vi": "thảm trải sàn"
+          "term": "carpeting (n)",
+          "meaning": "thảm trải sàn"
         }
       ]
     },
@@ -408,14 +394,12 @@
       },
       "vocab": [
         {
-          "word": "boost",
-          "pos": "v",
-          "vi": "thúc đẩy, tăng cường"
+          "term": "boost (v)",
+          "meaning": "thúc đẩy, tăng cường"
         },
         {
-          "word": "starter kit",
-          "pos": "n",
-          "vi": "bộ dụng cụ khởi đầu"
+          "term": "starter kit (n)",
+          "meaning": "bộ dụng cụ khởi đầu"
         }
       ]
     },
@@ -460,14 +444,12 @@
       },
       "vocab": [
         {
-          "word": "guarantee",
-          "pos": "v",
-          "vi": "đảm bảo, cam kết"
+          "term": "guarantee (v)",
+          "meaning": "đảm bảo, cam kết"
         },
         {
-          "word": "firm",
-          "pos": "adj",
-          "vi": "chắc chắn, cố định"
+          "term": "firm (adj)",
+          "meaning": "chắc chắn, cố định"
         }
       ]
     },
@@ -512,14 +494,12 @@
       },
       "vocab": [
         {
-          "word": "technician",
-          "pos": "n",
-          "vi": "kỹ thuật viên"
+          "term": "technician (n)",
+          "meaning": "kỹ thuật viên"
         },
         {
-          "word": "solve",
-          "pos": "v",
-          "vi": "giải quyết"
+          "term": "solve (v)",
+          "meaning": "giải quyết"
         }
       ]
     },
@@ -564,14 +544,12 @@
       },
       "vocab": [
         {
-          "word": "attendee",
-          "pos": "n",
-          "vi": "người tham dự"
+          "term": "attendee (n)",
+          "meaning": "người tham dự"
         },
         {
-          "word": "rear",
-          "pos": "adj",
-          "vi": "phía sau"
+          "term": "rear (adj)",
+          "meaning": "phía sau"
         }
       ]
     },
@@ -616,14 +594,12 @@
       },
       "vocab": [
         {
-          "word": "security badge",
-          "pos": "n",
-          "vi": "thẻ an ninh"
+          "term": "security badge (n)",
+          "meaning": "thẻ an ninh"
         },
         {
-          "word": "visible",
-          "pos": "adj",
-          "vi": "có thể nhìn thấy"
+          "term": "visible (adj)",
+          "meaning": "có thể nhìn thấy"
         }
       ]
     },
@@ -668,14 +644,12 @@
       },
       "vocab": [
         {
-          "word": "inclement weather",
-          "pos": "n",
-          "vi": "thời tiết khắc nghiệt/xấu"
+          "term": "inclement weather (n)",
+          "meaning": "thời tiết khắc nghiệt/xấu"
         },
         {
-          "word": "impossible",
-          "pos": "adj",
-          "vi": "bất khả thi"
+          "term": "impossible (adj)",
+          "meaning": "bất khả thi"
         }
       ]
     },
@@ -720,14 +694,12 @@
       },
       "vocab": [
         {
-          "word": "motivate",
-          "pos": "v",
-          "vi": "thúc đẩy, tạo động lực"
+          "term": "motivate (v)",
+          "meaning": "thúc đẩy, tạo động lực"
         },
         {
-          "word": "productively",
-          "pos": "adv",
-          "vi": "một cách năng suất"
+          "term": "productively (adv)",
+          "meaning": "một cách năng suất"
         }
       ]
     },
@@ -772,14 +744,12 @@
       },
       "vocab": [
         {
-          "word": "exclusively",
-          "pos": "adv",
-          "vi": "chỉ riêng, độc quyền"
+          "term": "exclusively (adv)",
+          "meaning": "chỉ riêng, độc quyền"
         },
         {
-          "word": "commercial project",
-          "pos": "n",
-          "vi": "dự án thương mại"
+          "term": "commercial project (n)",
+          "meaning": "dự án thương mại"
         }
       ]
     },
@@ -824,14 +794,12 @@
       },
       "vocab": [
         {
-          "word": "resign",
-          "pos": "v",
-          "vi": "từ chức"
+          "term": "resign (v)",
+          "meaning": "từ chức"
         },
         {
-          "word": "treasurer",
-          "pos": "n",
-          "vi": "thủ quỹ"
+          "term": "treasurer (n)",
+          "meaning": "thủ quỹ"
         }
       ]
     },
@@ -876,14 +844,12 @@
       },
       "vocab": [
         {
-          "word": "housing market",
-          "pos": "n",
-          "vi": "thị trường nhà ở"
+          "term": "housing market (n)",
+          "meaning": "thị trường nhà ở"
         },
         {
-          "word": "pick up",
-          "pos": "v",
-          "vi": "tăng trở lại, khởi sắc"
+          "term": "pick up (v)",
+          "meaning": "tăng trở lại, khởi sắc"
         }
       ]
     },
@@ -928,14 +894,12 @@
       },
       "vocab": [
         {
-          "word": "functional",
-          "pos": "adj",
-          "vi": "hoạt động tốt"
+          "term": "functional (adj)",
+          "meaning": "hoạt động tốt"
         },
         {
-          "word": "routinely",
-          "pos": "adv",
-          "vi": "một cách định kỳ"
+          "term": "routinely (adv)",
+          "meaning": "một cách định kỳ"
         }
       ]
     },
@@ -980,14 +944,12 @@
       },
       "vocab": [
         {
-          "word": "extended warranty",
-          "pos": "n",
-          "vi": "bảo hành mở rộng"
+          "term": "extended warranty (n)",
+          "meaning": "bảo hành mở rộng"
         },
         {
-          "word": "whichever",
-          "pos": "pron",
-          "vi": "bất cứ cái nào"
+          "term": "whichever (pron)",
+          "meaning": "bất cứ cái nào"
         }
       ]
     },
@@ -1032,14 +994,12 @@
       },
       "vocab": [
         {
-          "word": "risk",
-          "pos": "v",
-          "vi": "có nguy cơ, liều"
+          "term": "risk (v)",
+          "meaning": "có nguy cơ, liều"
         },
         {
-          "word": "option",
-          "pos": "n",
-          "vi": "tùy chọn, lựa chọn"
+          "term": "option (n)",
+          "meaning": "tùy chọn, lựa chọn"
         }
       ]
     },
@@ -1084,14 +1044,12 @@
       },
       "vocab": [
         {
-          "word": "assign",
-          "pos": "v",
-          "vi": "phân công, chỉ định"
+          "term": "assign (v)",
+          "meaning": "phân công, chỉ định"
         },
         {
-          "word": "inquiry",
-          "pos": "n",
-          "vi": "câu hỏi, thắc mắc"
+          "term": "inquiry (n)",
+          "meaning": "câu hỏi, thắc mắc"
         }
       ]
     },
@@ -1136,14 +1094,12 @@
       },
       "vocab": [
         {
-          "word": "committee",
-          "pos": "n",
-          "vi": "ủy ban"
+          "term": "committee (n)",
+          "meaning": "ủy ban"
         },
         {
-          "word": "reward program",
-          "pos": "n",
-          "vi": "chương trình khen thưởng"
+          "term": "reward program (n)",
+          "meaning": "chương trình khen thưởng"
         }
       ]
     },
@@ -1188,14 +1144,12 @@
       },
       "vocab": [
         {
-          "word": "in case",
-          "pos": "conj",
-          "vi": "phòng trường hợp"
+          "term": "in case (conj)",
+          "meaning": "phòng trường hợp"
         },
         {
-          "word": "delivery driver",
-          "pos": "n",
-          "vi": "tài xế giao hàng"
+          "term": "delivery driver (n)",
+          "meaning": "tài xế giao hàng"
         }
       ]
     },
@@ -1240,14 +1194,12 @@
       },
       "vocab": [
         {
-          "word": "tenant",
-          "pos": "n",
-          "vi": "người thuê nhà"
+          "term": "tenant (n)",
+          "meaning": "người thuê nhà"
         },
         {
-          "word": "rent payment",
-          "pos": "n",
-          "vi": "khoản thanh toán tiền thuê"
+          "term": "rent payment (n)",
+          "meaning": "khoản thanh toán tiền thuê"
         }
       ]
     },
@@ -1292,14 +1244,12 @@
       },
       "vocab": [
         {
-          "word": "considerable",
-          "pos": "adj",
-          "vi": "đáng kể, lớn"
+          "term": "considerable (adj)",
+          "meaning": "đáng kể, lớn"
         },
         {
-          "word": "local economy",
-          "pos": "n",
-          "vi": "nền kinh tế địa phương"
+          "term": "local economy (n)",
+          "meaning": "nền kinh tế địa phương"
         }
       ]
     },
@@ -1344,14 +1294,12 @@
       },
       "vocab": [
         {
-          "word": "best seller",
-          "pos": "n",
-          "vi": "sách bán chạy nhất"
+          "term": "best seller (n)",
+          "meaning": "sách bán chạy nhất"
         },
         {
-          "word": "biography",
-          "pos": "n",
-          "vi": "tiểu sử"
+          "term": "biography (n)",
+          "meaning": "tiểu sử"
         }
       ]
     },
@@ -1396,14 +1344,12 @@
       },
       "vocab": [
         {
-          "word": "undercooked",
-          "pos": "adj",
-          "vi": "chưa nấu chín kỹ"
+          "term": "undercooked (adj)",
+          "meaning": "chưa nấu chín kỹ"
         },
         {
-          "word": "harmful",
-          "pos": "adj",
-          "vi": "có hại"
+          "term": "harmful (adj)",
+          "meaning": "có hại"
         }
       ]
     },
@@ -1448,14 +1394,12 @@
       },
       "vocab": [
         {
-          "word": "snack bar",
-          "pos": "n",
-          "vi": "thanh ăn nhẹ"
+          "term": "snack bar (n)",
+          "meaning": "thanh ăn nhẹ"
         },
         {
-          "word": "protein",
-          "pos": "n",
-          "vi": "chất đạm"
+          "term": "protein (n)",
+          "meaning": "chất đạm"
         }
       ]
     },
@@ -1500,14 +1444,12 @@
       },
       "vocab": [
         {
-          "word": "eyeglass frame",
-          "pos": "n",
-          "vi": "gọng kính"
+          "term": "eyeglass frame (n)",
+          "meaning": "gọng kính"
         },
         {
-          "word": "oval",
-          "pos": "adj",
-          "vi": "hình bầu dục"
+          "term": "oval (adj)",
+          "meaning": "hình bầu dục"
         }
       ]
     },
@@ -1552,14 +1494,12 @@
       },
       "vocab": [
         {
-          "word": "portion",
-          "pos": "n",
-          "vi": "phần"
+          "term": "portion (n)",
+          "meaning": "phần"
         },
         {
-          "word": "allocate",
-          "pos": "v",
-          "vi": "phân bổ"
+          "term": "allocate (v)",
+          "meaning": "phân bổ"
         }
       ]
     }
@@ -1624,14 +1564,12 @@
           },
           "vocab": [
             {
-              "word": "acoustic guitar",
-              "pos": "n",
-              "vi": "đàn guitar thùng"
+              "term": "acoustic guitar (n)",
+              "meaning": "đàn guitar thùng"
             },
             {
-              "word": "tailor",
-              "pos": "v",
-              "vi": "điều chỉnh cho phù hợp"
+              "term": "tailor (v)",
+              "meaning": "điều chỉnh cho phù hợp"
             }
           ]
         },
@@ -1676,14 +1614,12 @@
           },
           "vocab": [
             {
-              "word": "instructor",
-              "pos": "n",
-              "vi": "người hướng dẫn, giảng viên"
+              "term": "instructor (n)",
+              "meaning": "người hướng dẫn, giảng viên"
             },
             {
-              "word": "fine-tune",
-              "pos": "v",
-              "vi": "tinh chỉnh, hoàn thiện"
+              "term": "fine-tune (v)",
+              "meaning": "tinh chỉnh, hoàn thiện"
             }
           ]
         },
@@ -1728,14 +1664,12 @@
           },
           "vocab": [
             {
-              "word": "discouraged",
-              "pos": "adj",
-              "vi": "nản lòng"
+              "term": "discouraged (adj)",
+              "meaning": "nản lòng"
             },
             {
-              "word": "boost",
-              "pos": "v",
-              "vi": "tăng cường"
+              "term": "boost (v)",
+              "meaning": "tăng cường"
             }
           ]
         },
@@ -1780,14 +1714,12 @@
           },
           "vocab": [
             {
-              "word": "express oneself",
-              "pos": "v",
-              "vi": "thể hiện bản thân"
+              "term": "express oneself (v)",
+              "meaning": "thể hiện bản thân"
             },
             {
-              "word": "identity",
-              "pos": "n",
-              "vi": "bản sắc, cá tính"
+              "term": "identity (n)",
+              "meaning": "bản sắc, cá tính"
             }
           ]
         }
@@ -1848,14 +1780,12 @@
           },
           "vocab": [
             {
-              "word": "residence",
-              "pos": "n",
-              "vi": "nơi cư trú, nhà ở"
+              "term": "residence (n)",
+              "meaning": "nơi cư trú, nhà ở"
             },
             {
-              "word": "availability",
-              "pos": "n",
-              "vi": "sự sẵn sàng, thời gian rảnh"
+              "term": "availability (n)",
+              "meaning": "sự sẵn sàng, thời gian rảnh"
             }
           ]
         },
@@ -1900,14 +1830,12 @@
           },
           "vocab": [
             {
-              "word": "carrier",
-              "pos": "n",
-              "vi": "đơn vị vận chuyển"
+              "term": "carrier (n)",
+              "meaning": "đơn vị vận chuyển"
             },
             {
-              "word": "convenient",
-              "pos": "adj",
-              "vi": "thuận tiện"
+              "term": "convenient (adj)",
+              "meaning": "thuận tiện"
             }
           ]
         },
@@ -1952,9 +1880,8 @@
           },
           "vocab": [
             {
-              "word": "arrange",
-              "pos": "v",
-              "vi": "sắp xếp, thu xếp"
+              "term": "arrange (v)",
+              "meaning": "sắp xếp, thu xếp"
             }
           ]
         },
@@ -1999,14 +1926,12 @@
           },
           "vocab": [
             {
-              "word": "packing materials",
-              "pos": "n",
-              "vi": "vật liệu đóng gói"
+              "term": "packing materials (n)",
+              "meaning": "vật liệu đóng gói"
             },
             {
-              "word": "assembly",
-              "pos": "n",
-              "vi": "việc lắp ráp"
+              "term": "assembly (n)",
+              "meaning": "việc lắp ráp"
             }
           ]
         }
@@ -2085,14 +2010,12 @@
           },
           "vocab": [
             {
-              "word": "process",
-              "pos": "v",
-              "vi": "xử lý"
+              "term": "process (v)",
+              "meaning": "xử lý"
             },
             {
-              "word": "subscription",
-              "pos": "n",
-              "vi": "gói đăng ký dài hạn"
+              "term": "subscription (n)",
+              "meaning": "gói đăng ký dài hạn"
             }
           ]
         },
@@ -2137,9 +2060,8 @@
           },
           "vocab": [
             {
-              "word": "print edition",
-              "pos": "n",
-              "vi": "ấn bản in"
+              "term": "print edition (n)",
+              "meaning": "ấn bản in"
             }
           ]
         },
@@ -2184,14 +2106,12 @@
           },
           "vocab": [
             {
-              "word": "publication",
-              "pos": "n",
-              "vi": "ấn phẩm"
+              "term": "publication (n)",
+              "meaning": "ấn phẩm"
             },
             {
-              "word": "journal",
-              "pos": "n",
-              "vi": "tạp chí chuyên ngành"
+              "term": "journal (n)",
+              "meaning": "tạp chí chuyên ngành"
             }
           ]
         },
@@ -2236,9 +2156,8 @@
           },
           "vocab": [
             {
-              "word": "checkout",
-              "pos": "n",
-              "vi": "bước thanh toán"
+              "term": "checkout (n)",
+              "meaning": "bước thanh toán"
             }
           ]
         }
@@ -2301,14 +2220,12 @@
           },
           "vocab": [
             {
-              "word": "thermometer",
-              "pos": "n",
-              "vi": "nhiệt kế"
+              "term": "thermometer (n)",
+              "meaning": "nhiệt kế"
             },
             {
-              "word": "range from ... to ...",
-              "pos": "v",
-              "vi": "dao động từ ... đến ..."
+              "term": "range from ... to ... (v)",
+              "meaning": "dao động từ ... đến ..."
             }
           ]
         },
@@ -2353,14 +2270,12 @@
           },
           "vocab": [
             {
-              "word": "placement",
-              "pos": "n",
-              "vi": "vị trí đặt, sự sắp đặt"
+              "term": "placement (n)",
+              "meaning": "vị trí đặt, sự sắp đặt"
             },
             {
-              "word": "in compliance",
-              "pos": "prep",
-              "vi": "tuân thủ quy định"
+              "term": "in compliance (prep)",
+              "meaning": "tuân thủ quy định"
             }
           ]
         },
@@ -2405,9 +2320,8 @@
           },
           "vocab": [
             {
-              "word": "typically",
-              "pos": "adv",
-              "vi": "thông thường, điển hình"
+              "term": "typically (adv)",
+              "meaning": "thông thường, điển hình"
             }
           ]
         },
@@ -2452,9 +2366,8 @@
           },
           "vocab": [
             {
-              "word": "easily seen",
-              "pos": "adj",
-              "vi": "dễ dàng nhìn thấy"
+              "term": "easily seen (adj)",
+              "meaning": "dễ dàng nhìn thấy"
             }
           ]
         }
@@ -2532,14 +2445,12 @@
           },
           "vocab": [
             {
-              "word": "password recovery",
-              "pos": "n",
-              "vi": "khôi phục mật khẩu"
+              "term": "password recovery (n)",
+              "meaning": "khôi phục mật khẩu"
             },
             {
-              "word": "initiate",
-              "pos": "v",
-              "vi": "khởi xướng, thực hiện"
+              "term": "initiate (v)",
+              "meaning": "khởi xướng, thực hiện"
             }
           ]
         },
@@ -2585,9 +2496,8 @@
           },
           "vocab": [
             {
-              "word": "two-step verification",
-              "pos": "n",
-              "vi": "xác minh hai bước"
+              "term": "two-step verification (n)",
+              "meaning": "xác minh hai bước"
             }
           ]
         }
@@ -2667,14 +2577,12 @@
           },
           "vocab": [
             {
-              "word": "window",
-              "pos": "n",
-              "vi": "khung giờ, khoảng thời gian"
+              "term": "window (n)",
+              "meaning": "khung giờ, khoảng thời gian"
             },
             {
-              "word": "modem",
-              "pos": "n",
-              "vi": "thiết bị điều giải mạng"
+              "term": "modem (n)",
+              "meaning": "thiết bị điều giải mạng"
             }
           ]
         },
@@ -2720,9 +2628,8 @@
           },
           "vocab": [
             {
-              "word": "representative",
-              "pos": "n",
-              "vi": "người đại diện, nhân viên"
+              "term": "representative (n)",
+              "meaning": "người đại diện, nhân viên"
             }
           ]
         }
@@ -2794,14 +2701,12 @@
           },
           "vocab": [
             {
-              "word": "verify",
-              "pos": "v",
-              "vi": "xác minh"
+              "term": "verify (v)",
+              "meaning": "xác minh"
             },
             {
-              "word": "set form",
-              "pos": "n",
-              "vi": "mẫu đơn cố định"
+              "term": "set form (n)",
+              "meaning": "mẫu đơn cố định"
             }
           ]
         },
@@ -2847,9 +2752,8 @@
           },
           "vocab": [
             {
-              "word": "venue / Web site",
-              "pos": "n",
-              "vi": "trang web"
+              "term": "venue / Web site (n)",
+              "meaning": "trang web"
             }
           ]
         }
@@ -2929,14 +2833,12 @@
           },
           "vocab": [
             {
-              "word": "entry-level",
-              "pos": "adj",
-              "vi": "cấp độ mới vào nghề"
+              "term": "entry-level (adj)",
+              "meaning": "cấp độ mới vào nghề"
             },
             {
-              "word": "job lead",
-              "pos": "n",
-              "vi": "manh mối/cơ hội việc làm"
+              "term": "job lead (n)",
+              "meaning": "manh mối/cơ hội việc làm"
             }
           ]
         },
@@ -2982,9 +2884,8 @@
           },
           "vocab": [
             {
-              "word": "mock interview",
-              "pos": "n",
-              "vi": "buổi phỏng vấn thử"
+              "term": "mock interview (n)",
+              "meaning": "buổi phỏng vấn thử"
             }
           ]
         },
@@ -3030,9 +2931,8 @@
           },
           "vocab": [
             {
-              "word": "virtual",
-              "pos": "adj",
-              "vi": "trực tuyến, ảo"
+              "term": "virtual (adj)",
+              "meaning": "trực tuyến, ảo"
             }
           ]
         }
@@ -3104,9 +3004,8 @@
           },
           "vocab": [
             {
-              "word": "activity complex",
-              "pos": "n",
-              "vi": "khu phức hợp hoạt động"
+              "term": "activity complex (n)",
+              "meaning": "khu phức hợp hoạt động"
             }
           ]
         },
@@ -3152,9 +3051,8 @@
           },
           "vocab": [
             {
-              "word": "open house",
-              "pos": "n",
-              "vi": "buổi mở cửa tham quan tự do"
+              "term": "open house (n)",
+              "meaning": "buổi mở cửa tham quan tự do"
             }
           ]
         },
@@ -3200,14 +3098,12 @@
           },
           "vocab": [
             {
-              "word": "prioritize",
-              "pos": "v",
-              "vi": "ưu tiên"
+              "term": "prioritize (v)",
+              "meaning": "ưu tiên"
             },
             {
-              "word": "conserve",
-              "pos": "v",
-              "vi": "bảo tồn, tiết kiệm"
+              "term": "conserve (v)",
+              "meaning": "bảo tồn, tiết kiệm"
             }
           ]
         }
@@ -3287,14 +3183,12 @@
           },
           "vocab": [
             {
-              "word": "estimate",
-              "pos": "n",
-              "vi": "bảng dự toán, báo giá"
+              "term": "estimate (n)",
+              "meaning": "bảng dự toán, báo giá"
             },
             {
-              "word": "bid",
-              "pos": "n",
-              "vi": "hồ sơ dự thầu"
+              "term": "bid (n)",
+              "meaning": "hồ sơ dự thầu"
             }
           ]
         },
@@ -3340,9 +3234,8 @@
           },
           "vocab": [
             {
-              "word": "sign off on",
-              "pos": "v",
-              "vi": "ký duyệt, phê chuẩn"
+              "term": "sign off on (v)",
+              "meaning": "ký duyệt, phê chuẩn"
             }
           ]
         }
@@ -3426,14 +3319,12 @@
           },
           "vocab": [
             {
-              "word": "compensate",
-              "pos": "v",
-              "vi": "trả thù lao, đền bù"
+              "term": "compensate (v)",
+              "meaning": "trả thù lao, đền bù"
             },
             {
-              "word": "rate of pay",
-              "pos": "n",
-              "vi": "mức lương/thù lao"
+              "term": "rate of pay (n)",
+              "meaning": "mức lương/thù lao"
             }
           ]
         },
@@ -3479,9 +3370,8 @@
           },
           "vocab": [
             {
-              "word": "interact with",
-              "pos": "v",
-              "vi": "tương tác, giao tiếp với"
+              "term": "interact with (v)",
+              "meaning": "tương tác, giao tiếp với"
             }
           ]
         },
@@ -3527,9 +3417,8 @@
           },
           "vocab": [
             {
-              "word": "pre-election",
-              "pos": "adj",
-              "vi": "trước/tiền bầu cử"
+              "term": "pre-election (adj)",
+              "meaning": "trước/tiền bầu cử"
             }
           ]
         }
@@ -3609,9 +3498,8 @@
           },
           "vocab": [
             {
-              "word": "enroll in",
-              "pos": "v",
-              "vi": "đăng ký tham gia"
+              "term": "enroll in (v)",
+              "meaning": "đăng ký tham gia"
             }
           ]
         },
@@ -3657,9 +3545,8 @@
           },
           "vocab": [
             {
-              "word": "transaction",
-              "pos": "n",
-              "vi": "giao dịch"
+              "term": "transaction (n)",
+              "meaning": "giao dịch"
             }
           ]
         },
@@ -3705,9 +3592,8 @@
           },
           "vocab": [
             {
-              "word": "identification file",
-              "pos": "n",
-              "vi": "tệp dữ liệu nhận diện"
+              "term": "identification file (n)",
+              "meaning": "tệp dữ liệu nhận diện"
             }
           ]
         },
@@ -3753,9 +3639,8 @@
           },
           "vocab": [
             {
-              "word": "numerous",
-              "pos": "adj",
-              "vi": "nhiều"
+              "term": "numerous (adj)",
+              "meaning": "nhiều"
             }
           ]
         }
@@ -3827,9 +3712,8 @@
           },
           "vocab": [
             {
-              "word": "exclude",
-              "pos": "v",
-              "vi": "không bao gồm, loại trừ"
+              "term": "exclude (v)",
+              "meaning": "không bao gồm, loại trừ"
             }
           ]
         },
@@ -3875,14 +3759,12 @@
           },
           "vocab": [
             {
-              "word": "executive",
-              "pos": "n",
-              "vi": "nhà điều hành cấp cao"
+              "term": "executive (n)",
+              "meaning": "nhà điều hành cấp cao"
             },
             {
-              "word": "governance",
-              "pos": "n",
-              "vi": "sự quản trị"
+              "term": "governance (n)",
+              "meaning": "sự quản trị"
             }
           ]
         },
@@ -3928,14 +3810,12 @@
           },
           "vocab": [
             {
-              "word": "commerce",
-              "pos": "n",
-              "vi": "thương mại"
+              "term": "commerce (n)",
+              "meaning": "thương mại"
             },
             {
-              "word": "memoir",
-              "pos": "n",
-              "vi": "hồi ký"
+              "term": "memoir (n)",
+              "meaning": "hồi ký"
             }
           ]
         },
@@ -3981,9 +3861,8 @@
           },
           "vocab": [
             {
-              "word": "archival",
-              "pos": "adj",
-              "vi": "thuộc lưu trữ, tư liệu lịch sử"
+              "term": "archival (adj)",
+              "meaning": "thuộc lưu trữ, tư liệu lịch sử"
             }
           ]
         }
@@ -4059,9 +3938,8 @@
           },
           "vocab": [
             {
-              "word": "family physician",
-              "pos": "n",
-              "vi": "bác sĩ gia đình"
+              "term": "family physician (n)",
+              "meaning": "bác sĩ gia đình"
             }
           ]
         },
@@ -4107,9 +3985,8 @@
           },
           "vocab": [
             {
-              "word": "where do we stand",
-              "pos": "phrase",
-              "vi": "tình hình/tiến độ của chúng ta đến đâu rồi"
+              "term": "where do we stand (phrase)",
+              "meaning": "tình hình/tiến độ của chúng ta đến đâu rồi"
             }
           ]
         },
@@ -4155,9 +4032,8 @@
           },
           "vocab": [
             {
-              "word": "shuttle",
-              "pos": "n",
-              "vi": "xe trung chuyển"
+              "term": "shuttle (n)",
+              "meaning": "xe trung chuyển"
             }
           ]
         },
@@ -4203,9 +4079,8 @@
           },
           "vocab": [
             {
-              "word": "prepaid card",
-              "pos": "n",
-              "vi": "thẻ trả trước"
+              "term": "prepaid card (n)",
+              "meaning": "thẻ trả trước"
             }
           ]
         }
@@ -4291,14 +4166,12 @@
           },
           "vocab": [
             {
-              "word": "grazing pasture",
-              "pos": "n",
-              "vi": "đồng cỏ chăn thả"
+              "term": "grazing pasture (n)",
+              "meaning": "đồng cỏ chăn thả"
             },
             {
-              "word": "boarding",
-              "pos": "n",
-              "vi": "dịch vụ trông giữ (vật nuôi)"
+              "term": "boarding (n)",
+              "meaning": "dịch vụ trông giữ (vật nuôi)"
             }
           ]
         },
@@ -4344,9 +4217,8 @@
           },
           "vocab": [
             {
-              "word": "facility",
-              "pos": "n",
-              "vi": "cơ sở, trung tâm"
+              "term": "facility (n)",
+              "meaning": "cơ sở, trung tâm"
             }
           ]
         },
@@ -4392,9 +4264,8 @@
           },
           "vocab": [
             {
-              "word": "edition",
-              "pos": "n",
-              "vi": "ấn bản, số báo"
+              "term": "edition (n)",
+              "meaning": "ấn bản, số báo"
             }
           ]
         },
@@ -4440,9 +4311,8 @@
           },
           "vocab": [
             {
-              "word": "clinic",
-              "pos": "n",
-              "vi": "phòng khám"
+              "term": "clinic (n)",
+              "meaning": "phòng khám"
             }
           ]
         },
@@ -4488,9 +4358,8 @@
           },
           "vocab": [
             {
-              "word": "upon request",
-              "pos": "prep",
-              "vi": "khi được yêu cầu"
+              "term": "upon request (prep)",
+              "meaning": "khi được yêu cầu"
             }
           ]
         }
@@ -4586,9 +4455,8 @@
           },
           "vocab": [
             {
-              "word": "callout",
-              "pos": "n",
-              "vi": "lời kêu gọi, thông báo mời"
+              "term": "callout (n)",
+              "meaning": "lời kêu gọi, thông báo mời"
             }
           ]
         },
@@ -4634,9 +4502,8 @@
           },
           "vocab": [
             {
-              "word": "tend",
-              "pos": "v",
-              "vi": "chăm sóc (cây cối, vườn)"
+              "term": "tend (v)",
+              "meaning": "chăm sóc (cây cối, vườn)"
             }
           ]
         },
@@ -4682,9 +4549,8 @@
           },
           "vocab": [
             {
-              "word": "cautious",
-              "pos": "adj",
-              "vi": "thận trọng"
+              "term": "cautious (adj)",
+              "meaning": "thận trọng"
             }
           ]
         },
@@ -4730,9 +4596,8 @@
           },
           "vocab": [
             {
-              "word": "stop by",
-              "pos": "v",
-              "vi": "ghé qua"
+              "term": "stop by (v)",
+              "meaning": "ghé qua"
             }
           ]
         },
@@ -4778,14 +4643,12 @@
           },
           "vocab": [
             {
-              "word": "seedling",
-              "pos": "n",
-              "vi": "cây giống, cây con"
+              "term": "seedling (n)",
+              "meaning": "cây giống, cây con"
             },
             {
-              "word": "wholesale price",
-              "pos": "n",
-              "vi": "giá bán buôn"
+              "term": "wholesale price (n)",
+              "meaning": "giá bán buôn"
             }
           ]
         }
@@ -4887,9 +4750,8 @@
           },
           "vocab": [
             {
-              "word": "dramatic increase",
-              "pos": "n",
-              "vi": "sự gia tăng mạnh mẽ/đột biến"
+              "term": "dramatic increase (n)",
+              "meaning": "sự gia tăng mạnh mẽ/đột biến"
             }
           ]
         },
@@ -4935,9 +4797,8 @@
           },
           "vocab": [
             {
-              "word": "booked solid",
-              "pos": "adj",
-              "vi": "kín lịch hoàn toàn"
+              "term": "booked solid (adj)",
+              "meaning": "kín lịch hoàn toàn"
             }
           ]
         },
@@ -4983,9 +4844,8 @@
           },
           "vocab": [
             {
-              "word": "unexpected cancellation",
-              "pos": "n",
-              "vi": "sự hủy lịch bất ngờ"
+              "term": "unexpected cancellation (n)",
+              "meaning": "sự hủy lịch bất ngờ"
             }
           ]
         },
@@ -5031,9 +4891,8 @@
           },
           "vocab": [
             {
-              "word": "internal component",
-              "pos": "n",
-              "vi": "linh kiện bên trong"
+              "term": "internal component (n)",
+              "meaning": "linh kiện bên trong"
             }
           ]
         },
@@ -5079,9 +4938,8 @@
           },
           "vocab": [
             {
-              "word": "fully functional",
-              "pos": "adj",
-              "vi": "hoạt động hoàn toàn bình thường"
+              "term": "fully functional (adj)",
+              "meaning": "hoạt động hoàn toàn bình thường"
             }
           ]
         }
@@ -5194,9 +5052,8 @@
           },
           "vocab": [
             {
-              "word": "instruction",
-              "pos": "n",
-              "vi": "sự giảng dạy, khóa học"
+              "term": "instruction (n)",
+              "meaning": "sự giảng dạy, khóa học"
             }
           ]
         },
@@ -5242,9 +5099,8 @@
           },
           "vocab": [
             {
-              "word": "renovate",
-              "pos": "v",
-              "vi": "cải tạo, nâng cấp"
+              "term": "renovate (v)",
+              "meaning": "cải tạo, nâng cấp"
             }
           ]
         },
@@ -5290,9 +5146,8 @@
           },
           "vocab": [
             {
-              "word": "display sample",
-              "pos": "n",
-              "vi": "mẫu trưng bày"
+              "term": "display sample (n)",
+              "meaning": "mẫu trưng bày"
             }
           ]
         },
@@ -5338,9 +5193,8 @@
           },
           "vocab": [
             {
-              "word": "latter",
-              "pos": "pron",
-              "vi": "cái/phương án sau"
+              "term": "latter (pron)",
+              "meaning": "cái/phương án sau"
             }
           ]
         },
@@ -5386,9 +5240,8 @@
           },
           "vocab": [
             {
-              "word": "maintenance plan",
-              "pos": "n",
-              "vi": "gói bảo trì"
+              "term": "maintenance plan (n)",
+              "meaning": "gói bảo trì"
             }
           ]
         }
@@ -5514,14 +5367,12 @@
           },
           "vocab": [
             {
-              "word": "fee schedule",
-              "pos": "n",
-              "vi": "biểu phí"
+              "term": "fee schedule (n)",
+              "meaning": "biểu phí"
             },
             {
-              "word": "invoice",
-              "pos": "n",
-              "vi": "hóa đơn"
+              "term": "invoice (n)",
+              "meaning": "hóa đơn"
             }
           ]
         },
@@ -5567,9 +5418,8 @@
           },
           "vocab": [
             {
-              "word": "expertise",
-              "pos": "n",
-              "vi": "chuyên môn"
+              "term": "expertise (n)",
+              "meaning": "chuyên môn"
             }
           ]
         },
@@ -5615,9 +5465,8 @@
           },
           "vocab": [
             {
-              "word": "duration",
-              "pos": "n",
-              "vi": "thời lượng"
+              "term": "duration (n)",
+              "meaning": "thời lượng"
             }
           ]
         },
@@ -5663,9 +5512,8 @@
           },
           "vocab": [
             {
-              "word": "bookkeeper",
-              "pos": "n",
-              "vi": "nhân viên kế toán, giữ sổ sách"
+              "term": "bookkeeper (n)",
+              "meaning": "nhân viên kế toán, giữ sổ sách"
             }
           ]
         },
@@ -5711,14 +5559,12 @@
           },
           "vocab": [
             {
-              "word": "neglect to do",
-              "pos": "v",
-              "vi": "quên, bỏ sót việc gì"
+              "term": "neglect to do (v)",
+              "meaning": "quên, bỏ sót việc gì"
             },
             {
-              "word": "curriculum",
-              "pos": "n",
-              "vi": "chương trình giảng dạy, giáo trình"
+              "term": "curriculum (n)",
+              "meaning": "chương trình giảng dạy, giáo trình"
             }
           ]
         }

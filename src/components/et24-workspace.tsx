@@ -98,6 +98,8 @@ export function Et24Workspace({
     setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
   };
 
+  const hasAnyAnswer = Object.keys(answers).length > 0;
+
   useEffect(() => {
     syncToolbarScroll();
     const el = toolbarScrollRef.current;
@@ -109,7 +111,7 @@ export function Et24Workspace({
       ro?.disconnect();
       window.removeEventListener("resize", syncToolbarScroll);
     };
-  }, [contentWidth, mode, submitted, answeredCount, isFullscreen]);
+  }, [contentWidth, mode, submitted, hasAnyAnswer, isFullscreen]);
 
   const handleToolbarMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
