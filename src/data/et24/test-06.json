@@ -1570,10 +1570,8 @@
       "startNo": 131,
       "endNo": 134,
       "part": 6,
-      "passageType": "advertisement",
-      "header": {
-        "title": "Estella Guitar Lessons: Play with the Best"
-      },
+      "passageType": "part6",
+      "header": "Questions 131-134 refer to the following advertisement.",
       "enParagraphs": [
         "Estella Guitar Lessons: Play with the Best",
         "Whether you play acoustic guitar ---(131)--- electric, taking lessons with an Estella Guitar teacher is the best way to improve your ability. With years of experience crafting playing techniques, ---(132)--- qualified instructors can tailor lessons to focus on the skills you want to fine-tune. Receive a customized learning plan to set goals and overcome the challenges that cause many players to get discouraged. ---(133)---. An Estella Guitar teacher will help boost your confidence.",
@@ -1800,10 +1798,8 @@
       "startNo": 135,
       "endNo": 138,
       "part": 6,
-      "passageType": "notice",
-      "header": {
-        "title": "Vernico Furniture Delivery Information"
-      },
+      "passageType": "part6",
+      "header": "Questions 135-138 refer to the following notice.",
       "enParagraphs": [
         "In-home delivery takes approximately one week after an order is shipped from our warehouse. The actual time may vary based on the location of your ---(135)--- and your availability for accepting the item. Vernico Furniture will work with a carrier ---(136)--- an appointment that is convenient for you. Typical hours are Monday through Friday between 8 A.M. and 5 P.M., ---(137)--- evening appointments can often be arranged. Upon arrival at your home, the item will be placed in the location you desire. ---(138)---. Assembly is included as well."
       ],
@@ -2021,13 +2017,8 @@
       "startNo": 139,
       "endNo": 142,
       "part": 6,
-      "passageType": "email",
-      "header": {
-        "to": "Thao Pham <thaopham@amail.com>",
-        "from": "Leena Montoya <lmontoya@academemedia.com>",
-        "date": "April 17",
-        "subject": "Subscription"
-      },
+      "passageType": "part6",
+      "header": "Questions 139-142 refer to the following e-mail.",
       "enParagraphs": [
         "To: Thao Pham <thaopham@amail.com>",
         "From: Leena Montoya <lmontoya@academemedia.com>",
@@ -2258,10 +2249,8 @@
       "startNo": 143,
       "endNo": 146,
       "part": 6,
-      "passageType": "memo",
-      "header": {
-        "title": "Commercial Kitchen Refrigerator Guidelines"
-      },
+      "passageType": "part6",
+      "header": "Questions 143-146 refer to the following memo.",
       "enParagraphs": [
         "In a commercial kitchen, all refrigerators are required to have a thermometer that ---(143)--- from 0°F (-18°C) to 220°F (104°C). To prevent the growth of bacteria, refrigerated foods must be stored at 41°F (5°C) or below. The head chef is responsible for checking these thermometers throughout the day to ensure that the kitchen is in compliance at all times.",
         "Also important to consider is ---(144)---. Thermometers should always be located in the warmest spot in the refrigerator. ---(145)---. This location is also appropriate because it allows the thermometer to be easily ---(146)--- as soon as the door is opened."
@@ -2478,13 +2467,8 @@
       "startNo": 147,
       "endNo": 148,
       "part": 7,
-      "passageType": "email",
-      "header": {
-        "to": "<m_castillo@rapidonet.com.ph>",
-        "from": "<no-reply@rapidonet.com.ph>",
-        "date": "19 June",
-        "subject": "Rapido Net"
-      },
+      "passageType": "single",
+      "header": "Questions 147-148 refer to the following e-mail.",
       "enParagraphs": [
         "To: <m_castillo@rapidonet.com.ph>",
         "From: <no-reply@rapidonet.com.ph>",
@@ -2536,12 +2520,6 @@
           "answer": "C",
           "explanation": "E-mail thông báo câu hỏi bí mật để khôi phục mật khẩu vừa được cập nhật lúc 3:16 chiều hôm nay — tức xác nhận một thay đổi đã diễn ra trên tài khoản.",
           "category": "p7-main-idea",
-          "optVi": [
-            "Chào mừng người dùng mới đến với Rapido Net",
-            "Nhắc người dùng về mật khẩu bị quên",
-            "Xác nhận rằng một thay đổi đã được thực hiện đối với tài khoản của người dùng",
-            "Thông báo cho người dùng về các chính sách mới của công ty"
-          ],
           "clue": [
             "Your secret-question option for password recovery was updated at 3:16 P.M. today."
           ],
@@ -2595,12 +2573,6 @@
           "answer": "B",
           "explanation": "Đoạn thứ hai viết: \"Make the process even more secure by setting up two-step verification\" -> cung cấp bảo mật bổ sung qua xác minh hai bước.",
           "category": "p7-detail-paraphrase",
-          "optVi": [
-            "Họ cung cấp tốc độ Internet nhanh hơn đối thủ cạnh tranh.",
-            "Họ cung cấp bảo mật bổ sung thông qua xác minh hai bước.",
-            "Họ tự động tạo mật khẩu phức tạp cho khách hàng.",
-            "Họ đã tăng phí sử dụng hàng tháng."
-          ],
           "clue": [
             "Make the process even more secure by setting up two-step verification."
           ],
@@ -2626,13 +2598,8 @@
       "startNo": 149,
       "endNo": 150,
       "part": 7,
-      "passageType": "email",
-      "header": {
-        "to": "<Iduberville@futuremail.co.uk>",
-        "from": "<support@globaltech.co.uk>",
-        "date": "23 March",
-        "subject": "Residential service"
-      },
+      "passageType": "single",
+      "header": "Questions 149-150 refer to the following e-mail.",
       "enParagraphs": [
         "To: <Iduberville@futuremail.co.uk>",
         "From: <support@globaltech.co.uk>",
@@ -2688,12 +2655,6 @@
           "answer": "D",
           "explanation": "Công ty đến lắp đặt một \"Global Tech modem\" tại nhà và mở đầu có tiêu đề \"Residential service\" -> dịch vụ truy cập Internet.",
           "category": "p7-inference",
-          "optVi": [
-            "Lắp đặt cửa sổ",
-            "Dọn dẹp nhà cửa",
-            "Trải thảm kín sàn",
-            "Truy cập Internet"
-          ],
           "clue": [
             "install a Global Tech modem at your home"
           ],
@@ -2747,12 +2708,6 @@
           "answer": "C",
           "explanation": "Cô Duberville đặt lịch hẹn để nhân viên của Global Tech đến lắp modem tại nhà (\"one of our representatives to install a Global Tech modem at your home\").",
           "category": "p7-detail-paraphrase",
-          "optVi": [
-            "Cô ấy sẽ nhận thiết bị tại một văn phòng.",
-            "Cô ấy sẽ nhận một chiếc điện thoại di động Global Tech mới.",
-            "Cô ấy sẽ có nhân viên của Global Tech đến thăm.",
-            "Cô ấy sẽ được gửi e-mail khảo sát mức độ hài lòng."
-          ],
           "clue": [
             "one of our representatives to install a Global Tech modem at your home"
           ],
@@ -2778,10 +2733,8 @@
       "startNo": 151,
       "endNo": 152,
       "part": 7,
-      "passageType": "chat",
-      "header": {
-        "title": "Online Chat"
-      },
+      "passageType": "single",
+      "header": "Questions 151-152 refer to the following text-message chain.",
       "enParagraphs": [
         "Katrina Finton [1:46 P.M.] Hey, Steven. I am hoping to move into a new apartment soon, and the landlord requires a letter verifying my place of employment and my income. I have written up the letter. Would you be willing to sign it today as proof that I work here at Carrino Agency?",
         "Steven Khen [1:48 P.M.] Double-check with Ariana Seltzer first. The human resources department usually has a form they can provide for you.",
@@ -2829,12 +2782,6 @@
           "answer": "C",
           "explanation": "Ngay trước đó lúc 1:48, Steven khuyên \"Double-check with Ariana Seltzer first\" (Hãy hỏi Ariana Seltzer trước), nên \"I tried that\" nghĩa là cô đã liên hệ với cô Seltzer / bộ phận nhân sự rồi.",
           "category": "p7-inference",
-          "optVi": [
-            "Cô ấy đã ký hợp đồng thuê nhà.",
-            "Cô ấy đã nộp chứng minh thu nhập.",
-            "Cô ấy đã liên hệ với cô Seltzer.",
-            "Cô ấy đã điền vào một mẫu đơn."
-          ],
           "clue": [
             "Double-check with Ariana Seltzer first."
           ],
@@ -2888,12 +2835,6 @@
           "answer": "D",
           "explanation": "Steven hỏi: \"You already have all your designs for their Web site ready, right?\" -> cô Finton là nhà thiết kế Web.",
           "category": "p7-inference",
-          "optVi": [
-            "Quản lý căn hộ",
-            "Nhân viên hành chính văn phòng",
-            "Giám đốc nhân sự",
-            "Nhà thiết kế Web"
-          ],
           "clue": [
             "You already have all your designs for their Web site ready, right?"
           ],
@@ -2919,11 +2860,8 @@
       "startNo": 153,
       "endNo": 155,
       "part": 7,
-      "passageType": "webpage",
-      "header": {
-        "url": "http://www.marilisprofessionalcoaching.com",
-        "title": "Marilis Professional Coaching: January Events"
-      },
+      "passageType": "single",
+      "header": "Questions 153-155 refer to the following Web page.",
       "enParagraphs": [
         "http://www.marilisprofessionalcoaching.com",
         "Marilis Professional Coaching: January Events",
@@ -2979,12 +2917,6 @@
           "answer": "A",
           "explanation": "Trang web giới thiệu 3 buổi hướng dẫn tìm việc, tiếp thị bản thân và chiến lược phỏng vấn của Marilis Professional Coaching -> quảng bá dịch vụ hỗ trợ nghề nghiệp.",
           "category": "p7-main-idea",
-          "optVi": [
-            "Quảng bá các dịch vụ hỗ trợ nghề nghiệp",
-            "Thông báo hội chợ việc làm địa phương cho sinh viên mới tốt nghiệp",
-            "Quảng cáo các vị trí đang tuyển tại các công ty mạng xã hội",
-            "Mô tả các nghề nghiệp hấp dẫn trong lĩnh vực thiết kế và tạo lập Web"
-          ],
           "clue": [
             "Marilis Professional Coaching: January Events"
           ],
@@ -3038,12 +2970,6 @@
           "answer": "D",
           "explanation": "Buổi ngày 17 tháng 1 có nội dung: \"This session will be interactive, featuring mock interviews with attendees\" (phỏng vấn thử với người tham dự).",
           "category": "p7-detail-paraphrase",
-          "optVi": [
-            "Các công ty sẽ đăng cơ hội việc làm.",
-            "Nhà tuyển dụng sẽ đưa ra quyết định tuyển dụng.",
-            "Ứng viên xin việc sẽ tham dự phỏng vấn nhóm.",
-            "Người tham gia sẽ thực hành trả lời người phỏng vấn."
-          ],
           "clue": [
             "This session will be interactive, featuring mock interviews with attendees."
           ],
@@ -3092,12 +3018,6 @@
           "answer": "B",
           "explanation": "Dòng cuối cùng ghi rõ: \"Note that all January events are virtual.\" (tất cả sự kiện tháng Giêng đều trực tuyến).",
           "category": "p7-detail-paraphrase",
-          "optVi": [
-            "Chúng diễn ra mỗi tháng.",
-            "Chúng diễn ra trực tuyến.",
-            "Chúng dành cho các chuyên gia cấp cao.",
-            "Chúng hoàn toàn miễn phí."
-          ],
           "clue": [
             "Note that all January events are virtual."
           ],
@@ -3123,11 +3043,8 @@
       "startNo": 156,
       "endNo": 158,
       "part": 7,
-      "passageType": "article",
-      "header": {
-        "title": "Eston Development Worth a Look",
-        "byline": "by Marcus Watanabe"
-      },
+      "passageType": "single",
+      "header": "Questions 156-158 refer to the following article.",
       "enParagraphs": [
         "Eston Development Worth a Look",
         "by Marcus Watanabe",
@@ -3175,12 +3092,6 @@
           "answer": "A",
           "explanation": "Bài viết mô tả: \"an activity complex that includes a gym, theater, and swimming pool\" (bao gồm phòng tập gym, rạp chiếu phim và bể bơi) -> có nhiều tiện ích đa dạng.",
           "category": "p7-detail-paraphrase",
-          "optVi": [
-            "Nó có nhiều tiện ích đáng mong muốn.",
-            "Nó hiện đang được xây dựng.",
-            "Nó có phí hội viên thấp.",
-            "Nó nằm ở quảng trường trung tâm."
-          ],
           "clue": [
             "an activity complex that includes a gym, theater, and swimming pool"
           ],
@@ -3229,12 +3140,6 @@
           "answer": "C",
           "explanation": "Bà Solomon nói: \"Once you visit, you'll realize...\" và đoạn cuối nêu nhà mẫu hiện mở cửa tham quan (\"Model homes are currently available for tours. Open houses take place...\").",
           "category": "p7-detail-paraphrase",
-          "optVi": [
-            "Bằng cách xem nhà mẫu trực tuyến",
-            "Bằng cách yêu cầu gửi tập sách giới thiệu",
-            "Bằng cách đến thăm khu dân cư",
-            "Bằng cách gọi điện cho một chủ nhà hiện tại"
-          ],
           "clue": [
             "Model homes are currently available for tours."
           ],
@@ -3283,12 +3188,6 @@
           "answer": "C",
           "explanation": "Câu trước [3] khen Homestead là \"a very attractive place to live\" (một nơi ở rất thu hút/đẹp), và ngay sau [3] chuyển sang khía cạnh bảo vệ môi trường và tiết kiệm năng lượng -> câu chuyển ý \"Tuy nhiên, Homestead không chỉ là một nơi đẹp mắt\" đặt ở [3] là hợp lý nhất.",
           "category": "p7-vocab-insert",
-          "optVi": [
-            "[1]",
-            "[2]",
-            "[3]",
-            "[4]"
-          ],
           "clue": [
             "creating a very attractive place to live. — [3] —. The planners have obviously prioritized the environment."
           ],
@@ -3319,13 +3218,8 @@
       "startNo": 159,
       "endNo": 160,
       "part": 7,
-      "passageType": "email",
-      "header": {
-        "from": "Stefan Fonsman <sfonsman@kaybunconstruction.ca>",
-        "to": "Rita Palore <rpalore@palorecement.ca>",
-        "subject": "Palore Cement",
-        "date": "March 2"
-      },
+      "passageType": "single",
+      "header": "Questions 159-160 refer to the following e-mail.",
       "enParagraphs": [
         "From: Stefan Fonsman <sfonsman@kaybunconstruction.ca>",
         "To: Rita Palore <rpalore@palorecement.ca>",
@@ -3381,12 +3275,6 @@
           "answer": "B",
           "explanation": "Câu mở đầu viết: \"Thank you for sending your estimate for the cement work...\" -> xác nhận đã nhận bảng dự toán.",
           "category": "p7-main-idea",
-          "optVi": [
-            "Giới thiệu một chủ sở hữu mới",
-            "Xác nhận đã nhận được bảng dự toán",
-            "Mời các thành viên trong nhóm đến buổi thuyết trình",
-            "Yêu cầu thêm thư giới thiệu công việc"
-          ],
           "clue": [
             "Thank you for sending your estimate for the cement work"
           ],
@@ -3440,12 +3328,6 @@
           "answer": "B",
           "explanation": "E-mail gửi ngày \"March 2\" và ông Fonsman viết \"I will be speaking with Ms. Cho about this tomorrow morning\" -> ngày mai là ngày 3 tháng 3.",
           "category": "p7-detail-paraphrase",
-          "optVi": [
-            "Ngày 2 tháng 3",
-            "Ngày 3 tháng 3",
-            "Ngày 4 tháng 3",
-            "Ngày 5 tháng 3"
-          ],
           "clue": [
             "Date: March 2"
           ],
@@ -3471,10 +3353,8 @@
       "startNo": 161,
       "endNo": 163,
       "part": 7,
-      "passageType": "announcement",
-      "header": {
-        "title": "City of Altamesa seeks election workers"
-      },
+      "passageType": "single",
+      "header": "Questions 161-163 refer to the following announcement.",
       "enParagraphs": [
         "City of Altamesa seeks election workers",
         "Who is qualified to be an election worker?",
@@ -3534,12 +3414,6 @@
           "answer": "A",
           "explanation": "Thông báo liệt kê mức trả công theo giờ cho từng chức danh: $18/hour, $20/hour, $22/hour.",
           "category": "p7-detail-paraphrase",
-          "optVi": [
-            "Mức thù lao/lương theo giờ",
-            "Địa điểm làm việc",
-            "Hạn chót nộp đơn",
-            "Giờ bắt đầu của buổi tập huấn"
-          ],
           "clue": [
             "Election Assistant, $18/hour | Election Clerk, $20/hour | Election Chief, $22/hour"
           ],
@@ -3593,12 +3467,6 @@
           "answer": "D",
           "explanation": "Mục Requirements có yêu cầu: \"Is comfortable interacting with the public\" (Thoải mái khi giao tiếp với công chúng) -> kỹ năng giao tiếp tốt.",
           "category": "p7-inference",
-          "optVi": [
-            "Sự quan tâm đến chính trị",
-            "Bằng tốt nghiệp trung học",
-            "Thẻ đăng ký cử tri",
-            "Kỹ năng giao tiếp tốt"
-          ],
           "clue": [
             "Is comfortable interacting with the public"
           ],
@@ -3647,12 +3515,6 @@
           "answer": "C",
           "explanation": "Thông báo viết: \"Workers must attend a four-hour pre-election training workshop on March 4\" -> bắt buộc cho tất cả nhân viên bầu cử.",
           "category": "p7-detail-paraphrase",
-          "optVi": [
-            "Nó được tổ chức ba lần một năm.",
-            "Nó được dẫn dắt bởi một quan chức bầu cử giàu kinh nghiệm.",
-            "Nó là bắt buộc đối với tất cả nhân viên bầu cử.",
-            "Nó có sẵn cả trực tuyến và trực tiếp."
-          ],
           "clue": [
             "Workers must attend a four-hour pre-election training workshop on March 4"
           ],
@@ -3678,13 +3540,8 @@
       "startNo": 164,
       "endNo": 167,
       "part": 7,
-      "passageType": "email",
-      "header": {
-        "to": "Jihyang Lee <jlee@myemail.com>",
-        "from": "Robert Wang <rwang@frontstreetbank.com>",
-        "date": "April 7",
-        "subject": "Is VIS for you?"
-      },
+      "passageType": "single",
+      "header": "Questions 164-167 refer to the following e-mail.",
       "enParagraphs": [
         "To: Jihyang Lee <jlee@myemail.com>",
         "From: Robert Wang <rwang@frontstreetbank.com>",
@@ -3740,12 +3597,6 @@
           "answer": "D",
           "explanation": "E-mail giới thiệu và khuyến khích khách hàng đăng ký Hệ thống Nhận diện Giọng nói (VIS) mới của Ngân hàng Front Street -> quảng bá một dịch vụ mới.",
           "category": "p7-main-idea",
-          "optVi": [
-            "Chào mừng một khách hàng mới",
-            "Báo cáo một lỗi tài khoản",
-            "Xác nhận phê duyệt khoản vay",
-            "Quảng bá một dịch vụ mới"
-          ],
           "clue": [
             "enroll in Front Street Bank's new Voice Identification System (VIS)"
           ],
@@ -3794,12 +3645,6 @@
           "answer": "A",
           "explanation": "E-mail nêu rõ VIS là cách \"access and control your bank accounts by phone\" bằng các khẩu lệnh giọng nói.",
           "category": "p7-detail-paraphrase",
-          "optVi": [
-            "Nó cung cấp quyền truy cập tài khoản bằng giọng nói.",
-            "Nó có thể được sử dụng tại nhiều tổ chức tài chính khác nhau.",
-            "Nó yêu cầu khách hàng trả một khoản phí.",
-            "Nó chỉ khả dụng trong những giờ quy định."
-          ],
           "clue": [
             "VIS is a fast, convenient, and secure way to access and control your bank accounts by phone."
           ],
@@ -3848,12 +3693,6 @@
           "answer": "B",
           "explanation": "Đoạn hai viết: \"simply call to have one of our customer-service representatives delete your identification file\" -> gọi điện thoại.",
           "category": "p7-detail-paraphrase",
-          "optVi": [
-            "Đến một chi nhánh ngân hàng địa phương",
-            "Thực hiện một cuộc gọi điện thoại",
-            "Điền vào một biểu mẫu trực tuyến",
-            "Gửi e-mail tới bộ phận dịch vụ khách hàng"
-          ],
           "clue": [
             "simply call to have one of our customer-service representatives delete your identification file"
           ],
@@ -3902,12 +3741,6 @@
           "answer": "A",
           "explanation": "Ngay sau [1] là câu \"For example, you can make a payment ... check your credit-card transactions ... transfer money...\" liệt kê hàng loạt tác vụ cụ thể -> câu \"You can perform numerous specific tasks.\" đặt ở [1] làm câu chủ đề trước \"For example\".",
           "category": "p7-vocab-insert",
-          "optVi": [
-            "[1]",
-            "[2]",
-            "[3]",
-            "[4]"
-          ],
           "clue": [
             "— [1] —. For example, you can make a payment on a Front Street Bank loan"
           ],
@@ -3933,10 +3766,8 @@
       "startNo": 168,
       "endNo": 171,
       "part": 7,
-      "passageType": "advertisement",
-      "header": {
-        "title": "Thumbnail Publishing Ltd."
-      },
+      "passageType": "single",
+      "header": "Questions 168-171 refer to the following advertisement.",
       "enParagraphs": [
         "Thumbnail Publishing Ltd.",
         "Four new titles in the Enterprise series have just been released. Buy one, get one 50 percent off when you purchase from our Web site by November 30 (excludes shipping). Order your copies today!",
@@ -3984,12 +3815,6 @@
           "answer": "B",
           "explanation": "Quảng cáo viết: \"Buy one, get one 50 percent off when you purchase from our Web site by November 30\" -> giảm giá khi mua hai cuốn trực tuyến.",
           "category": "p7-detail-paraphrase",
-          "optVi": [
-            "Phiếu giảm giá cho sách của một tác giả cụ thể",
-            "Giảm giá khi đặt mua hai cuốn sách trực tuyến",
-            "Giảm giá phí vận chuyển",
-            "Một bản danh mục miễn phí của nhà xuất bản"
-          ],
           "clue": [
             "Buy one, get one 50 percent off when you purchase from our Web site"
           ],
@@ -4038,12 +3863,6 @@
           "answer": "D",
           "explanation": "Mô tả sách Maestro gọi ông là \"famous executive Haruto Yamada\" -> nhà điều hành / nhà lãnh đạo công ty.",
           "category": "p7-detail-paraphrase",
-          "optVi": [
-            "Một đặc vụ chính phủ",
-            "Một cố vấn nghề nghiệp",
-            "Một tác giả viết tiểu sử",
-            "Một nhà lãnh đạo công ty"
-          ],
           "clue": [
             "A biography of famous executive Haruto Yamada"
           ],
@@ -4097,12 +3916,6 @@
           "answer": "C",
           "explanation": "Cả 4 cuốn đều thuộc bộ Enterprise và xoay quanh kinh doanh/thương mại: \"business governance\", \"Commerce / trade company\", \"business administration\", \"trade commissioner\".",
           "category": "p7-detail-paraphrase",
-          "optVi": [
-            "Chúng được viết bởi cùng một tác giả.",
-            "Chúng có thể được đọc ở định dạng kỹ thuật số.",
-            "Chúng tập trung vào các chủ đề kinh doanh.",
-            "Chúng đã được dịch sang nhiều ngôn ngữ."
-          ],
           "clue": [
             "business governance"
           ],
@@ -4156,12 +3969,6 @@
           "answer": "C",
           "explanation": "Cuốn The Connections Unseen mô tả: \"A collection of transcribed lectures and archival photos...\" -> có ảnh tư liệu lịch sử.",
           "category": "p7-detail-paraphrase",
-          "optVi": [
-            "Maestro",
-            "Working Under Moonbeams",
-            "The Connections Unseen",
-            "Flashback"
-          ],
           "clue": [
             "The Connections Unseen by Mai Quang Vinh — A collection of transcribed lectures and archival photos"
           ],
@@ -4187,10 +3994,8 @@
       "startNo": 172,
       "endNo": 175,
       "part": 7,
-      "passageType": "chat",
-      "header": {
-        "title": "Online Chat"
-      },
+      "passageType": "single",
+      "header": "Questions 172-175 refer to the following online chat discussion.",
       "enParagraphs": [
         "Priyanka Kapoor [9:41 A.M.] We need to talk about the upcoming family physicians conference in London. Where do we stand?",
         "Alonso Gonzalez [9:44 A.M.] I've already purchased airline tickets for all of us.",
@@ -4242,12 +4047,6 @@
           "answer": "B",
           "explanation": "Họ chuẩn bị đi dự \"family physicians conference\" (hội nghị bác sĩ gia đình) -> làm việc tại một cơ sở/phòng khám y tế.",
           "category": "p7-inference",
-          "optVi": [
-            "Tại một công ty du lịch",
-            "Tại một phòng khám/văn phòng y tế",
-            "Tại một công ty vận tải",
-            "Tại một công ty viễn thông"
-          ],
           "clue": [
             "the upcoming family physicians conference in London"
           ],
@@ -4296,12 +4095,6 @@
           "answer": "A",
           "explanation": "Ngay sau câu hỏi \"Where do we stand?\", Alonso trả lời về vé máy bay và Priyanka nói tiếp về xe đưa đón, điện thoại -> cô đang hỏi cập nhật tiến độ chuẩn bị cho chuyến đi.",
           "category": "p7-inference",
-          "optVi": [
-            "Cô ấy đang yêu cầu cập nhật về việc chuẩn bị cho chuyến đi.",
-            "Cô ấy muốn đánh giá sự quan tâm của đồng nghiệp đối với một sự kiện.",
-            "Cô ấy đang hỏi về các hoạt động cuối tuần của đồng nghiệp.",
-            "Cô ấy đang kiểm tra sự sẵn sàng của nhân viên để tổ chức hội nghị."
-          ],
           "clue": [
             "I've already purchased airline tickets for all of us."
           ],
@@ -4350,12 +4143,6 @@
           "answer": "A",
           "explanation": "Alonso nói \"purchased airline tickets for all of us\", Priyanka nói về \"our shuttle from the London airport\" và bàn chuyện gặp nhau ăn sáng/ăn tối tại hội nghị -> họ sẽ đi cùng nhau.",
           "category": "p7-detail-paraphrase",
-          "optVi": [
-            "Họ sẽ đi công tác cùng nhau.",
-            "Họ đang chuẩn bị một bài thuyết trình.",
-            "Họ có dịch vụ điện thoại di động mới.",
-            "Mỗi người đều lần đầu tiên tham dự hội nghị."
-          ],
           "clue": [
             "purchased airline tickets for all of us"
           ],
@@ -4404,12 +4191,6 @@
           "answer": "D",
           "explanation": "Priyanka lo ngại điện thoại có dùng được ngoài vùng Wi-Fi không, và Brian đề xuất SIM quốc tế vì \"We won't have to worry about being connected to Wi-Fi.\"",
           "category": "p7-inference",
-          "optVi": [
-            "Chúng rẻ hơn các gói cước quốc tế.",
-            "Chúng có thể dùng trên mọi thiết bị.",
-            "Chúng có sẵn ở một cửa hàng điện tử gần đó.",
-            "Chúng không yêu cầu kết nối Wi-Fi."
-          ],
           "clue": [
             "We won't have to worry about being connected to Wi-Fi."
           ],
@@ -4436,9 +4217,7 @@
       "endNo": 180,
       "part": 7,
       "passageType": "double",
-      "header": {
-        "title": "Job Advertisement & E-mail"
-      },
+      "header": "Questions 176-180 refer to the following job advertisement and e-mail.",
       "enParagraphs": [
         "BLISSFUL HORSE STABLES",
         "Part-time worker needed to feed, wash, and groom horses. Must be able to work a minimum of eight hours a week, including occasional weekend hours. Although training is available, applicants who have experience working with horses are preferred. To apply, send an e-mail to Dorothy Lu, dlu@blissfulhorsestables.com.au, and attach your résumé.",
@@ -4500,12 +4279,6 @@
           "answer": "B",
           "explanation": "Quảng cáo có nhắc chải lông (\"groom horses\"), đồng cỏ 5 mẫu (\"five-acre grazing pasture\"), và gia đình điều hành từ 1988 (\"owned and operated by one family\"). Con số \"three days\" xuất hiện trong e-mail của Kyle Ota nói về lịch làm việc hiện tại ở phòng khám, không phải thời gian gửi ngựa tối thiểu.",
           "category": "p7-not-true",
-          "optVi": [
-            "Nơi đây cung cấp dịch vụ chải lông/chăm sóc.",
-            "Nơi đây yêu cầu thời gian lưu trú tối thiểu ba ngày.",
-            "Nơi đây có một cánh đồng cỏ rộng để ngựa gặm cỏ.",
-            "Đây là một doanh nghiệp gia đình điều hành."
-          ],
           "clue": [
             "Our business offers both long- and short-term boarding contracts."
           ],
@@ -4559,12 +4332,6 @@
           "answer": "D",
           "explanation": "Cụm \"horse-boarding facility\" chỉ một cơ sở/trung tâm được trang bị để trông giữ ngựa -> gần nghĩa nhất với \"center\".",
           "category": "p7-vocab-insert",
-          "optVi": [
-            "sự đơn giản",
-            "cơ hội",
-            "sự cởi mở",
-            "trung tâm / cơ sở"
-          ],
           "clue": [
             "the region's largest horse-boarding facility"
           ],
@@ -4613,12 +4380,6 @@
           "answer": "A",
           "explanation": "Kyle Ota viết quảng cáo xuất hiện trên \"yesterday's edition of the Colby Today\" -> \"edition\" (ấn bản) cho thấy đây là ấn phẩm báo chí, và tên Colby Today chỉ một tờ báo khu vực.",
           "category": "p7-inference",
-          "optVi": [
-            "Một tờ báo khu vực",
-            "Một bản tin dành cho chủ sở hữu ngựa",
-            "Một chương trình truyền hình",
-            "Một tập sách quảng bá du lịch"
-          ],
           "clue": [
             "the advertisement that appeared in yesterday's edition of the Colby Today"
           ],
@@ -4667,12 +4428,6 @@
           "answer": "A",
           "explanation": "Ông Ota hiện làm trợ lý kỹ thuật viên tại \"Ness Large Animal Clinic\" (Phòng khám Động vật Lớn Ness) -> có kinh nghiệm làm việc với động vật.",
           "category": "p7-inference",
-          "optVi": [
-            "Ông ấy có kinh nghiệm làm việc với động vật.",
-            "Ông ấy tốt nghiệp một trường học địa phương.",
-            "Ông ấy muốn trở thành nhà báo.",
-            "Ông ấy không thể làm việc vào cuối tuần."
-          ],
           "clue": [
             "I work for Ness Large Animal Clinic as a technician's assistant"
           ],
@@ -4721,12 +4476,6 @@
           "answer": "B",
           "explanation": "Quảng cáo yêu cầu ứng viên \"send an e-mail to Dorothy Lu ... and attach your résumé\", và e-mail của ông Ota có tệp đính kèm \"ota.rtf\".",
           "category": "p7-inference",
-          "optVi": [
-            "Một tấm bằng tốt nghiệp",
-            "Một bản sơ yếu lý lịch (résumé)",
-            "Một thư giới thiệu",
-            "Một bài báo về chăm sóc ngựa"
-          ],
           "clue": [
             "attach your résumé"
           ],
@@ -4753,9 +4502,7 @@
       "endNo": 185,
       "part": 7,
       "passageType": "double",
-      "header": {
-        "title": "Online Form & E-mail"
-      },
+      "header": "Questions 181-185 refer to the following online form and e-mail.",
       "enParagraphs": [
         "https://www.pinkferngardens.co.nz/contact",
         "About Shop Online Locations Contact Us",
@@ -4827,12 +4574,6 @@
           "answer": "B",
           "explanation": "Cô Dixon viết: \"I saw the callout to local growers on your social media feed\" -> một bài đăng trực tuyến trên mạng xã hội của Pink Fern Gardens.",
           "category": "p7-cross-ref",
-          "optVi": [
-            "Một đánh giá tích cực từ khách hàng",
-            "Một bài đăng trực tuyến từ Pink Fern Gardens",
-            "Một bài báo về Pink Fern Gardens",
-            "Một tin nhắn thoại từ ông Yoneda"
-          ],
           "clue": [
             "I saw the callout to local growers on your social media feed."
           ],
@@ -4881,12 +4622,6 @@
           "answer": "C",
           "explanation": "Cô Dixon viết: \"A few years ago, I started a large community food garden with my neighbours here in Helensville\" -> thành lập khu vườn cộng đồng cùng hàng xóm.",
           "category": "p7-cross-ref",
-          "optVi": [
-            "Cô ấy muốn biến sở thích thành công việc kinh doanh toàn thời gian.",
-            "Cô ấy muốn xin việc bán thời gian tại Pink Fern Gardens.",
-            "Cô ấy đã thành lập một khu vườn cộng đồng cùng hàng xóm.",
-            "Cô ấy là chủ tịch một câu lạc bộ làm vườn ở Helensville."
-          ],
           "clue": [
             "I started a large community food garden with my neighbours here in Helensville"
           ],
@@ -4935,12 +4670,6 @@
           "answer": "B",
           "explanation": "Ông Yoneda giải thích về bệnh trên cây cam chanh: \"There is a disease affecting certain varieties, so we must be cautious. We learned our lesson regarding this last autumn!\" -> năm ngoái công ty đã gặp vấn đề với cây bị bệnh.",
           "category": "p7-cross-ref",
-          "optVi": [
-            "Một số nhân viên của ông đã nghỉ việc.",
-            "Một số cây công ty ông mua bị nhiễm bệnh/không khỏe mạnh.",
-            "Công ty ông xin được giấy phép xuất khẩu cây cam chanh.",
-            "Công ty ông hết cây ăn quả để bán."
-          ],
           "clue": [
             "There is a disease affecting certain varieties, so we must be cautious. We learned our lesson regarding this last autumn!"
           ],
@@ -4989,12 +4718,6 @@
           "answer": "D",
           "explanation": "Ông Yoneda viết: \"Please stop by at your convenience with samples of your offerings\" -> ghé qua và mang theo mẫu cây.",
           "category": "p7-cross-ref",
-          "optVi": [
-            "Gửi cho ông danh sách vật tư",
-            "Liên hệ với một người trồng độc lập",
-            "Mua hạt giống từ Pink Fern Gardens",
-            "Mang một số cây đến Pink Fern Gardens"
-          ],
           "clue": [
             "Please stop by at your convenience with samples of your offerings"
           ],
@@ -5043,12 +4766,6 @@
           "answer": "D",
           "explanation": "Cô Dixon có \"potted mint and cardamom seedlings as well as other uncommon herbs\" (bạc hà và thảo mộc), và ông Yoneda nêu giá thảo mộc nấu ăn (\"herbs for cooking, especially oregano, mint, and rosemary ($2)\") là $2.00 mỗi cây (cây chanh thì họ không mua từ người không có giấy phép).",
           "category": "p7-cross-ref",
-          "optVi": [
-            "$8.00",
-            "$6.00",
-            "$5.00",
-            "$2.00"
-          ],
           "clue": [
             "herbs for cooking, especially oregano, mint, and rosemary ($2)"
           ],
@@ -5080,9 +4797,7 @@
       "endNo": 190,
       "part": 7,
       "passageType": "triple",
-      "header": {
-        "title": "Web Page, E-mail & Online Review"
-      },
+      "header": "Questions 186-190 refer to the following Web page, e-mail, and review.",
       "enParagraphs": [
         "https://www.elektroproofrepair.com/about",
         "Trust Elektroproof Repair to get your computer",
@@ -5160,12 +4875,6 @@
           "answer": "C",
           "explanation": "Trang web ghi: \"NOTE: Because of a dramatic increase in demand, we now require appointments for all services.\" -> nhu cầu tăng đột biến.",
           "category": "p7-cross-ref",
-          "optVi": [
-            "Gần đây họ đã tăng giá.",
-            "Họ đang tuyển thêm kỹ thuật viên sửa chữa.",
-            "Họ đã trải qua sự gia tăng đột ngột về lượng khách/nhu cầu.",
-            "Họ yêu cầu thanh toán toàn bộ trước khi công việc bắt đầu."
-          ],
           "clue": [
             "Because of a dramatic increase in demand"
           ],
@@ -5214,12 +4923,6 @@
           "answer": "D",
           "explanation": "Trong e-mail, ông Jacquet viết: \"The earliest available time slot is 8:00 A.M. on January 19.\" -> ngày 19 tháng 1.",
           "category": "p7-cross-ref",
-          "optVi": [
-            "Ngày 14 tháng 1",
-            "Ngày 15 tháng 1",
-            "Ngày 18 tháng 1",
-            "Ngày 19 tháng 1"
-          ],
           "clue": [
             "The earliest available time slot is 8:00 A.M. on January 19."
           ],
@@ -5268,12 +4971,6 @@
           "answer": "A",
           "explanation": "Trong e-mail, người gửi cho cô Nelson về khung giờ trống là Arthur Jacquet; còn trong bài đánh giá, cô Nelson kể \"I got an e-mail directly from the owner... Although the time slot I had requested was not available...\" -> ông Jacquet chính là chủ cửa hàng.",
           "category": "p7-inference",
-          "optVi": [
-            "Ông ấy là chủ doanh nghiệp.",
-            "Ông ấy là một kỹ thuật viên.",
-            "Ông ấy là lễ tân.",
-            "Ông ấy giao thiết bị đã sửa."
-          ],
           "clue": [
             "I got an e-mail directly from the owner."
           ],
@@ -5322,12 +5019,6 @@
           "answer": "A",
           "explanation": "Cô Nelson viết: \"I was afraid the internal components might have been ruined.\" -> lo lắng các bộ phận bên trong bị hỏng.",
           "category": "p7-cross-ref",
-          "optVi": [
-            "Rằng các bộ phận bên trong có thể bị hư hại",
-            "Rằng nó quá cũ để sửa chữa",
-            "Rằng nó phản hồi quá chậm",
-            "Rằng hệ điều hành bị nhiễm vi-rút"
-          ],
           "clue": [
             "I was afraid the internal components might have been ruined."
           ],
@@ -5376,12 +5067,6 @@
           "answer": "B",
           "explanation": "Trang web quảng cáo \"Most repairs are completed within three to five business days\" (3–5 ngày làm việc), nhưng trong bài đánh giá, cô Nelson nhận lại máy \"within 24 hours\" -> nhanh hơn so với quảng cáo.",
           "category": "p7-inference",
-          "optVi": [
-            "Nó bao gồm việc cài đặt phần mềm hệ điều hành mới.",
-            "Nó được hoàn thành nhanh hơn so với thời gian quảng cáo.",
-            "Nó liên quan đến việc thay thế các mạch điện bên trong.",
-            "Nó yêu cầu nâng cấp ổ cứng."
-          ],
           "clue": [
             "Elektroproof Repair had my laptop fully functional and back in my hands within 24 hours."
           ],
@@ -5408,9 +5093,7 @@
       "endNo": 195,
       "part": 7,
       "passageType": "triple",
-      "header": {
-        "title": "Advertisement, E-mail & Receipt"
-      },
+      "header": "Questions 191-195 refer to the following advertisement, e-mail, and receipt.",
       "enParagraphs": [
         "Learn to play guitar at Alexis Instruments!",
         "Alexis Instruments will offer group and individual guitar instruction beginning April 2. Each of our locations has been updated with newly constructed classrooms and practice rooms. Our instructors have years of experience teaching and playing as professional musicians. Call an Alexis Instruments store today for availability and pricing.",
@@ -5498,12 +5181,6 @@
           "answer": "B",
           "explanation": "Quảng cáo có tiêu đề \"Learn to play guitar at Alexis Instruments!\" và giới thiệu các lớp học guitar nhóm và cá nhân -> quảng bá các buổi học/khóa học.",
           "category": "p7-main-idea",
-          "optVi": [
-            "Để bán đàn guitar",
-            "Để quảng bá các khóa học",
-            "Để thu hút giáo viên dạy nhạc",
-            "Để thông báo một địa điểm mới"
-          ],
           "clue": [
             "Learn to play guitar at Alexis Instruments!",
             "Alexis Instruments will offer group and individual guitar instruction beginning April 2."
@@ -5553,12 +5230,6 @@
           "answer": "A",
           "explanation": "Quảng cáo nêu: \"Each of our locations has been updated with newly constructed classrooms and practice rooms.\" -> mọi chi nhánh (bao gồm cửa hàng ở Santa Barbara nơi cô Towers làm việc) đều đã được cải tạo.",
           "category": "p7-inference",
-          "optVi": [
-            "Nó đã được cải tạo/nâng cấp.",
-            "Nó đang tuyển nhân viên mới.",
-            "Nó có nhiều hàng tồn kho hơn các chi nhánh khác.",
-            "Nó đã kéo dài giờ mở cửa."
-          ],
           "clue": [
             "Each of our locations has been updated with newly constructed classrooms and practice rooms."
           ],
@@ -5607,12 +5278,6 @@
           "answer": "D",
           "explanation": "Cô Towers viết: \"We have only one guitar of the model you want in stock.\" -> là cây duy nhất của mẫu đó hiện có.",
           "category": "p7-cross-ref",
-          "optVi": [
-            "Nó đang cần được sửa chữa.",
-            "Nó từng nằm trên kệ tại cửa hàng ở Chico.",
-            "Nó từng thuộc sở hữu của một khách hàng Alexis Instruments.",
-            "Nó là cây duy nhất thuộc mẫu này hiện có sẵn."
-          ],
           "clue": [
             "We have only one guitar of the model you want in stock."
           ],
@@ -5661,12 +5326,6 @@
           "answer": "D",
           "explanation": "Trong e-mail ngày 26/4, nếu đồng ý lấy mẫu trưng bày cô Rivera sẽ được giảm 10%. Hóa đơn ngày 26/4 ghi \"10% discount on guitar | -$45.00\" -> cô ấy đã chọn mua cây đàn mẫu trưng bày.",
           "category": "p7-inference",
-          "optVi": [
-            "Cô ấy đã làm hỏng cây đàn của mình.",
-            "Cô ấy đã yêu cầu hoàn tiền.",
-            "Trước đây cô ấy đã đăng ký một lớp học trực tuyến.",
-            "Cô ấy đã mua cây đàn mẫu trưng bày."
-          ],
           "clue": [
             "10% discount on guitar | -$45.00"
           ],
@@ -5715,12 +5374,6 @@
           "answer": "A",
           "explanation": "Hóa đơn có mục: \"Three-year repair and maintenance plan, good at any Alexis Instruments location\" -> họ nhận sửa chữa nhạc cụ tại các cửa hàng của mình.",
           "category": "p7-cross-ref",
-          "optVi": [
-            "Họ sửa chữa nhạc cụ tại các cửa hàng của mình.",
-            "Họ có hai cửa hàng ở Santa Barbara.",
-            "Họ đang tổ chức đợt giảm giá thường niên.",
-            "Họ được thành lập bởi một nhạc công chuyên nghiệp."
-          ],
           "clue": [
             "Three-year repair and maintenance plan, good at any Alexis Instruments location"
           ],
@@ -5747,9 +5400,7 @@
       "endNo": 200,
       "part": 7,
       "passageType": "triple",
-      "header": {
-        "title": "E-mails & Invoice"
-      },
+      "header": "Questions 196-200 refer to the following e-mails and invoice.",
       "enParagraphs": [
         "To: All Instructors",
         "From: Jee-Young Choi",
@@ -5851,12 +5502,6 @@
           "answer": "A",
           "explanation": "E-mail gửi tới \"All Instructors\" / \"Dear Teachers\" kèm bảng biểu phí cho thấy họ có thể xuất hóa đơn cho việc \"Lead group tour\" (dẫn đoàn tham quan) lẫn \"Teach art class\" -> thuê giáo viên mỹ thuật dẫn tour.",
           "category": "p7-inference",
-          "optVi": [
-            "Bảo tàng thuê giáo viên mỹ thuật để dẫn các tour tham quan.",
-            "Bảo tàng cung cấp các tour riêng cho hội viên bảo tàng.",
-            "Các lớp học mỹ thuật của bảo tàng miễn phí cho công chúng.",
-            "Buổi tập huấn nhân viên tiếp theo sẽ diễn ra sau mười ngày nữa."
-          ],
           "clue": [
             "Thank you for lending your skills as artists and educators to the Mirabel Museum of Art."
           ],
@@ -5910,12 +5555,6 @@
           "answer": "B",
           "explanation": "Trên hóa đơn #00278, ông Merriweather dạy cả \"Drawing for Beginners\" (vẽ) và \"Sculpting with Clay\" (điêu khắc bằng đất sét) -> có chuyên môn ở nhiều hơn một loại hình nghệ thuật.",
           "category": "p7-inference",
-          "optVi": [
-            "Ông ấy đã làm việc tại bảo tàng vào ngày 30 tháng 9.",
-            "Ông ấy có chuyên môn ở nhiều hơn một loại hình nghệ thuật.",
-            "Một trong các lớp học mỹ thuật của ông ấy đã bị hủy.",
-            "Một số tác phẩm của ông ấy đã được triển lãm vào tháng 9."
-          ],
           "clue": [
             "September 22 | Class: Drawing for Beginners | $65"
           ],
@@ -5964,12 +5603,6 @@
           "answer": "D",
           "explanation": "Trên hóa đơn, lớp \"Sculpting with Clay\" có mức phí $110. Đối chiếu với biểu phí ở e-mail 1: \"Class | Teach art class | 120 minutes | $110\" -> kéo dài 120 phút.",
           "category": "p7-cross-ref",
-          "optVi": [
-            "60 phút",
-            "75 phút",
-            "90 phút",
-            "120 phút"
-          ],
           "clue": [
             "September 25 | Class: Sculpting with Clay | $110"
           ],
@@ -6018,12 +5651,6 @@
           "answer": "A",
           "explanation": "Cô Choi viết đã kiểm tra với Carol Swann về việc hóa đơn #00278 đã thanh toán và sẽ nhờ cô ấy xử lý nhanh hóa đơn thứ hai (\"I will ask her to process it quickly\") -> Carol Swann phụ trách kế toán/thanh toán hóa đơn.",
           "category": "p7-inference",
-          "optVi": [
-            "Một nhân viên kế toán / giữ sổ sách",
-            "Một giáo viên mỹ thuật",
-            "Trợ lý của ông Merriweather",
-            "Giám đốc Bảo tàng Nghệ thuật Mirabel"
-          ],
           "clue": [
             "because invoice #00278 has already been paid, it would be best if you submitted a second invoice for the development. I will ask her to process it quickly"
           ],
@@ -6072,12 +5699,6 @@
           "answer": "B",
           "explanation": "Cô Choi nhận ra ông Merriweather quên tính phí phát triển giáo trình (\"developing the curriculum for your sculpting class\") và bảo ông gửi hóa đơn thứ hai. Theo biểu phí ở e-mail 1, \"Development | Plan new course content | $200\" -> cô tin rằng ông được trả thêm $200.",
           "category": "p7-cross-ref",
-          "optVi": [
-            "Cô ấy quên đọc một số phiếu phản hồi của học viên.",
-            "Cô ấy tin rằng ông Merriweather còn được nợ $200.",
-            "Cô ấy họp mỗi tháng một lần với các giáo viên.",
-            "Cô ấy đã từ chối hóa đơn tháng 10 của ông Merriweather."
-          ],
           "clue": [
             "you neglected to charge us for developing the curriculum for your sculpting class"
           ],
