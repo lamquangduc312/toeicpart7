@@ -7,7 +7,7 @@ export interface ClueMark {
 }
 
 const EMAIL_HEADER_RE = /^(To|From|Date|Sent|Subject|Re|Cc|Bcc|Attachments?|Đến|Từ|Ngày|Ngày gửi|Gửi|Chủ đề|Đính kèm|Tệp đính kèm|Bản sao):\s*(.*)$/i;
-const CHAT_LINE_RE = /^([^:()[\]]+?)\s+([(\[]?\d{1,2}:\d{2}(?:\s*(?:A\.?M\.?|P\.?M\.?|sáng|chiều|trưa|tối|SA|CH))?[)\]]?)\s*:\s*(.+)$/i;
+const CHAT_LINE_RE = /^([^:()[\]]+?)\s+([(\[]\d{1,2}:\d{2}(?:\s*(?:A\.?M\.?|P\.?M\.?|sáng|chiều|trưa|tối|SA|CH))?[)\]]|\d{1,2}:\d{2}(?:\s*(?:A\.?M\.?|P\.?M\.?|sáng|chiều|trưa|tối|SA|CH))?)\s*(?::\s*|\s+)(.+)$/i;
 const PAIR_ROW_RE = /^(.+?)\s+—\s+(.+)$/;
 const WEB_URL_RE = /^(?:https?:\/\/|www\.)\S+$/i;
 const WEB_URL_WITH_TITLE_RE = /^((?:https?:\/\/|www\.)\S+)\s+—\s+(.+)$/i;
@@ -510,7 +510,7 @@ export function PassageDocumentSegment({
   if (chat) {
     const isOnlineChat =
       /online\s+chat|chat\s+discussion/i.test(header) ||
-      chat.some((m) => m.time && !/^[(\[]/.test(m.time));
+      chat.some((m) => m.time && (/^\[/.test(m.time) || !/^[(\[]/.test(m.time)));
 
     if (isOnlineChat) {
       return (
@@ -1207,7 +1207,7 @@ export function PassageDocumentSegment({
   const isUnboxed =
     (passageType === "single" && /\b(notice|product\s+review|review|article|letter|memo)\b/i.test(header)) ||
     (passageType !== "part6" && (isLetterSegment || (/\barticle\b/i.test(header) && lines.length >= 2 && /—/.test(lines[1] ?? ""))));
-  const centerFirstTitle = /\b(article|report)\b/i.test(header) || (!isUnboxed && /\bnotice\b/i.test(header));
+  const centerFirstTitle = /\b(article|report|announcement)\b/i.test(header) || (!isUnboxed && /\bnotice\b/i.test(header));
 
   return (
     <div
