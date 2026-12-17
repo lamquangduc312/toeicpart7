@@ -4,6 +4,7 @@ import { Page } from "@/components/site-chrome";
 import { VocabStudio, type VocabCardData } from "@/components/vocab-studio";
 import { loadTopic, TOPICS } from "@/data/topics";
 import { VOCAB_GROUPS } from "@/data/vocab-groups";
+import { savedVocabSource, TEST_SERIES } from "@/data/test-series";
 import { lookupIpa } from "@/lib/dictionary";
 import { isVocabDue, setCustomVocabIpa, useProgress } from "@/lib/progress";
 import { parseTopic } from "@/lib/topic-parser";
@@ -43,13 +44,13 @@ const TAB_KEY = "toeicpart7:vocab-ui:tu-vung-tab";
 const GROUP_KEY = "toeicpart7:vocab-ui:tu-vung-group";
 const TOPIC_KEY = "toeicpart7:vocab-ui:tu-vung-topic";
 
-type VocabTab = "today" | "topics" | "groups";
+type VocabTab = "today" | "topics" | "groups" | "tests";
 
 function VocabPage() {
   const store = useProgress();
   const [tab, setTabState] = useState<VocabTab>(() => {
     const t = readPref(TAB_KEY);
-    return t === "groups" || t === "topics" ? t : "today";
+    return t === "groups" || t === "topics" || t === "tests" ? t : "today";
   });
   const setTab = (t: VocabTab) => {
     setTabState(t);
@@ -208,11 +209,38 @@ function VocabPage() {
         meaning: c.meaning,
         collocations: c.collocations,
         example: c.example,
-        groupLabel: c.lessonLabel || "ET24 Collocations",
+        groupLabel: (() => {
+          const src = savedVocabSource(c);
+          return src ? `${src.group}${src.questionNo ? ` · Câu ${src.questionNo}` : ""}` : c.lessonLabel || "Từ lưu khác";
+        })(),
         synonyms: c.synonyms.map((t) => ({ term: t })),
         antonyms: c.antonyms,
       }));
   }, [store.customVocab]);
+
+  // Tab "Luyện đề": từ lưu từ mọi bộ đề, chia nhóm theo đề ("ET26 · Test 02"), bộ mới nhất trước
+  const testVocabGroups = useMemo(() => {
+    const order = new Map(TEST_SERIES.map((s, i) => [s.id, i]));
+    const groups = new Map<string, { key: string; rank: number; cards: VocabCardData[]; due: number }>();
+    for (const card of extraCustomCards) {
+      const entry = store.customVocab[card.id];
+      const src = entry ? savedVocabSource(entry) : null;
+      const key = src?.group ?? "Từ lưu khác";
+      const rank = src ? (order.get(src.series) ?? 99) * 1000 + src.testNumber : 1e9;
+      const g = groups.get(key) ?? { key, rank, cards: [], due: 0 };
+      g.cards.push(card);
+      const rec = store.vocab[card.id];
+      if (!rec || isVocabDue(rec)) g.due += 1;
+      groups.set(key, g);
+    }
+    return [...groups.values()].sort((a, b) => a.rank - b.rank);
+  }, [extraCustomCards, store.customVocab, store.vocab]);
+  const [selectedTestGroup, setSelectedTestGroup] = useState<string>("all");
+  const testTabCards =
+    selectedTestGroup === "all"
+      ? extraCustomCards
+      : (testVocabGroups.find((g) => g.key === selectedTestGroup)?.cards ?? extraCustomCards);
+  const testTabDue = testVocabGroups.reduce((a, g) => a + g.due, 0);
 
   // Từ lưu từ đề ET trước đây chưa có phiên âm → tra bổ sung (mỗi từ thử 1 lần/phiên, tuần tự để không dồn request)
   const ipaTriedRef = useRef(new Set<string>());
@@ -286,10 +314,11 @@ function VocabPage() {
     ["today", "🔥 Ôn hôm nay", "bg-orange-500"],
     ["topics", `Chuyên đề (${TOPICS.length})`, "bg-pink-500"],
     ["groups", `Nhóm từ (${VOCAB_GROUPS.length})`, "bg-teal-500"],
+    ["tests", `Luyện đề (${extraCustomCards.length})`, "bg-sky-600"],
   ];
 
   const tabsBar = (
-    <div className="grid w-full grid-cols-3 rounded-xl border-2 border-orange-100 bg-white p-0.5 text-xs dark:border-slate-700 dark:bg-slate-900 sm:inline-grid sm:w-auto">
+    <div className="grid w-full grid-cols-2 rounded-xl border-2 border-orange-100 bg-white p-0.5 text-xs dark:border-slate-700 dark:bg-slate-900 sm:inline-grid sm:w-auto">
       {TABS.map(([k, label, on]) => (
         <button
           key={k}
@@ -329,6 +358,43 @@ function VocabPage() {
               headerLeft={tabsBar}
             />
           )
+        ) : tab === "tests" ? (
+          <div className="space-y-3">
+            {/* Dải đề 1 dòng, vuốt ngang; huy hiệu cam = số từ cần ôn */}
+            <div className="card flex gap-1.5 overflow-x-auto p-2.5 [scrollbar-width:none]">
+              <button type="button" onClick={() => setSelectedTestGroup("all")} className={chipCls(selectedTestGroup === "all")}>
+                Tất cả ({extraCustomCards.length}){badge(testTabDue, selectedTestGroup === "all")}
+              </button>
+              {testVocabGroups.map((g) => (
+                <button
+                  key={g.key}
+                  type="button"
+                  onClick={() => setSelectedTestGroup(g.key)}
+                  className={chipCls(selectedTestGroup === g.key)}
+                  title={`${g.cards.length} từ`}
+                >
+                  {g.key} <span className="opacity-60">({g.cards.length})</span>
+                  {badge(g.due, selectedTestGroup === g.key)}
+                </button>
+              ))}
+            </div>
+            {extraCustomCards.length === 0 ? (
+              <div className="space-y-4">
+                <div className="card p-3">{tabsBar}</div>
+                <div className="card p-8 text-center text-sm text-muted-foreground">
+                  Chưa có từ nào. Khi làm đề, bấm <strong>+ Lưu để ôn</strong> ở phần từ vựng của câu để đưa từ vào đây.
+                </div>
+              </div>
+            ) : (
+              <VocabStudio
+                title={selectedTestGroup === "all" ? "Từ lưu từ luyện đề · mọi bộ đề" : `Từ lưu từ luyện đề · ${selectedTestGroup}`}
+                cards={testTabCards}
+                defaultMode="flashcard"
+                storageKey="tu-vung-tests"
+                headerLeft={tabsBar}
+              />
+            )}
+          </div>
         ) : tab === "topics" ? (
           <div className="space-y-3">
             {/* Dải chuyên đề 1 dòng, vuốt ngang; huy hiệu cam = số từ đến hạn */}

@@ -4,18 +4,18 @@ import { useState } from "react";
 import { Et24GmailGate } from "@/components/et24-gmail-gate";
 import { Et24MistakesModal } from "@/components/et24-mistakes-modal";
 import { Page } from "@/components/site-chrome";
-import { ET24_CATEGORY_COUNTS, ET24_TESTS, type Et24TestMeta } from "@/data/et24";
-import { ET26_TESTS } from "@/data/et26";
+import { ET24_CATEGORY_COUNTS } from "@/data/et24";
+import { TEST_SERIES, type TestSeriesMeta } from "@/data/test-series";
 import { ET24_CATEGORIES, type Et24CategoryId } from "@/lib/et24";
 import { getEt24Analytics, useProgress, type ProgressStore, type QuestionRecord, type TestSeries } from "@/lib/progress";
 
 export const Route = createFileRoute("/et24/")({
   head: () => ({
     meta: [
-      { title: "Luyện đề ET24 Reading (620 → 750) — TOEIC" },
+      { title: "Luyện đề Reading ET24 · ET26 (620 → 750) — TOEIC" },
       {
         name: "description",
-        content: "10 đề ET24 Reading (Part 5, 6, 7) có đồng hồ 75 phút, đo tốc độ, quy đổi điểm RC và chẩn đoán chủ điểm yếu.",
+        content: "Các bộ đề ETS Reading (ET24, ET26 — Part 5, 6, 7) có đồng hồ 75 phút, đo tốc độ, quy đổi điểm RC và chẩn đoán chủ điểm yếu.",
       },
     ],
   }),
@@ -78,24 +78,16 @@ function Et24IndexPage() {
             </Link>
           </section>
 
-          {/* Test Cards: ET26 trên, ET24 dưới */}
-          <TestSeriesSection
-            series="et26"
-            title="Danh sách đề ET26 Reading"
-            badge="Mới nhất"
-            tests={ET26_TESTS}
-            store={store}
-            rounds={analytics.et24Rounds}
-            onReview={setReviewingTest}
-          />
-          <TestSeriesSection
-            series="et24"
-            title="Danh sách đề ET24 Reading"
-            tests={ET24_TESTS}
-            store={store}
-            rounds={analytics.et24Rounds}
-            onReview={setReviewingTest}
-          />
+          {/* Các bộ đề (bộ mới nhất trên cùng) — khai báo trong src/data/test-series.ts */}
+          {TEST_SERIES.map((meta) => (
+            <TestSeriesSection
+              key={meta.id}
+              meta={meta}
+              store={store}
+              rounds={analytics.et24Rounds}
+              onReview={setReviewingTest}
+            />
+          ))}
 
           {/* 12 Chủ điểm ôn tập chuẩn bị sẵn */}
           <section className="rounded-3xl border-2 border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900/90 sm:p-6">
@@ -171,24 +163,20 @@ function Et24IndexPage() {
 }
 
 function TestSeriesSection({
-  series,
-  title,
-  badge,
-  tests,
+  meta,
   store,
   rounds,
   onReview,
 }: {
-  series: TestSeries;
-  title: string;
-  badge?: string;
-  tests: Et24TestMeta[];
+  meta: TestSeriesMeta;
   store: ProgressStore;
   rounds: { key: string; rcScore?: number | undefined }[];
   onReview: (item: { id: string; series: TestSeries; title: string; records: QuestionRecord[] }) => void;
 }) {
+  const { id: series, tests, badge } = meta;
+  const title = `Danh sách đề ${meta.short} Reading`;
   return (
-    <section>
+    <section id={`bo-de-${series}`} className="scroll-mt-24">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <h2 className="font-display text-xl font-extrabold text-slate-900 dark:text-white">{title}</h2>
@@ -265,7 +253,7 @@ function TestSeriesSection({
 
               <div className="mt-4 flex items-center gap-1.5">
                 <Link
-                  to={series === "et26" ? "/et26/$testId" : "/et24/$testId"}
+                  to={meta.route}
                   params={{ testId: t.id }}
                   className={`btn flex-1 py-2 text-center text-xs font-bold ${
                     testRecords.length > 0 ? "btn-emerald" : "btn-indigo"
@@ -275,7 +263,7 @@ function TestSeriesSection({
                 </Link>
                 {wrongCount > 0 ? (
                   <Link
-                    to={series === "et26" ? "/et26/$testId" : "/et24/$testId"}
+                    to={meta.route}
                     params={{ testId: t.id }}
                     search={{ mode: "wrong" }}
                     title="Làm lại các câu hiện đang sai"

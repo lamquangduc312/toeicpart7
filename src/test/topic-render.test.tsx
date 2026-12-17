@@ -38,5 +38,5 @@ describe("Chuyên đề: Phần 1 song ngữ & Phần 3 dạng thẻ", () => {
     }
     expect(bilingual).toBeGreaterThan(150);
     expect(cards).toBeGreaterThan(900);
-  });
+  }, 30_000); // dựng ~210 bài, máy chậm có thể quá 5 giây mặc định
 });

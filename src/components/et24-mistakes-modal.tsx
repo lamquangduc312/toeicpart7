@@ -4,8 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { DictionaryModal } from "@/components/dictionary-drawer";
 import { Et24VocabSection } from "@/components/et24-vocab-section";
 import { buildBlankFills, fillBlankMarkers } from "@/components/et24-workspace";
-import { loadEt24Test } from "@/data/et24";
-import { loadEt26Test } from "@/data/et26";
+import { getTestSeries } from "@/data/test-series";
 import {
   ET24_CATEGORIES,
   type Et24PassageGroup,
@@ -53,8 +52,8 @@ export function Et24MistakesModal({
 
   useEffect(() => {
     let active = true;
-    const loader = series === "et26" ? loadEt26Test : loadEt24Test;
-    loader(testId)
+    getTestSeries(series ?? "et24")
+      .load(testId)
       .then((data) => {
         if (active) setTest(data);
       })
@@ -133,7 +132,7 @@ export function Et24MistakesModal({
             </button>
             {stillWrong.length > 0 ? (
               <Link
-                to={series === "et26" ? "/et26/$testId" : "/et24/$testId"}
+                to={getTestSeries(series ?? "et24").route}
                 params={{ testId }}
                 search={{ mode: "wrong" }}
                 onClick={onClose}

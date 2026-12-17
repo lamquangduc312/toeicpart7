@@ -7,6 +7,7 @@ import {
   oxfordUrl,
   speakEnglish,
 } from "@/lib/dictionary";
+import { pad2, seriesFromTitle, testGroupLabel } from "@/data/test-series";
 import type { Et24Question } from "@/lib/et24";
 import {
   customVocabId,
@@ -22,11 +23,12 @@ import {
  * còn trang đề lấy từ tiêu đề "ET24 Reading — Test 08" / "ET26 Reading — Test 02".
  */
 export function vocabSource(q: Et24Question, testTitle: string) {
-  const series: TestSeries = !q.srcTestId && /^ET26/i.test(testTitle) ? "et26" : "et24";
+  // Bộ chủ điểm chỉ gộp câu ET24 nên có srcTestId thì là ET24
+  const series: TestSeries = q.srcTestId ? "et24" : seriesFromTitle(testTitle).id;
   const num = q.srcTestId?.match(/\d+/)?.[0] ?? testTitle.match(/Test\s*(\d+)/i)?.[1];
-  const testId = q.srcTestId ?? (num ? `test-${num.padStart(2, "0")}` : "unknown");
+  const testId = q.srcTestId ?? (num ? `test-${pad2(num)}` : "unknown");
   const no = q.srcNo ?? q.no;
-  const label = num ? `${series.toUpperCase()} · Test ${num.padStart(2, "0")} · Câu ${no}` : `${testTitle} · Câu ${no}`;
+  const label = num ? `${testGroupLabel(series, num)} · Câu ${no}` : `${testTitle} · Câu ${no}`;
   return { series, testId, no, label };
 }
 

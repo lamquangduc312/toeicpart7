@@ -576,7 +576,7 @@ export function getTopicProgress(store: ProgressStore, slug: string): TopicProgr
 
 export function getAllWrongItems(store: ProgressStore): QuestionRecord[] {
   return Object.values(store.questions)
-    .filter((q) => !q.correct && !q.slug.startsWith("et24:") && !q.slug.startsWith("et26:"))
+    .filter((q) => !q.correct && !isTestSlug(q.slug))
     .sort(
       (a, b) =>
         a.slug.localeCompare(b.slug) ||
@@ -594,7 +594,17 @@ export interface Et24AnswerEntry {
   timeSec?: number | undefined;
 }
 
-export type TestSeries = "et24" | "et26";
+/**
+ * Các bộ đề luyện thi. Thêm bộ mới: thêm mã vào đây + 1 mục trong src/data/test-series.ts.
+ * Dữ liệu tiến độ luôn mang tiền tố bộ đề ("et26:test-01") để Test 01 của các bộ không ghi đè nhau.
+ */
+export const TEST_SERIES_IDS = ["et24", "et26"] as const;
+export type TestSeries = (typeof TEST_SERIES_IDS)[number];
+
+/** Mã tiến độ thuộc phần luyện đề (bất kỳ bộ nào), ví dụ "et24:test-01" hoặc "et26:test-02:full". */
+export function isTestSlug(slug: string): boolean {
+  return TEST_SERIES_IDS.some((id) => slug.startsWith(`${id}:`));
+}
 
 export function recordEt24AnswersBatch(
   testId: string,
@@ -678,7 +688,7 @@ export interface Et24PartStat {
 
 export function getEt24Analytics(store: ProgressStore, scope: "all" | TestSeries = "all") {
   const matchPrefix = (s: string) =>
-    scope === "all" ? s.startsWith("et24:") || s.startsWith("et26:") : s.startsWith(`${scope}:`);
+    scope === "all" ? isTestSlug(s) : s.startsWith(`${scope}:`);
   const records = Object.values(store.questions).filter((q) => matchPrefix(q.slug));
   const wrongItems = records
     .filter((q) => !q.correct)
@@ -780,4 +790,57 @@ export function useSyncStatus(): SyncStatus {
     return () => window.removeEventListener(SYNC_EVENT, onChange);
   }, []);
   return status;
+}
+
+export interface TestScoreRow {
+  series: TestSeries;
+  testId: string;
+  /** Số câu khác nhau đã làm trong đề (mỗi câu tính lần làm gần nhất). */
+  answered: number;
+  correct: number;
+  wrong: number;
+  accuracy: number;
+  /** Điểm RC cao nhất của các lượt làm trọn đề (0 nếu chưa làm Full). */
+  bestRc: number;
+  /** Tổng số lượt nộp bài (mọi chế độ). */
+  attempts: number;
+  updatedAt: number;
+}
+
+/** Bảng điểm từng đề đã làm của mọi bộ đề (hoặc 1 bộ), đề làm gần nhất đứng trước. */
+export function getTestScoreboard(store: ProgressStore, scope: "all" | TestSeries = "all"): TestScoreRow[] {
+  const rows = new Map<string, TestScoreRow>();
+  const rowOf = (series: TestSeries, testId: string) => {
+    const key = `${series}:${testId}`;
+    let r = rows.get(key);
+    if (!r) {
+      r = { series, testId, answered: 0, correct: 0, wrong: 0, accuracy: 0, bestRc: 0, attempts: 0, updatedAt: 0 };
+      rows.set(key, r);
+    }
+    return r;
+  };
+  const split = (s: string): [TestSeries, string] | null => {
+    const [series, testId] = s.split(":");
+    if (!series || !testId || !(TEST_SERIES_IDS as readonly string[]).includes(series)) return null;
+    if (scope !== "all" && series !== scope) return null;
+    return [series as TestSeries, testId];
+  };
+  for (const q of Object.values(store.questions)) {
+    const k = split(q.slug);
+    if (!k) continue;
+    const r = rowOf(...k);
+    r.answered += 1;
+    if (q.correct) r.correct += 1;
+    else r.wrong += 1;
+    r.updatedAt = Math.max(r.updatedAt, q.updatedAt);
+  }
+  for (const [key, sum] of Object.entries(store.rounds)) {
+    const k = split(key);
+    if (!k || !rows.has(`${k[0]}:${k[1]}`)) continue;
+    const r = rowOf(...k);
+    r.attempts += sum.count;
+    if (key.endsWith(":full")) r.bestRc = Math.max(r.bestRc, sum.rcScore ?? 0);
+  }
+  for (const r of rows.values()) r.accuracy = r.answered > 0 ? Math.round((r.correct / r.answered) * 100) : 0;
+  return [...rows.values()].sort((a, b) => b.updatedAt - a.updatedAt);
 }
