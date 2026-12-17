@@ -1,6 +1,6 @@
-import { createFileRoute, notFound, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { useMemo, useState, useRef, useEffect } from "react";
-import { Page, SiteHeader } from "@/components/site-chrome";
+import { Page } from "@/components/site-chrome";
 import { PracticeWorkspace } from "@/components/practice-workspace";
 import { VocabStudio } from "@/components/vocab-studio";
 import { getTopicMeta, hasTopic, loadTopic } from "@/data/topics";
@@ -65,22 +65,51 @@ export const Route = createFileRoute("/chuyen-de/$slug")({
   ),
 });
 
+type ContentWidth = "narrow" | "medium" | "wide" | "full";
+const CONTENT_MAX: Record<ContentWidth, string> = {
+  narrow: "72rem",
+  medium: "85rem",
+  wide: "96rem",
+  full: "none",
+};
+
 function TopicPage() {
   const { slug } = Route.useParams();
-  const navigate = useNavigate();
   const search = Route.useSearch();
   const data = Route.useLoaderData();
   const meta = getTopicMeta(slug);
   const topic = useMemo(() => parseTopic(data), [data]);
-  const [activeTab, setActiveTab] = useState<"landing" | "react" | "vocab">(
-    search.tab === "practice"
-      ? "react"
-      : search.tab === "vocab"
-      ? "vocab"
-      : meta?.landingUrl
-      ? "landing"
-      : "react"
+  const [activeTab, setActiveTab] = useState<"react" | "vocab">(
+    search.tab === "vocab" ? "vocab" : "react"
   );
+  const [contentWidth, setContentWidth] = useState<ContentWidth>("medium");
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  useEffect(() => {
+    try {
+      const w = localStorage.getItem("toeicpart7:et24-width");
+      if (w === "narrow" || w === "medium" || w === "wide" || w === "full") setContentWidth(w);
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const updateContentWidth = (next: ContentWidth) => {
+    setContentWidth(next);
+    try {
+      localStorage.setItem("toeicpart7:et24-width", next);
+    } catch {
+      // ignore
+    }
+  };
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && isFullscreen) setIsFullscreen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isFullscreen]);
   const store = useProgress();
   // Mặc định tab Từ vựng: bài được chỉ định (?lesson=) → TẤT CẢ các bài của chuyên đề
   // (trong "Tất cả", từ của các bài đã làm đề được xếp lên trước – xem TopicVocabTab)
@@ -114,8 +143,6 @@ function TopicPage() {
       // bỏ qua
     }
   }, [slug, topic, allVocabCards]);
-  const landingUrl = meta?.landingUrl || `/landing/${slug}.html`;
-
   useEffect(() => {
     if (search.tab === "practice") setActiveTab("react");
     else if (search.tab === "vocab") setActiveTab("vocab");
@@ -128,187 +155,14 @@ function TopicPage() {
     }
   }, [search.lesson, activeTab]);
 
-  // Tự động cuộn và ẩn 2 dòng đầu khi đọc bài, chỉ giữ lại thanh bài học
-  const headerRef = useRef<HTMLDivElement>(null);
-  const iframeRef = useRef<HTMLIFrameElement>(null);
-  const [isHeaderHidden, setIsHeaderHidden] = useState(true);
-  const [headerHeight, setHeaderHeight] = useState(108);
-
-  useEffect(() => {
-    if (headerRef.current) {
-      setHeaderHeight(headerRef.current.offsetHeight);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (activeTab !== "landing") return;
-
-    const iframe = iframeRef.current;
-    if (!iframe) return;
-
-    let lastScrollY = 0;
-    let ticking = false;
-
-    const onScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          try {
-            const win = iframe.contentWindow;
-            if (!win) return;
-            const currentScrollY = win.scrollY;
-            const deltaY = currentScrollY - lastScrollY;
-
-            // Kéo xuống quá 40px và đang cuộn xuống: Ẩn 2 dòng đầu
-            if (currentScrollY > 40 && deltaY > 5) {
-              setIsHeaderHidden(true);
-            }
-
-            lastScrollY = currentScrollY;
-          } catch (e) {
-            // bỏ qua nếu có chính sách bảo mật
-          }
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-
-    const attach = () => {
-      try {
-        const win = iframe.contentWindow;
-        if (win) {
-          win.removeEventListener("scroll", onScroll);
-          win.addEventListener("scroll", onScroll, { passive: true });
-        }
-      } catch (e) {}
-    };
-
-    attach();
-    iframe.addEventListener("load", attach);
-
-    // Lắng nghe sự kiện postMessage từ landing page HTML
-    const handleMessage = (e: MessageEvent) => {
-      if (e.data?.type === "landing-go-topics") {
-        void navigate({ to: "/chuyen-de" });
-      }
-    };
-    window.addEventListener("message", handleMessage);
-
-    return () => {
-      try {
-        iframe.contentWindow?.removeEventListener("scroll", onScroll);
-      } catch (e) {}
-      iframe.removeEventListener("load", attach);
-      window.removeEventListener("message", handleMessage);
-    };
-  }, [activeTab, landingUrl]);
-
-  const renderTopicBar = (inHeader: boolean) => (
-    <>
-    <div className={`flex min-w-0 flex-1 items-center gap-2 text-xs ${inHeader ? "border-l-2 border-orange-100 pl-3" : ""}`}>
-      <Link
-        to="/chuyen-de"
-        className="font-semibold text-muted-foreground transition-colors hover:text-primary whitespace-nowrap"
-      >
-        ← Chuyên đề
-      </Link>
-      <span className={inHeader ? "hidden lg:inline text-border" : "text-border"}>/</span>
-      <span className={`truncate font-bold text-foreground text-sm ${inHeader ? "hidden lg:inline" : ""}`}>
-        {meta?.name ?? data.title}
-      </span>
-    </div>
-
-    <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-      {/* Nút thủ công thu gọn 2 dòng đầu */}
-      <button
-        type="button"
-        onClick={() => setIsHeaderHidden(true)}
-        className="btn btn-sm btn-white hidden whitespace-nowrap text-muted-foreground sm:inline-flex"
-        title="Ẩn 2 dòng đầu để tối đa hóa không gian đọc bài học"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="12"
-          height="12"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="m18 15-6-6-6 6" />
-        </svg>
-        <span className={inHeader ? "hidden xl:inline" : ""}>Ẩn thanh trên</span>
-      </button>
-
-      {/* Chuyển đổi giao diện */}
-      <div className="flex whitespace-nowrap rounded-xl border-2 border-orange-100 bg-white p-0.5 text-xs">
-        {landingUrl ? (
-          <button
-            type="button"
-            onClick={() => setActiveTab("landing")}
-            className="rounded-lg bg-indigo-600 px-2.5 py-1 font-semibold text-white shadow-sm transition sm:px-3"
-          >
-            Landing Page
-          </button>
-        ) : null}
-        <button
-          type="button"
-          onClick={() => setActiveTab("react")}
-          className="rounded-lg px-2.5 py-1 font-medium text-muted-foreground transition hover:bg-orange-50 hover:text-foreground sm:px-3"
-        >
-          Luyện đề ({topic.lessons.length})
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveTab("vocab")}
-          className="rounded-lg px-2.5 py-1 font-medium text-muted-foreground transition hover:bg-orange-50 hover:text-foreground sm:px-3"
-        >
-          📚 Từ vựng ({allVocabCards.length})
-        </button>
-      </div>
-    </div>
-    </>
-  );
-
-  if (activeTab === "landing" && landingUrl) {
-    return (
-      <div className="relative flex h-screen h-[100dvh] w-full flex-col overflow-hidden bg-background font-sans text-foreground">
-        {/* Khối 2 dòng đầu: SiteHeader + Thanh chuyên đề (Cuộn mượt mà ẩn đi khi kéo bài đọc lên) */}
-        <div
-          ref={headerRef}
-          style={{ marginTop: isHeaderHidden ? `-${headerHeight}px` : "0px" }}
-          className={`shrink-0 z-20 transition-all duration-300 ease-in-out ${
-            isHeaderHidden ? "opacity-0 pointer-events-none" : "opacity-100"
-          }`}
-        >
-          {/* Dòng 1: Header điều hướng chính */}
-          <SiteHeader slot={renderTopicBar(true)} />
-
-          {/* Dòng 2: Thanh điều khiển chuyên đề tinh gọn */}
-          <div className="flex shrink-0 items-center justify-between gap-2 border-b-2 border-orange-100 bg-white/90 px-3 py-1.5 backdrop-blur sm:px-6 lg:hidden">
-            {renderTopicBar(false)}
-          </div>
-        </div>
-
-        {/* Iframe tràn viền: Khi 2 dòng đầu ẩn, tự động chiếm 100% màn hình, chỉ giữ lại thanh bài học ở top */}
-        <main className="flex-1 w-full min-h-0 overflow-hidden bg-background">
-          <iframe
-            ref={iframeRef}
-            src={landingUrl}
-            title={meta?.title ?? "Landing Page"}
-            className="h-full w-full border-0 block bg-background"
-            allow="fullscreen"
-          />
-        </main>
-      </div>
-    );
-  }
-
   return (
     <Page hideHeader>
-      <section className="mx-auto max-w-6xl px-4 py-3 sm:py-4">
+      <section
+        className={`mx-auto w-full px-4 py-3 sm:py-4 ${
+          isFullscreen ? "fixed inset-0 z-50 overflow-y-auto bg-background" : ""
+        }`}
+        style={{ maxWidth: isFullscreen ? "none" : CONTENT_MAX[contentWidth] }}
+      >
         <div className="flex flex-col gap-2.5 border-b border-border pb-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
@@ -325,15 +179,6 @@ function TopicPage() {
 
           <div className="flex shrink-0 items-center gap-2">
             <div className="flex min-w-0 flex-1 whitespace-nowrap rounded-2xl border-2 border-orange-100 bg-white p-1 text-xs sm:flex-none sm:text-sm">
-              {landingUrl ? (
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("landing")}
-                  className="flex-1 rounded-xl px-3 py-1 font-semibold text-muted-foreground transition hover:bg-orange-50 hover:text-foreground sm:flex-none"
-                >
-                  Landing Page
-                </button>
-              ) : null}
               <button
                 type="button"
                 onClick={() => setActiveTab("react")}
@@ -379,6 +224,10 @@ function TopicPage() {
               initialFixMode={search.mode === "fix"}
               initialLesson={search.lesson}
               highlightTerm={search.highlight}
+              contentWidth={contentWidth}
+              onChangeContentWidth={updateContentWidth}
+              isFullscreen={isFullscreen}
+              onToggleFullscreen={() => setIsFullscreen((v) => !v)}
               onOpenVocabForLesson={(idx) => {
                 changeVocabFilter(idx);
                 setActiveTab("vocab");

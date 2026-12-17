@@ -1,3 +1,4 @@
+import { Maximize2, Minimize2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { DictionaryModal, AddVocabModal } from "@/components/dictionary-drawer";
 import { MistakesModal } from "@/components/mistakes-modal";
@@ -15,6 +16,14 @@ import {
 import { PassageDocumentSegment, splitPassageSegments } from "@/components/et24-passage-frame";
 import { passageItems, type Answer, type Lesson, type ParsedTopic, type Question } from "@/lib/topic-parser";
 
+type TopicContentWidth = "narrow" | "medium" | "wide" | "full";
+const TOPIC_WIDTH_OPTIONS: { id: TopicContentWidth; label: string }[] = [
+  { id: "narrow", label: "Hẹp" },
+  { id: "medium", label: "Vừa" },
+  { id: "wide", label: "Rộng" },
+  { id: "full", label: "Full" },
+];
+
 interface PracticeWorkspaceProps {
   slug: string;
   topicName: string;
@@ -22,6 +31,10 @@ interface PracticeWorkspaceProps {
   initialFixMode?: boolean;
   initialLesson?: number | undefined;
   highlightTerm?: string | undefined;
+  contentWidth?: TopicContentWidth | undefined;
+  onChangeContentWidth?: ((w: TopicContentWidth) => void) | undefined;
+  isFullscreen?: boolean | undefined;
+  onToggleFullscreen?: (() => void) | undefined;
   onOpenVocabForLesson?: ((lessonIdx: number) => void) | undefined;
 }
 
@@ -56,6 +69,10 @@ export function PracticeWorkspace({
   initialFixMode = false,
   initialLesson,
   highlightTerm,
+  contentWidth = "medium",
+  onChangeContentWidth,
+  isFullscreen = false,
+  onToggleFullscreen,
   onOpenVocabForLesson,
 }: PracticeWorkspaceProps) {
   const store = useProgress();
@@ -187,7 +204,40 @@ export function PracticeWorkspace({
             </span>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <div className="flex shrink-0 flex-wrap items-center gap-1.5 sm:gap-2">
+            {onChangeContentWidth ? (
+              <div
+                className="hidden items-center rounded-xl border border-slate-200 bg-slate-50/80 p-0.5 sm:inline-flex"
+                title="Độ rộng khung bài học (căn giữa màn hình)"
+              >
+                {TOPIC_WIDTH_OPTIONS.map((o) => (
+                  <button
+                    key={o.id}
+                    type="button"
+                    onClick={() => onChangeContentWidth(o.id)}
+                    aria-pressed={contentWidth === o.id}
+                    className={`rounded-lg px-2 py-1 text-[11px] font-bold transition ${
+                      contentWidth === o.id
+                        ? "bg-white text-sky-700 shadow-2xs"
+                        : "text-slate-600 hover:text-slate-900"
+                    }`}
+                  >
+                    {o.label}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+            {onToggleFullscreen ? (
+              <button
+                type="button"
+                onClick={onToggleFullscreen}
+                title={isFullscreen ? "Thoát toàn màn hình (Esc)" : "Mở toàn màn hình tập trung"}
+                className={`btn btn-sm ${isFullscreen ? "btn-indigo" : "btn-white"}`}
+              >
+                {isFullscreen ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
+                <span className="hidden xl:inline">{isFullscreen ? "Thu nhỏ" : "Toàn màn hình"}</span>
+              </button>
+            ) : null}
             {topicProg.everWrongItems.length > 0 ? (
               <button
                 type="button"
@@ -253,6 +303,7 @@ export function PracticeWorkspace({
           roundSummary={store.rounds[`${slug}:${lessonIdx}`]}
           hasNextLesson={lessonIdx < topic.lessons.length - 1}
           highlightTerm={highlightTerm}
+          stacked={contentWidth === "narrow"}
           onOpenVocab={onOpenVocabForLesson ? () => onOpenVocabForLesson(lessonIdx) : undefined}
           onNextLesson={() => {
             setLessonIdx((v) => Math.min(topic.lessons.length - 1, v + 1));
@@ -281,6 +332,7 @@ function LessonPracticeView({
   roundSummary,
   hasNextLesson,
   highlightTerm,
+  stacked = false,
   onOpenVocab,
   onNextLesson,
 }: {
@@ -290,6 +342,7 @@ function LessonPracticeView({
   roundSummary?: { best: number; worst: number; last: number; count: number } | undefined;
   hasNextLesson: boolean;
   highlightTerm?: string | undefined;
+  stacked?: boolean;
   onOpenVocab?: (() => void) | undefined;
   onNextLesson: () => void;
 }) {
@@ -313,6 +366,7 @@ function LessonPracticeView({
           answers={lesson.answers}
           activeQIdx={activeQIdx}
           onSelectQIdx={setActiveQIdx}
+          stacked={stacked}
           onAnswered={(qNo, opt, ok) => recordAnswer(slug, lessonIdx, qNo, opt, ok)}
           onCompleteRound={(correct, total) => recordLessonRound(slug, lessonIdx, correct, total)}
           highlightTerm={highlightTerm}
@@ -368,6 +422,7 @@ function SplitQuestionSession({
   onAnswered,
   onCompleteRound,
   highlightTerm,
+  stacked = false,
   onOpenVocab,
   onNextLesson,
   nextLabel = "Bài tiếp theo →",
@@ -381,6 +436,7 @@ function SplitQuestionSession({
   onAnswered: (qNo: string, opt: string, ok: boolean) => void;
   onCompleteRound?: ((correct: number, total: number) => void) | undefined;
   highlightTerm?: string | undefined;
+  stacked?: boolean;
   onOpenVocab?: (() => void) | undefined;
   onNextLesson?: (() => void) | undefined;
   nextLabel?: string;
@@ -501,10 +557,16 @@ function SplitQuestionSession({
 
   const visibleQuestions = viewAll ? questions : activeQ ? [activeQ] : [];
 
+  const docHeader = `${lesson.en} ${lesson.vi} ${lesson.src}`;
+
   return (
-    <div className="grid gap-5 lg:grid-cols-12 lg:items-start">
+    <div className={stacked ? "grid gap-5" : "grid gap-5 lg:grid-cols-12 lg:items-start"}>
       {/* Cột trái: Bài đọc ETS gốc (cuộn độc lập trên màn hình lớn) */}
-      <div className="card overflow-hidden lg:sticky lg:top-[calc(var(--header-h,0px)+var(--practice-bar-h,0px)+0.75rem)] lg:col-span-7">
+      <div
+        className={`card overflow-hidden ${
+          stacked ? "" : "lg:sticky lg:top-[calc(var(--header-h,0px)+var(--practice-bar-h,0px)+0.75rem)] lg:col-span-7"
+        }`}
+      >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-orange-100 bg-orange-50/70 px-3 py-2.5 sm:px-4">
           <span className="min-w-0 truncate font-display text-sm font-extrabold text-primary">
             📜 Bài đọc gốc ETS ({lesson.qr || `Bài ${lesson.n}`})
@@ -581,20 +643,20 @@ function SplitQuestionSession({
           onTouchEnd={handlePassageSelect}
           className="max-h-[55vh] overflow-y-auto p-4 lg:max-h-[calc(100vh-var(--header-h,0px)-var(--practice-bar-h,0px)-5rem)]"
         >
-          <Lines items={passageRaw} highlightTerm={highlightTerm} variant="passage" />
+          <Lines items={passageRaw} highlightTerm={highlightTerm} header={docHeader} variant="passage" />
           {showTranslation && translationRaw.length > 0 ? (
             <div className="mt-5 border-t border-dashed border-border pt-4">
               <p className="mb-2 text-xs font-bold uppercase tracking-wider text-primary">
                 Bản dịch song ngữ (1.3)
               </p>
-              <Lines items={translationRaw} variant="vi" />
+              <Lines items={translationRaw} header={docHeader} variant="vi" />
             </div>
           ) : null}
         </div>
       </div>
 
       {/* Cột phải: Câu hỏi & giải thích */}
-      <div className="space-y-4 lg:col-span-5">
+      <div className={stacked ? "space-y-4" : "space-y-4 lg:col-span-5"}>
         <div className="card p-4">
           <div className="flex items-center justify-between gap-2 border-b-2 border-orange-100 pb-3">
             <div className="min-w-0">
@@ -825,32 +887,82 @@ function SplitQuestionSession({
   );
 }
 
+function splitTopicPassageSegments(lines: string[]): string[][] {
+  if (lines.some((l) => /^[─-]+$/.test(l))) {
+    return splitPassageSegments(lines.map((l) => (/^─+$/.test(l) ? "---" : l)));
+  }
+  const segs: string[][] = [];
+  let cur: string[] = [];
+  const isDocBoundary = (line: string, prevLine: string) => {
+    const t = line.trim();
+    if (/^(?:VĂN BẢN|PASSAGE|DOCUMENT)\s+[23]\b/i.test(t)) return true;
+    if (/^(?:https?:\/\/|www\.)\S+$/i.test(t) && cur.length >= 3) return true;
+    if (/^(?:FOR IMMEDIATE RELEASE|THÔNG CÁO BÁO CHÍ|MEMO|\*E-mail\*)$/i.test(t) && cur.length >= 3) return true;
+    if (/^(?:To|Đến):\s+.+/i.test(t) && cur.length >= 4 && !/^(?:From|Từ|Date|Ngày|Subject|Chủ đề):/i.test(prevLine)) {
+      return true;
+    }
+    if (
+      /^[A-Z0-9\s&/()-]{8,}$/.test(t) &&
+      /[A-Z]{4,}/.test(t) &&
+      cur.length >= 5 &&
+      !/^•/.test(prevLine) &&
+      /[.!?]$/.test(prevLine)
+    ) {
+      return true;
+    }
+    return false;
+  };
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i]!;
+    if (/^(?:VĂN BẢN|PASSAGE)\s+[123]\s*:/i.test(line.trim())) {
+      if (cur.length > 0) {
+        segs.push(cur);
+        cur = [];
+      }
+      continue;
+    }
+    if (cur.length > 0 && isDocBoundary(line, cur[cur.length - 1] ?? "")) {
+      segs.push(cur);
+      cur = [line];
+    } else {
+      cur.push(line);
+    }
+  }
+  if (cur.length > 0) segs.push(cur);
+  return segs.length > 0 ? segs : [lines];
+}
+
 function Lines({
   items,
   highlightTerm,
+  header = "",
   variant = "body",
 }: {
   items: unknown[];
   highlightTerm?: string | undefined;
+  header?: string;
   variant?: "passage" | "vi" | "body";
 }) {
   const cls = variant === "passage" ? "read-passage" : variant === "vi" ? "read-vi" : "read-body space-y-2";
   const stripDocTag = (s: string) => s.replace(/\s*\(DOCUMENT\s+\d+\s+OF\s+\d+\)/gi, "").trim();
 
-  // Nếu là bài đọc hoặc bản dịch ET24 (có dấu phân cách ────────) và không đang tìm highlight từ vựng → dùng khung đề thi TOEIC
-  if ((variant === "passage" || variant === "vi") && !highlightTerm && items.every((x) => typeof x === "string")) {
+  // Dùng chung khung đề thi TOEIC cho toàn bộ bài đọc & bản dịch song ngữ trong Chuyên đề
+  if ((variant === "passage" || variant === "vi") && items.every((x) => typeof x === "string")) {
     const cleanLines = (items as string[])
       .map(stripDocTag)
       .filter((s) => s.length > 0 && !/^\[ORIGINAL ETS PASSAGES/i.test(s));
-    if (cleanLines.some((l) => /^─+$/.test(l))) {
-      const segs = splitPassageSegments(cleanLines);
+    if (cleanLines.length > 0) {
+      const segs = splitTopicPassageSegments(cleanLines);
+      const clues = highlightTerm ? [{ text: highlightTerm, label: "" }] : [];
       return (
         <div className="space-y-4">
           {segs.map((seg, idx) => (
             <PassageDocumentSegment
               key={idx}
               lines={seg}
+              header={header}
               passageType={segs.length >= 3 ? "triple" : segs.length === 2 ? "double" : "single"}
+              revealedClues={clues}
               isVi={variant === "vi"}
             />
           ))}
