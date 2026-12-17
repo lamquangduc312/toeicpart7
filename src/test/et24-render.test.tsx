@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { Et24VocabSection } from "@/components/et24-vocab-section";
-import { Et24Workspace } from "@/components/et24-workspace";
+import { buildBlankFills, Et24Workspace, fillBlankMarkers } from "@/components/et24-workspace";
 import { ET24_TESTS, loadEt24Test } from "@/data/et24";
 import { ET26_TESTS, loadEt26Test } from "@/data/et26";
 
@@ -44,6 +44,47 @@ describe("Part 6: câu hỏi gọn & câu ngữ cảnh", () => {
       }
     }
     expect(n).toBe(all.length * 16);
+  });
+});
+
+describe("Dữ liệu lời giải hiển thị sạch", () => {
+  it("các trường chữ luôn là chuỗi (không có mảng/đối tượng gây lỗi [object Object])", async () => {
+    const all = [
+      ...(await Promise.all(ET24_TESTS.map((m) => loadEt24Test(m.id)))),
+      ...(await Promise.all(ET26_TESTS.map((m) => loadEt26Test(m.id)))),
+    ];
+    for (const test of all) {
+      const qs = [...test.part5, ...test.part6.flatMap((g) => g.questions), ...test.part7.flatMap((g) => g.questions)];
+      for (const q of qs) {
+        for (const k of ["stem", "stemVi", "explanation", "paraphrase", "clueVi"] as const) {
+          if (q[k] !== undefined) expect(typeof q[k], `${test.id} Q${q.no} ${k}`).toBe("string");
+        }
+        for (const c of q.clue ?? []) expect(typeof c, `${test.id} Q${q.no} clue`).toBe("string");
+      }
+    }
+  });
+
+  it("ký hiệu ---(131)--- trong manh mối được thay bằng đáp án, không in thô", async () => {
+    const all = [
+      ...(await Promise.all(ET24_TESTS.map((m) => loadEt24Test(m.id)))),
+      ...(await Promise.all(ET26_TESTS.map((m) => loadEt26Test(m.id)))),
+    ];
+    let checked = 0;
+    for (const test of all) {
+      for (const g of test.part6) {
+        const fills = buildBlankFills(g.questions);
+        for (const q of g.questions) {
+          for (const [text, vi] of [...(q.clue ?? []).map((c) => [c, false] as const), [q.clueVi ?? "", true] as const]) {
+            if (!/-{3}\(?\d{3}\)?-{3}/.test(text)) continue;
+            const html = renderToString(<>{fillBlankMarkers(text, q.no, fills, vi)}</>);
+            expect(html, `${test.id} Q${q.no}`).not.toMatch(/-{3}\(?\d{3}\)?-{3}/);
+            expect(html, `${test.id} Q${q.no}`).not.toContain("_____");
+            checked++;
+          }
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(100);
   });
 });
 

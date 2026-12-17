@@ -1107,6 +1107,7 @@ function PassageGroupView({
   const [localVi, setLocalVi] = useState(false);
   const displayVi = showVi || localVi;
   const qs = group.questions.filter((q) => activeNoSet.has(q.no));
+  const blankFills = useMemo(() => buildBlankFills(group.questions), [group.questions]);
   const sideLayout = viSide && (showVi || localVi) && group.viParagraphs.length > 0;
   // Manh mối chỉ tô sáng trong đoạn văn khi câu tương ứng đã được chấm / xem đáp án
   const revealedClues = qs
@@ -1217,6 +1218,7 @@ function PassageGroupView({
               reveal={submitted || (instantExplain && Boolean(answers[q.no]))}
               showVi={displayVi || submitted || (instantExplain && Boolean(answers[q.no]))}
               viSide={sideLayout}
+              blankFills={blankFills}
               onPick={(opt) => onPick(q.no, opt)}
               onOpenDict={onOpenDict}
             />
@@ -1234,6 +1236,7 @@ function QuestionCard({
   reveal,
   viSide = false,
   showVi,
+  blankFills,
   onPick,
   onOpenDict,
 }: {
@@ -1243,6 +1246,8 @@ function QuestionCard({
   reveal: boolean;
   viSide?: boolean;
   showVi: boolean;
+  /** Đáp án các câu cùng nhóm, để điền vào ký hiệu ---(131)--- trong manh mối. */
+  blankFills?: BlankFills;
   onPick: (opt: "A" | "B" | "C" | "D") => void;
   onOpenDict: (term: string) => void;
 }) {
@@ -1396,9 +1401,11 @@ function QuestionCard({
             <div className="mt-2 rounded-lg border border-amber-200 bg-amber-50/70 p-2">
               <p className="font-bold text-amber-900">🔎 Manh mối {q.part === 5 ? "trong câu" : "trong bài"}</p>
               {q.clue.map((c) => (
-                <p key={c} className="mt-0.5 italic text-slate-800">“{c}”</p>
+                <p key={c} className="mt-0.5 italic text-slate-800">“{fillBlankMarkers(c, q.no, blankFills)}”</p>
               ))}
-              {q.clueVi ? <p className="mt-0.5 text-slate-600">→ {q.clueVi}</p> : null}
+              {q.clueVi ? (
+                <p className="mt-0.5 text-slate-600">→ {fillBlankMarkers(q.clueVi, q.no, blankFills, true)}</p>
+              ) : null}
             </div>
           ) : null}
           {q.paraphrase ? (
@@ -1430,6 +1437,49 @@ function QuestionCard({
         </div>
       ) : null}
     </div>
+  );
+}
+
+export type BlankFills = Record<number, { en: string; vi: string }>;
+
+/** Đáp án (EN + VI) của từng câu, dùng để điền vào ký hiệu chỗ trống ---(131)--- trong manh mối. */
+export function buildBlankFills(qs: Et24Question[]): BlankFills {
+  const out: BlankFills = {};
+  for (const q of qs) {
+    const o = q.options.find((x) => x.k === q.answer);
+    if (o) out[q.no] = { en: o.text, vi: o.textVi ?? o.text };
+  }
+  return out;
+}
+
+/**
+ * Thay ký hiệu thô "---(131)---" trong manh mối bằng đáp án: chỗ trống của câu đang xem tô xanh,
+ * chỗ trống câu khác gạch chân chấm (rê chuột thấy số câu). Câu điền cả câu (không có đáp án ngắn) vẫn được điền.
+ */
+export function fillBlankMarkers(text: string, currentNo: number, fills: BlankFills = {}, vi = false): ReactNode {
+  const parts = text.split(/-{3}\(?(\d{3})\)?-{3}/);
+  if (parts.length === 1) return text;
+  return (
+    <>
+      {parts.map((p, i) => {
+        if (i % 2 === 0) return p;
+        const no = Number(p);
+        const f = fills[no];
+        const fill = f ? (vi ? f.vi : f.en) : "";
+        return no === currentNo ? (
+          <mark
+            key={i}
+            className="rounded bg-emerald-100 px-0.5 font-semibold not-italic text-emerald-900 dark:bg-emerald-900/60 dark:text-emerald-100"
+          >
+            {fill || "_____"}
+          </mark>
+        ) : (
+          <span key={i} title={`Chỗ trống câu ${no}`} className="underline decoration-slate-400 decoration-dotted underline-offset-2">
+            {fill || `(${no}) _____`}
+          </span>
+        );
+      })}
+    </>
   );
 }
 

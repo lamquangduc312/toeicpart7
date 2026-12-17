@@ -25,6 +25,7 @@ describe("Chuyên đề: Phần 1 song ngữ & Phần 3 dạng thẻ", () => {
         );
         const lesson = topic.lessons[i]!;
         const id = `${meta.slug} bài ${i + 1}`;
+        expect(html, id).not.toContain("[object Object]");
         if (lesson.parts.some((p) => p.n === 1 && p.subs.some((s) => s.id === "1.1"))) {
           expect(html, id).toContain('aria-label="Phần 1"');
           bilingual++;

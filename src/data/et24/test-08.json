@@ -2559,16 +2559,7 @@
             "Sign up for our reward program and get up to 5% back on everything Zoya's offers!"
           ],
           "clueVi": "Đăng ký chương trình tích điểm thưởng của chúng tôi và nhận hoàn tiền lên tới 5% cho mọi sản phẩm Zoya cung cấp!",
-          "paraphrase": [
-            {
-              "en": "Sign up for our reward program",
-              "vi": "Đăng ký chương trình tích điểm thưởng"
-            },
-            {
-              "en": "encourage consumers to join reward program",
-              "vi": "khuyến khích người tiêu dùng tham gia chương trình thưởng"
-            }
-          ],
+          "paraphrase": "Sign up for our reward program ⇄ encourage consumers to join reward program",
           "traps": {
             "A": "Không có thông tin về hàng ngừng kinh doanh hay giảm giá thanh lý.",
             "B": "Quảng cáo không khảo sát hay xin phản hồi từ khách hàng.",
@@ -2621,16 +2612,7 @@
             "Please allow up to three days for delivery."
           ],
           "clueVi": "Vui lòng chờ tối đa ba ngày để nhận hàng.",
-          "paraphrase": [
-            {
-              "en": "allow up to three days for delivery",
-              "vi": "chờ tối đa 3 ngày để giao hàng"
-            },
-            {
-              "en": "arrive within three days",
-              "vi": "đến nơi trong vòng 3 ngày"
-            }
-          ],
+          "paraphrase": "allow up to three days for delivery ⇄ arrive within three days",
           "traps": {
             "A": "Không có yêu cầu ký nhận khi giao hàng.",
             "C": "Miễn phí vận chuyển áp dụng cho đơn từ $35 trở lên, không cần mã giảm giá.",
@@ -2708,16 +2690,7 @@
             "The hotel is the perfect setting for a corporate retreat for your staff."
           ],
           "clueVi": "Hãy tổ chức hội nghị kinh doanh tiếp theo của bạn tại khách sạn năm sao của chúng tôi... Khách sạn là địa điểm lý tưởng cho chuyến nghỉ dưỡng gắn kết đội ngũ của công ty bạn.",
-          "paraphrase": [
-            {
-              "en": "business conference / corporate retreat for your staff",
-              "vi": "hội nghị kinh doanh / kỳ nghỉ dưỡng doanh nghiệp cho nhân viên"
-            },
-            {
-              "en": "Corporate travel planners",
-              "vi": "người phụ trách tổ chức công tác / sự kiện doanh nghiệp"
-            }
-          ],
+          "paraphrase": "business conference / corporate retreat for your staff ⇄ Corporate travel planners",
           "traps": {
             "A": "Không có thông tin nào nhắm riêng vào cư dân Kalamata.",
             "B": "Nội dung tập trung vào hội nghị và nghỉ dưỡng công ty, không phải khách du lịch cá nhân nước ngoài.",
@@ -2770,16 +2743,7 @@
             "Our facility has spacious meeting rooms overlooking the sea and the picturesque beach."
           ],
           "clueVi": "Cơ sở của chúng tôi có các phòng họp rộng rãi nhìn ra biển và bãi biển đẹp như tranh vẽ.",
-          "paraphrase": [
-            {
-              "en": "overlooking the sea and the picturesque beach",
-              "vi": "nhìn ra biển và bãi biển"
-            },
-            {
-              "en": "near the seaside",
-              "vi": "gần bờ biển"
-            }
-          ],
+          "paraphrase": "overlooking the sea and the picturesque beach ⇄ near the seaside",
           "traps": {
             "A": "Bài chỉ nhắc đến \"gourmet dining\", không nhắc việc cải tạo phòng ăn.",
             "B": "Không có thông tin về việc thay đổi ban quản lý.",
@@ -2867,16 +2831,7 @@
             "Data for corporate internal use only"
           ],
           "clueVi": "Báo cáo Mạng xã hội tháng 12 ... Dữ liệu chỉ dành cho mục đích sử dụng nội bộ của công ty",
-          "paraphrase": [
-            {
-              "en": "Social Media Report / corporate internal use only",
-              "vi": "Báo cáo mạng xã hội / chỉ dùng nội bộ công ty"
-            },
-            {
-              "en": "Cozilete Slippers' marketing team",
-              "vi": "đội ngũ tiếp thị của Cozilete Slippers"
-            }
-          ],
+          "paraphrase": "Social Media Report / corporate internal use only ⇄ Cozilete Slippers' marketing team",
           "traps": {
             "A": "Dữ liệu chỉ dành cho nội bộ công ty, không gửi cho nhà cung cấp bên ngoài.",
             "C": "Các chỉ số về bài đăng và quảng cáo không liên quan đến bộ phận giao nhận hàng.",
@@ -2929,16 +2884,7 @@
             "Average number of individuals who viewed each post | 87,122"
           ],
           "clueVi": "Số lượng cá nhân trung bình đã xem mỗi bài đăng | 87,122",
-          "paraphrase": [
-            {
-              "en": "Average number of individuals who viewed each post | 87,122",
-              "vi": "trung bình 87.122 cá nhân xem mỗi bài"
-            },
-            {
-              "en": "viewed by an average of about 87,000 individuals",
-              "vi": "được xem bởi trung bình khoảng 87.000 người"
-            }
-          ],
+          "paraphrase": "Average number of individuals who viewed each post | 87,122 ⇄ viewed by an average of about 87,000 individuals",
           "traps": {
             "A": "Số quảng cáo trung bình mỗi bài là 1, không phải nhiều hơn 1.",
             "B": "Tổng tương tác trung bình chỉ là 674, rất nhỏ so với 87.122 người xem.",
@@ -3015,16 +2961,7 @@
             "Should anything else be included before I seal them up and drop them off at the post office?"
           ],
           "clueVi": "Có cần thêm gì nữa trước khi tôi niêm phong và mang ra bưu điện không?",
-          "paraphrase": [
-            {
-              "en": "Should anything else be included",
-              "vi": "Có cần cho thêm gì khác vào không"
-            },
-            {
-              "en": "What to include in some boxes",
-              "vi": "Cần bỏ thêm gì vào một số hộp"
-            }
-          ],
+          "paraphrase": "Should anything else be included ⇄ What to include in some boxes",
           "traps": {
             "B": "Cô Mohan sắp mang hàng ra bưu điện ngay, không hỏi thời gian gửi.",
             "C": "Cô ấy đã chuẩn bị xong đơn hàng và bỏ sẵn phiếu đóng gói, không hỏi cách gói an toàn.",
@@ -3078,16 +3015,7 @@
             "Sujay Rishi (12:54 P.M.): Actually, we have an entire bin of them. Check the supply closet."
           ],
           "clueVi": "Ngoài ra, chúng ta sắp hết nhãn vận chuyển rồi. Tôi có thể đặt mua thêm. — Thực ra chúng ta vẫn còn cả một thùng đầy. Hãy kiểm tra tủ vật tư nhé.",
-          "paraphrase": [
-            {
-              "en": "we have an entire bin of them. Check the supply closet.",
-              "vi": "vẫn còn cả một thùng nhãn trong tủ vật tư"
-            },
-            {
-              "en": "should not order more labels",
-              "vi": "không nên đặt mua thêm nhãn"
-            }
-          ],
+          "paraphrase": "we have an entire bin of them. Check the supply closet. ⇄ should not order more labels",
           "traps": {
             "A": "\"them\" thay thế cho \"shipping labels\", không phải nam châm.",
             "B": "Ông Rishi chỉ bảo kiểm tra tủ vật tư để lấy nhãn, không bảo dọn lại tủ.",
@@ -3179,16 +3107,7 @@
             "Please join the staff of Twin Lakes for our monthly resident information meeting."
           ],
           "clueVi": "Twin Lakes — Nơi tốt nhất để sinh sống tại Tielersburg! Kính mời quý cư dân tham dự cuộc họp thông tin cư dân hàng tháng",
-          "paraphrase": [
-            {
-              "en": "best place to live / resident information meeting / rental office",
-              "vi": "nơi tốt nhất để sinh sống / họp cư dân / văn phòng cho thuê"
-            },
-            {
-              "en": "A housing complex",
-              "vi": "Một khu nhà ở / khu dân cư"
-            }
-          ],
+          "paraphrase": "best place to live / resident information meeting / rental office ⇄ A housing complex",
           "traps": {
             "A": "Khu mua sắm không tổ chức họp cư dân hàng tháng.",
             "B": "Vườn cộng đồng chỉ là một hạng mục nhỏ trong chương trình họp cư dân.",
@@ -3241,16 +3160,7 @@
             "1. Property enhancements: overview of plans for fence repair and new landscaping in the pool area—Mr. Abgarian, groundskeeping and maintenance supervisor"
           ],
           "clueVi": "1. Cải tạo khu dân cư: tổng quan về kế hoạch sửa chữa hàng rào và cảnh quan mới tại khu vực hồ bơi — Ông Abgarian",
-          "paraphrase": [
-            {
-              "en": "overview of plans for fence repair and new landscaping",
-              "vi": "tổng quan kế hoạch sửa hàng rào và làm cảnh quan mới"
-            },
-            {
-              "en": "provide information about scheduled improvements",
-              "vi": "cung cấp thông tin về các hạng mục cải tạo dự kiến"
-            }
-          ],
+          "paraphrase": "overview of plans for fence repair and new landscaping ⇄ provide information about scheduled improvements",
           "traps": {
             "B": "Bà Kantor phụ trách cuộc thi cà chua lớn nhất hàng năm.",
             "C": "Ông Carter từ Sở Công trình Công cộng cập nhật tiến độ thi công đường ống nước.",
@@ -3392,16 +3302,7 @@
             "Before beginning work in the lab, all workers are also required to read our most recent safety manual"
           ],
           "clueVi": "Tập đoàn Hóa chất Lingate ... Trước khi bắt đầu làm việc trong phòng thí nghiệm, tất cả nhân viên cũng được yêu cầu đọc sổ tay an toàn mới nhất",
-          "paraphrase": [
-            {
-              "en": "all workers / your supervisor",
-              "vi": "tất cả người lao động / người giám sát của bạn"
-            },
-            {
-              "en": "Employees",
-              "vi": "Nhân viên"
-            }
-          ],
+          "paraphrase": "all workers / your supervisor ⇄ Employees",
           "traps": {
             "A": "Đây là tập đoàn hóa chất (Corporation), không phải trường học.",
             "C": "Quy định áp dụng cho toàn bộ nhân viên làm việc trong phòng thí nghiệm, không riêng đội vệ sinh.",
@@ -3454,16 +3355,7 @@
             "Before beginning work in the lab, all workers are also required to read our most recent safety manual and complete our basic safety course. Please contact Mr. Kang if you need to complete these prerequisites."
           ],
           "clueVi": "tất cả nhân viên cũng được yêu cầu đọc sổ tay an toàn mới nhất và hoàn thành khóa học an toàn cơ bản... Vui lòng liên hệ ông Kang nếu bạn cần hoàn thành các điều kiện tiên quyết này.",
-          "paraphrase": [
-            {
-              "en": "contact Mr. Kang if you need to complete these prerequisites",
-              "vi": "liên hệ ông Kang nếu cần hoàn thành các điều kiện tiên quyết"
-            },
-            {
-              "en": "To arrange to complete a course",
-              "vi": "Để thu xếp hoàn thành khóa học"
-            }
-          ],
+          "paraphrase": "contact Mr. Kang if you need to complete these prerequisites ⇄ To arrange to complete a course",
           "traps": {
             "A": "Không nhắc đến việc liên hệ ông Kang để phát thiết bị bảo hộ.",
             "B": "Các điều kiện mất an toàn phải báo cho \"your supervisor\", không phải ông Kang.",
@@ -3597,16 +3489,7 @@
             "the Information Technology team did some network maintenance, resulting in a series of issues across the building."
           ],
           "clueVi": "Chủ đề: Sự cố mạng ... nhóm Công nghệ Thông tin đã thực hiện bảo trì mạng, dẫn đến một loạt sự cố trên toàn tòa nhà.",
-          "paraphrase": [
-            {
-              "en": "Network issues / a series of issues",
-              "vi": "Sự cố mạng / hàng loạt sự cố"
-            },
-            {
-              "en": "Problems with a computer network",
-              "vi": "Các sự cố với mạng máy tính"
-            }
-          ],
+          "paraphrase": "Network issues / a series of issues ⇄ Problems with a computer network",
           "traps": {
             "A": "Không có lời mời hay lịch họp nhóm nào.",
             "B": "Nhân viên gặp khó khăn tải e-mail, không phải lập tài khoản mới.",
@@ -3659,16 +3542,7 @@
             "We quickly received reports of printer malfunctions, missing network drives, difficulty loading e-mail messages, and other problems."
           ],
           "clueVi": "Chúng tôi nhanh chóng nhận được báo cáo về lỗi máy in, mất ổ đĩa mạng, khó tải e-mail và các sự cố khác.",
-          "paraphrase": [
-            {
-              "en": "received reports of printer malfunctions ... and other problems",
-              "vi": "nhận được báo cáo về các sự cố"
-            },
-            {
-              "en": "Employees requested assistance from the IT department",
-              "vi": "Nhân viên đã yêu cầu bộ phận CNTT hỗ trợ"
-            }
-          ],
+          "paraphrase": "received reports of printer malfunctions ... and other problems ⇄ Employees requested assistance from the IT department",
           "traps": {
             "B": "Không nhắc đến việc thay đổi quy trình đăng nhập.",
             "C": "Không có thiết bị nào bị mang ra khỏi tòa nhà.",
@@ -3801,16 +3675,7 @@
             "Can either of you tell me where I can find the laptop that's usually in Conference Room B?"
           ],
           "clueVi": "Có ai trong hai bạn biết chiếc laptop thường đặt ở Phòng họp B hiện đang ở đâu không?",
-          "paraphrase": [
-            {
-              "en": "where I can find the laptop",
-              "vi": "có thể tìm chiếc laptop ở đâu"
-            },
-            {
-              "en": "ask where a computer has been put",
-              "vi": "hỏi chiếc máy tính đã được đặt ở đâu"
-            }
-          ],
+          "paraphrase": "where I can find the laptop ⇄ ask where a computer has been put",
           "traps": {
             "A": "Chiếc laptop mới là thiết bị bị trục trặc và không có trên xe đẩy, không phải máy chiếu.",
             "C": "Cô Sommer không nhờ làm bài thuyết trình.",
@@ -3864,16 +3729,7 @@
             "Sunisa Sommer (1:34 P.M.): Got it. Do you know if a repair ticket was submitted?"
           ],
           "clueVi": "Tôi nghĩ Martin Dabliz định nhờ ai đó bên phòng CNTT kiểm tra giúp vì máy hoạt động không bình thường. — Tôi hiểu rồi. Bạn có biết phiếu yêu cầu sửa chữa đã được gửi chưa?",
-          "paraphrase": [
-            {
-              "en": "Got it",
-              "vi": "Tôi hiểu rồi"
-            },
-            {
-              "en": "understands what happened",
-              "vi": "hiểu chuyện gì đã xảy ra"
-            }
-          ],
+          "paraphrase": "Got it ⇄ understands what happened",
           "traps": {
             "A": "Ngay sau đó cô ấy hỏi \"Do you know if a repair ticket was submitted?\", chứng tỏ chưa biết về phiếu sửa chữa.",
             "B": "Không nhắc đến việc truy cập trang web.",
@@ -3926,16 +3782,7 @@
             "I don't think Martin knows all the IT procedures. He's only in his first week."
           ],
           "clueVi": "Tôi không nghĩ Martin biết hết các quy trình của phòng CNTT. Cậu ấy mới làm việc tuần đầu tiên thôi.",
-          "paraphrase": [
-            {
-              "en": "He's only in his first week",
-              "vi": "Anh ấy mới ở tuần đầu tiên"
-            },
-            {
-              "en": "He was recently hired",
-              "vi": "Anh ấy mới được tuyển dụng gần đây"
-            }
-          ],
+          "paraphrase": "He's only in his first week ⇄ He was recently hired",
           "traps": {
             "B": "Không có thông tin ông Dabliz là sếp của ông Gabr.",
             "C": "Giám đốc công nghệ không thể không biết quy trình CNTT vì mới làm tuần đầu.",
@@ -3988,16 +3835,7 @@
             "I don't see a ticket on the IT site. I'll reach out to IT and take care of that now."
           ],
           "clueVi": "Tôi không thấy phiếu nào trên trang của phòng CNTT. Tôi sẽ liên hệ với bộ phận CNTT và xử lý việc đó ngay bây giờ.",
-          "paraphrase": [
-            {
-              "en": "reach out to IT",
-              "vi": "liên hệ với bộ phận CNTT"
-            },
-            {
-              "en": "Contact the IT department",
-              "vi": "Liên hệ phòng CNTT"
-            }
-          ],
+          "paraphrase": "reach out to IT ⇄ Contact the IT department",
           "traps": {
             "A": "Không ai đề cập đến việc sửa chính sách công ty.",
             "B": "Ông Luongo liên hệ phòng CNTT chứ không tự sửa máy.",
@@ -4086,16 +3924,7 @@
             "I am sorry I missed your call this morning. The answers to your questions are given below."
           ],
           "clueVi": "Tôi xin lỗi vì đã lỡ cuộc gọi của cô sáng nay. Câu trả lời cho các thắc mắc của cô được nêu dưới đây.",
-          "paraphrase": [
-            {
-              "en": "missed your call ... answers to your questions",
-              "vi": "lỡ cuộc gọi ... câu trả lời cho các thắc mắc của cô"
-            },
-            {
-              "en": "left a message for him asking for information",
-              "vi": "để lại lời nhắn hỏi thông tin"
-            }
-          ],
+          "paraphrase": "missed your call ... answers to your questions ⇄ left a message for him asking for information",
           "traps": {
             "A": "Cuối thư ông nói sẽ hỗ trợ \"your first order\", nên cô chưa đặt đơn nào trước đó.",
             "C": "Chính ông Bains là người lỡ cuộc gọi từ cô Galloway.",
@@ -4252,16 +4081,7 @@
             "I look forward to hearing from you soon to answer any other questions and to help you with your first order."
           ],
           "clueVi": "Tôi mong sớm nhận được phản hồi từ cô để giải đáp các câu hỏi khác và hỗ trợ đơn hàng đầu tiên của cô.",
-          "paraphrase": [
-            {
-              "en": "hearing from you soon ... to help you with your first order",
-              "vi": "sớm nhận phản hồi ... hỗ trợ đơn hàng đầu tiên"
-            },
-            {
-              "en": "Contact him to arrange delivery of some boots",
-              "vi": "Liên hệ ông để thu xếp giao giày"
-            }
-          ],
+          "paraphrase": "hearing from you soon ... to help you with your first order ⇄ Contact him to arrange delivery of some boots",
           "traps": {
             "A": "Các chuyên gia thể thao ngoài trời đã viết đánh giá trước mở bán, không phải cô Galloway.",
             "C": "$65 là giá sỉ khi đặt từ 50 đôi; giá bán lẻ đề xuất là $89.",
@@ -4340,16 +4160,7 @@
             "We are pleased to announce that our third annual lecture series will be hosted by the Hurnham Heritage Museum on Tuesday evenings over the next six weeks."
           ],
           "clueVi": "Chúng tôi vui mừng thông báo rằng chuỗi bài giảng thường niên lần thứ ba của chúng tôi sẽ được Bảo tàng Di sản Hurnham tổ chức vào các tối Thứ Ba trong sáu tuần tới.",
-          "paraphrase": [
-            {
-              "en": "third annual lecture series",
-              "vi": "chuỗi bài giảng thường niên lần thứ ba"
-            },
-            {
-              "en": "being offered for the third year",
-              "vi": "được tổ chức vào năm thứ ba"
-            }
-          ],
+          "paraphrase": "third annual lecture series ⇄ being offered for the third year",
           "traps": {
             "A": "Nội dung tập trung vào cuộc sống cư dân Hurnham hơn 200 năm trước, không phải nghệ thuật hiện đại.",
             "B": "Diễn ra vào các tối thứ Ba trong 6 tuần liên tiếp, không phải hàng tháng.",
@@ -4455,16 +4266,7 @@
             "discuss what furniture can reveal to us about the lives of the first Hurnham residents over 200 years ago."
           ],
           "clueVi": "thảo luận về những gì đồ nội thất có thể hé lộ cho chúng ta về cuộc sống của những cư dân Hurnham đầu tiên cách đây hơn 200 năm.",
-          "paraphrase": [
-            {
-              "en": "first Hurnham residents over 200 years ago",
-              "vi": "những cư dân Hurnham đầu tiên hơn 200 năm trước"
-            },
-            {
-              "en": "founded more than a hundred years ago",
-              "vi": "được thành lập hơn một trăm năm trước"
-            }
-          ],
+          "paraphrase": "first Hurnham residents over 200 years ago ⇄ founded more than a hundred years ago",
           "traps": {
             "B": "Không có số liệu hay thông tin nào về độ tuổi dân số.",
             "C": "Không nhắc đến việc thu hút nghệ sĩ.",
@@ -4615,16 +4417,7 @@
             "Joan Cristophe, Senior Editor"
           ],
           "clueVi": "Joan Cristophe, Biên tập viên Cấp cao",
-          "paraphrase": [
-            {
-              "en": "Senior Editor",
-              "vi": "Biên tập viên Cấp cao"
-            },
-            {
-              "en": "A book editor",
-              "vi": "Một biên tập viên sách"
-            }
-          ],
+          "paraphrase": "Senior Editor ⇄ A book editor",
           "traps": {
             "A": "Bà là biên tập viên cấp cao, không có thông tin là chủ nhà xuất bản.",
             "C": "Tác giả bài đánh giá sách tự nhận là doanh nhân (\"As a businessperson\"), không phải bà Cristophe.",
@@ -4677,16 +4470,7 @@
             "I am glad there is a publisher whose sole focus is on business. Skymill Publishing's latest book is a great one for leaders in all industries."
           ],
           "clueVi": "tôi rất vui vì có một nhà xuất bản chỉ tập trung vào lĩnh vực kinh doanh. Cuốn sách mới nhất của Skymill Publishing...",
-          "paraphrase": [
-            {
-              "en": "publisher whose sole focus is on business",
-              "vi": "nhà xuất bản chỉ tập trung vào kinh doanh"
-            },
-            {
-              "en": "specializes in business books",
-              "vi": "chuyên về sách kinh doanh"
-            }
-          ],
+          "paraphrase": "publisher whose sole focus is on business ⇄ specializes in business books",
           "traps": {
             "A": "Không có thông tin về giải thưởng.",
             "C": "Không có thông báo tuyển dụng.",
@@ -4739,16 +4523,7 @@
             "In her own introduction, she argues that there is a greater need than ever before for more effective leaders in business."
           ],
           "clueVi": "Trong phần giới thiệu của riêng mình, bà lập luận rằng nhu cầu về những nhà lãnh đạo hiệu quả hơn trong kinh doanh đang lớn hơn bao giờ hết.",
-          "paraphrase": [
-            {
-              "en": "greater need than ever before for more effective leaders in business",
-              "vi": "nhu cầu lớn hơn bao giờ hết về những nhà lãnh đạo hiệu quả trong kinh doanh"
-            },
-            {
-              "en": "current need for strong business leadership",
-              "vi": "nhu cầu hiện tại về năng lực lãnh đạo kinh doanh mạnh mẽ"
-            }
-          ],
+          "paraphrase": "greater need than ever before for more effective leaders in business ⇄ current need for strong business leadership",
           "traps": {
             "B": "Không nhắc đến việc học từ các lãnh đạo nổi tiếng trong phần giới thiệu.",
             "C": "Không đề cập chương trình đào tạo của tập đoàn.",
@@ -4854,16 +4629,7 @@
             "Roderick Muller's essay is the sole disappointment. Surprisingly little new information or insight is offered on its pages"
           ],
           "clueVi": "Các Mô hình Lãnh đạo Tương lai | Roderick Muller | 119 ... Bài tiểu luận của Roderick Muller là nỗi thất vọng duy nhất. Đáng ngạc nhiên là có rất ít thông tin mới...",
-          "paraphrase": [
-            {
-              "en": "Surprisingly little new information or insight",
-              "vi": "rất ít thông tin mới hoặc góc nhìn sâu sắc"
-            },
-            {
-              "en": "notably minimal new information",
-              "vi": "rất ít thông tin mới đáng kể"
-            }
-          ],
+          "paraphrase": "Surprisingly little new information or insight ⇄ notably minimal new information",
           "traps": {
             "A": "Trang 34 là bài của Xiaofeng Li, được bài đánh giá khen ngợi.",
             "B": "Trang 51 là bài của Ron Blake.",
@@ -4960,16 +4726,7 @@
             "please do not enter the room if it is already occupied by staff members for a business meeting. The room schedule is displayed on a digital panel by the door of each conference room."
           ],
           "clueVi": "vui lòng không vào phòng nếu phòng đó đã có nhân viên đang sử dụng cho cuộc họp công việc. Lịch sử dụng phòng được hiển thị trên bảng kỹ thuật số cạnh cửa mỗi phòng hội nghị.",
-          "paraphrase": [
-            {
-              "en": "room schedule is displayed on a digital panel",
-              "vi": "lịch sử dụng phòng được hiển thị trên bảng kỹ thuật số"
-            },
-            {
-              "en": "Details about a room's availability",
-              "vi": "Thông tin về tình trạng trống/lịch dùng của phòng"
-            }
-          ],
+          "paraphrase": "room schedule is displayed on a digital panel ⇄ Details about a room's availability",
           "traps": {
             "A": "Bảng hiển thị lịch đặt phòng (\"room schedule\"), không hiển thị nội dung cuộc họp.",
             "B": "Nội quy nằm trong văn bản Policy 4-02, không ghi trên bảng cửa.",
@@ -5022,16 +4779,7 @@
             "All food items and trash must be removed from the conference room after use."
           ],
           "clueVi": "Tất cả thức ăn và rác thải phải được dọn khỏi phòng hội nghị sau khi sử dụng.",
-          "paraphrase": [
-            {
-              "en": "food items and trash must be removed ... after use",
-              "vi": "đồ ăn và rác phải được dọn đi sau khi sử dụng"
-            },
-            {
-              "en": "Clean up the space",
-              "vi": "Dọn dẹp không gian"
-            }
-          ],
+          "paraphrase": "food items and trash must be removed ... after use ⇄ Clean up the space",
           "traps": {
             "A": "Không có yêu cầu ký tên điểm danh.",
             "B": "Không nhắc đến việc đóng cửa.",
@@ -5136,16 +4884,7 @@
             "Just show your visitor's badge at Window 4."
           ],
           "clueVi": "Chỉ cần xuất trình thẻ khách tại Quầy số 4.",
-          "paraphrase": [
-            {
-              "en": "show your visitor's badge",
-              "vi": "xuất trình thẻ khách"
-            },
-            {
-              "en": "Show proof of identification",
-              "vi": "Xuất trình giấy tờ / thẻ nhận dạng"
-            }
-          ],
+          "paraphrase": "show your visitor's badge ⇄ Show proof of identification",
           "traps": {
             "A": "Không nhận tài liệu họp tại Quầy số 4.",
             "C": "Thẻ khách dùng để nhận suất ăn miễn phí, không phải gửi đơn đặt món.",
@@ -5324,16 +5063,7 @@
             "The move is part of an effort to reduce foot traffic on the most used trails"
           ],
           "clueVi": "Động thái này là một phần trong nỗ lực giảm mật độ người đi lại trên các tuyến đường mòn đông đúc nhất",
-          "paraphrase": [
-            {
-              "en": "reduce foot traffic on the most used trails",
-              "vi": "giảm lượng người đi lại trên các tuyến đường đông nhất"
-            },
-            {
-              "en": "ensure the trails are not too crowded",
-              "vi": "đảm bảo các tuyến đường không quá đông đúc"
-            }
-          ],
+          "paraphrase": "reduce foot traffic on the most used trails ⇄ ensure the trails are not too crowded",
           "traps": {
             "A": "Bài báo nêu rõ giấy phép hoàn toàn miễn phí (\"free of charge\").",
             "B": "Không có ý định hướng khách sang hoạt động khác ngoài đi bộ đường dài.",
@@ -5386,16 +5116,7 @@
             "As the organizer of the Upton Hiking Club, I would like more details on how this will affect our club."
           ],
           "clueVi": "Với tư cách là người tổ chức của Câu lạc bộ Đi bộ đường dài Upton, tôi muốn biết thêm chi tiết về việc quy định này sẽ ảnh hưởng đến câu lạc bộ của chúng tôi như thế nào.",
-          "paraphrase": [
-            {
-              "en": "would like more details",
-              "vi": "muốn biết thêm thông tin chi tiết"
-            },
-            {
-              "en": "To request information",
-              "vi": "Để yêu cầu thông tin"
-            }
-          ],
+          "paraphrase": "would like more details ⇄ To request information",
           "traps": {
             "B": "Ông hỏi danh sách các tuyến đường cần giấy phép, không xin bản đồ.",
             "C": "Quy định đến ngày 25/5 mới bắt đầu; ông chỉ đang hỏi chính sách cho nhóm lớn.",
@@ -5449,16 +5170,7 @@
             "Finally, I am concerned that the permit requirement will not allow our club members to get together for a hike on the spur of the moment. We often will take an unplanned hike"
           ],
           "clueVi": "Việc phải xin giấy phép có thể ngăn cản cô thực hiện những chuyến đi ngẫu hứng. ... Cuối cùng, tôi lo ngại rằng quy định xin giấy phép sẽ không cho phép các thành viên câu lạc bộ của chúng tôi tập hợp đi bộ ngẫu hứng.",
-          "paraphrase": [
-            {
-              "en": "spontaneous hikes / on the spur of the moment / unplanned hike",
-              "vi": "những chuyến đi ngẫu hứng / bất chợt không lên kế hoạch trước"
-            },
-            {
-              "en": "Last-minute permits",
-              "vi": "giấy phép vào phút chót"
-            }
-          ],
+          "paraphrase": "spontaneous hikes / on the spur of the moment / unplanned hike ⇄ Last-minute permits",
           "traps": {
             "A": "Không ai phàn nàn về số lượng 12 tuyến đường.",
             "C": "Giấy phép được cấp miễn phí.",
@@ -5564,16 +5276,7 @@
             "you can sign up on our Web site for our weekly newsletter. Doing so will ensure that you get advance notice of any updates to our policies."
           ],
           "clueVi": "ông có thể đăng ký nhận bản tin hàng tuần trên trang web của chúng tôi. Làm như vậy sẽ đảm bảo ông nhận được thông báo trước về mọi cập nhật đối với các chính sách của chúng tôi.",
-          "paraphrase": [
-            {
-              "en": "advance notice of any updates to our policies",
-              "vi": "thông báo trước về các cập nhật chính sách"
-            },
-            {
-              "en": "Information about policy changes",
-              "vi": "Thông tin về các thay đổi chính sách"
-            }
-          ],
+          "paraphrase": "advance notice of any updates to our policies ⇄ Information about policy changes",
           "traps": {
             "A": "Bản tin do Sở Công viên Upton phát hành, không phải câu lạc bộ viết.",
             "B": "Không nhắc đến tình trạng thời tiết hay mặt đường mòn.",
@@ -5818,16 +5521,7 @@
             "Alistair Muhn, Your Move Vehicle Rental Company"
           ],
           "clueVi": "liên hệ bộ phận hỗ trợ khách hàng tại reservations@yourmove.com ... Từ: reservations@yourmove.com ... Alistair Muhn, Công ty Cho thuê Xe Your Move",
-          "paraphrase": [
-            {
-              "en": "customer support at reservations@yourmove.com",
-              "vi": "hỗ trợ khách hàng tại reservations@yourmove.com"
-            },
-            {
-              "en": "A reservation agent",
-              "vi": "Nhân viên phụ trách đặt chỗ"
-            }
-          ],
+          "paraphrase": "customer support at reservations@yourmove.com ⇄ A reservation agent",
           "traps": {
             "A": "Công ty chỉ cho thuê xe tải và dụng cụ chuyển đồ, không cung cấp nhân công bốc vác.",
             "B": "Bảo hiểm thiệt hại xe chỉ là một mục phí trong hóa đơn thuê xe.",
@@ -5934,16 +5628,7 @@
             "Total = $171.46"
           ],
           "clueVi": "Tôi đã đặt trực tuyến một chiếc xe tải chuyển đồ và nhận được mức giá ước tính là $150. ... Tổng cộng = $171.46",
-          "paraphrase": [
-            {
-              "en": "$171.46 vs. $150",
-              "vi": "$171.46 so với $150"
-            },
-            {
-              "en": "higher than the original estimate",
-              "vi": "cao hơn mức ước tính ban đầu"
-            }
-          ],
+          "paraphrase": "$171.46 vs. $150 ⇄ higher than the original estimate",
           "traps": {
             "B": "Thẻ tín dụng lưu trên hệ thống ban đầu chỉ bị trừ tiền thiết bị thuê, tổng tiền cuối cùng tính sau khi trả xe.",
             "C": "Không nhắc đến chi phí xăng dầu; tổng tiền chưa bao gồm thuế.",
@@ -6060,16 +5745,7 @@
             "3. Attend a luncheon with members of your team in the Yellow Building conference room."
           ],
           "clueVi": "3. Tham dự bữa trưa cùng các thành viên trong nhóm tại phòng hội nghị của Tòa nhà Vàng.",
-          "paraphrase": [
-            {
-              "en": "Attend a luncheon with members of your team",
-              "vi": "Tham dự bữa trưa cùng các thành viên trong nhóm"
-            },
-            {
-              "en": "Eat a meal with her team",
-              "vi": "Dùng bữa với nhóm của cô ấy"
-            }
-          ],
+          "paraphrase": "Attend a luncheon with members of your team ⇄ Eat a meal with her team",
           "traps": {
             "A": "Không nhắc đến việc đào tạo phần mềm.",
             "B": "Không nhắc đến việc xem video.",
@@ -6123,16 +5799,7 @@
             "Should you have any questions about your start day, the tour, or any of the employee onboarding materials, please do not hesitate to contact me."
           ],
           "clueVi": "Đến: Danh sách Nhân viên mới ... Nếu bạn có bất kỳ câu hỏi nào về ngày bắt đầu làm việc, chuyến tham quan hoặc bất kỳ tài liệu hội nhập nhân viên nào, xin đừng ngần ngại liên hệ với tôi.",
-          "paraphrase": [
-            {
-              "en": "New Hires Distribution List / employee onboarding materials",
-              "vi": "danh sách nhân viên mới / tài liệu hội nhập nhân viên"
-            },
-            {
-              "en": "human resources staff member",
-              "vi": "nhân viên phòng nhân sự"
-            }
-          ],
+          "paraphrase": "New Hires Distribution List / employee onboarding materials ⇄ human resources staff member",
           "traps": {
             "B": "Trưởng nhóm kinh doanh của cô Kim được nêu rõ là bà Sophia Holland.",
             "C": "Ông phụ trách hội nhập nhân viên mới, không phải chuyên gia kỹ thuật.",
@@ -6240,16 +5907,7 @@
             "the campus boasts special amenities for workers, including two cafés, a gym, outdoor basketball and tennis courts, and a childcare center."
           ],
           "clueVi": "Chuyến tham quan sẽ dừng chân tại các phòng thí nghiệm, nhà máy điện bền vững... và tất cả các tiện ích dành cho nhân viên. ... khuôn viên có các tiện ích đặc biệt... bao gồm hai quán cà phê, phòng tập thể dục, sân bóng rổ và sân tennis ngoài trời...",
-          "paraphrase": [
-            {
-              "en": "labs, power plant, cafés, gym ... outdoor basketball and tennis courts",
-              "vi": "phòng thí nghiệm, nhà máy điện, quán cà phê, phòng gym ... sân bóng rổ và tennis ngoài trời"
-            },
-            {
-              "en": "both indoor sites and outdoor sites",
-              "vi": "cả địa điểm trong nhà và ngoài trời"
-            }
-          ],
+          "paraphrase": "labs, power plant, cafés, gym ... outdoor basketball and tennis courts ⇄ both indoor sites and outdoor sites",
           "traps": {
             "A": "Chuyến tham quan dành riêng cho \"new hires\" (nhân viên mới).",
             "C": "E-mail 2 ghi rõ chuyến tham quan kéo dài khoảng một giờ (\"last about an hour\"), không phải hai giờ.",
@@ -6302,16 +5960,7 @@
             "The company has more than 8,000 employees in Naperville, Illinois, and another 4,000 in Providence, Rhode Island."
           ],
           "clueVi": "Công ty có hơn 8.000 nhân viên tại Naperville, Illinois và 4.000 nhân viên khác tại Providence, Rhode Island.",
-          "paraphrase": [
-            {
-              "en": "in Naperville, Illinois, and another 4,000 in Providence, Rhode Island",
-              "vi": "tại Naperville, Illinois và tại Providence, Rhode Island"
-            },
-            {
-              "en": "operates more than one campus",
-              "vi": "vận hành nhiều hơn một cơ sở"
-            }
-          ],
+          "paraphrase": "in Naperville, Illinois, and another 4,000 in Providence, Rhode Island ⇄ operates more than one campus",
           "traps": {
             "A": "Trung tâm chăm sóc trẻ em đã nằm trong danh sách tiện ích hiện có.",
             "B": "Bẫy số \"ten\" từ \"ten Earth-friendly buildings\"; thực tế khu đất được mua từ năm 1950.",

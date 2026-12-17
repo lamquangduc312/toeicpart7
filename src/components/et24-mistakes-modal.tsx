@@ -3,6 +3,7 @@ import { BookOpen, ChevronDown, ChevronUp } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { DictionaryModal } from "@/components/dictionary-drawer";
 import { Et24VocabSection } from "@/components/et24-vocab-section";
+import { buildBlankFills, fillBlankMarkers } from "@/components/et24-workspace";
 import { loadEt24Test } from "@/data/et24";
 import { loadEt26Test } from "@/data/et26";
 import {
@@ -284,7 +285,12 @@ export function Et24MistakesModal({
                     {q.clue && q.clue.length > 0 ? (
                       <p>
                         <strong className="text-amber-700 dark:text-amber-300">🔍 Dấu vết:</strong>{" "}
-                        {q.clue.join(" · ")}
+                        {q.clue.map((c, i) => (
+                          <span key={i}>
+                            {i > 0 ? " · " : null}
+                            {fillBlankMarkers(c, q.no, group ? buildBlankFills(group.questions) : {})}
+                          </span>
+                        ))}
                       </p>
                     ) : null}
                     {q.paraphrase ? (
