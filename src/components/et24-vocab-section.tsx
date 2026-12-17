@@ -2,12 +2,33 @@ import { useState } from "react";
 import {
   extractLookupKeywords,
   longmanUrl,
+  lookupIpa,
   openDictTab,
   oxfordUrl,
   speakEnglish,
 } from "@/lib/dictionary";
 import type { Et24Question } from "@/lib/et24";
-import { customVocabId, saveCustomVocab, useProgress } from "@/lib/progress";
+import {
+  customVocabId,
+  etVocabId,
+  saveCustomVocab,
+  setCustomVocabIpa,
+  useProgress,
+  type TestSeries,
+} from "@/lib/progress";
+
+/**
+ * Xác định đề gốc của câu: bộ chủ điểm (gộp nhiều đề ET24) có srcTestId/srcNo,
+ * còn trang đề lấy từ tiêu đề "ET24 Reading — Test 08" / "ET26 Reading — Test 02".
+ */
+export function vocabSource(q: Et24Question, testTitle: string) {
+  const series: TestSeries = !q.srcTestId && /^ET26/i.test(testTitle) ? "et26" : "et24";
+  const num = q.srcTestId?.match(/\d+/)?.[0] ?? testTitle.match(/Test\s*(\d+)/i)?.[1];
+  const testId = q.srcTestId ?? (num ? `test-${num.padStart(2, "0")}` : "unknown");
+  const no = q.srcNo ?? q.no;
+  const label = num ? `${series.toUpperCase()} · Test ${num.padStart(2, "0")} · Câu ${no}` : `${testTitle} · Câu ${no}`;
+  return { series, testId, no, label };
+}
 
 interface Et24VocabSectionProps {
   q: Et24Question;
@@ -42,6 +63,7 @@ export function Et24VocabSection({
   const exEn = q.part === 6 ? fillBlankText(q.stem, answerOpt?.text) : q.stem;
   const exVi = q.stemVi ? (q.part === 6 ? fillBlankText(q.stemVi, answerOpt?.textVi) : q.stemVi) : "";
   const exampleText = exVi ? `${exEn} — ${exVi}` : exEn;
+  const src = vocabSource(q, testTitle);
 
   return (
     <div
@@ -70,8 +92,10 @@ export function Et24VocabSection({
 
       <div className={compact ? "space-y-2" : "grid gap-2.5 sm:grid-cols-2"}>
         {q.vocab.map((v) => {
-          const savedId = customVocabId("et24", q.no, v.term);
-          const isSaved = !!store.customVocab[savedId];
+          const savedId = etVocabId(src.series, src.testId, src.no, v.term);
+          // Từ lưu bằng mã cũ (chỉ có số câu) chỉ tính là đã lưu nếu đúng đề này
+          const legacy = store.customVocab[customVocabId("et24", q.no, v.term)];
+          const isSaved = !!store.customVocab[savedId] || !!legacy?.lessonLabel.startsWith(testTitle);
           const keywords = extractLookupKeywords(v.term);
           const kwKey = `${q.no}:${v.term}`;
           const activeKw =
@@ -188,11 +212,12 @@ export function Et24VocabSection({
                 <button
                   type="button"
                   onClick={() => {
+                    void lookupIpa(v.term).then((ipa) => setCustomVocabIpa(savedId, ipa));
                     saveCustomVocab({
                       id: savedId,
-                      slug: "et24",
-                      lessonIdx: q.no,
-                      lessonLabel: `${testTitle} · Câu ${q.no}`,
+                      slug: src.series,
+                      lessonIdx: src.no,
+                      lessonLabel: src.label,
                       term: v.term,
                       ipa: "",
                       pos: "",

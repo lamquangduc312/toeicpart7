@@ -372,6 +372,24 @@ export function customVocabId(slug: string, lessonIdx: number, term: string): st
   return `custom:${slug}:L${lessonIdx}:${norm || "term"}`;
 }
 
+/**
+ * Mã từ vựng lưu từ đề ET24/ET26: gắn bộ đề + mã đề để câu 131 của Test 01 và Test 08
+ * không bị coi là cùng một từ đã lưu. Ví dụ `custom:et26:test-02:L131:before-long`.
+ */
+export function etVocabId(series: TestSeries, testId: string, questionNo: number, term: string): string {
+  return customVocabId(`${series}:${testId}`, questionNo, term);
+}
+
+/** Bổ sung phiên âm cho từ đã lưu (chỉ khi còn trống, không ghi đè phiên âm người dùng tự nhập). */
+export function setCustomVocabIpa(id: string, ipa: string): void {
+  if (!ipa) return;
+  const store = loadProgress();
+  const e = store.customVocab[id];
+  if (!e || e.ipa) return;
+  store.customVocab[id] = { ...e, ipa, updatedAt: Date.now() };
+  saveProgress(store);
+}
+
 /** Lưu hoặc cập nhật một từ vựng tự thêm (đồng bộ Firebase). */
 export function saveCustomVocab(
   input: Omit<CustomVocabEntry, "id" | "createdAt" | "updatedAt"> & { id?: string }

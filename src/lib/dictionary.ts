@@ -42,6 +42,40 @@ const DICT_STOP_WORDS = new Set([
   "those", "your", "our", "their", "my", "his", "her",
 ]);
 
+const wordIpaCache = new Map<string, Promise<string>>();
+
+/** Phiên âm 1 từ từ Free Dictionary API (bỏ dấu "/"); rỗng nếu không tra được. Có cache trong phiên. */
+function lookupWordIpa(word: string): Promise<string> {
+  const key = word.toLowerCase();
+  const hit = wordIpaCache.get(key);
+  if (hit) return hit;
+  const p = (async () => {
+    try {
+      const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(key)}`);
+      if (!res.ok) return "";
+      const data = (await res.json()) as Array<{ phonetic?: string; phonetics?: Array<{ text?: string }> }>;
+      const e = data[0];
+      const raw = e?.phonetic || e?.phonetics?.find((x) => x.text)?.text || "";
+      return raw.replace(/^[/[]+|[/\]]+$/g, "").trim();
+    } catch {
+      return "";
+    }
+  })();
+  wordIpaCache.set(key, p);
+  return p;
+}
+
+/**
+ * Phiên âm cho từ hoặc cụm từ (tối đa 6 từ): tra từng từ rồi ghép, ví dụ "/miːt haɪ ˈstændədz/".
+ * Trả rỗng nếu có từ không tra được (không đoán phiên âm).
+ */
+export async function lookupIpa(rawTerm: string): Promise<string> {
+  const words = cleanTermForLookup(rawTerm).split(/\s+/).filter(Boolean);
+  if (words.length === 0 || words.length > 6) return "";
+  const parts = await Promise.all(words.map(lookupWordIpa));
+  return parts.every(Boolean) ? `/${parts.join(" ")}/` : "";
+}
+
 /** Tách các từ khóa chính trong cụm collocation (lọc bỏ từ nối/giới từ) để tra từ điển chính xác. */
 export function extractLookupKeywords(raw: string): string[] {
   const clean = cleanTermForLookup(raw);

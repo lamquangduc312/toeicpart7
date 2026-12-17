@@ -4,7 +4,8 @@ import { Page } from "@/components/site-chrome";
 import { VocabStudio, type VocabCardData } from "@/components/vocab-studio";
 import { loadTopic, TOPICS } from "@/data/topics";
 import { VOCAB_GROUPS } from "@/data/vocab-groups";
-import { isVocabDue, useProgress } from "@/lib/progress";
+import { lookupIpa } from "@/lib/dictionary";
+import { isVocabDue, setCustomVocabIpa, useProgress } from "@/lib/progress";
 import { parseTopic } from "@/lib/topic-parser";
 import { buildGroupVocabCards, buildTopicVocabCards } from "@/lib/vocab-cards";
 
@@ -212,6 +213,17 @@ function VocabPage() {
         antonyms: c.antonyms,
       }));
   }, [store.customVocab]);
+
+  // Từ lưu từ đề ET trước đây chưa có phiên âm → tra bổ sung (mỗi từ thử 1 lần/phiên, tuần tự để không dồn request)
+  const ipaTriedRef = useRef(new Set<string>());
+  useEffect(() => {
+    const missing = extraCustomCards.filter((c) => !c.ipa && !ipaTriedRef.current.has(c.id)).slice(0, 30);
+    if (missing.length === 0) return;
+    for (const c of missing) ipaTriedRef.current.add(c.id);
+    void (async () => {
+      for (const c of missing) setCustomVocabIpa(c.id, await lookupIpa(c.term));
+    })();
+  }, [extraCustomCards]);
 
   // Từ chuyên đề + từ lưu từ ET24 đứng trước (được ưu tiên khi lấy từ mới), sau đó 14 nhóm từ.
   // Hàng đợi trong VocabStudio tự lọc: hay quên → đến hạn → tối đa 10 từ mới/ngày.
