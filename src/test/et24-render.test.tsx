@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
+import { Et24VocabSection } from "@/components/et24-vocab-section";
 import { Et24Workspace } from "@/components/et24-workspace";
 import { ET24_TESTS, loadEt24Test } from "@/data/et24";
 import { ET26_TESTS, loadEt26Test } from "@/data/et26";
@@ -68,5 +69,37 @@ describe("Et24Workspace render regression", () => {
         expect(html.length, `${meta.id} ${initialMode}`).toBeGreaterThan(200);
       }
     }
+  });
+});
+
+describe("ET24/ET26 Vocab & Collocation", () => {
+  it("mọi mục từ vựng trong tất cả đề ET24 và ET26 đều có collocation không rỗng", async () => {
+    const all = [
+      ...(await Promise.all(ET24_TESTS.map((m) => loadEt24Test(m.id)))),
+      ...(await Promise.all(ET26_TESTS.map((m) => loadEt26Test(m.id)))),
+    ];
+    for (const test of all) {
+      const qs = [...test.part5, ...test.part6.flatMap((g) => g.questions), ...test.part7.flatMap((g) => g.questions)];
+      for (const q of qs) {
+        for (const v of q.vocab ?? []) {
+          expect(v.colloc?.trim().length ?? 0, `${test.id} Q${q.no} (${v.term})`).toBeGreaterThan(0);
+        }
+      }
+    }
+  });
+
+  it("Et24VocabSection hiển thị đủ 3 công cụ tương tác (Phát âm, Tra từ điển, Lưu SM-2)", async () => {
+    const test = await loadEt24Test("test-01");
+    const q = test.part5[0]!;
+    const html = renderToString(
+      <Et24VocabSection q={q} testTitle={test.title} compact onOpenDict={() => {}} />,
+    );
+    expect(html).toContain("Collocations:");
+    expect(html).toContain("Đọc");
+    expect(html).toContain("Chậm");
+    expect(html).toContain("Tra từ");
+    expect(html).toContain("Longman");
+    expect(html).toContain("Oxford");
+    expect(html).toContain("Lưu để ôn");
   });
 });

@@ -45,11 +45,13 @@
       "vocab": [
         {
           "term": "negotiate disputes (v+n)",
-          "meaning": "thương lượng, giải quyết tranh chấp"
+          "meaning": "thương lượng, giải quyết tranh chấp",
+          "colloc": "negotiate / resolve / settle disputes"
         },
         {
           "term": "be known for (adj+prep)",
-          "meaning": "nổi tiếng vì điều gì"
+          "meaning": "nổi tiếng vì điều gì",
+          "colloc": "be well known for quality / reliability / service"
         }
       ]
     },
@@ -95,11 +97,13 @@
       "vocab": [
         {
           "term": "accept proposals (v+n)",
-          "meaning": "tiếp nhận các đề xuất"
+          "meaning": "tiếp nhận các đề xuất",
+          "colloc": "accept / submit / evaluate proposals"
         },
         {
           "term": "redesign of (n+prep)",
-          "meaning": "việc thiết kế lại"
+          "meaning": "việc thiết kế lại",
+          "colloc": "a complete redesign of the website / logo / layout"
         }
       ]
     },
@@ -145,11 +149,13 @@
       "vocab": [
         {
           "term": "maintain client files (v+n)",
-          "meaning": "quản lý, lưu trữ hồ sơ khách hàng"
+          "meaning": "quản lý, lưu trữ hồ sơ khách hàng",
+          "colloc": "maintain / update / organize client files / records"
         },
         {
           "term": "logistical support (adj+n)",
-          "meaning": "hỗ trợ hậu cần"
+          "meaning": "hỗ trợ hậu cần",
+          "colloc": "provide logistical / technical / administrative support"
         }
       ]
     },
@@ -195,11 +201,13 @@
       "vocab": [
         {
           "term": "share stories (v+n)",
-          "meaning": "chia sẻ những câu chuyện"
+          "meaning": "chia sẻ những câu chuyện",
+          "colloc": "share stories / experiences / insights"
         },
         {
           "term": "childhood in (n+prep)",
-          "meaning": "thời thơ ấu ở"
+          "meaning": "thời thơ ấu ở",
+          "colloc": "spend one's childhood in; early childhood"
         }
       ]
     },
@@ -245,11 +253,13 @@
       "vocab": [
         {
           "term": "retirement party (n+n)",
-          "meaning": "tiệc nghỉ hưu"
+          "meaning": "tiệc nghỉ hưu",
+          "colloc": "host / throw / attend a retirement party"
         },
         {
           "term": "attend a party (v+n)",
-          "meaning": "tham dự bữa tiệc"
+          "meaning": "tham dự bữa tiệc",
+          "colloc": "attend a party / conference / ceremony"
         }
       ]
     },
@@ -295,11 +305,13 @@
       "vocab": [
         {
           "term": "produce plays (v+n)",
-          "meaning": "dàn dựng các vở kịch"
+          "meaning": "dàn dựng các vở kịch",
+          "colloc": "produce / stage / direct plays"
         },
         {
           "term": "next season (adj+n)",
-          "meaning": "mùa diễn tới"
+          "meaning": "mùa diễn tới",
+          "colloc": "upcoming / next season; off-season"
         }
       ]
     },
@@ -345,11 +357,13 @@
       "vocab": [
         {
           "term": "money remaining (n+participle)",
-          "meaning": "số tiền còn lại"
+          "meaning": "số tiền còn lại",
+          "colloc": "the funds / budget / balance remaining"
         },
         {
           "term": "cover travel expenses (v+n)",
-          "meaning": "chi trả chi phí đi lại"
+          "meaning": "chi trả chi phí đi lại",
+          "colloc": "cover / reimburse travel / accommodation expenses"
         }
       ]
     },
@@ -395,11 +409,13 @@
       "vocab": [
         {
           "term": "on the same day (prep phrase)",
-          "meaning": "vào cùng một ngày"
+          "meaning": "vào cùng một ngày",
+          "colloc": "deliver / process on the same day; same-day service"
         },
         {
           "term": "new associates (adj+n)",
-          "meaning": "nhân viên mới"
+          "meaning": "nhân viên mới",
+          "colloc": "welcome / train new associates / hires"
         }
       ]
     },
@@ -445,11 +461,13 @@
       "vocab": [
         {
           "term": "40-year career (adj+n)",
-          "meaning": "sự nghiệp kéo dài 40 năm"
+          "meaning": "sự nghiệp kéo dài 40 năm",
+          "colloc": "have a distinguished 40-year career; career milestone"
         },
         {
           "term": "effective team management (adj+n)",
-          "meaning": "quản lý nhóm hiệu quả"
+          "meaning": "quản lý nhóm hiệu quả",
+          "colloc": "practice effective team / project / time management"
         }
       ]
     },
@@ -495,11 +513,13 @@
       "vocab": [
         {
           "term": "health outcomes (n+n)",
-          "meaning": "kết quả sức khỏe"
+          "meaning": "kết quả sức khỏe",
+          "colloc": "improve health / patient / learning outcomes"
         },
         {
           "term": "isolated areas (adj+n)",
-          "meaning": "các khu vực hẻo lánh, biệt lập"
+          "meaning": "các khu vực hẻo lánh, biệt lập",
+          "colloc": "reach / serve isolated / remote / rural areas"
         }
       ]
     },
@@ -545,11 +565,13 @@
       "vocab": [
         {
           "term": "additional employees (adj+n)",
-          "meaning": "nhân viên bổ sung/tuyển thêm"
+          "meaning": "nhân viên bổ sung/tuyển thêm",
+          "colloc": "hire / recruit additional employees / staff"
         },
         {
           "term": "announce that (v+conj)",
-          "meaning": "thông báo rằng"
+          "meaning": "thông báo rằng",
+          "colloc": "officially announce that; make an announcement"
         }
       ]
     },
@@ -595,11 +617,13 @@
       "vocab": [
         {
           "term": "operate machinery (v+n)",
-          "meaning": "vận hành máy móc"
+          "meaning": "vận hành máy móc",
+          "colloc": "safely operate machinery / equipment / vehicles"
         },
         {
           "term": "be impressed by (adj+prep)",
-          "meaning": "ấn tượng bởi"
+          "meaning": "ấn tượng bởi",
+          "colloc": "be deeply impressed by the quality / performance"
         }
       ]
     },
@@ -645,11 +669,13 @@
       "vocab": [
         {
           "term": "a series of (quantifier)",
-          "meaning": "một chuỗi, một loạt"
+          "meaning": "một chuỗi, một loạt",
+          "colloc": "a series of workshops / meetings / events"
         },
         {
           "term": "social events (adj+n)",
-          "meaning": "các sự kiện giao lưu"
+          "meaning": "các sự kiện giao lưu",
+          "colloc": "host / attend social / networking / corporate events"
         }
       ]
     },
@@ -695,11 +721,13 @@
       "vocab": [
         {
           "term": "be accountable for (adj+prep)",
-          "meaning": "chịu trách nhiệm về"
+          "meaning": "chịu trách nhiệm về",
+          "colloc": "be held accountable for results / decisions"
         },
         {
           "term": "result from (v+prep)",
-          "meaning": "phát sinh từ, do bởi"
+          "meaning": "phát sinh từ, do bởi",
+          "colloc": "result from delays / human error; ≠ result in"
         }
       ]
     },
@@ -745,11 +773,13 @@
       "vocab": [
         {
           "term": "heavily influenced by (adv+participle)",
-          "meaning": "chịu ảnh hưởng sâu sắc bởi"
+          "meaning": "chịu ảnh hưởng sâu sắc bởi",
+          "colloc": "be heavily / strongly influenced by"
         },
         {
           "term": "folk stories (n+n)",
-          "meaning": "truyện dân gian"
+          "meaning": "truyện dân gian",
+          "colloc": "traditional folk stories / tales / music"
         }
       ]
     },
@@ -795,11 +825,13 @@
       "vocab": [
         {
           "term": "flock to (v+prep)",
-          "meaning": "đổ xô đến"
+          "meaning": "đổ xô đến",
+          "colloc": "tourists / shoppers flock to the store / festival"
         },
         {
           "term": "open soon (v+adv)",
-          "meaning": "sớm khai trương/mở cửa"
+          "meaning": "sớm khai trương/mở cửa",
+          "colloc": "open soon / shortly; grand opening"
         }
       ]
     },
@@ -845,11 +877,13 @@
       "vocab": [
         {
           "term": "be divided into (v+prep)",
-          "meaning": "được chia thành"
+          "meaning": "được chia thành",
+          "colloc": "be divided into sections / teams / categories"
         },
         {
           "term": "distinct sections (adj+n)",
-          "meaning": "các khu vực/phần riêng biệt"
+          "meaning": "các khu vực/phần riêng biệt",
+          "colloc": "organize into distinct sections / departments"
         }
       ]
     },
@@ -895,11 +929,13 @@
       "vocab": [
         {
           "term": "afternoon seminar (n+n)",
-          "meaning": "hội thảo buổi chiều"
+          "meaning": "hội thảo buổi chiều",
+          "colloc": "attend / host an afternoon / training seminar"
         },
         {
           "term": "lunch break (n+n)",
-          "meaning": "giờ nghỉ trưa"
+          "meaning": "giờ nghỉ trưa",
+          "colloc": "take a lunch break; during the lunch break"
         }
       ]
     },
@@ -945,11 +981,13 @@
       "vocab": [
         {
           "term": "based on (participle+prep)",
-          "meaning": "dựa trên"
+          "meaning": "dựa trên",
+          "colloc": "based on feedback / performance / sales data"
         },
         {
           "term": "sales numbers (n+n)",
-          "meaning": "số liệu doanh thu"
+          "meaning": "số liệu doanh thu",
+          "colloc": "review / analyze / boost sales numbers / figures"
         }
       ]
     },
@@ -995,11 +1033,13 @@
       "vocab": [
         {
           "term": "make express stops (v+n)",
-          "meaning": "dừng ở các trạm tốc hành"
+          "meaning": "dừng ở các trạm tốc hành",
+          "colloc": "make express / scheduled / local stops"
         },
         {
           "term": "on weekends (prep phrase)",
-          "meaning": "vào các ngày cuối tuần"
+          "meaning": "vào các ngày cuối tuần",
+          "colloc": "open / operate on weekends / weekdays"
         }
       ]
     },
@@ -1045,11 +1085,13 @@
       "vocab": [
         {
           "term": "praise enthusiastically (v+adv)",
-          "meaning": "khen ngợi nồng nhiệt"
+          "meaning": "khen ngợi nồng nhiệt",
+          "colloc": "praise enthusiastically / highly / publicly"
         },
         {
           "term": "latest video game (adj+n)",
-          "meaning": "trò chơi điện tử mới nhất"
+          "meaning": "trò chơi điện tử mới nhất",
+          "colloc": "release the latest video game / version / model"
         }
       ]
     },
@@ -1095,11 +1137,13 @@
       "vocab": [
         {
           "term": "reduced hours (adj+n)",
-          "meaning": "giờ mở cửa rút ngắn/giảm bớt"
+          "meaning": "giờ mở cửa rút ngắn/giảm bớt",
+          "colloc": "operate on reduced / extended / holiday hours"
         },
         {
           "term": "during the off-season (prep phrase)",
-          "meaning": "trong mùa thấp điểm"
+          "meaning": "trong mùa thấp điểm",
+          "colloc": "travel / offer discounts during the off-season; ≠ peak season"
         }
       ]
     },
@@ -1145,11 +1189,13 @@
       "vocab": [
         {
           "term": "residential units (adj+n)",
-          "meaning": "các căn hộ/đơn vị nhà ở"
+          "meaning": "các căn hộ/đơn vị nhà ở",
+          "colloc": "build / rent residential units / properties"
         },
         {
           "term": "commercial spaces (adj+n)",
-          "meaning": "không gian/mặt bằng thương mại"
+          "meaning": "không gian/mặt bằng thương mại",
+          "colloc": "lease / renovate commercial spaces / buildings"
         }
       ]
     },
@@ -1195,11 +1241,13 @@
       "vocab": [
         {
           "term": "finalize a contract (v+n)",
-          "meaning": "hoàn tất hợp đồng"
+          "meaning": "hoàn tất hợp đồng",
+          "colloc": "finalize a contract / agreement / schedule"
         },
         {
           "term": "starting salary (adj+n)",
-          "meaning": "mức lương khởi điểm"
+          "meaning": "mức lương khởi điểm",
+          "colloc": "offer a competitive starting salary; salary range"
         }
       ]
     },
@@ -1245,11 +1293,13 @@
       "vocab": [
         {
           "term": "office supplies (n+n)",
-          "meaning": "văn phòng phẩm"
+          "meaning": "văn phòng phẩm",
+          "colloc": "order / stock office supplies / equipment"
         },
         {
           "term": "resources cabinet (n+n)",
-          "meaning": "tủ tài nguyên/vật tư"
+          "meaning": "tủ tài nguyên/vật tư",
+          "colloc": "storage / filing / supply cabinet"
         }
       ]
     },
@@ -1295,11 +1345,13 @@
       "vocab": [
         {
           "term": "rental sector (n+n)",
-          "meaning": "lĩnh vực cho thuê"
+          "meaning": "lĩnh vực cho thuê",
+          "colloc": "the housing / car rental sector; private sector"
         },
         {
           "term": "network of agents (n+prep)",
-          "meaning": "mạng lưới các đại lý"
+          "meaning": "mạng lưới các đại lý",
+          "colloc": "an extensive network of agents / suppliers / branches"
         }
       ]
     },
@@ -1345,11 +1397,13 @@
       "vocab": [
         {
           "term": "payroll solutions (n+n)",
-          "meaning": "giải pháp tính lương"
+          "meaning": "giải pháp tính lương",
+          "colloc": "provide payroll / software / cloud solutions"
         },
         {
           "term": "send invoices (v+n)",
-          "meaning": "gửi hóa đơn"
+          "meaning": "gửi hóa đơn",
+          "colloc": "send / issue / pay invoices"
         }
       ]
     },
@@ -1395,11 +1449,13 @@
       "vocab": [
         {
           "term": "retail stores (n+n)",
-          "meaning": "cửa hàng bán lẻ"
+          "meaning": "cửa hàng bán lẻ",
+          "colloc": "major retail stores / chains / outlets"
         },
         {
           "term": "within the next two years (prep phrase)",
-          "meaning": "trong vòng hai năm tới"
+          "meaning": "trong vòng hai năm tới",
+          "colloc": "complete within the next two years / few weeks"
         }
       ]
     },
@@ -1445,11 +1501,13 @@
       "vocab": [
         {
           "term": "public speaking strategies (n+n)",
-          "meaning": "các chiến lược nói trước công chúng"
+          "meaning": "các chiến lược nói trước công chúng",
+          "colloc": "develop public speaking / marketing / growth strategies"
         },
         {
           "term": "deliver memorable presentations (v+n)",
-          "meaning": "thực hiện các bài thuyết trình đáng nhớ"
+          "meaning": "thực hiện các bài thuyết trình đáng nhớ",
+          "colloc": "deliver effective / memorable presentations / speeches"
         }
       ]
     },
@@ -1495,11 +1553,13 @@
       "vocab": [
         {
           "term": "seamlessly combine (adv+v)",
-          "meaning": "kết hợp một cách liền mạch"
+          "meaning": "kết hợp một cách liền mạch",
+          "colloc": "seamlessly combine / integrate A with B"
         },
         {
           "term": "live action (adj+n)",
-          "meaning": "cảnh quay người thật đóng"
+          "meaning": "cảnh quay người thật đóng",
+          "colloc": "live-action film / footage; ≠ animation"
         }
       ]
     }
@@ -1565,11 +1625,13 @@
           "vocab": [
             {
               "term": "fly with (v+prep)",
-              "meaning": "bay cùng hãng nào"
+              "meaning": "bay cùng hãng nào",
+              "colloc": "fly with an airline / carrier"
             },
             {
               "term": "enjoy a flight (v+n)",
-              "meaning": "tận hưởng chuyến bay"
+              "meaning": "tận hưởng chuyến bay",
+              "colloc": "enjoy a comfortable flight; smooth flight"
             }
           ]
         },
@@ -1615,11 +1677,13 @@
           "vocab": [
             {
               "term": "take advantage of (v+n+prep)",
-              "meaning": "tận dụng"
+              "meaning": "tận dụng",
+              "colloc": "take advantage of a discount / offer / opportunity"
             },
             {
               "term": "purchase a pass (v+n)",
-              "meaning": "mua thẻ hội viên/thẻ ưu đãi"
+              "meaning": "mua thẻ hội viên/thẻ ưu đãi",
+              "colloc": "purchase a seasonal / annual / boarding pass"
             }
           ]
         },
@@ -1665,11 +1729,13 @@
           "vocab": [
             {
               "term": "annual fee (adj+n)",
-              "meaning": "phí thường niên, phí hàng năm"
+              "meaning": "phí thường niên, phí hàng năm",
+              "colloc": "waive / pay an annual fee; membership fee"
             },
             {
               "term": "special discounts (adj+n)",
-              "meaning": "ưu đãi giảm giá đặc biệt"
+              "meaning": "ưu đãi giảm giá đặc biệt",
+              "colloc": "receive special discounts / promotional rates"
             }
           ]
         },
@@ -1715,11 +1781,13 @@
           "vocab": [
             {
               "term": "priority boarding (n+n)",
-              "meaning": "ưu tiên lên máy bay"
+              "meaning": "ưu tiên lên máy bay",
+              "colloc": "enjoy priority boarding / check-in"
             },
             {
               "term": "seat upgrades (n+n)",
-              "meaning": "nâng hạng ghế"
+              "meaning": "nâng hạng ghế",
+              "colloc": "request / qualify for complimentary seat upgrades"
             }
           ]
         }
@@ -1787,11 +1855,13 @@
           "vocab": [
             {
               "term": "be responsible for (adj+prep)",
-              "meaning": "chịu trách nhiệm về"
+              "meaning": "chịu trách nhiệm về",
+              "colloc": "be responsible for overseeing / managing"
             },
             {
               "term": "coordinate schedules (v+n)",
-              "meaning": "điều phối lịch trình"
+              "meaning": "điều phối lịch trình",
+              "colloc": "coordinate schedules / logistics / teams"
             }
           ]
         },
@@ -1837,11 +1907,13 @@
           "vocab": [
             {
               "term": "in addition (prep phrase)",
-              "meaning": "ngoài ra, thêm vào đó"
+              "meaning": "ngoài ra, thêm vào đó",
+              "colloc": "in addition to + N; furthermore"
             },
             {
               "term": "production assistant (n+n)",
-              "meaning": "trợ lý sản xuất"
+              "meaning": "trợ lý sản xuất",
+              "colloc": "hire a production / administrative assistant"
             }
           ]
         },
@@ -1887,11 +1959,13 @@
           "vocab": [
             {
               "term": "recent hires (adj+n)",
-              "meaning": "những nhân sự mới được tuyển"
+              "meaning": "những nhân sự mới được tuyển",
+              "colloc": "train / welcome recent hires; new employees"
             },
             {
               "term": "retirement of (n+prep)",
-              "meaning": "sự nghỉ hưu của"
+              "meaning": "sự nghỉ hưu của",
+              "colloc": "announce the retirement of a director / colleague"
             }
           ]
         },
@@ -1937,11 +2011,13 @@
           "vocab": [
             {
               "term": "musical guests (adj+n)",
-              "meaning": "khách mời âm nhạc"
+              "meaning": "khách mời âm nhạc",
+              "colloc": "feature musical guests / live performances"
             },
             {
               "term": "weekly programming (adj+n)",
-              "meaning": "chương trình phát sóng hàng tuần"
+              "meaning": "chương trình phát sóng hàng tuần",
+              "colloc": "announce weekly programming / schedule"
             }
           ]
         }
@@ -2021,11 +2097,13 @@
           "vocab": [
             {
               "term": "eager to complete (adj+to-V)",
-              "meaning": "rất mong muốn hoàn thành"
+              "meaning": "rất mong muốn hoàn thành",
+              "colloc": "be eager to complete / learn / contribute"
             },
             {
               "term": "fulfill requirements (v+n)",
-              "meaning": "đáp ứng các yêu cầu"
+              "meaning": "đáp ứng các yêu cầu",
+              "colloc": "fulfill all requirements / obligations / criteria"
             }
           ]
         },
@@ -2071,11 +2149,13 @@
           "vocab": [
             {
               "term": "be on leave (v+prep+n)",
-              "meaning": "đang nghỉ phép"
+              "meaning": "đang nghỉ phép",
+              "colloc": "be on medical / parental / personal leave"
             },
             {
               "term": "cause a delay (v+n)",
-              "meaning": "gây ra sự chậm trễ"
+              "meaning": "gây ra sự chậm trễ",
+              "colloc": "cause a delay in shipping / production"
             }
           ]
         },
@@ -2121,11 +2201,13 @@
           "vocab": [
             {
               "term": "compensate for (v+prep)",
-              "meaning": "bù đắp, đền bù cho"
+              "meaning": "bù đắp, đền bù cho",
+              "colloc": "compensate for the inconvenience / delay / loss"
             },
             {
               "term": "offer a discount (v+n)",
-              "meaning": "đưa ra mức giảm giá"
+              "meaning": "đưa ra mức giảm giá",
+              "colloc": "offer a 20% discount on future orders"
             }
           ]
         },
@@ -2171,11 +2253,13 @@
           "vocab": [
             {
               "term": "opt for (v+prep)",
-              "meaning": "lựa chọn"
+              "meaning": "lựa chọn",
+              "colloc": "opt for express shipping / an alternative"
             },
             {
               "term": "customer satisfaction (n+n)",
-              "meaning": "sự hài lòng của khách hàng"
+              "meaning": "sự hài lòng của khách hàng",
+              "colloc": "ensure high customer satisfaction; satisfaction survey"
             }
           ]
         }
@@ -2241,11 +2325,13 @@
           "vocab": [
             {
               "term": "power plant (n+n)",
-              "meaning": "nhà máy điện"
+              "meaning": "nhà máy điện",
+              "colloc": "build / operate a power plant / facility"
             },
             {
               "term": "begin construction on (v+n+prep)",
-              "meaning": "bắt đầu xây dựng"
+              "meaning": "bắt đầu xây dựng",
+              "colloc": "begin construction on a new wing / complex"
             }
           ]
         },
@@ -2291,11 +2377,13 @@
           "vocab": [
             {
               "term": "consist of (v+prep)",
-              "meaning": "bao gồm, gồm có"
+              "meaning": "bao gồm, gồm có",
+              "colloc": "consist of several phases / components"
             },
             {
               "term": "wind turbines (n+n)",
-              "meaning": "tua-bin gió"
+              "meaning": "tua-bin gió",
+              "colloc": "install / maintain wind turbines; wind farm"
             }
           ]
         },
@@ -2341,11 +2429,13 @@
           "vocab": [
             {
               "term": "renewable power (adj+n)",
-              "meaning": "năng lượng tái tạo"
+              "meaning": "năng lượng tái tạo",
+              "colloc": "generate renewable power / energy"
             },
             {
               "term": "long-term corporate goal (adj+n)",
-              "meaning": "mục tiêu dài hạn của công ty"
+              "meaning": "mục tiêu dài hạn của công ty",
+              "colloc": "achieve a long-term corporate goal / objective"
             }
           ]
         },
@@ -2391,11 +2481,13 @@
           "vocab": [
             {
               "term": "reach a target (v+n)",
-              "meaning": "đạt được mục tiêu"
+              "meaning": "đạt được mục tiêu",
+              "colloc": "reach a sales / revenue / emission target"
             },
             {
               "term": "carbon-reduction target (adj+n)",
-              "meaning": "mục tiêu giảm phát thải carbon"
+              "meaning": "mục tiêu giảm phát thải carbon",
+              "colloc": "meet a carbon-reduction target; sustainability goal"
             }
           ]
         }
@@ -2472,11 +2564,13 @@
           "vocab": [
             {
               "term": "lunch specials (n+n)",
-              "meaning": "các món ăn trưa đặc biệt"
+              "meaning": "các món ăn trưa đặc biệt",
+              "colloc": "feature daily lunch specials; set menu"
             },
             {
               "term": "soup of the day (n phrase)",
-              "meaning": "món súp trong ngày"
+              "meaning": "món súp trong ngày",
+              "colloc": "order the soup of the day; daily special"
             }
           ]
         },
@@ -2523,11 +2617,13 @@
           "vocab": [
             {
               "term": "secret recipe (adj+n)",
-              "meaning": "công thức bí mật"
+              "meaning": "công thức bí mật",
+              "colloc": "use a secret / family / traditional recipe"
             },
             {
               "term": "served over (v+prep)",
-              "meaning": "được phục vụ kèm bên trên"
+              "meaning": "được phục vụ kèm bên trên",
+              "colloc": "served over rice / pasta / greens"
             }
           ]
         }
@@ -2594,11 +2690,13 @@
           "vocab": [
             {
               "term": "fitness professionals (n+n)",
-              "meaning": "các chuyên gia thể hình"
+              "meaning": "các chuyên gia thể hình",
+              "colloc": "certified fitness professionals / instructors"
             },
             {
               "term": "aquatic classes (adj+n)",
-              "meaning": "các lớp học thể dục dưới nước"
+              "meaning": "các lớp học thể dục dưới nước",
+              "colloc": "offer aquatic / fitness / yoga classes"
             }
           ]
         },
@@ -2646,11 +2744,13 @@
           "vocab": [
             {
               "term": "full-day course (adj+n)",
-              "meaning": "khóa học kéo dài cả ngày"
+              "meaning": "khóa học kéo dài cả ngày",
+              "colloc": "enroll in a full-day / intensive course"
             },
             {
               "term": "motivate students (v+n)",
-              "meaning": "tạo động lực cho học viên"
+              "meaning": "tạo động lực cho học viên",
+              "colloc": "motivate students / employees / team members"
             }
           ]
         }
@@ -2722,11 +2822,13 @@
           "vocab": [
             {
               "term": "switch shifts (v+n)",
-              "meaning": "đổi ca làm việc"
+              "meaning": "đổi ca làm việc",
+              "colloc": "switch / swap / cover shifts with a coworker"
             },
             {
               "term": "work the front desk (v+n)",
-              "meaning": "trực quầy lễ tân"
+              "meaning": "trực quầy lễ tân",
+              "colloc": "work the front desk / reception; front-desk staff"
             }
           ]
         },
@@ -2774,11 +2876,13 @@
           "vocab": [
             {
               "term": "check in at (v+adv+prep)",
-              "meaning": "làm thủ tục nhận phòng tại"
+              "meaning": "làm thủ tục nhận phòng tại",
+              "colloc": "check in at the front desk / counter / kiosk"
             },
             {
               "term": "room charges (n+n)",
-              "meaning": "tiền phòng, chi phí phòng"
+              "meaning": "tiền phòng, chi phí phòng",
+              "colloc": "settle room charges / incidental fees"
             }
           ]
         }
@@ -2857,11 +2961,13 @@
           "vocab": [
             {
               "term": "receive a job offer (v+n)",
-              "meaning": "nhận được lời mời làm việc"
+              "meaning": "nhận được lời mời làm việc",
+              "colloc": "receive / accept / decline a job offer"
             },
             {
               "term": "hiring manager (n+n)",
-              "meaning": "quản lý tuyển dụng"
+              "meaning": "quản lý tuyển dụng",
+              "colloc": "meet with the hiring manager / recruiter"
             }
           ]
         },
@@ -2908,11 +3014,13 @@
           "vocab": [
             {
               "term": "status of an application (n phrase)",
-              "meaning": "tình trạng hồ sơ ứng tuyển"
+              "meaning": "tình trạng hồ sơ ứng tuyển",
+              "colloc": "check the status of an application / order"
             },
             {
               "term": "before the end of the week (prep phrase)",
-              "meaning": "trước cuối tuần"
+              "meaning": "trước cuối tuần",
+              "colloc": "reply / submit before the end of the week"
             }
           ]
         }
@@ -2981,11 +3089,13 @@
           "vocab": [
             {
               "term": "home building supplies (n+n)",
-              "meaning": "vật liệu xây dựng nhà ở"
+              "meaning": "vật liệu xây dựng nhà ở",
+              "colloc": "sell home building supplies / hardware"
             },
             {
               "term": "vulnerable to (adj+prep)",
-              "meaning": "dễ bị tổn thương trước"
+              "meaning": "dễ bị tổn thương trước",
+              "colloc": "be vulnerable to delays / damage / cyberattacks"
             }
           ]
         },
@@ -3032,11 +3142,13 @@
           "vocab": [
             {
               "term": "improve efficiency (v+n)",
-              "meaning": "cải thiện hiệu quả"
+              "meaning": "cải thiện hiệu quả",
+              "colloc": "improve operational efficiency / workflow"
             },
             {
               "term": "overall shipping costs (adj+n)",
-              "meaning": "tổng chi phí vận chuyển"
+              "meaning": "tổng chi phí vận chuyển",
+              "colloc": "reduce overall shipping / operating costs"
             }
           ]
         },
@@ -3082,11 +3194,13 @@
           "vocab": [
             {
               "term": "newly acquired (adv+participle)",
-              "meaning": "mới được mua/sở hữu"
+              "meaning": "mới được mua/sở hữu",
+              "colloc": "newly acquired subsidiary / facility / equipment"
             },
             {
               "term": "avoid shipping problems (v+n)",
-              "meaning": "tránh các sự cố vận chuyển"
+              "meaning": "tránh các sự cố vận chuyển",
+              "colloc": "avoid shipping problems / delays / errors"
             }
           ]
         }
@@ -3161,11 +3275,13 @@
           "vocab": [
             {
               "term": "enter a new role (v+n)",
-              "meaning": "đảm nhận vai trò mới"
+              "meaning": "đảm nhận vai trò mới",
+              "colloc": "enter / transition into a new role"
             },
             {
               "term": "administrative assistant (adj+n)",
-              "meaning": "trợ lý hành chính"
+              "meaning": "trợ lý hành chính",
+              "colloc": "hire an administrative assistant; executive assistant"
             }
           ]
         },
@@ -3212,11 +3328,13 @@
           "vocab": [
             {
               "term": "prepare to (v+to)",
-              "meaning": "chuẩn bị để làm gì"
+              "meaning": "chuẩn bị để làm gì",
+              "colloc": "prepare to launch / relocate / retire"
             },
             {
               "term": "join me in congratulating (v phrase)",
-              "meaning": "cùng tôi chúc mừng"
+              "meaning": "cùng tôi chúc mừng",
+              "colloc": "please join me in congratulating + person"
             }
           ]
         },
@@ -3263,11 +3381,13 @@
           "vocab": [
             {
               "term": "certificate program (n+n)",
-              "meaning": "chương trình cấp chứng chỉ"
+              "meaning": "chương trình cấp chứng chỉ",
+              "colloc": "complete a professional certificate program"
             },
             {
               "term": "transfer to (v+prep)",
-              "meaning": "chuyển sang (bộ phận khác)"
+              "meaning": "chuyển sang (bộ phận khác)",
+              "colloc": "transfer to another branch / department"
             }
           ]
         }
@@ -3344,11 +3464,13 @@
           "vocab": [
             {
               "term": "fabrication plant (n+n)",
-              "meaning": "nhà máy chế tạo"
+              "meaning": "nhà máy chế tạo",
+              "colloc": "work at a fabrication / manufacturing plant"
             },
             {
               "term": "machine parts (n+n)",
-              "meaning": "linh kiện, bộ phận máy móc"
+              "meaning": "linh kiện, bộ phận máy móc",
+              "colloc": "manufacture / replace machine parts / components"
             }
           ]
         },
@@ -3394,11 +3516,13 @@
           "vocab": [
             {
               "term": "specialised equipment (adj+n)",
-              "meaning": "thiết bị chuyên dụng"
+              "meaning": "thiết bị chuyên dụng",
+              "colloc": "operate specialised equipment / tools"
             },
             {
               "term": "technical drawings (adj+n)",
-              "meaning": "bản vẽ kỹ thuật"
+              "meaning": "bản vẽ kỹ thuật",
+              "colloc": "read / review technical drawings / blueprints"
             }
           ]
         },
@@ -3445,11 +3569,13 @@
           "vocab": [
             {
               "term": "collaborate with (v+prep)",
-              "meaning": "cộng tác, phối hợp với"
+              "meaning": "cộng tác, phối hợp với",
+              "colloc": "collaborate closely with team members / partners"
             },
             {
               "term": "as part of a team (prep phrase)",
-              "meaning": "như một thành viên trong nhóm"
+              "meaning": "như một thành viên trong nhóm",
+              "colloc": "work effectively as part of a team"
             }
           ]
         }
@@ -3523,11 +3649,13 @@
           "vocab": [
             {
               "term": "welcome table (n+n)",
-              "meaning": "bàn đón tiếp"
+              "meaning": "bàn đón tiếp",
+              "colloc": "check in at the welcome table / registration desk"
             },
             {
               "term": "preregistration signs (n+n)",
-              "meaning": "biển báo đăng ký trước"
+              "meaning": "biển báo đăng ký trước",
+              "colloc": "set up preregistration signs / banners"
             }
           ]
         },
@@ -3574,11 +3702,13 @@
           "vocab": [
             {
               "term": "main tent (adj+n)",
-              "meaning": "lều chính"
+              "meaning": "lều chính",
+              "colloc": "gather at the main tent / pavilion"
             },
             {
               "term": "finish up (v+adv)",
-              "meaning": "hoàn thành nốt phần việc"
+              "meaning": "hoàn thành nốt phần việc",
+              "colloc": "finish up a task / project / report"
             }
           ]
         },
@@ -3626,11 +3756,13 @@
           "vocab": [
             {
               "term": "take down (v+adv)",
-              "meaning": "gỡ xuống, tháo xuống"
+              "meaning": "gỡ xuống, tháo xuống",
+              "colloc": "take down signs / decorations / a booth"
             },
             {
               "term": "north entrance (adj+n)",
-              "meaning": "cổng/lối vào phía bắc"
+              "meaning": "cổng/lối vào phía bắc",
+              "colloc": "enter through the north / main entrance"
             }
           ]
         },
@@ -3677,11 +3809,13 @@
           "vocab": [
             {
               "term": "pick up (v+adv)",
-              "meaning": "đến lấy, thu gom"
+              "meaning": "đến lấy, thu gom",
+              "colloc": "pick up materials / a package / badges"
             },
             {
               "term": "change the dates (v+n)",
-              "meaning": "thay đổi ngày tháng"
+              "meaning": "thay đổi ngày tháng",
+              "colloc": "change the dates / venue / schedule"
             }
           ]
         }
@@ -3762,11 +3896,13 @@
           "vocab": [
             {
               "term": "exceed a goal (v+n)",
-              "meaning": "vượt qua mục tiêu"
+              "meaning": "vượt qua mục tiêu",
+              "colloc": "exceed a sales goal / target / expectation"
             },
             {
               "term": "average flight capacity (adj+n)",
-              "meaning": "công suất chuyến bay trung bình"
+              "meaning": "công suất chuyến bay trung bình",
+              "colloc": "increase average flight / seating capacity"
             }
           ]
         },
@@ -3816,11 +3952,13 @@
           "vocab": [
             {
               "term": "on-time performance (n phrase)",
-              "meaning": "tỷ lệ đúng giờ"
+              "meaning": "tỷ lệ đúng giờ",
+              "colloc": "improve on-time performance / delivery rate"
             },
             {
               "term": "be subject to fines (adj+prep+n)",
-              "meaning": "có thể bị phạt tiền"
+              "meaning": "có thể bị phạt tiền",
+              "colloc": "be subject to fines / penalties / fees"
             }
           ]
         },
@@ -3867,11 +4005,13 @@
           "vocab": [
             {
               "term": "expand a fleet (v+n)",
-              "meaning": "mở rộng đội bay"
+              "meaning": "mở rộng đội bay",
+              "colloc": "expand a fleet of aircraft / delivery trucks"
             },
             {
               "term": "commercial airfreight delivery (adj+n)",
-              "meaning": "vận chuyển hàng hóa thương mại bằng đường hàng không"
+              "meaning": "vận chuyển hàng hóa thương mại bằng đường hàng không",
+              "colloc": "offer commercial airfreight delivery / cargo service"
             }
           ]
         },
@@ -3918,11 +4058,13 @@
           "vocab": [
             {
               "term": "comprehensive renovations (adj+n)",
-              "meaning": "cải tạo toàn diện"
+              "meaning": "cải tạo toàn diện",
+              "colloc": "undergo comprehensive / major renovations"
             },
             {
               "term": "capture market share (v+n)",
-              "meaning": "chiếm lĩnh thị phần"
+              "meaning": "chiếm lĩnh thị phần",
+              "colloc": "capture / gain / increase market share"
             }
           ]
         }
@@ -3992,11 +4134,13 @@
           "vocab": [
             {
               "term": "enter into a contract (v+prep+n)",
-              "meaning": "ký kết hợp đồng"
+              "meaning": "ký kết hợp đồng",
+              "colloc": "enter into a contract / agreement / partnership"
             },
             {
               "term": "long-term service agreement (adj+n)",
-              "meaning": "thỏa thuận bảo trì/dịch vụ dài hạn"
+              "meaning": "thỏa thuận bảo trì/dịch vụ dài hạn",
+              "colloc": "sign a long-term service / maintenance agreement"
             }
           ]
         },
@@ -4043,11 +4187,13 @@
           "vocab": [
             {
               "term": "passenger trains (n+n)",
-              "meaning": "tàu chở khách"
+              "meaning": "tàu chở khách",
+              "colloc": "operate high-speed passenger trains; rail service"
             },
             {
               "term": "replace a fleet (v+n)",
-              "meaning": "thay thế đội tàu/xe"
+              "meaning": "thay thế đội tàu/xe",
+              "colloc": "replace an aging fleet / old equipment"
             }
           ]
         },
@@ -4094,11 +4240,13 @@
           "vocab": [
             {
               "term": "electrified tracks (adj+n)",
-              "meaning": "đường ray điện khí hóa"
+              "meaning": "đường ray điện khí hóa",
+              "colloc": "run on electrified tracks / rail lines"
             },
             {
               "term": "diesel fuel (n+n)",
-              "meaning": "nhiên liệu diesel"
+              "meaning": "nhiên liệu diesel",
+              "colloc": "reduce diesel fuel consumption; fuel efficiency"
             }
           ]
         },
@@ -4144,11 +4292,13 @@
           "vocab": [
             {
               "term": "passenger experience (n+n)",
-              "meaning": "trải nghiệm hành khách"
+              "meaning": "trải nghiệm hành khách",
+              "colloc": "enhance the overall passenger experience"
             },
             {
               "term": "power supply (n+n)",
-              "meaning": "nguồn cấp điện"
+              "meaning": "nguồn cấp điện",
+              "colloc": "backup / reliable power supply"
             }
           ]
         }
@@ -4259,11 +4409,13 @@
           "vocab": [
             {
               "term": "close for renovation (v+prep+n)",
-              "meaning": "đóng cửa để cải tạo"
+              "meaning": "đóng cửa để cải tạo",
+              "colloc": "temporarily close for renovation / repairs"
             },
             {
               "term": "work off-site (v+adv)",
-              "meaning": "làm việc từ xa bên ngoài văn phòng"
+              "meaning": "làm việc từ xa bên ngoài văn phòng",
+              "colloc": "work off-site / remotely; ≠ work on-site"
             }
           ]
         },
@@ -4310,11 +4462,13 @@
           "vocab": [
             {
               "term": "additional equipment (adj+n)",
-              "meaning": "thiết bị bổ sung"
+              "meaning": "thiết bị bổ sung",
+              "colloc": "request / provide additional equipment"
             },
             {
               "term": "home address (n+n)",
-              "meaning": "địa chỉ nhà riêng"
+              "meaning": "địa chỉ nhà riêng",
+              "colloc": "confirm / update your home address"
             }
           ]
         },
@@ -4362,11 +4516,13 @@
           "vocab": [
             {
               "term": "slow season (adj+n)",
-              "meaning": "mùa thấp điểm, mùa ít việc"
+              "meaning": "mùa thấp điểm, mùa ít việc",
+              "colloc": "schedule maintenance during the slow season"
             },
             {
               "term": "make the situation easier (v phrase)",
-              "meaning": "giúp tình hình đỡ khó khăn hơn"
+              "meaning": "giúp tình hình đỡ khó khăn hơn",
+              "colloc": "make the transition / situation easier for staff"
             }
           ]
         },
@@ -4415,11 +4571,13 @@
           "vocab": [
             {
               "term": "temporary space (adj+n)",
-              "meaning": "chỗ làm việc tạm thời"
+              "meaning": "chỗ làm việc tạm thời",
+              "colloc": "rent / relocate to temporary office space"
             },
             {
               "term": "overnight mail (adj+n)",
-              "meaning": "chuyển phát nhanh qua đêm"
+              "meaning": "chuyển phát nhanh qua đêm",
+              "colloc": "send documents via overnight mail / courier"
             }
           ]
         },
@@ -4467,11 +4625,13 @@
           "vocab": [
             {
               "term": "fill a request (v+n)",
-              "meaning": "xử lý, đáp ứng yêu cầu"
+              "meaning": "xử lý, đáp ứng yêu cầu",
+              "colloc": "promptly fill a request / order"
             },
             {
               "term": "serial numbers (n+n)",
-              "meaning": "số sê-ri"
+              "meaning": "số sê-ri",
+              "colloc": "record / verify serial numbers; model number"
             }
           ]
         }
@@ -4560,11 +4720,13 @@
           "vocab": [
             {
               "term": "one-size-fits-all approach (adj+n)",
-              "meaning": "cách tiếp cận rập khuôn cho mọi đối tượng"
+              "meaning": "cách tiếp cận rập khuôn cho mọi đối tượng",
+              "colloc": "avoid a one-size-fits-all approach / policy"
             },
             {
               "term": "tailor a tour (v+n)",
-              "meaning": "điều chỉnh chuyến tham quan cho phù hợp"
+              "meaning": "điều chỉnh chuyến tham quan cho phù hợp",
+              "colloc": "tailor a tour / program to client needs"
             }
           ]
         },
@@ -4611,11 +4773,13 @@
           "vocab": [
             {
               "term": "schedule breaks (v+n)",
-              "meaning": "sắp xếp giờ nghỉ giải lao"
+              "meaning": "sắp xếp giờ nghỉ giải lao",
+              "colloc": "schedule regular breaks / meetings"
             },
             {
               "term": "be mindful of (adj+prep)",
-              "meaning": "lưu ý, để tâm đến"
+              "meaning": "lưu ý, để tâm đến",
+              "colloc": "be mindful of deadlines / budget / noise"
             }
           ]
         },
@@ -4663,11 +4827,13 @@
           "vocab": [
             {
               "term": "comprehensive knowledge (adj+n)",
-              "meaning": "kiến thức toàn diện"
+              "meaning": "kiến thức toàn diện",
+              "colloc": "possess comprehensive knowledge of the industry"
             },
             {
               "term": "begin and end on time (v+prep phrase)",
-              "meaning": "bắt đầu và kết thúc đúng giờ"
+              "meaning": "bắt đầu và kết thúc đúng giờ",
+              "colloc": "meetings begin and end on time"
             }
           ]
         },
@@ -4715,11 +4881,13 @@
           "vocab": [
             {
               "term": "safety inspection (n+n)",
-              "meaning": "cuộc kiểm tra/thanh tra an toàn"
+              "meaning": "cuộc kiểm tra/thanh tra an toàn",
+              "colloc": "conduct / pass an annual safety inspection"
             },
             {
               "term": "cover the entire plant (v+n)",
-              "meaning": "bao quát toàn bộ nhà máy"
+              "meaning": "bao quát toàn bộ nhà máy",
+              "colloc": "tour / cover the entire plant / facility"
             }
           ]
         },
@@ -4767,11 +4935,13 @@
           "vocab": [
             {
               "term": "handle questions (v+n)",
-              "meaning": "xử lý, trả lời các câu hỏi"
+              "meaning": "xử lý, trả lời các câu hỏi",
+              "colloc": "handle customer questions / inquiries / complaints"
             },
             {
               "term": "policies and procedures (n+n)",
-              "meaning": "chính sách và quy trình"
+              "meaning": "chính sách và quy trình",
+              "colloc": "follow company policies and procedures"
             }
           ]
         }
@@ -4868,11 +5038,13 @@
           "vocab": [
             {
               "term": "accommodate dietary restrictions (v+n)",
-              "meaning": "đáp ứng các chế độ ăn kiêng"
+              "meaning": "đáp ứng các chế độ ăn kiêng",
+              "colloc": "accommodate dietary restrictions / allergies"
             },
             {
               "term": "24-hour support (adj+n)",
-              "meaning": "hỗ trợ 24/24"
+              "meaning": "hỗ trợ 24/24",
+              "colloc": "provide 24-hour customer / technical support"
             }
           ]
         },
@@ -4918,11 +5090,13 @@
           "vocab": [
             {
               "term": "shooting location (n+n)",
-              "meaning": "địa điểm quay phim"
+              "meaning": "địa điểm quay phim",
+              "colloc": "scout / secure a shooting / filming location"
             },
             {
               "term": "contact person (n+n)",
-              "meaning": "người liên hệ"
+              "meaning": "người liên hệ",
+              "colloc": "designate a primary contact person"
             }
           ]
         },
@@ -4970,11 +5144,13 @@
           "vocab": [
             {
               "term": "film production sites (n+n)",
-              "meaning": "địa điểm sản xuất phim"
+              "meaning": "địa điểm sản xuất phim",
+              "colloc": "visit film production sites / studios"
             },
             {
               "term": "cast and crew (n+n)",
-              "meaning": "dàn diễn viên và đoàn làm phim"
+              "meaning": "dàn diễn viên và đoàn làm phim",
+              "colloc": "arrange catering for cast and crew"
             }
           ]
         },
@@ -5022,11 +5198,13 @@
           "vocab": [
             {
               "term": "wide variety of (adj+n+prep)",
-              "meaning": "đa dạng các loại"
+              "meaning": "đa dạng các loại",
+              "colloc": "offer a wide variety of options / services"
             },
             {
               "term": "order directly from (v+adv+prep)",
-              "meaning": "gọi món trực tiếp từ"
+              "meaning": "gọi món trực tiếp từ",
+              "colloc": "order directly from the supplier / website"
             }
           ]
         },
@@ -5073,11 +5251,13 @@
           "vocab": [
             {
               "term": "long line of customers (n phrase)",
-              "meaning": "hàng dài khách hàng"
+              "meaning": "hàng dài khách hàng",
+              "colloc": "serve a long line of customers; wait in line"
             },
             {
               "term": "get food ready (v+n+adj)",
-              "meaning": "chuẩn bị sẵn sàng đồ ăn"
+              "meaning": "chuẩn bị sẵn sàng đồ ăn",
+              "colloc": "get food / orders ready for pickup"
             }
           ]
         }
@@ -5192,11 +5372,13 @@
           "vocab": [
             {
               "term": "lean toward (v+prep)",
-              "meaning": "nghiêng về (lựa chọn nào)"
+              "meaning": "nghiêng về (lựa chọn nào)",
+              "colloc": "lean toward a proposal / option / candidate"
             },
             {
               "term": "settle into a new position (v+prep+n)",
-              "meaning": "ổn định ở vị trí mới"
+              "meaning": "ổn định ở vị trí mới",
+              "colloc": "settle into a new position / role / office"
             }
           ]
         },
@@ -5243,11 +5425,13 @@
           "vocab": [
             {
               "term": "meeting space (n+n)",
-              "meaning": "không gian/phòng họp"
+              "meaning": "không gian/phòng họp",
+              "colloc": "reserve meeting space; conference room"
             },
             {
               "term": "on-site parking (adj+n)",
-              "meaning": "bãi đỗ xe tại chỗ"
+              "meaning": "bãi đỗ xe tại chỗ",
+              "colloc": "offer free on-site parking; parking lot"
             }
           ]
         },
@@ -5295,11 +5479,13 @@
           "vocab": [
             {
               "term": "networking opportunity (n+n)",
-              "meaning": "cơ hội mở rộng quan hệ"
+              "meaning": "cơ hội mở rộng quan hệ",
+              "colloc": "provide a valuable networking opportunity"
             },
             {
               "term": "event rooms (n+n)",
-              "meaning": "phòng tổ chức sự kiện"
+              "meaning": "phòng tổ chức sự kiện",
+              "colloc": "book event rooms / banquet halls"
             }
           ]
         },
@@ -5347,11 +5533,13 @@
           "vocab": [
             {
               "term": "exceed a limit (v+n)",
-              "meaning": "vượt quá giới hạn"
+              "meaning": "vượt quá giới hạn",
+              "colloc": "exceed a budget / weight / time limit"
             },
             {
               "term": "friendly reminder (adj+n)",
-              "meaning": "lời nhắc nhở thân thiện"
+              "meaning": "lời nhắc nhở thân thiện",
+              "colloc": "send a friendly reminder about the deadline"
             }
           ]
         },
@@ -5398,11 +5586,13 @@
           "vocab": [
             {
               "term": "newcomers' reception (n+n)",
-              "meaning": "tiệc chào mừng người mới"
+              "meaning": "tiệc chào mừng người mới",
+              "colloc": "host a newcomers' / welcome reception"
             },
             {
               "term": "executive planning committee (adj+n)",
-              "meaning": "ủy ban điều hành lập kế hoạch"
+              "meaning": "ủy ban điều hành lập kế hoạch",
+              "colloc": "serve on the executive planning committee"
             }
           ]
         }
@@ -5533,11 +5723,13 @@
           "vocab": [
             {
               "term": "begin service (v+n)",
-              "meaning": "bắt đầu cung cấp dịch vụ"
+              "meaning": "bắt đầu cung cấp dịch vụ",
+              "colloc": "begin utility / rail / bus service"
             },
             {
               "term": "water meter number (n+n)",
-              "meaning": "số đồng hồ nước"
+              "meaning": "số đồng hồ nước",
+              "colloc": "locate your water meter / account number"
             }
           ]
         },
@@ -5586,11 +5778,13 @@
           "vocab": [
             {
               "term": "due date (n+n)",
-              "meaning": "ngày đến hạn thanh toán"
+              "meaning": "ngày đến hạn thanh toán",
+              "colloc": "pay before the due date; payment deadline"
             },
             {
               "term": "online access (adj+n)",
-              "meaning": "quyền truy cập trực tuyến"
+              "meaning": "quyền truy cập trực tuyến",
+              "colloc": "set up online access to your account"
             }
           ]
         },
@@ -5637,11 +5831,13 @@
           "vocab": [
             {
               "term": "turn on faucets (v+n)",
-              "meaning": "mở vòi nước"
+              "meaning": "mở vòi nước",
+              "colloc": "turn on faucets / valves; run water"
             },
             {
               "term": "system flush (n+n)",
-              "meaning": "súc rửa hệ thống đường ống"
+              "meaning": "súc rửa hệ thống đường ống",
+              "colloc": "perform a routine system flush / maintenance"
             }
           ]
         },
@@ -5689,11 +5885,13 @@
           "vocab": [
             {
               "term": "water analysis (n+n)",
-              "meaning": "phân tích chất lượng nước"
+              "meaning": "phân tích chất lượng nước",
+              "colloc": "conduct a water quality analysis / test"
             },
             {
               "term": "not harmful in any way (adj phrase)",
-              "meaning": "hoàn toàn không gây hại"
+              "meaning": "hoàn toàn không gây hại",
+              "colloc": "safe and not harmful in any way"
             }
           ]
         },
@@ -5741,11 +5939,13 @@
           "vocab": [
             {
               "term": "error message (n+n)",
-              "meaning": "thông báo lỗi"
+              "meaning": "thông báo lỗi",
+              "colloc": "receive / display an error message"
             },
             {
               "term": "further trouble (adj+n)",
-              "meaning": "rắc rối thêm nữa"
+              "meaning": "rắc rối thêm nữa",
+              "colloc": "prevent further trouble / issues / delays"
             }
           ]
         }

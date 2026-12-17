@@ -18,7 +18,9 @@ import {
   XCircle,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { DictionaryModal } from "@/components/dictionary-drawer";
 import { PassageDocumentSegment, highlightClues, splitPassageSegments } from "@/components/et24-passage-frame";
+import { Et24VocabSection } from "@/components/et24-vocab-section";
 import {
   ET24_CATEGORIES,
   PACE_BENCHMARKS,
@@ -81,6 +83,7 @@ export function Et24Workspace({
   const [contentWidth, setContentWidth] = useState<ContentWidth>("medium");
   const [viMode, setViMode] = useState<"below" | "side">("below");
   const [elapsedSec, setElapsedSec] = useState(0);
+  const [dictTerm, setDictTerm] = useState<string | null>(null);
   const lastPickTimeRef = useRef(0);
   const rootRef = useRef<HTMLDivElement>(null);
   const toolbarScrollRef = useRef<HTMLDivElement>(null);
@@ -971,11 +974,13 @@ export function Et24Workspace({
               <QuestionCard
                 key={q.no}
                 q={q}
+                testTitle={test.title}
                 picked={answers[q.no]}
                 reveal={submitted || (instantExplain && Boolean(answers[q.no]))}
                 showVi={showVi || submitted || (instantExplain && Boolean(answers[q.no]))}
                 viSide={viMode === "side"}
                 onPick={(opt) => handlePick(q.no, opt)}
+                onOpenDict={setDictTerm}
               />
             ))}
           </div>
@@ -995,6 +1000,7 @@ export function Et24Workspace({
             <PassageGroupView
               key={g.id}
               group={g}
+              testTitle={test.title}
               activeNoSet={activeNoSet}
               answers={answers}
               submitted={submitted}
@@ -1004,6 +1010,7 @@ export function Et24Workspace({
               stacked={contentWidth === "narrow"}
               viSide={viMode === "side"}
               onPick={handlePick}
+              onOpenDict={setDictTerm}
             />
           ))}
         </section>
@@ -1022,6 +1029,7 @@ export function Et24Workspace({
             <PassageGroupView
               key={g.id}
               group={g}
+              testTitle={test.title}
               activeNoSet={activeNoSet}
               answers={answers}
               submitted={submitted}
@@ -1031,11 +1039,15 @@ export function Et24Workspace({
               stacked={contentWidth === "narrow"}
               viSide={viMode === "side"}
               onPick={handlePick}
+              onOpenDict={setDictTerm}
             />
           ))}
         </section>
       ) : null}
       </div>
+      {dictTerm ? (
+        <DictionaryModal term={dictTerm} onClose={() => setDictTerm(null)} />
+      ) : null}
     </div>
   );
 }
@@ -1067,6 +1079,7 @@ function renderPassageHeader(header: string): ReactNode {
 
 function PassageGroupView({
   group,
+  testTitle,
   activeNoSet,
   answers,
   submitted,
@@ -1076,8 +1089,10 @@ function PassageGroupView({
   stacked,
   viSide,
   onPick,
+  onOpenDict,
 }: {
   group: Et24PassageGroup;
+  testTitle: string;
   activeNoSet: Set<number>;
   answers: Record<number, "A" | "B" | "C" | "D">;
   submitted: boolean;
@@ -1087,6 +1102,7 @@ function PassageGroupView({
   stacked: boolean;
   viSide: boolean;
   onPick: (qNo: number, opt: "A" | "B" | "C" | "D") => void;
+  onOpenDict: (term: string) => void;
 }) {
   const [localVi, setLocalVi] = useState(false);
   const displayVi = showVi || localVi;
@@ -1196,11 +1212,13 @@ function PassageGroupView({
             <QuestionCard
               key={q.no}
               q={q}
+              testTitle={testTitle}
               picked={answers[q.no]}
               reveal={submitted || (instantExplain && Boolean(answers[q.no]))}
               showVi={displayVi || submitted || (instantExplain && Boolean(answers[q.no]))}
               viSide={sideLayout}
               onPick={(opt) => onPick(q.no, opt)}
+              onOpenDict={onOpenDict}
             />
           ))}
         </div>
@@ -1211,18 +1229,22 @@ function PassageGroupView({
 
 function QuestionCard({
   q,
+  testTitle,
   picked,
   reveal,
   viSide = false,
   showVi,
   onPick,
+  onOpenDict,
 }: {
   q: Et24Question;
+  testTitle: string;
   picked?: "A" | "B" | "C" | "D" | undefined;
   reveal: boolean;
   viSide?: boolean;
   showVi: boolean;
   onPick: (opt: "A" | "B" | "C" | "D") => void;
+  onOpenDict: (term: string) => void;
 }) {
   const isCorrect = picked === q.answer;
   const catMeta = ET24_CATEGORIES[q.category];
@@ -1356,17 +1378,17 @@ function QuestionCard({
       </div>
 
       {reveal ? (
-        <div className="mt-3 rounded-xl border border-slate-200 bg-white/90 p-3 text-xs text-slate-700">
-          <p className="font-bold text-slate-900">
-            Đáp án đúng: <span className="text-emerald-700">({q.answer})</span>
-            <span className="ml-2 font-medium text-slate-500">· {catMeta.name}</span>
+        <div className="mt-3 rounded-xl border border-slate-200 bg-white/90 p-3 text-xs text-slate-700 dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-200">
+          <p className="font-bold text-slate-900 dark:text-white">
+            Đáp án đúng: <span className="text-emerald-700 dark:text-emerald-400">({q.answer})</span>
+            <span className="ml-2 font-medium text-slate-500 dark:text-slate-400">· {catMeta.name}</span>
           </p>
           {isP6 && /-{3,}|_{3,}/.test(q.stem) ? (
-            <div className="mt-2 rounded-lg border border-sky-200 bg-sky-50/80 p-2 text-[13px] leading-relaxed">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-sky-800">Câu chứa chỗ trống</p>
-              <p className="mt-0.5 text-slate-900">{fillBlank(q.stem, answerOpt?.text ?? "")}</p>
+            <div className="mt-2 rounded-lg border border-sky-200 bg-sky-50/80 p-2 text-[13px] leading-relaxed dark:border-sky-800/70 dark:bg-sky-950/40">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-sky-800 dark:text-sky-300">Câu chứa chỗ trống</p>
+              <p className="mt-0.5 text-slate-900 dark:text-slate-100">{fillBlank(q.stem, answerOpt?.text ?? "")}</p>
               {q.stemVi && /-{3,}|_{3,}/.test(q.stemVi) ? (
-                <p className="mt-0.5 text-slate-600">{fillBlank(q.stemVi, answerOpt?.textVi ?? "")}</p>
+                <p className="mt-0.5 text-slate-600 dark:text-slate-300">{fillBlank(q.stemVi, answerOpt?.textVi ?? "")}</p>
               ) : null}
             </div>
           ) : null}
@@ -1404,22 +1426,7 @@ function QuestionCard({
               </ul>
             </div>
           ) : null}
-          {q.vocab && q.vocab.length > 0 ? (
-            <div className="mt-2">
-              <p className="font-bold text-teal-800">📚 Từ vựng & collocation</p>
-              <table className="mt-1 w-full border-collapse text-[11px]">
-                <tbody>
-                  {q.vocab.map((v) => (
-                    <tr key={v.term} className="border-t border-slate-100 align-top">
-                      <td className="py-1 pr-2 font-bold text-slate-900">{v.term}</td>
-                      <td className="py-1 pr-2 text-slate-700">{v.meaning}</td>
-                      <td className="py-1 italic text-slate-500">{v.colloc ?? ""}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ) : null}
+          <Et24VocabSection q={q} testTitle={testTitle} compact onOpenDict={onOpenDict} />
         </div>
       ) : null}
     </div>
