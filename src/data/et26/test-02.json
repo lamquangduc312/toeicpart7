@@ -3213,7 +3213,7 @@
       ],
       "viParagraphs": [
         "Về tạp chí của chúng tôi",
-        "CVT Direct là tạp chí chuyên ngành của Úc do Lorne Transportation — tập đoàn xe vận tải hàng hóa lớn nhất cả nước — phát hành. Tạp chí được gửi miễn phí theo yêu cầu cho các quản lý cấp trung và cấp cao của những đại lý có đội từ 25 xe trở lên chuyên chở hàng hóa trên toàn quốc.",
+        "CVT Direct là tạp chí chuyên ngành của Úc do Lorne Transportation | tập đoàn xe vận tải hàng hóa lớn nhất cả nước | phát hành. Tạp chí được gửi miễn phí theo yêu cầu cho các quản lý cấp trung và cấp cao của những đại lý có đội từ 25 xe trở lên chuyên chở hàng hóa trên toàn quốc.",
         "Để đăng ký nhận CVT Direct, hãy gửi địa chỉ bưu chính, e-mail và số điện thoại công ty đến cvtsubscription@lornetransportation.com.au. Mọi thông tin nhận dạng cá nhân sẽ được bảo mật theo tuyên bố quyền riêng tư của Lorne, có tại lornetransportation.com.au. Thông tin nhận dạng cá nhân của bạn có thể được dùng để cung cấp thêm thông tin về sản phẩm và dịch vụ của Lorne."
       ],
       "questions": [
@@ -4507,11 +4507,11 @@
         "Whitstable CT5 1AH",
         "Date: 23 July",
         "Order Number: 19842",
-        "Fabric Samples — Number — Price",
-        "Cambridge — x1 — £8.00",
-        "Manchester — x1 — £8.00",
-        "Oxford — x1 — £8.00",
-        "Windsor — x1 — £8.00",
+        "Fabric Samples | Number | Price",
+        "Cambridge | x1 | £8.00",
+        "Manchester | x1 | £8.00",
+        "Oxford | x1 | £8.00",
+        "Windsor | x1 | £8.00",
         "Shipping — £4.25",
         "Subtotal — £36.25",
         "VAT — £7.25",
@@ -4538,11 +4538,11 @@
         "Whitstable CT5 1AH",
         "Ngày: 23 tháng 7",
         "Số đơn hàng: 19842",
-        "Mẫu vải — Số lượng — Giá",
-        "Cambridge — x1 — 8,00 bảng",
-        "Manchester — x1 — 8,00 bảng",
-        "Oxford — x1 — 8,00 bảng",
-        "Windsor — x1 — 8,00 bảng",
+        "Mẫu vải | Số lượng | Giá",
+        "Cambridge | x1 | 8,00 bảng",
+        "Manchester | x1 | 8,00 bảng",
+        "Oxford | x1 | 8,00 bảng",
+        "Windsor | x1 | 8,00 bảng",
         "Phí vận chuyển — 4,25 bảng",
         "Tạm tính — 36,25 bảng",
         "Thuế VAT — 7,25 bảng",
@@ -4706,7 +4706,7 @@
           "explanation": "Ghép hai văn bản: Cambridge thuộc \"all the samples I received\" → có màu xanh dương (A).",
           "category": "p7-cross-ref",
           "clue": [
-            "Cambridge — x1 — £8.00",
+            "Cambridge | x1 | £8.00",
             "the shades of blue in all the samples I received do not work well in that space"
           ],
           "clueVi": "Hóa đơn: Cambridge là một trong các mẫu đã nhận. E-mail: tất cả mẫu nhận được đều có tông xanh dương.",
@@ -5560,8 +5560,8 @@
         "Order 673348",
         "March 15",
         "Ship to: Macker Drugstores Distribution Center, 4000 Highway 36, Logan, OH 43138",
-        "Item — Quantity — Price per unit — Amount",
-        "Green Globe All-Natural Toothpaste — 2 cases — $145.00 — $290.00",
+        "Item | Quantity | Price per unit | Amount",
+        "Green Globe All-Natural Toothpaste | 2 cases | $145.00 | $290.00",
         "Shipping — $26.00",
         "Subtotal — $316.00",
         "Tax — $19.00",
@@ -5594,8 +5594,8 @@
         "Đơn hàng 673348",
         "Ngày 15 tháng 3",
         "Giao đến: Trung tâm phân phối Macker Drugstores, 4000 Highway 36, Logan, OH 43138",
-        "Mặt hàng — Số lượng — Đơn giá — Thành tiền",
-        "Kem đánh răng Tự nhiên Green Globe — 2 thùng — 145,00 đô — 290,00 đô",
+        "Mặt hàng | Số lượng | Đơn giá | Thành tiền",
+        "Kem đánh răng Tự nhiên Green Globe | 2 thùng | 145,00 đô | 290,00 đô",
         "Phí vận chuyển — 26,00 đô",
         "Tạm tính — 316,00 đô",
         "Thuế — 19,00 đô",
@@ -5858,7 +5858,7 @@
           "category": "p7-cross-ref",
           "clue": [
             "I understand that you would like to purchase two cases initially to test sales in a single store.",
-            "Green Globe All-Natural Toothpaste — 2 cases — $145.00 — $290.00"
+            "Green Globe All-Natural Toothpaste | 2 cases | $145.00 | $290.00"
           ],
           "clueVi": "Thư: mua hai thùng để bán thử. Hóa đơn: đúng 2 thùng → dùng cho thử nghiệm.",
           "traps": {

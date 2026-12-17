@@ -68,7 +68,7 @@ export const TOPICS: TopicMeta[] = [
     title: "Bán lẻ đa kênh, thương mại điện tử, đổi trả hàng hóa (RMA) & chính sách hoàn tiền",
     enSub: "Omnichannel Retail, E-Commerce, RMA & Refund Policies",
     desc: "Mua online nhận tại shop (BOPIS), đổi trả đa kênh BORIS, cấp mã RMA, xử lý hàng vỡ và logistics ngược.",
-    stats: { lessons: 15, questions: 75, pairs: 50, pairsLabel: "thuật ngữ vàng" },
+    stats: { lessons: 16, questions: 80, pairs: 50, pairsLabel: "thuật ngữ vàng" },
     landingUrl: "/landing/banle_tmdt_rma.html",
   },
   {
@@ -104,7 +104,7 @@ export const TOPICS: TopicMeta[] = [
     title: "Công tác doanh nghiệp, tổ chức sự kiện & hội nghị quốc tế",
     enSub: "Corporate Travel, Event Planning & International Conferences",
     desc: "Đặt phòng đoàn, công tác phí hoàn ứng, sự cố thời tiết đổi vé máy bay, thuê địa điểm hội nghị và Gala doanh nghiệp.",
-    stats: { lessons: 13, questions: 65, pairs: 50, pairsLabel: "thuật ngữ vàng" },
+    stats: { lessons: 14, questions: 70, pairs: 50, pairsLabel: "thuật ngữ vàng" },
     landingUrl: "/landing/congtac_sukien.html",
   },
   {
@@ -212,7 +212,7 @@ export const TOPICS: TopicMeta[] = [
     title: "Cộng đồng, thư viện công cộng, câu lạc bộ & văn hóa – giải trí",
     enSub: "Community Services, Public Libraries, Clubs & Cultural Events",
     desc: "Thông báo thư viện công cộng, câu lạc bộ đọc sách, đăng ký thành viên trực tuyến và hoạt động cộng đồng.",
-    stats: { lessons: 5, questions: 25, vocab: 4, pairs: 0, pairsLabel: "thuật ngữ vàng" },
+    stats: { lessons: 7, questions: 35, vocab: 4, pairs: 0, pairsLabel: "thuật ngữ vàng" },
   },
 ];
 
