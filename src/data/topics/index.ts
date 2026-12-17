@@ -68,7 +68,7 @@ export const TOPICS: TopicMeta[] = [
     title: "Bán lẻ đa kênh, thương mại điện tử, đổi trả hàng hóa (RMA) & chính sách hoàn tiền",
     enSub: "Omnichannel Retail, E-Commerce, RMA & Refund Policies",
     desc: "Mua online nhận tại shop (BOPIS), đổi trả đa kênh BORIS, cấp mã RMA, xử lý hàng vỡ và logistics ngược.",
-    stats: { lessons: 10, questions: 50, pairs: 50, pairsLabel: "thuật ngữ vàng" },
+    stats: { lessons: 15, questions: 75, pairs: 50, pairsLabel: "thuật ngữ vàng" },
     landingUrl: "/landing/banle_tmdt_rma.html",
   },
   {
@@ -77,7 +77,7 @@ export const TOPICS: TopicMeta[] = [
     title: "Bảo trì thiết bị kỹ thuật, quản lý cơ sở vật chất & an toàn lao động",
     enSub: "Facility Management, Equipment Maintenance & Workplace Safety",
     desc: "Bảo trì hệ thống HVAC, sự cố thang máy theo SLA, diễn tập PCCC, quản lý tòa nhà và an toàn lao động PPE.",
-    stats: { lessons: 9, questions: 45, pairs: 50, pairsLabel: "thuật ngữ vàng" },
+    stats: { lessons: 12, questions: 60, pairs: 50, pairsLabel: "thuật ngữ vàng" },
     landingUrl: "/landing/baotri_cosovatchat.html",
   },
   {
@@ -86,7 +86,7 @@ export const TOPICS: TopicMeta[] = [
     title: "Bất động sản thương mại, thuê mặt bằng & quản lý tòa nhà",
     enSub: "Commercial Real Estate, Lease Negotiation & Property Management",
     desc: "Hợp đồng thuê mặt bằng bán lẻ TI, phí quản lý CAM, cải tạo giấy phép, gia hạn và thẩm định bất động sản.",
-    stats: { lessons: 9, questions: 45, pairs: 50, pairsLabel: "thuật ngữ vàng" },
+    stats: { lessons: 11, questions: 55, pairs: 50, pairsLabel: "thuật ngữ vàng" },
     landingUrl: "/landing/batdongsan_thuematbang.html",
   },
   {
@@ -95,7 +95,7 @@ export const TOPICS: TopicMeta[] = [
     title: "Chuyển đổi xanh, môi trường & báo cáo phát triển bền vững ESG",
     enSub: "Green Transformation, Environmental Compliance & ESG Sustainability",
     desc: "Kiểm toán carbon, điện tái tạo PPA, chứng chỉ công trình xanh LEED, kinh tế tuần hoàn và báo cáo Net-Zero.",
-    stats: { lessons: 9, questions: 45, pairs: 50, pairsLabel: "thuật ngữ vàng" },
+    stats: { lessons: 11, questions: 55, pairs: 50, pairsLabel: "thuật ngữ vàng" },
     landingUrl: "/landing/chuyendoixanh_esg.html",
   },
   {
@@ -104,7 +104,7 @@ export const TOPICS: TopicMeta[] = [
     title: "Công tác doanh nghiệp, tổ chức sự kiện & hội nghị quốc tế",
     enSub: "Corporate Travel, Event Planning & International Conferences",
     desc: "Đặt phòng đoàn, công tác phí hoàn ứng, sự cố thời tiết đổi vé máy bay, thuê địa điểm hội nghị và Gala doanh nghiệp.",
-    stats: { lessons: 10, questions: 50, pairs: 50, pairsLabel: "thuật ngữ vàng" },
+    stats: { lessons: 13, questions: 65, pairs: 50, pairsLabel: "thuật ngữ vàng" },
     landingUrl: "/landing/congtac_sukien.html",
   },
   {
@@ -113,7 +113,7 @@ export const TOPICS: TopicMeta[] = [
     title: "Đào tạo kỹ năng nội bộ & phát triển văn hóa doanh nghiệp",
     enSub: "Internal Training, Corporate Culture & Workforce Upskilling",
     desc: "Quy trình onboarding nhân viên mới, đào tạo an ninh mạng bắt buộc, chuyển đổi hệ thống LMS và khảo sát gắn kết eNPS.",
-    stats: { lessons: 11, questions: 55, pairs: 50, pairsLabel: "thuật ngữ vàng" },
+    stats: { lessons: 15, questions: 75, pairs: 50, pairsLabel: "thuật ngữ vàng" },
     landingUrl: "/landing/daotaonoibo.html",
   },
   {
@@ -122,7 +122,7 @@ export const TOPICS: TopicMeta[] = [
     title: "Dịch vụ khách hàng, xử lý sự cố kỹ thuật & khiếu nại cước phí",
     enSub: "Customer Service, Technical Incident Handling & Billing Disputes",
     desc: "Ticket sự cố kỹ thuật, hoàn cước bị trừ đúp, khiếu nại nhà cung cấp — tình huống chăm sóc khách hàng gặp hằng ngày.",
-    stats: { lessons: 12, questions: 60, pairs: 45, pairsLabel: "thuật ngữ vàng" },
+    stats: { lessons: 15, questions: 75, pairs: 45, pairsLabel: "thuật ngữ vàng" },
     landingUrl: "/landing/dichvukhachhang.html",
   },
   {
@@ -149,7 +149,7 @@ export const TOPICS: TopicMeta[] = [
     title: "Hạ tầng CNTT, viễn thông, đám mây SaaS, SLA & tự động hóa RPA",
     enSub: "IT Infrastructure, Telecom, Cloud SaaS, SLA & RPA Automation",
     desc: "ERP lên đám mây, hotfix & UAT, đứt cáp quang, RPA & chatbot AI, an ninh MFA, data center & DR.",
-    stats: { lessons: 9, questions: 45, vocab: 72, pairs: 50, pairsLabel: "cặp Paraphrase" },
+    stats: { lessons: 11, questions: 55, vocab: 72, pairs: 50, pairsLabel: "cặp Paraphrase" },
     landingUrl: "/landing/it_telecom.html",
   },
   {
@@ -158,7 +158,7 @@ export const TOPICS: TopicMeta[] = [
     title: "Logistics & quản lý chuỗi cung ứng",
     enSub: "Logistics, Supply Chain Management, Freight Forwarding & Warehousing",
     desc: "Vận tải biển 3PL, hàng không khẩn cấp, kho tự động WMS/AGV, giao trễ & phạt SLA, khủng hoảng container.",
-    stats: { lessons: 9, questions: 45, vocab: 56, pairs: 50, pairsLabel: "cặp Paraphrase" },
+    stats: { lessons: 10, questions: 50, vocab: 56, pairs: 50, pairsLabel: "cặp Paraphrase" },
     landingUrl: "/landing/logistics.html",
   },
   {
@@ -167,7 +167,7 @@ export const TOPICS: TopicMeta[] = [
     title: "Marketing số, PR, quảng bá thương hiệu & ra mắt sản phẩm",
     enSub: "Digital Marketing, PR, Brand Promotion & Product Launch",
     desc: "Thông cáo báo chí, chiến dịch đa kênh, ROAS, ra mắt sản phẩm và xử lý khủng hoảng truyền thông.",
-    stats: { lessons: 11, questions: 55, pairs: 50, pairsLabel: "thuật ngữ vàng" },
+    stats: { lessons: 14, questions: 70, pairs: 50, pairsLabel: "thuật ngữ vàng" },
     landingUrl: "/landing/marketingso_pr.html",
   },
   {
@@ -176,7 +176,7 @@ export const TOPICS: TopicMeta[] = [
     title: "Mua sắm doanh nghiệp B2B, đấu thầu, hóa đơn, đối soát công nợ & thanh toán ngân hàng",
     enSub: "B2B Procurement, Tendering, Invoicing, Reconciliation & Bank Payments",
     desc: "Đấu thầu, yêu cầu báo giá RFQ, hóa đơn EDI, đối soát công nợ và thanh toán ngân hàng quốc tế.",
-    stats: { lessons: 11, questions: 55, vocab: 80, pairs: 50, pairsLabel: "cặp Paraphrase" },
+    stats: { lessons: 17, questions: 85, vocab: 80, pairs: 50, pairsLabel: "cặp Paraphrase" },
     landingUrl: "/landing/muasam_b2b.html",
   },
   {
@@ -185,7 +185,7 @@ export const TOPICS: TopicMeta[] = [
     title: "Quản trị nhân sự toàn diện, tuyển dụng, đãi ngộ phúc lợi & đánh giá hiệu suất KPI",
     enSub: "HR Management, Recruiting, Compensation & KPI Performance Review",
     desc: "Kế nhiệm lãnh đạo, đánh giá KPI, đãi ngộ phúc lợi và tuyển dụng nhân sự cấp cao.",
-    stats: { lessons: 11, questions: 55, pairs: 54, pairsLabel: "thuật ngữ vàng" },
+    stats: { lessons: 12, questions: 60, pairs: 54, pairsLabel: "thuật ngữ vàng" },
     landingUrl: "/landing/quantrinhansu_kpi.html",
   },
   {
@@ -194,7 +194,7 @@ export const TOPICS: TopicMeta[] = [
     title: "Tài chính doanh nghiệp, phân tích đầu tư, công cụ ngân hàng & báo cáo thường niên",
     enSub: "Corporate Finance, Investment Analysis, Banking Instruments & Annual Reports",
     desc: "Báo cáo thường niên, phân tích đầu tư, tín dụng chứng từ và các công cụ ngân hàng doanh nghiệp.",
-    stats: { lessons: 11, questions: 55, vocab: 80, pairs: 50, pairsLabel: "cặp Paraphrase" },
+    stats: { lessons: 13, questions: 65, vocab: 80, pairs: 50, pairsLabel: "cặp Paraphrase" },
     landingUrl: "/landing/taichinh_nganhang.html",
   },
   {
@@ -203,7 +203,7 @@ export const TOPICS: TopicMeta[] = [
     title: "Tuyển dụng nhân sự, thiết kế công nghiệp & quản trị R&D",
     enSub: "Recruiting, Industrial Design & R&D Management",
     desc: "Tin tuyển dụng, phỏng vấn, đề án R&D và thiết kế công nghiệp sản phẩm mới.",
-    stats: { lessons: 10, questions: 50, vocab: 58, pairs: 50, pairsLabel: "cặp Paraphrase" },
+    stats: { lessons: 14, questions: 70, vocab: 58, pairs: 50, pairsLabel: "cặp Paraphrase" },
     landingUrl: "/landing/tuyendung_thietke.html",
   },
   {
@@ -212,7 +212,7 @@ export const TOPICS: TopicMeta[] = [
     title: "Cộng đồng, thư viện công cộng, câu lạc bộ & văn hóa – giải trí",
     enSub: "Community Services, Public Libraries, Clubs & Cultural Events",
     desc: "Thông báo thư viện công cộng, câu lạc bộ đọc sách, đăng ký thành viên trực tuyến và hoạt động cộng đồng.",
-    stats: { lessons: 1, questions: 5, vocab: 4, pairs: 0, pairsLabel: "thuật ngữ vàng" },
+    stats: { lessons: 5, questions: 25, vocab: 4, pairs: 0, pairsLabel: "thuật ngữ vàng" },
   },
 ];
 
