@@ -3,6 +3,7 @@ import type { Et24Test } from "@/lib/et24";
 
 export const ET26_TESTS: Et24TestMeta[] = [
   { id: "test-01", testNumber: 1, title: "ET26 Reading — Test 01", part5Count: 30, part6Count: 16, part7Count: 54, totalCount: 100 },
+  { id: "test-02", testNumber: 2, title: "ET26 Reading — Test 02", part5Count: 30, part6Count: 16, part7Count: 54, totalCount: 100 },
 ];
 
 export function loadAllEt26Tests(): Promise<Et24Test[]> {
@@ -11,6 +12,7 @@ export function loadAllEt26Tests(): Promise<Et24Test[]> {
 
 const loaders: Record<string, () => Promise<{ default: Et24Test }>> = {
   "test-01": () => import("./test-01.json") as Promise<{ default: Et24Test }>,
+  "test-02": () => import("./test-02.json") as Promise<{ default: Et24Test }>,
 };
 
 export function getEt26TestMeta(testId: string): Et24TestMeta | undefined {

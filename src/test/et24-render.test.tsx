@@ -3,6 +3,7 @@ import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { Et24Workspace } from "@/components/et24-workspace";
 import { ET24_TESTS, loadEt24Test } from "@/data/et24";
+import { ET26_TESTS, loadEt26Test } from "@/data/et26";
 
 vi.mock("@tanstack/react-router", () => ({
   Link: ({ children, to, ...rest }: { children: ReactNode; to: string }) => (
@@ -18,6 +19,19 @@ describe("Et24Workspace render regression", () => {
       const test = await loadEt24Test(meta.id);
       for (const initialMode of ["part5", "part6", "part7"] as const) {
         const html = renderToString(<Et24Workspace test={test} initialMode={initialMode} />);
+        expect(html.length, `${meta.id} ${initialMode}`).toBeGreaterThan(200);
+      }
+    }
+  });
+
+  it("renders every ET26 test (part5, part6, part7) with 100 questions and valid review data", async () => {
+    for (const meta of ET26_TESTS) {
+      const test = await loadEt26Test(meta.id);
+      const qs = [...test.part5, ...test.part6.flatMap((g) => g.questions), ...test.part7.flatMap((g) => g.questions)];
+      expect(qs.length, meta.id).toBe(meta.totalCount);
+      for (const q of qs) expect(q.traps?.[q.answer], `${meta.id} Q${q.no}`).toBeUndefined();
+      for (const initialMode of ["part5", "part6", "part7"] as const) {
+        const html = renderToString(<Et24Workspace test={test} initialMode={initialMode} series="et26" />);
         expect(html.length, `${meta.id} ${initialMode}`).toBeGreaterThan(200);
       }
     }
