@@ -13,6 +13,39 @@ vi.mock("@tanstack/react-router", () => ({
   ),
 }));
 
+describe("Part 6: câu hỏi gọn & câu ngữ cảnh", () => {
+  it("mọi câu Part 6 (ET24 + ET26) có đúng 1 chỗ trống, có bản dịch, và thẻ không in câu dài", async () => {
+    const all = [
+      ...(await Promise.all(ET24_TESTS.map((m) => loadEt24Test(m.id)))),
+      ...(await Promise.all(ET26_TESTS.map((m) => loadEt26Test(m.id)))),
+    ];
+    let n = 0;
+    for (const test of all) {
+      for (const g of test.part6) {
+        for (const q of g.questions) {
+          const id = `${test.id} Q${q.no}`;
+          expect(q.stem, id).not.toMatch(/^Blank\b|^Chọn câu/);
+          expect(q.stem.match(/-{3,}/g)?.length ?? 0, id).toBe(1);
+          expect(q.stemVi ?? "", id).toMatch(/-{3,}|_{3,}/);
+          n++;
+        }
+      }
+      const html = renderToString(<Et24Workspace test={test} initialMode="part6" />);
+      // Thẻ câu chỉ hiện số + loại câu, không lặp lại câu chứa chỗ trống (chưa nộp bài).
+      // Trong bài đọc, chỗ trống được vẽ thành khung riêng nên "chữ + -------" liền nhau chỉ có khi thẻ in lại câu.
+      const esc = (s: string) =>
+        s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
+      for (const q of test.part6.flatMap((g) => g.questions)) {
+        const k = q.stem.indexOf("-------");
+        // Chỗ trống ở đầu câu → lấy "------- + chữ phía sau"; còn lại lấy "chữ phía trước + -------"
+        const snippet = k >= 8 ? q.stem.slice(k - 8, k + 7) : q.stem.slice(k, k + 15);
+        expect(html, `${test.id} Q${q.no}`).not.toContain(esc(snippet));
+      }
+    }
+    expect(n).toBe(all.length * 16);
+  });
+});
+
 describe("Et24Workspace render regression", () => {
   it("renders all 10 ET24 tests (part5, part6, part7) without throwing", async () => {
     for (const meta of ET24_TESTS) {

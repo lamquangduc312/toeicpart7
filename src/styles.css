@@ -321,6 +321,12 @@
   font-size: var(--read-fs, 16px) !important;
 }
 
+/* Part 6: bấm số câu → chỗ trống trong bài đọc nháy sáng */
+.et24-blank-flash {
+  box-shadow: 0 0 0 3px #f59e0b;
+  background-color: rgba(251, 191, 36, 0.35);
+}
+
 /* Global Dark Mode across all pages (WCAG >= 4.5:1) */
 .dark header,
 .dark footer {

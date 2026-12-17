@@ -216,6 +216,11 @@ export function Et24MistakesModal({
                   </div>
 
                   <div>
+                    {q.part === 6 ? (
+                      <p className="mb-1 text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300">
+                        Câu chứa chỗ trống trong bài
+                      </p>
+                    ) : null}
                     <p className="text-base font-semibold leading-relaxed text-slate-900 dark:text-white sm:text-lg">
                       {q.no}. {q.stem}
                     </p>

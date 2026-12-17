@@ -1262,7 +1262,11 @@ export function renderPassageText(text: string, clues: ClueMark[], isVi = false)
     const m = part.match(/^---\((\d+)\)---$/);
     if (!m) return <span key={idx}>{highlightClues(part, clues)}</span>;
     return (
-      <span key={idx} className="mx-1 inline-flex flex-col items-center align-text-top leading-none">
+      <span
+        key={idx}
+        data-blank={m[1]}
+        className="mx-1 inline-flex scroll-my-32 flex-col items-center rounded align-text-top leading-none transition-shadow"
+      >
         <span className="tracking-tight text-slate-900">-------</span>
         <span className="mt-0.5 text-[11px] font-bold text-slate-900">{m[1]}.</span>
       </span>

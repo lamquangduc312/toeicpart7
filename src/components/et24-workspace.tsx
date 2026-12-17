@@ -1226,7 +1226,23 @@ function QuestionCard({
 }) {
   const isCorrect = picked === q.answer;
   const catMeta = ET24_CATEGORIES[q.category];
-  const hasViContent = showVi && (Boolean(q.stemVi) || q.options.some((opt) => Boolean(opt.textVi)));
+  // Part 6: câu chứa chỗ trống đã nằm trong bài đọc → thẻ chỉ hiện "131 · Giới / Liên từ" như đề giấy
+  const isP6 = q.part === 6;
+  const hasViContent =
+    showVi && ((!isP6 && Boolean(q.stemVi)) || q.options.some((opt) => Boolean(opt.textVi)));
+  const answerOpt = q.options.find((o) => o.k === q.answer);
+  const jumpToBlank = () => {
+    const els = [...document.querySelectorAll<HTMLElement>(`[data-blank="${q.no}"]`)].filter(
+      (el) => el.offsetParent !== null,
+    );
+    const el = els[0];
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    for (const b of els) {
+      b.classList.add("et24-blank-flash");
+      window.setTimeout(() => b.classList.remove("et24-blank-flash"), 1600);
+    }
+  };
 
   const renderOptionButton = (opt: Et24Question["options"][number]) => {
     const selected = picked === opt.k;
@@ -1283,6 +1299,21 @@ function QuestionCard({
             : "space-y-2"
         }>
         {/* Row 1 Left: English question stem */}
+        {isP6 ? (
+          <div className={`min-w-0 ${hasViContent && viSide ? "xl:col-span-2" : ""}`}>
+            <p className="read-q flex items-center gap-2 font-medium leading-[1.35] text-slate-900">
+              <button
+                type="button"
+                onClick={jumpToBlank}
+                title="Xem chỗ trống trong bài đọc"
+                className="inline-block rounded-md bg-slate-900 px-1.5 py-0.5 text-xs font-extrabold text-white hover:bg-sky-700 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-sky-300"
+              >
+                {q.label ?? q.no}
+              </button>
+              <span className="text-sm font-semibold text-slate-600 dark:text-slate-300">{catMeta.shortName}</span>
+            </p>
+          </div>
+        ) : (
         <div className="min-w-0">
           <p className="read-q font-medium leading-[1.35] text-slate-900">
             <span className="mr-1.5 inline-block rounded-md bg-slate-900 px-1.5 py-0.5 text-xs font-extrabold text-white">
@@ -1297,9 +1328,10 @@ function QuestionCard({
             </span>
           </p>
         </div>
+        )}
 
         {/* Row 1 Right: Vietnamese question stem */}
-        {hasViContent ? (
+        {hasViContent && !isP6 ? (
           <div className="et24-vi-box et24-vi-text min-w-0 flex items-start rounded-xl border border-teal-200/80 bg-teal-50/40 px-3 py-1.5 text-[13px] font-medium leading-snug text-slate-800 dark:border-teal-800/60 dark:bg-teal-950/30 dark:text-slate-100">
             <span>{q.stemVi ?? ""}</span>
           </div>
@@ -1329,6 +1361,15 @@ function QuestionCard({
             Đáp án đúng: <span className="text-emerald-700">({q.answer})</span>
             <span className="ml-2 font-medium text-slate-500">· {catMeta.name}</span>
           </p>
+          {isP6 && /-{3,}|_{3,}/.test(q.stem) ? (
+            <div className="mt-2 rounded-lg border border-sky-200 bg-sky-50/80 p-2 text-[13px] leading-relaxed">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-sky-800">Câu chứa chỗ trống</p>
+              <p className="mt-0.5 text-slate-900">{fillBlank(q.stem, answerOpt?.text ?? "")}</p>
+              {q.stemVi && /-{3,}|_{3,}/.test(q.stemVi) ? (
+                <p className="mt-0.5 text-slate-600">{fillBlank(q.stemVi, answerOpt?.textVi ?? "")}</p>
+              ) : null}
+            </div>
+          ) : null}
           {q.clue && q.clue.length > 0 ? (
             <div className="mt-2 rounded-lg border border-amber-200 bg-amber-50/70 p-2">
               <p className="font-bold text-amber-900">🔎 Manh mối {q.part === 5 ? "trong câu" : "trong bài"}</p>
@@ -1382,5 +1423,21 @@ function QuestionCard({
         </div>
       ) : null}
     </div>
+  );
+}
+
+/** Điền đáp án đúng vào chỗ trống đầu tiên ("-------" hoặc "___") và tô nổi bật. */
+export function fillBlank(text: string, answer: string): ReactNode {
+  const m = text.match(/-{3,}|_{3,}/);
+  if (!m || m.index === undefined) return text;
+  const fill = answer.trim() || m[0];
+  return (
+    <>
+      {text.slice(0, m.index)}
+      <mark className="rounded bg-emerald-100 px-0.5 font-semibold text-emerald-900 dark:bg-emerald-900/60 dark:text-emerald-100">
+        {fill}
+      </mark>
+      {text.slice(m.index + m[0].length)}
+    </>
   );
 }

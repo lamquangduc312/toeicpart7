@@ -1534,8 +1534,8 @@
         {
           "no": 131,
           "part": 6,
-          "stem": "Blank 131",
-          "stemVi": "Chỗ trống 131",
+          "stem": "I will respond to your message when I -------.",
+          "stemVi": "Tôi sẽ trả lời tin nhắn của bạn khi tôi ___.",
           "options": [
             {
               "k": "A",
@@ -1584,8 +1584,8 @@
         {
           "no": 132,
           "part": 6,
-          "stem": "Blank 132",
-          "stemVi": "Chỗ trống 132",
+          "stem": "If you need ------- assistance, please contact Susan Lewis, my administrative assistant, at slewis@blaireaccounting.ca.",
+          "stemVi": "Nếu bạn cần hỗ trợ ___, vui lòng liên hệ với Susan Lewis, trợ lý hành chính của tôi, qua địa chỉ slewis@blaireaccounting.ca.",
           "options": [
             {
               "k": "A",
@@ -1634,8 +1634,8 @@
         {
           "no": 133,
           "part": 6,
-          "stem": "Blank 133",
-          "stemVi": "Chỗ trống 133",
+          "stem": "You can ------- call her directly at 416-555-0193.",
+          "stemVi": "Bạn ___ có thể gọi trực tiếp cho cô ấy theo số 416-555-0193.",
           "options": [
             {
               "k": "A",
@@ -1684,8 +1684,8 @@
         {
           "no": 134,
           "part": 6,
-          "stem": "Blank 134",
-          "stemVi": "Chỗ trống 134",
+          "stem": "You can also call her directly at 416-555-0193. ------- Jean Blaire, President",
+          "stemVi": "Bạn cũng có thể gọi trực tiếp cho cô ấy theo số 416-555-0193. ___ Jean Blaire, Chủ tịch",
           "options": [
             {
               "k": "A",
@@ -1752,8 +1752,8 @@
         {
           "no": 135,
           "part": 6,
-          "stem": "Blank 135",
-          "stemVi": "Chỗ trống 135",
+          "stem": "We are excited to announce that we ------- a second Metro Coffee store!",
+          "stemVi": "Chúng tôi vui mừng thông báo rằng chúng tôi ___ cửa hàng Metro Coffee thứ hai!",
           "options": [
             {
               "k": "A",
@@ -1803,8 +1803,8 @@
         {
           "no": 136,
           "part": 6,
-          "stem": "Blank 136",
-          "stemVi": "Chỗ trống 136",
+          "stem": "As a result, our ------- has increased significantly.",
+          "stemVi": "Kết quả là ___ của chúng tôi đã tăng lên đáng kể.",
           "options": [
             {
               "k": "A",
@@ -1853,8 +1853,8 @@
         {
           "no": 137,
           "part": 6,
-          "stem": "Blank 137",
-          "stemVi": "Chỗ trống 137",
+          "stem": "To keep up with demand, we decided that a second store was necessary. -------. Our new space is substantially larger but offers the same wide selection of items.",
+          "stemVi": "Để đáp ứng nhu cầu, chúng tôi quyết định rằng cửa hàng thứ hai là cần thiết. ___ Không gian mới của chúng tôi lớn hơn đáng kể nhưng vẫn cung cấp nhiều lựa chọn mặt hàng phong phú như nhau.",
           "options": [
             {
               "k": "A",
@@ -1903,8 +1903,8 @@
         {
           "no": 138,
           "part": 6,
-          "stem": "Blank 138",
-          "stemVi": "Chỗ trống 138",
+          "stem": "Our new space is substantially ------- but offers the same wide selection of items.",
+          "stemVi": "Không gian mới của chúng tôi ___ đáng kể nhưng vẫn cung cấp nhiều lựa chọn mặt hàng phong phú như nhau.",
           "options": [
             {
               "k": "A",
@@ -1981,8 +1981,8 @@
         {
           "no": 139,
           "part": 6,
-          "stem": "Blank 139",
-          "stemVi": "Chỗ trống 139",
+          "stem": "-------, management expects to see many more customers in the hotel's restaurants and gift shops.",
+          "stemVi": "___, ban quản lý dự kiến sẽ đón nhiều khách hơn tại các nhà hàng và cửa hàng quà tặng của khách sạn.",
           "options": [
             {
               "k": "A",
@@ -2031,8 +2031,8 @@
         {
           "no": 140,
           "part": 6,
-          "stem": "Blank 140",
-          "stemVi": "Chỗ trống 140",
+          "stem": "Therefore, management expects to see many more customers in the hotel's restaurants and gift shops. -------. I will be hiring temporary staff to ensure that we can meet these increased demands.",
+          "stemVi": "Do đó, ban quản lý dự kiến sẽ đón nhiều khách hơn tại các nhà hàng và cửa hàng quà tặng của khách sạn. ___ Tôi sẽ thuê nhân viên thời vụ để đảm bảo rằng chúng ta có thể đáp ứng những nhu cầu gia tăng này.",
           "options": [
             {
               "k": "A",
@@ -2081,8 +2081,8 @@
         {
           "no": 141,
           "part": 6,
-          "stem": "Blank 141",
-          "stemVi": "Chỗ trống 141",
+          "stem": "I will be hiring temporary staff to ensure that ------- can meet these increased demands.",
+          "stemVi": "Tôi sẽ thuê nhân viên thời vụ để đảm bảo rằng ___ có thể đáp ứng những nhu cầu gia tăng này.",
           "options": [
             {
               "k": "A",
@@ -2131,8 +2131,8 @@
         {
           "no": 142,
           "part": 6,
-          "stem": "Blank 142",
-          "stemVi": "Chỗ trống 142",
+          "stem": "Please take the time to help them learn our ------- when they are here.",
+          "stemVi": "Vui lòng dành thời gian giúp họ làm quen với ___ của chúng ta khi họ làm việc tại đây.",
           "options": [
             {
               "k": "A",
@@ -2199,8 +2199,8 @@
         {
           "no": 143,
           "part": 6,
-          "stem": "Blank 143",
-          "stemVi": "Chỗ trống 143",
+          "stem": "DALLAS (July 28)—Zura Technology Solutions (ZTS) announced today that it has completed the ------- of an office building located at 425 Van Kirk Street here in Dallas.",
+          "stemVi": "DALLAS (28/7) — Hôm nay, Zura Technology Solutions (ZTS) thông báo đã hoàn tất việc ___ một tòa nhà văn phòng tại số 425 Van Kirk Street, Dallas.",
           "options": [
             {
               "k": "A",
@@ -2250,8 +2250,8 @@
         {
           "no": 144,
           "part": 6,
-          "stem": "Blank 144",
-          "stemVi": "Chỗ trống 144",
+          "stem": "The building, most recently the headquarters of Brickhall Insurance, will serve as ZTS's ------- base of operations.",
+          "stemVi": "Tòa nhà, gần đây nhất là trụ sở của Brickhall Insurance, sẽ trở thành cơ sở hoạt động ___ của ZTS.",
           "options": [
             {
               "k": "A",
@@ -2300,8 +2300,8 @@
         {
           "no": 145,
           "part": 6,
-          "stem": "Blank 145",
-          "stemVi": "Chỗ trống 145",
+          "stem": "The company's relocation from Fort Worth is expected to be complete by the end of the calendar year. -------. \"Our decision to acquire the building reflects ZTS's ongoing commitment to the Dallas area and will enable us to better serve our customers, business partners, and stakeholders,\" said Gloria Rubirosa, ZTS's CEO.",
+          "stemVi": "Việc chuyển trụ sở từ Fort Worth dự kiến hoàn tất trước cuối năm dương lịch. ___ \"Quyết định mua tòa nhà thể hiện cam kết lâu dài của ZTS với khu vực Dallas và sẽ giúp chúng tôi phục vụ khách hàng, đối tác kinh doanh và các bên liên quan tốt hơn,\" bà Gloria Rubirosa, CEO của ZTS, cho biết.",
           "options": [
             {
               "k": "A",
@@ -2350,8 +2350,8 @@
         {
           "no": 146,
           "part": 6,
-          "stem": "Blank 146",
-          "stemVi": "Chỗ trống 146",
+          "stem": "\"From our new home in Dallas, we ------- to work hard to meet the needs of each and every one of our customers around the world.\"",
+          "stemVi": "\"Từ ngôi nhà mới ở Dallas, chúng tôi ___ nỗ lực đáp ứng nhu cầu của từng khách hàng trên toàn thế giới.\"",
           "options": [
             {
               "k": "A",

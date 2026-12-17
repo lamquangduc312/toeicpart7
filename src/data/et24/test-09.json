@@ -1526,8 +1526,8 @@
         {
           "no": 131,
           "part": 6,
-          "stem": "Blank 131",
-          "stemVi": "Chọn đại từ thích hợp điền vào chỗ trống (131).",
+          "stem": "Thank you for flying Sky Air First with -------.",
+          "stemVi": "Cảm ơn quý khách đã bay cùng Sky Air First với ___.",
           "options": [
             {
               "k": "A",
@@ -1576,8 +1576,8 @@
         {
           "no": 132,
           "part": 6,
-          "stem": "Blank 132",
-          "stemVi": "Chọn giới từ thích hợp điền vào chỗ trống (132).",
+          "stem": "You can take advantage of our best prices on future flights ------- purchasing a Sky Air First Pass.",
+          "stemVi": "Quý khách có thể tận dụng mức giá tốt nhất của chúng tôi cho các chuyến bay trong tương lai ___ mua Thẻ Sky Air First Pass.",
           "options": [
             {
               "k": "A",
@@ -1626,8 +1626,8 @@
         {
           "no": 133,
           "part": 6,
-          "stem": "Blank 133",
-          "stemVi": "Chọn từ loại thích hợp điền vào chỗ trống (133).",
+          "stem": "For a ------- annual fee, you will get special discounts, seat upgrades, and the use of our exclusive travelers' lounge.",
+          "stemVi": "Với mức phí thường niên ___, quý khách sẽ nhận được ưu đãi giảm giá đặc biệt, nâng hạng ghế và quyền sử dụng phòng chờ dành riêng cho khách hàng.",
           "options": [
             {
               "k": "A",
@@ -1676,8 +1676,8 @@
         {
           "no": 134,
           "part": 6,
-          "stem": "Blank 134",
-          "stemVi": "Chọn câu phù hợp nhất điền vào chỗ trống (134).",
+          "stem": "For a low annual fee, you will get special discounts, seat upgrades, and the use of our exclusive travelers' lounge. -------. Ask your flight attendant for more information and an application.",
+          "stemVi": "Với mức phí thường niên thấp, quý khách sẽ nhận được ưu đãi giảm giá đặc biệt, nâng hạng ghế và quyền sử dụng phòng chờ dành riêng cho khách hàng. ___ Hãy hỏi tiếp viên hàng không để biết thêm thông tin và nhận đơn đăng ký.",
           "options": [
             {
               "k": "A",
@@ -1748,8 +1748,8 @@
         {
           "no": 135,
           "part": 6,
-          "stem": "Blank 135",
-          "stemVi": "Chọn tính từ thích hợp điền vào chỗ trống (135).",
+          "stem": "Ms. Dees is now ------- for coordinating schedules, booking guests for the show, and managing media relations.",
+          "stemVi": "Bà Dees hiện ___ điều phối lịch trình, mời khách cho chương trình và quản lý quan hệ truyền thông.",
           "options": [
             {
               "k": "A",
@@ -1798,8 +1798,8 @@
         {
           "no": 136,
           "part": 6,
-          "stem": "Blank 136",
-          "stemVi": "Chọn trạng từ liên kết thích hợp điền vào chỗ trống (136).",
+          "stem": "-------, the station hired sound editor Virginia Thacker and production assistant Reggie Dietrich to support Ms. Dees in her new role.",
+          "stemVi": "___, đài còn tuyển dụng biên tập viên âm thanh Virginia Thacker và trợ lý sản xuất Reggie Dietrich để hỗ trợ bà Dees trong vai trò mới.",
           "options": [
             {
               "k": "A",
@@ -1848,8 +1848,8 @@
         {
           "no": 137,
           "part": 6,
-          "stem": "Blank 137",
-          "stemVi": "Chọn câu phù hợp nhất điền vào chỗ trống (137).",
+          "stem": "In addition, the station hired sound editor Virginia Thacker and production assistant Reggie Dietrich to support Ms. Dees in her new role. ------- Out and About in Queensville, which has been airing for 30 years, is performed live weekly from September to May in the Orpheum Theater in downtown Queensville.",
+          "stemVi": "Ngoài ra, đài còn tuyển dụng biên tập viên âm thanh Virginia Thacker và trợ lý sản xuất Reggie Dietrich để hỗ trợ bà Dees trong vai trò mới. ___ Out and About in Queensville, chương trình đã phát sóng được 30 năm, được biểu diễn trực tiếp hàng tuần từ tháng 9 đến tháng 5 tại Nhà hát Orpheum ở trung tâm thành phố Queensville.",
           "options": [
             {
               "k": "A",
@@ -1898,8 +1898,8 @@
         {
           "no": 138,
           "part": 6,
-          "stem": "Blank 138",
-          "stemVi": "Chọn động từ thích hợp điền vào chỗ trống (138).",
+          "stem": "The show ------- musical guests, writers, and storytellers for an hour of weekly programming.",
+          "stemVi": "Chương trình ___ các khách mời âm nhạc, nhà văn và người kể chuyện trong một giờ phát sóng hàng tuần.",
           "options": [
             {
               "k": "A",
@@ -1982,8 +1982,8 @@
         {
           "no": 139,
           "part": 6,
-          "stem": "Blank 139",
-          "stemVi": "Chọn cụm từ nối thích hợp điền vào chỗ trống (139).",
+          "stem": "We are, -------, eager to complete your order.",
+          "stemVi": "___, chúng tôi rất mong muốn hoàn thành đơn hàng của bà.",
           "options": [
             {
               "k": "A",
@@ -2032,8 +2032,8 @@
         {
           "no": 140,
           "part": 6,
-          "stem": "Blank 140",
-          "stemVi": "Chọn danh từ thích hợp điền vào chỗ trống (140).",
+          "stem": "We wanted to let you know that her ------- will cause a delay in shipping your bag.",
+          "stemVi": "Chúng tôi muốn thông báo để bà biết rằng ___ của cô ấy sẽ gây ra sự chậm trễ trong việc giao túi của bà.",
           "options": [
             {
               "k": "A",
@@ -2082,8 +2082,8 @@
         {
           "no": 141,
           "part": 6,
-          "stem": "Blank 141",
-          "stemVi": "Chọn cụm động từ thích hợp điền vào chỗ trống (141).",
+          "stem": "------- for the wait, we would like to offer you a 10 percent discount on your current order.",
+          "stemVi": "___ cho sự chờ đợi, chúng tôi xin gửi tặng bà mức giảm giá 10% cho đơn hàng hiện tại.",
           "options": [
             {
               "k": "A",
@@ -2132,8 +2132,8 @@
         {
           "no": 142,
           "part": 6,
-          "stem": "Blank 142",
-          "stemVi": "Chọn câu phù hợp nhất điền vào chỗ trống (142).",
+          "stem": "-------.",
+          "stemVi": "___",
           "options": [
             {
               "k": "A",
@@ -2202,8 +2202,8 @@
         {
           "no": 143,
           "part": 6,
-          "stem": "Blank 143",
-          "stemVi": "Chọn danh từ thích hợp điền vào chỗ trống (143).",
+          "stem": "MUMBAI (15 March) — Sehelec Ltd. announced it will begin construction on a 500-megawatt wind-solar hybrid power ------- outside of Bangalore, India.",
+          "stemVi": "MUMBAI (15 tháng 3) — Công ty Sehelec Ltd. thông báo sẽ bắt đầu xây dựng một ___ điện lai năng lượng gió - mặt trời công suất 500 megawatt bên ngoài Bangalore, Ấn Độ.",
           "options": [
             {
               "k": "A",
@@ -2252,8 +2252,8 @@
         {
           "no": 144,
           "part": 6,
-          "stem": "Blank 144",
-          "stemVi": "Chọn câu phù hợp nhất điền vào chỗ trống (144).",
+          "stem": "MUMBAI (15 March) — Sehelec Ltd. announced it will begin construction on a 500-megawatt wind-solar hybrid power plant outside of Bangalore, India. -------. Sehelec expects to begin operations within 24 months, and it will sell the power to Indian energy giant Novaseon Industries.",
+          "stemVi": "MUMBAI (15 tháng 3) — Công ty Sehelec Ltd. thông báo sẽ bắt đầu xây dựng một nhà máy điện lai năng lượng gió - mặt trời công suất 500 megawatt bên ngoài Bangalore, Ấn Độ. ___ Sehelec dự kiến sẽ bắt đầu vận hành trong vòng 24 tháng và sẽ bán điện cho tập đoàn năng lượng lớn Novaseon Industries của Ấn Độ.",
           "options": [
             {
               "k": "A",
@@ -2302,8 +2302,8 @@
         {
           "no": 145,
           "part": 6,
-          "stem": "Blank 145",
-          "stemVi": "Chọn tính từ thích hợp điền vào chỗ trống (145).",
+          "stem": "\"Our contract with Novaseon to provide ------- power moves us closer to our long-term corporate goal,\" said Sumit Varma, CEO of Sehelec.",
+          "stemVi": "\"Hợp đồng cung cấp năng lượng ___ của chúng tôi với Novaseon đưa chúng tôi tiến gần hơn đến mục tiêu dài hạn của công ty,\" ông Sumit Varma, Giám đốc điều hành của Sehelec cho biết.",
           "options": [
             {
               "k": "A",
@@ -2352,8 +2352,8 @@
         {
           "no": 146,
           "part": 6,
-          "stem": "Blank 146",
-          "stemVi": "Chọn động từ thích hợp điền vào chỗ trống (146).",
+          "stem": "And that, in turn, will help the country ------- its carbon-reduction target.\"",
+          "stemVi": "Và điều đó, đến lượt nó, sẽ giúp quốc gia này ___ mục tiêu giảm phát thải carbon.\"",
           "options": [
             {
               "k": "A",
