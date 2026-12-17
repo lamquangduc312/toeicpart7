@@ -13,8 +13,8 @@ import {
   recordLessonRound,
   useProgress,
 } from "@/lib/progress";
-import { PassageDocumentSegment, splitPassageSegments } from "@/components/et24-passage-frame";
-import { passageItems, type Answer, type Lesson, type ParsedTopic, type Question } from "@/lib/topic-parser";
+import { PassageDocumentSegment, splitPassageSegments, type ClueMark } from "@/components/et24-passage-frame";
+import { passageItems, type Answer, type Lesson, type Part, type ParsedTopic, type Question } from "@/lib/topic-parser";
 
 type TopicContentWidth = "narrow" | "medium" | "wide" | "full";
 const TOPIC_WIDTH_OPTIONS: { id: TopicContentWidth; label: string }[] = [
@@ -272,7 +272,7 @@ export function PracticeWorkspace({
                 onClick={() => setLessonIdx(k)}
                 className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border-2 border-b-4 px-2.5 py-1.5 text-xs font-medium transition active:translate-y-[2px] active:border-b-2 sm:text-sm ${
                   isActive
-                    ? "border-sky-800 bg-sky-600 text-white"
+                    ? "border-sky-900 bg-sky-700 text-white"
                     : hasWrong
                     ? "border-rose-300 bg-rose-50/70 text-rose-800 hover:bg-rose-100 dark:border-rose-900 dark:bg-rose-950/30 dark:text-rose-200"
                     : round
@@ -347,6 +347,18 @@ function LessonPracticeView({
   onNextLesson: () => void;
 }) {
   const [activeQIdx, setActiveQIdx] = useState(0);
+  // Manh mối đang tô vàng (bấm "Dấu vết" ở Phần 3 → tô trong bài đọc phía trên và Phần 1)
+  const [clueMarks, setClueMarks] = useState<ClueMark[]>([]);
+  useEffect(() => {
+    setClueMarks([]);
+  }, [lessonIdx, slug]);
+  const showClue = useCallback((no: string, texts: string[]) => {
+    setClueMarks(texts.map((text) => ({ text, label: no })));
+    window.requestAnimationFrame(() => {
+      const el = document.querySelector("mark");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  }, []);
 
   return (
     <article className="space-y-6">
@@ -366,6 +378,7 @@ function LessonPracticeView({
           answers={lesson.answers}
           activeQIdx={activeQIdx}
           onSelectQIdx={setActiveQIdx}
+          clueMarks={clueMarks}
           stacked={stacked}
           onAnswered={(qNo, opt, ok) => recordAnswer(slug, lessonIdx, qNo, opt, ok)}
           onCompleteRound={(correct, total) => recordLessonRound(slug, lessonIdx, correct, total)}
@@ -381,11 +394,26 @@ function LessonPracticeView({
         <h3 className="font-display text-lg font-extrabold text-foreground">
           Phân tích chuyên sâu & Ghi nhớ
         </h3>
-        {lesson.parts.map((pt, k) => (
+        {lesson.parts.map((pt, k) => {
+          if (pt.n === 1 && pt.subs.some((s) => s.id === "1.1")) {
+            return <Part1Bilingual key={k} part={pt} lesson={lesson} clueMarks={clueMarks} />;
+          }
+          if (pt.n === 3 && lesson.answers.length > 0) {
+            return (
+              <Part3AnswerCards
+                key={k}
+                part={pt}
+                answers={lesson.answers}
+                questions={lesson.questions}
+                onShowClue={showClue}
+              />
+            );
+          }
+          return (
           <details
             key={k}
             className="card p-4"
-            open={k === 1}
+            open={pt.n === 3}
           >
             <summary className="cursor-pointer font-display text-base font-extrabold sm:text-lg">
               {pt.n ? `Phần ${pt.n}: ` : ""}
@@ -405,7 +433,8 @@ function LessonPracticeView({
               </div>
             ))}
           </details>
-        ))}
+          );
+        })}
       </div>
     </article>
   );
@@ -422,11 +451,13 @@ function SplitQuestionSession({
   onAnswered,
   onCompleteRound,
   highlightTerm,
+  clueMarks,
   stacked = false,
   onOpenVocab,
   onNextLesson,
   nextLabel = "Bài tiếp theo →",
 }: {
+  clueMarks?: ClueMark[] | undefined;
   slug: string;
   lesson: Lesson;
   questions: Question[];
@@ -643,7 +674,7 @@ function SplitQuestionSession({
           onTouchEnd={handlePassageSelect}
           className="max-h-[55vh] overflow-y-auto p-4 lg:max-h-[calc(100vh-var(--header-h,0px)-var(--practice-bar-h,0px)-5rem)]"
         >
-          <Lines items={passageRaw} highlightTerm={highlightTerm} header={docHeader} variant="passage" />
+          <Lines items={passageRaw} highlightTerm={highlightTerm} clueMarks={clueMarks} header={docHeader} variant="passage" />
           {showTranslation && translationRaw.length > 0 ? (
             <div className="mt-5 border-t border-dashed border-border pt-4">
               <p className="mb-2 text-xs font-bold uppercase tracking-wider text-primary">
@@ -695,7 +726,7 @@ function SplitQuestionSession({
                       onClick={() => onSelectQIdx(idx)}
                       className={`grid h-8 min-w-8 place-items-center rounded-xl border-2 border-b-4 px-1.5 font-display text-sm font-bold transition active:translate-y-[2px] active:border-b-2 ${
                         isCur
-                          ? "border-sky-800 bg-sky-600 text-white"
+                          ? "border-sky-900 bg-sky-700 text-white"
                           : isOk
                           ? "border-emerald-500 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
                           : isBad
@@ -889,7 +920,8 @@ function SplitQuestionSession({
 
 function splitTopicPassageSegments(lines: string[]): string[][] {
   if (lines.some((l) => /^[─-]+$/.test(l))) {
-    return splitPassageSegments(lines.map((l) => (/^─+$/.test(l) ? "---" : l)));
+    // splitPassageSegments chỉ tách ở dòng toàn "─" → quy mọi vạch ngăn ("────", "---") về "─"
+    return splitPassageSegments(lines.map((l) => (/^[─-]+$/.test(l.trim()) ? "─" : l)));
   }
   const segs: string[][] = [];
   let cur: string[] = [];
@@ -935,11 +967,13 @@ function splitTopicPassageSegments(lines: string[]): string[][] {
 function Lines({
   items,
   highlightTerm,
+  clueMarks = [],
   header = "",
   variant = "body",
 }: {
   items: unknown[];
   highlightTerm?: string | undefined;
+  clueMarks?: ClueMark[] | undefined;
   header?: string;
   variant?: "passage" | "vi" | "body";
 }) {
@@ -953,7 +987,7 @@ function Lines({
       .filter((s) => s.length > 0 && !/^\[ORIGINAL ETS PASSAGES/i.test(s));
     if (cleanLines.length > 0) {
       const segs = splitTopicPassageSegments(cleanLines);
-      const clues = highlightTerm ? [{ text: highlightTerm, label: "" }] : [];
+      const clues = [...(highlightTerm ? [{ text: highlightTerm, label: "" }] : []), ...clueMarks];
       return (
         <div className="space-y-4">
           {segs.map((seg, idx) => (
@@ -1003,5 +1037,292 @@ function Lines({
         );
       })}
     </div>
+  );
+}
+
+/* ===================== Phần 1: song ngữ cạnh nhau ===================== */
+
+const stripDocTagLine = (s: string) => s.replace(/\s*\(DOCUMENT\s+\d+\s+OF\s+\d+\)/gi, "").trim();
+
+function toPassageLines(items: unknown[]): string[] | null {
+  if (!items.every((x) => typeof x === "string")) return null;
+  return (items as string[])
+    .map(stripDocTagLine)
+    .filter((s) => s.length > 0 && !/^\[ORIGINAL ETS PASSAGES/i.test(s));
+}
+
+const segType = (n: number) => (n >= 3 ? "triple" : n === 2 ? "double" : "single") as "single" | "double" | "triple";
+
+function Part1Bilingual({ part, lesson, clueMarks }: { part: Part; lesson: Lesson; clueMarks: ClueMark[] }) {
+  const [view, setView] = useState<"en" | "vi">("en");
+  const sub11 = part.subs.find((s) => s.id === "1.1");
+  const sub13 = part.subs.find((s) => s.id === "1.3");
+  const enItems = sub11 ? passageItems(sub11.items) : [];
+  const viItems = sub13 ? sub13.items : [];
+  const enLines = toPassageLines(enItems);
+  const viLines = toPassageLines(viItems);
+  const enSegs = enLines && enLines.length ? splitTopicPassageSegments(enLines) : [];
+  const viSegs = viLines && viLines.length ? splitTopicPassageSegments(viLines) : [];
+  const header = `${lesson.en} ${lesson.vi} ${lesson.src}`;
+  const hasVi = viItems.length > 0;
+  const paired = enSegs.length > 0 && enSegs.length === viSegs.length;
+  const others = part.subs.filter((s) => s.id !== "1.1" && s.id !== "1.3");
+  const hideOnMobile = (lang: "en" | "vi") => (hasVi && view !== lang ? "hidden lg:block" : "");
+
+  const label = (lang: "en" | "vi", i: number, n: number) => (
+    <p
+      className={`mb-1.5 text-xs font-bold uppercase tracking-wider ${
+        lang === "en" ? "text-sky-700 dark:text-sky-300" : "text-emerald-700 dark:text-emerald-300"
+      }`}
+    >
+      {lang === "en" ? "Đề gốc" : "Bản dịch"}
+      {n > 1 ? ` · Văn bản ${i + 1}/${n}` : ""}
+    </p>
+  );
+
+  const enCol = (segs: string[][], from: number) =>
+    segs.map((seg, i) => (
+      <div key={i} className={i > 0 ? "mt-4" : ""}>
+        {label("en", from + i, enSegs.length)}
+        <PassageDocumentSegment lines={seg} header={header} passageType={segType(enSegs.length)} revealedClues={clueMarks} />
+      </div>
+    ));
+  const viCol = (segs: string[][], from: number) =>
+    segs.map((seg, i) => (
+      <div key={i} className={i > 0 ? "mt-4" : ""}>
+        {label("vi", from + i, viSegs.length)}
+        <PassageDocumentSegment lines={seg} header={header} passageType={segType(viSegs.length)} isVi />
+      </div>
+    ));
+
+  return (
+    <section className="card p-4" aria-label={`Phần ${part.n}`}>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h4 className="font-display text-base font-extrabold sm:text-lg">
+          Phần {part.n}: {part.title}
+        </h4>
+        {hasVi ? (
+          <div className="flex gap-1 lg:hidden" role="tablist" aria-label="Chọn bản hiển thị">
+            {(["en", "vi"] as const).map((lang) => (
+              <button
+                key={lang}
+                type="button"
+                role="tab"
+                aria-selected={view === lang}
+                onClick={() => setView(lang)}
+                className={`btn btn-sm ${view === lang ? "btn-indigo" : "btn-white"}`}
+              >
+                {lang === "en" ? "Đề gốc" : "Bản dịch"}
+              </button>
+            ))}
+          </div>
+        ) : null}
+      </div>
+      {part.items.length > 0 ? (
+        <div className="mt-3">
+          <Lines items={part.items} variant="body" />
+        </div>
+      ) : null}
+
+      <div className="mt-4 space-y-5">
+        {paired ? (
+          enSegs.map((seg, i) => (
+            <div key={i} className="grid gap-4 lg:grid-cols-2 lg:items-start">
+              <div className={`min-w-0 ${hideOnMobile("en")}`}>{enCol([seg], i)}</div>
+              <div className={`min-w-0 ${hideOnMobile("vi")}`}>{viCol([viSegs[i]!], i)}</div>
+            </div>
+          ))
+        ) : (
+          <div className={`grid gap-4 ${hasVi ? "lg:grid-cols-2" : ""} lg:items-start`}>
+            <div className={`min-w-0 ${hideOnMobile("en")}`}>
+              {enSegs.length ? enCol(enSegs, 0) : <Lines items={enItems} variant="passage" clueMarks={clueMarks} />}
+            </div>
+            {hasVi ? (
+              <div className={`min-w-0 ${hideOnMobile("vi")}`}>
+                {viSegs.length ? viCol(viSegs, 0) : <Lines items={viItems} variant="vi" />}
+              </div>
+            ) : null}
+          </div>
+        )}
+      </div>
+
+      {others.map((s) => (
+        <details key={s.id} className="mt-4 border-t border-border/60 pt-3">
+          <summary className="cursor-pointer font-semibold text-primary">
+            {s.id}. {s.title}
+          </summary>
+          <div className="mt-2">
+            <Lines items={s.items} variant="body" />
+          </div>
+        </details>
+      ))}
+    </section>
+  );
+}
+
+/* ===================== Phần 3: mỗi câu một thẻ ===================== */
+
+function splitTrace(trace: string): { vi: string; en: string } {
+  const m = trace.match(/^([\s\S]*?)\s*\(\s*["“]([\s\S]+)["”]\s*\)\s*\.?\s*$/);
+  if (m) return { vi: m[1]!.trim(), en: m[2]!.trim() };
+  return { vi: trace.trim(), en: "" };
+}
+
+function clueFragments(en: string, vi: string): string[] {
+  const quoted = [
+    ...[...vi.matchAll(/["“]([^"”]{8,})["”]/g)].map((m) => m[1]!),
+    ...[...vi.matchAll(/(?:^|[\s:(])['‘]([^'’]{8,}?)['’](?=[\s,.;:)]|$)/g)].map((m) => m[1]!),
+  ];
+  const src = en || quoted.join(" / ");
+  return src
+    .split(/\s+\/\s+|\s*(?:\.\.\.|…)\s*/)
+    .map((s) => s.replace(/^["“'‘\s]+|["”'’\s.,;:]+$/g, "").trim())
+    .filter((s) => s.length >= 6);
+}
+
+function splitPara(p: string): [string, string] | null {
+  const parts = p.split(/\s*(?:⇄|->|→|=>|<=>)\s*/);
+  if (parts.length !== 2 || !parts[0] || !parts[1]) return null;
+  const clean = (s: string) => s.replace(/^['"‘“]|['"’”]$/g, "").trim();
+  return [clean(parts[0]), clean(parts[1])];
+}
+
+function Part3AnswerCards({
+  part,
+  answers,
+  questions,
+  onShowClue,
+}: {
+  part: Part;
+  answers: Answer[];
+  questions: Question[];
+  onShowClue: (no: string, texts: string[]) => void;
+}) {
+  return (
+    <details className="card p-4" open>
+      <summary className="cursor-pointer font-display text-base font-extrabold sm:text-lg">
+        Phần {part.n}: {part.title}
+      </summary>
+      <nav className="mt-3 flex flex-wrap gap-1.5" aria-label="Chuyển nhanh tới câu">
+        {answers.map((a) => (
+          <a
+            key={a.no}
+            href={`#p3-${a.no}`}
+            className="rounded-lg border-2 border-sky-200 bg-sky-50 px-2.5 py-0.5 font-display text-sm font-bold text-sky-800 hover:bg-sky-100 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-200"
+          >
+            {a.no}
+          </a>
+        ))}
+      </nav>
+      <div className="mt-4 space-y-4">
+        {answers.map((a) => {
+          const q = questions.find((x) => x.no === a.no);
+          const { vi, en } = splitTrace(a.trace);
+          const frags = clueFragments(en, vi);
+          return (
+            <article
+              key={a.no}
+              id={`p3-${a.no}`}
+              style={{ scrollMarginTop: "calc(var(--header-h, 0px) + var(--practice-bar-h, 0px) + 1rem)" }}
+              className="read-body rounded-2xl border-2 border-slate-200 bg-white p-4 text-slate-900 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-100"
+            >
+              <header className="flex items-start gap-2.5">
+                <span className="shrink-0 rounded-lg bg-sky-100 px-2 py-0.5 font-display text-sm font-extrabold text-sky-800 dark:bg-sky-900/60 dark:text-sky-100">
+                  {a.no}
+                </span>
+                <p className="font-semibold">{q?.stem || a.stem}</p>
+              </header>
+
+              <p className="mt-3 rounded-xl border-2 border-emerald-300 bg-emerald-50 px-3 py-2 font-semibold text-emerald-900 dark:border-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-100">
+                ✓ ({a.k}) {a.t}
+              </p>
+
+              {a.trace ? (
+                <div className="mt-3 border-l-4 border-sky-400 pl-3 dark:border-sky-500">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300">
+                      Dấu vết trong bài
+                    </span>
+                    {frags.length ? (
+                      <button
+                        type="button"
+                        onClick={() => onShowClue(a.no, frags)}
+                        className="btn btn-sm btn-white"
+                      >
+                        🔍 Tô trong bài đọc
+                      </button>
+                    ) : null}
+                  </div>
+                  {en ? <p className="mt-1 italic">“{en}”</p> : null}
+                  {vi ? <p className="mt-0.5 text-slate-600 dark:text-slate-300">→ {vi}</p> : null}
+                </div>
+              ) : null}
+
+              {a.para.length ? (
+                <div className="mt-3 space-y-1">
+                  <span className="text-xs font-bold uppercase tracking-wider text-violet-700 dark:text-violet-300">
+                    Paraphrase
+                  </span>
+                  {a.para.map((p, i) => {
+                    const pair = splitPara(p);
+                    return pair ? (
+                      <div key={i} className="flex flex-wrap items-center gap-1.5">
+                        <code className="rounded-md bg-slate-100 px-1.5 py-0.5 font-sans text-[0.95em] text-slate-800 dark:bg-slate-800 dark:text-slate-100">
+                          {pair[0]}
+                        </code>
+                        <span aria-hidden className="text-violet-600 dark:text-violet-300">⇄</span>
+                        <code className="rounded-md bg-violet-50 px-1.5 py-0.5 font-sans text-[0.95em] text-violet-900 dark:bg-violet-950/60 dark:text-violet-100">
+                          {pair[1]}
+                        </code>
+                      </div>
+                    ) : (
+                      <p key={i}>{p}</p>
+                    );
+                  })}
+                </div>
+              ) : null}
+
+              {a.expl ? (
+                <p className="mt-3">
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    Giải thích ·{" "}
+                  </span>
+                  {a.expl}
+                </p>
+              ) : null}
+
+              {a.wrong.length ? (
+                <ul className="mt-3 space-y-2 border-t border-slate-200 pt-3 dark:border-slate-700">
+                  {a.wrong.map((w) => {
+                    const m = w.why.match(/^\[([^\]]+)\]\s*([\s\S]*)$/);
+                    const tag = m ? m[1] : w.trap ? "Bẫy ETS" : "";
+                    const reason = m ? m[2] : w.why;
+                    return (
+                      <li key={w.k} className="flex gap-2">
+                        <span className="shrink-0 font-bold text-rose-600 dark:text-rose-400">({w.k})</span>
+                        <div className="min-w-0">
+                          <span>{w.t}</span>
+                          {tag ? (
+                            <span className="ml-2 inline-block rounded-md bg-amber-100 px-1.5 py-px align-middle text-xs font-semibold text-amber-900 dark:bg-amber-900/50 dark:text-amber-100">
+                              {tag}
+                            </span>
+                          ) : null}
+                          {reason || w.trap ? (
+                            <p className="text-[0.92em] text-slate-600 dark:text-slate-300">
+                              {reason}
+                              {w.trap ? ` — ${w.trap}` : ""}
+                            </p>
+                          ) : null}
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : null}
+            </article>
+          );
+        })}
+      </div>
+    </details>
   );
 }
