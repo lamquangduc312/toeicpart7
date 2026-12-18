@@ -58,17 +58,28 @@ interface VocabStudioProps {
   headerLeft?: ReactNode;
 }
 
-/** Tô sáng (highlight) từ khóa trong đoạn văn bằng thẻ <mark>. */
+/** Tô sáng (highlight) cụm từ hoặc các từ khóa chính trong đoạn văn bằng thẻ <mark>. */
 export function HighlightText({ text, query }: { text: string; query: string }) {
   const clean = cleanTermForLookup(query);
   if (!clean) return <>{text}</>;
-  const escaped = clean.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const parts = text.split(new RegExp(`(${escaped})`, "gi"));
+  const hasFull = text.toLowerCase().includes(clean.toLowerCase());
+  const terms = hasFull
+    ? [clean]
+    : extractLookupKeywords(query)
+        .filter((w) => w.length >= 3)
+        .sort((a, b) => b.length - a.length);
+  if (terms.length === 0) return <>{text}</>;
+  const pattern = terms.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+  const termSet = new Set(terms.map((t) => t.toLowerCase()));
+  const parts = text.split(new RegExp(`(${pattern})`, "gi"));
   return (
     <>
       {parts.map((part, i) =>
-        part.toLowerCase() === clean.toLowerCase() ? (
-          <mark key={i} className="rounded bg-amber-300/80 px-1 text-foreground">
+        termSet.has(part.toLowerCase()) ? (
+          <mark
+            key={i}
+            className="rounded bg-amber-200 px-1 font-semibold text-slate-900 dark:bg-amber-600/70 dark:text-white"
+          >
             {part}
           </mark>
         ) : (
@@ -338,6 +349,9 @@ export function VocabStudio({
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [contextCard, setContextCard] = useState<VocabCardData | null>(null);
+  const [showContextVi, setShowContextVi] = useState(true);
+  const [mobileControlsOpen, setMobileControlsOpen] = useState(false);
+  const contextBodyRef = useRef<HTMLDivElement>(null);
   const [dictTerm, setDictTerm] = useState<string | null>(null);
   const [extraNew, setExtraNew] = useState(0);
   // Tự đọc từ khi sang thẻ mới (nhớ lựa chọn trên máy)
@@ -358,6 +372,16 @@ export function VocabStudio({
       }
       return !v;
     });
+
+  // Khi mở modal Ngữ cảnh, tự cuộn tới chỗ tô sáng đầu tiên để không phải dò từ trên xuống
+  useEffect(() => {
+    if (!contextCard?.context) return;
+    const t = window.setTimeout(() => {
+      const mark = contextBodyRef.current?.querySelector("mark");
+      if (mark) mark.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 40);
+    return () => window.clearTimeout(t);
+  }, [contextCard]);
   const [resetToken, setResetToken] = useState(0);
   const [reviewedCount, setReviewedCount] = useState(0);
   const requeueCount = useRef<Record<string, number>>({});
@@ -581,8 +605,31 @@ export function VocabStudio({
 
   return (
     <div className="space-y-3">
-      {/* Thanh điều khiển: mobile 2 tầng gọn, iPad/laptop 2 tầng cân đối, màn hình rất rộng 1 hàng */}
-      <div className="card flex w-full flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5 2xl:flex-nowrap 2xl:gap-3 2xl:px-5">
+      {/* Thanh điều khiển: mobile thu gọn 1 dòng khi đang học (bấm Tùy chọn để mở), iPad/laptop 2 tầng, rất rộng 1 hàng */}
+      <div className="card w-full px-3.5 py-2.5 2xl:px-5">
+        <div className="flex w-full items-center justify-between gap-2 sm:hidden">
+          <div className="min-w-0 flex-1">
+            <p className="truncate font-display text-sm font-extrabold text-foreground">{title}</p>
+            <p className="text-[11px] text-muted-foreground">
+              {scope === "today" ? `Hôm nay ${queue.length} từ` : `Tất cả ${cards.length} từ`} ·{" "}
+              {mode === "flashcard" ? "Flashcard" : mode === "quiz" ? "Trắc nghiệm" : "Bảng từ"}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setMobileControlsOpen((v) => !v)}
+            aria-expanded={mobileControlsOpen}
+            className="btn btn-sm btn-white shrink-0"
+          >
+            {mobileControlsOpen ? "Thu gọn ▲" : "Tùy chọn ▾"}
+          </button>
+        </div>
+
+        <div
+          className={`${
+            mobileControlsOpen ? "mt-2.5 flex border-t border-border pt-2.5 sm:mt-0 sm:border-t-0 sm:pt-0" : "hidden"
+          } w-full flex-wrap items-center justify-between gap-2.5 sm:flex 2xl:flex-nowrap 2xl:gap-3`}
+        >
         {headerLeft ? <div className="w-full sm:w-auto sm:shrink-0">{headerLeft}</div> : null}
 
         <div className="order-last flex w-full min-w-0 flex-wrap items-baseline gap-x-3 gap-y-0.5 2xl:order-none 2xl:w-auto 2xl:flex-1 2xl:flex-nowrap">
@@ -648,6 +695,7 @@ export function VocabStudio({
               </button>
             ))}
           </div>
+        </div>
         </div>
       </div>
 
@@ -1163,40 +1211,75 @@ export function VocabStudio({
       {/* Modal xem nhanh ngữ cảnh (B2) + nút Mở thẳng Bài N */}
       {contextCard?.context ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3 sm:p-4"
           role="dialog"
           aria-modal="true"
+          aria-label={`Ngữ cảnh ${contextCard.term}`}
+          onClick={() => setContextCard(null)}
         >
-          <div className="flex max-h-[85vh] w-full max-w-3xl flex-col overflow-hidden card shadow-xl">
-            <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-3">
+          <div
+            className="flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden card shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3 sm:px-5">
               <div className="min-w-0">
-                <h4 className="truncate font-display text-base font-extrabold">
+                <h4 className="truncate font-display text-base font-extrabold text-foreground">
                   📖 Ngữ cảnh: {contextCard.term}
                 </h4>
                 <p className="truncate text-xs text-muted-foreground">
                   {contextCard.context.lessonTitle}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => setContextCard(null)}
-                className="btn btn-sm btn-white"
-              >
-                ✕ Đóng
-              </button>
-            </div>
-            <div className="flex-1 space-y-4 overflow-y-auto p-5 text-sm leading-relaxed">
-              <div className="whitespace-pre-line rounded-lg border border-border bg-background p-4">
-                <HighlightText text={contextCard.context.snippetEn} query={contextCard.term} />
+              <div className="flex shrink-0 items-center gap-1.5">
+                {contextCard.context.snippetVi ? (
+                  <button
+                    type="button"
+                    onClick={() => setShowContextVi((v) => !v)}
+                    className="btn btn-sm btn-soft-teal"
+                  >
+                    {showContextVi ? "Ẩn dịch" : "Hiện dịch"}
+                  </button>
+                ) : null}
+                <button
+                  type="button"
+                  onClick={() => setContextCard(null)}
+                  className="btn btn-sm btn-white"
+                >
+                  ✕ Đóng
+                </button>
               </div>
-              {contextCard.context.snippetVi ? (
-                <div className="whitespace-pre-line rounded-lg border border-border bg-muted/50 p-4 text-muted-foreground">
-                  <p className="mb-1 text-xs font-bold uppercase text-primary">Bản dịch đối chiếu</p>
-                  {contextCard.context.snippetVi}
+            </div>
+            <div
+              ref={contextBodyRef}
+              className="flex-1 space-y-3 overflow-y-auto scroll-py-4 p-3.5 text-[15px] leading-relaxed sm:p-5 sm:text-base"
+            >
+              <div className="space-y-2 rounded-xl border border-border bg-background p-3.5 sm:p-4">
+                {contextCard.context.snippetEn
+                  .split(/\n+/)
+                  .map((line) => line.trim())
+                  .filter(Boolean)
+                  .map((line, i) => (
+                    <p key={i} className="text-foreground">
+                      <HighlightText text={line} query={contextCard.term} />
+                    </p>
+                  ))}
+              </div>
+              {showContextVi && contextCard.context.snippetVi ? (
+                <div className="space-y-2 rounded-xl border border-teal-200/80 bg-teal-50/40 p-3.5 text-sm leading-relaxed text-slate-700 dark:border-teal-800/60 dark:bg-teal-950/25 dark:text-slate-200 sm:p-4">
+                  <p className="text-[11px] font-bold uppercase tracking-wide text-teal-800 dark:text-teal-300">
+                    Bản dịch đối chiếu
+                  </p>
+                  {contextCard.context.snippetVi
+                    .split(/\n+/)
+                    .map((line) => line.trim())
+                    .filter(Boolean)
+                    .map((line, i) => (
+                      <p key={i}>{line}</p>
+                    ))}
                 </div>
               ) : null}
             </div>
-            <div className="flex flex-wrap items-center justify-end gap-2 border-t border-border bg-muted/30 px-5 py-3">
+            <div className="flex flex-wrap items-center justify-end gap-2 border-t border-border bg-muted/30 px-4 py-2.5 sm:px-5 sm:py-3">
               <button
                 type="button"
                 onClick={() => setContextCard(null)}

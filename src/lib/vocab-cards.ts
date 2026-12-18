@@ -1,5 +1,5 @@
 import { NEAR_SYNONYMS, VOCAB_GROUPS } from "@/data/vocab-groups";
-import { cleanTermForLookup } from "@/lib/dictionary";
+import { cleanTermForLookup, extractLookupKeywords } from "@/lib/dictionary";
 import { passageItems, type ParsedTopic } from "@/lib/topic-parser";
 import { extractTopicVocab } from "@/lib/vocab-parser";
 import type { VocabCardData } from "@/components/vocab-studio";
@@ -29,7 +29,35 @@ function splitParaphrases(p: string | undefined): string[] {
     .filter((x) => x.length > 1);
 }
 
-/** Trích đoạn văn tiếng Anh + bản dịch của Bài N có chứa từ khóa (hoặc đầu bài nếu không khớp trực tiếp). */
+const VI_DIACRITICS = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
+
+/** Tìm vị trí dòng khớp cụm từ nhất (khớp nguyên cụm → khớp nhiều từ khóa nhất). */
+function findBestMatchLine(lines: string[], term: string): number {
+  const clean = cleanTermForLookup(term).toLowerCase();
+  if (clean) {
+    const exact = lines.findIndex((line) => line.toLowerCase().includes(clean));
+    if (exact >= 0) return exact;
+  }
+  const kws = extractLookupKeywords(term)
+    .map((w) => w.toLowerCase())
+    .filter((w) => w.length >= 3);
+  if (kws.length === 0) return -1;
+  let bestIdx = -1;
+  let bestScore = 0;
+  for (let i = 0; i < lines.length; i++) {
+    // Ưu tiên dòng tiếng Anh khi chấm điểm khớp từ khóa
+    if (VI_DIACRITICS.test(lines[i]!)) continue;
+    const low = lines[i]!.toLowerCase();
+    const score = kws.reduce((s, kw) => s + (low.includes(kw) ? 1 : 0), 0);
+    if (score > bestScore) {
+      bestScore = score;
+      bestIdx = i;
+    }
+  }
+  return bestIdx;
+}
+
+/** Trích đoạn văn tiếng Anh + bản dịch của Bài N có chứa từ khóa (tách rõ EN và VI). */
 function buildSnippet(topic: ParsedTopic, lessonIdx: number, term: string) {
   const lesson = topic.lessons[lessonIdx];
   if (!lesson) return undefined;
@@ -37,19 +65,32 @@ function buildSnippet(topic: ParsedTopic, lessonIdx: number, term: string) {
   if (!p1) return undefined;
 
   const sub11 = p1.subs.find((s) => s.id === "1.1");
-  const enLines = passageItems(sub11 ? sub11.items : p1.items).filter(isStr);
+  const rawLines = passageItems(sub11 ? sub11.items : p1.items).filter(isStr);
   const sub13 = p1.subs.find((s) => s.id === "1.3");
-  const viLines = sub13 ? sub13.items.filter(isStr) : [];
+  const explicitViLines = sub13 ? sub13.items.filter(isStr) : [];
 
-  const clean = cleanTermForLookup(term).toLowerCase();
-  const matchIdx = clean
-    ? enLines.findIndex((line) => line.toLowerCase().includes(clean))
-    : -1;
-
+  const matchIdx = findBestMatchLine(rawLines, term);
   const start = matchIdx >= 0 ? Math.max(0, matchIdx - 2) : 0;
-  const end = matchIdx >= 0 ? Math.min(enLines.length, matchIdx + 5) : Math.min(enLines.length, 8);
-  const snippetEn = enLines.slice(start, end).join("\n");
-  const snippetVi = viLines.length > 0 ? viLines.slice(0, 8).join("\n") : "";
+  const end = matchIdx >= 0 ? Math.min(rawLines.length, matchIdx + 5) : Math.min(rawLines.length, 8);
+  const windowLines = rawLines.slice(start, end);
+
+  let snippetEn: string;
+  let snippetVi: string;
+  if (explicitViLines.length > 0) {
+    const enOnly = windowLines.filter((l) => !VI_DIACRITICS.test(l));
+    snippetEn = (enOnly.length > 0 ? enOnly : windowLines).join("\n");
+    const viOnly = explicitViLines.filter((l) => VI_DIACRITICS.test(l));
+    const viSource = viOnly.length > 0 ? viOnly : explicitViLines;
+    // Nếu số dòng tương ứng, lấy cùng vùng quanh từ khóa; nếu không, lấy tối đa 8 dòng đầu
+    const viStart = matchIdx >= 0 && start < viSource.length ? start : 0;
+    snippetVi = viSource.slice(viStart, viStart + 7).join("\n");
+  } else {
+    // Bài dùng định dạng xen kẽ EN – VI trong cùng sub 1.1: tách riêng để không trộn thành 1 khối chữ
+    const enOnly = windowLines.filter((l) => !VI_DIACRITICS.test(l));
+    const viOnly = windowLines.filter((l) => VI_DIACRITICS.test(l));
+    snippetEn = (enOnly.length > 0 ? enOnly : windowLines).join("\n");
+    snippetVi = viOnly.join("\n");
+  }
 
   return {
     slug: "",
