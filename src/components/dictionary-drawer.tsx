@@ -34,7 +34,8 @@ export function DictionaryModal({ term, onClose, onAddWord }: DictionaryModalPro
   const [activeQuery, setActiveQuery] = useState(term);
   const [data, setData] = useState<DictLookupResult | null>(null);
   const [loading, setLoading] = useState(true);
-  const closedByPop = useRef(false);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
     setActiveQuery(term);
@@ -54,17 +55,26 @@ export function DictionaryModal({ term, onClose, onAddWord }: DictionaryModalPro
     };
   }, [activeQuery]);
 
-  // Hỗ trợ nút Back trình duyệt + Esc
+  const handleClose = () => {
+    if (typeof window !== "undefined" && window.history.state?.dictModal) {
+      window.history.back();
+      return;
+    }
+    onCloseRef.current();
+  };
+
+  // Hỗ trợ nút Back trình duyệt + Esc (an toàn với React StrictMode)
   useEffect(() => {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    window.history.pushState({ dictModal: true }, "");
+    if (!window.history.state?.dictModal) {
+      window.history.pushState({ dictModal: true }, "");
+    }
     const onPop = () => {
-      closedByPop.current = true;
-      onClose();
+      onCloseRef.current();
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") handleClose();
     };
     window.addEventListener("popstate", onPop);
     window.addEventListener("keydown", onKey);
@@ -72,11 +82,8 @@ export function DictionaryModal({ term, onClose, onAddWord }: DictionaryModalPro
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("popstate", onPop);
       window.removeEventListener("keydown", onKey);
-      if (!closedByPop.current && window.history.state?.dictModal) {
-        window.history.back();
-      }
     };
-  }, [onClose]);
+  }, []);
 
   const playAudio = () => {
     if (data?.audioUrl) {
@@ -96,7 +103,7 @@ export function DictionaryModal({ term, onClose, onAddWord }: DictionaryModalPro
       role="dialog"
       aria-modal="true"
       aria-label={`Tra từ ${term}`}
-      onClick={onClose}
+      onClick={handleClose}
     >
       <div
         className="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border-2 border-orange-100 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900"
@@ -133,7 +140,7 @@ export function DictionaryModal({ term, onClose, onAddWord }: DictionaryModalPro
             >
               🐢
             </button>
-            <button type="button" onClick={onClose} className="btn btn-sm btn-white">
+            <button type="button" onClick={handleClose} className="btn btn-sm btn-white">
               ✕ Đóng
             </button>
           </div>

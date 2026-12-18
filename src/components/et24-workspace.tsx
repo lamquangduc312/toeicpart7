@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { useRouter } from "@tanstack/react-router";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -61,8 +61,17 @@ export function Et24Workspace({
   initialMode,
   initialCategory,
 }: Et24WorkspaceProps) {
+  const router = useRouter();
   const store = useProgress();
   const { fs, qfs, bumpPassage, bumpQuestion } = useReadSize();
+
+  const handleBack = () => {
+    if (typeof window !== "undefined" && window.history.length > 1) {
+      router.history.back();
+      return;
+    }
+    void router.navigate({ to: "/et24" });
+  };
 
   const defaultMode: Et24Mode = useMemo(() => {
     if (initialCategory) return "category";
@@ -488,13 +497,15 @@ export function Et24Workspace({
             }`}
           >
           <div className="flex shrink-0 items-center gap-2">
-            <Link
-              to="/et24"
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
-              title="Quay lại danh sách đề ET24"
+            <button
+              type="button"
+              onClick={handleBack}
+              aria-label="Quay lại"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              title="Quay lại"
             >
               <ArrowLeft className="h-4 w-4" />
-            </Link>
+            </button>
             <div className="leading-tight">
               <h1 className="whitespace-nowrap font-display text-sm font-extrabold text-slate-900 sm:text-base">
                 {test.title}

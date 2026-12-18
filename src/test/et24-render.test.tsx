@@ -13,6 +13,10 @@ vi.mock("@tanstack/react-router", () => ({
       {children}
     </a>
   ),
+  useRouter: () => ({
+    history: { back: vi.fn() },
+    navigate: vi.fn(),
+  }),
 }));
 
 describe("Part 6: câu hỏi gọn & câu ngữ cảnh", () => {
