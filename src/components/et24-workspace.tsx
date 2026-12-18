@@ -1172,6 +1172,7 @@ function PassageGroupView({
           {enSegments.length > 1 ? (
             // Cụm 2–3 văn bản: thanh dính để nhảy nhanh giữa các văn bản và tới câu hỏi (chỉ màn hình nhỏ)
             <nav
+              data-hscroll
               aria-label="Chuyển nhanh giữa các văn bản"
               className="sticky top-[calc(var(--et24-bar-h,0px)+0.25rem)] z-10 -mx-1 flex gap-1 overflow-x-auto rounded-xl border border-indigo-100 bg-white/95 p-1 text-xs shadow-sm backdrop-blur [scrollbar-width:none] dark:border-slate-700 dark:bg-slate-900/95 lg:hidden"
             >

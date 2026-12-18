@@ -259,8 +259,8 @@ export function PracticeWorkspace({
           </div>
         </div>
 
-        {/* Thanh chọn bài học – điện thoại: 1 dải vuốt ngang; màn lớn: xuống dòng */}
-        <div className="-mx-2 mt-2 flex gap-1.5 overflow-x-auto px-2 pb-0.5 [scrollbar-width:none] sm:mx-0 sm:mt-2.5 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+        {/* Thanh chọn bài học – 1 dải vuốt ngang ở MỌI màn hình (kéo chuột / lăn chuột trên máy tính) */}
+        <div data-hscroll className="-mx-2 mt-2 flex gap-1.5 overflow-x-auto px-2 pb-0.5 sm:mt-2.5">
           {topic.lessons.map((l, k) => {
             const round = store.rounds[`${slug}:${k}`];
             const hasWrong = topicProg.wrongItems.some((w) => w.lessonIdx === k);
@@ -270,6 +270,7 @@ export function PracticeWorkspace({
                 key={k}
                 type="button"
                 onClick={() => setLessonIdx(k)}
+                aria-current={isActive ? "true" : undefined}
                 className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border-2 border-b-[3px] px-2.5 py-1 text-xs font-medium transition active:translate-y-[2px] active:border-b-2 sm:border-b-4 sm:py-1.5 sm:text-sm ${
                   isActive
                     ? "border-sky-900 bg-sky-700 text-white"

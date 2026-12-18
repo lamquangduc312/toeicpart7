@@ -14,6 +14,7 @@ import {
   buildVocabQueue,
   DAILY_NEW_VOCAB,
   newVocabLearnedToday,
+  previewVocabInterval,
   recordVocabReview,
   useProgress,
   vocabStatus,
@@ -155,8 +156,65 @@ function SynonymList({ synonyms }: { synonyms: { term: string; meaning?: string 
   );
 }
 
-/** Hiển thị ví dụ, tự xuống dòng trước dấu gạch nối ( - / — ) phân tách câu tiếng Anh và nghĩa tiếng Việt. */
-function ExampleLines({ example, label = "Ví dụ:" }: { example: string; label?: string }) {
+/** Tô đậm từ / cụm đang học trong câu (so khớp không phân biệt hoa thường; cụm dài thì tô từ khóa chính). */
+function markTerm(text: string, term?: string): ReactNode {
+  if (!term) return text;
+  const words = extractLookupKeywords(term).filter((w) => w.length >= 3);
+  const pats = [cleanTermForLookup(term), ...words]
+    .filter(Boolean)
+    .sort((a, b) => b.length - a.length)
+    .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  if (pats.length === 0) return text;
+  const re = new RegExp(`(${pats.join("|")})`, "gi");
+  const parts = text.split(re);
+  return parts.map((p, i) =>
+    i % 2 === 1 ? (
+      <mark key={i} className="rounded bg-amber-100 px-0.5 font-semibold text-slate-900 dark:bg-amber-900/60 dark:text-amber-50">
+        {p}
+      </mark>
+    ) : (
+      p
+    ),
+  );
+}
+
+/** Collocation dạng chip, mỗi cụm có nút nghe — học từ theo CỤM thay vì từ đơn. */
+function CollocationChips({ text, term }: { text: string; term: string }) {
+  const items = text
+    .split(/\s*[/;]\s*|\s*,\s+(?=[a-z])/i)
+    .map((x) => x.trim())
+    .filter(Boolean)
+    // "meet requirements / expectations / deadlines" → "meet expectations", "meet deadlines": cụm sau chỉ 1 từ
+    // thì mượn phần đầu của cụm thứ nhất để học trọn cụm
+    .map((x, i, arr) => {
+      const head = (arr[0] ?? "").split(/\s+/);
+      return i > 0 && !/\s/.test(x) && head.length >= 2 ? `${head.slice(0, -1).join(" ")} ${x}` : x;
+    });
+  return (
+    <div className="rounded-xl border border-teal-200 bg-teal-50/60 p-2.5 dark:border-teal-800/70 dark:bg-teal-950/30">
+      <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wide text-teal-800 dark:text-teal-300">Cụm từ hay gặp (collocation)</p>
+      <div className="flex flex-wrap gap-1.5">
+        {items.map((c) => (
+          <button
+            key={c}
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              speakEnglish(c, 0.8);
+            }}
+            title="Bấm để nghe cả cụm"
+            className="inline-flex items-center gap-1 rounded-lg border border-teal-200 bg-white px-2 py-1 text-left text-[13px] font-medium text-slate-800 hover:bg-teal-50 dark:border-teal-800 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+          >
+            <span aria-hidden="true" className="text-[11px]">🔊</span>
+            <span>{markTerm(c, term)}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ExampleLines({ example, label = "Ví dụ:", term }: { example: string; label?: string; term?: string }) {
   const parts = example
     .split(/\s+[-–—]\s+/)
     .map((s) => s.trim())
@@ -164,14 +222,14 @@ function ExampleLines({ example, label = "Ví dụ:" }: { example: string; label
   if (parts.length <= 1) {
     return (
       <p>
-        <b>{label}</b> {example}
+        <b>{label}</b> {markTerm(example, term)}
       </p>
     );
   }
   return (
     <div className="space-y-1">
-      <p>
-        <b>{label}</b> {parts[0]}
+      <p className="text-foreground">
+        <b>{label}</b> {markTerm(parts[0] ?? "", term)}
       </p>
       {parts.slice(1).map((p, i) => (
         <p key={i}>- {p}</p>
@@ -405,11 +463,12 @@ export function VocabStudio({
   // Tạo 4 lựa chọn cho Trắc nghiệm 5 giây
   const quizOptions = useMemo(() => {
     if (!current || cards.length < 2) return [];
-    const targetText =
-      current.paraphrases || current.collocations || current.meaning || current.term;
+    // Đáp án = paraphrase ETS hoặc nghĩa tiếng Việt. KHÔNG dùng collocation: cụm thường chứa chính từ đang hỏi
+    // (vd "hand in" → "hand in a report…") nên nhìn là đoán được, không kiểm tra được nghĩa.
+    const targetText = current.paraphrases || current.meaning || current.term;
     const pool = cards
       .filter((c) => c.id !== current.id)
-      .map((c) => c.paraphrases || c.collocations || c.meaning || c.term)
+      .map((c) => c.paraphrases || c.meaning || c.term)
       .filter((t) => t && t !== targetText);
 
     const uniquePool = [...new Set(pool)];
@@ -521,7 +580,7 @@ export function VocabStudio({
     <div className="space-y-3">
       {/* Thanh điều khiển: toàn bộ trên 1 dòng, kéo full chiều ngang */}
       <div className="card flex w-full flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5 xl:flex-nowrap xl:gap-3 xl:px-5">
-        {headerLeft ? <div className="shrink-0">{headerLeft}</div> : null}
+        {headerLeft ? <div className="w-full sm:w-auto sm:shrink-0">{headerLeft}</div> : null}
 
         <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3 gap-y-0.5 xl:flex-nowrap">
           <h3 className="truncate font-display text-sm font-extrabold sm:text-base">{title}</h3>
@@ -839,8 +898,8 @@ export function VocabStudio({
               </div>
 
               {flipped ? (
-                <div className="animate-pop mt-5 space-y-2.5 border-t-2 border-dashed border-orange-100 pt-4 text-left">
-                  <div className="space-y-1 text-base font-normal text-foreground">
+                <div className="animate-pop mt-4 space-y-2.5 border-t-2 border-dashed border-orange-100 pt-3 text-left sm:mt-5 sm:pt-4">
+                  <div className="space-y-1 text-[15px] font-semibold text-foreground sm:text-base">
                     {current.meaning
                       .split(/\s*;\s+/)
                       .map((s) => s.trim())
@@ -849,25 +908,23 @@ export function VocabStudio({
                         <p key={i}>{i === 0 ? part : `- ${part}`}</p>
                       ))}
                   </div>
+                  {current.collocations ? (
+                    <CollocationChips text={current.collocations} term={current.term} />
+                  ) : null}
+                  {current.example ? (
+                    <div className="rounded-lg border border-border/70 bg-background p-2.5 text-sm text-muted-foreground sm:p-3">
+                      <ExampleLines example={current.example} term={current.term} />
+                    </div>
+                  ) : null}
                   {current.synonyms && current.synonyms.length > 0 ? (
                     <SynonymList synonyms={current.synonyms} />
                   ) : current.paraphrases ? (
-                    <div className="rounded-lg border border-sky-200 bg-sky-50/80 p-3 text-sm text-sky-900 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-100">
+                    <div className="rounded-lg border border-sky-200 bg-sky-50/80 p-2.5 text-sm text-sky-900 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-100 sm:p-3">
                       <b>Paraphrase ETS:</b> {current.paraphrases}
                     </div>
                   ) : null}
                   {current.antonyms && current.antonyms.length > 0 ? (
                     <AntonymList antonyms={current.antonyms} />
-                  ) : null}
-                  {current.collocations ? (
-                    <div className="rounded-lg border border-border bg-muted/60 p-3 text-sm">
-                      <b>Collocations:</b> <span className="italic">{current.collocations}</span>
-                    </div>
-                  ) : null}
-                  {current.example ? (
-                    <div className="rounded-lg border border-border/70 bg-background p-3 text-sm text-muted-foreground">
-                      <ExampleLines example={current.example} />
-                    </div>
                   ) : null}
                 </div>
               ) : (
@@ -885,7 +942,7 @@ export function VocabStudio({
                   selectedKw && kws.includes(selectedKw)
                     ? selectedKw
                     : kws.length > 1
-                    ? kws[kws.length - 1]
+                    ? (kws[kws.length - 1] ?? current.term)
                     : current.term;
                 return (
                   <>
@@ -951,25 +1008,32 @@ export function VocabStudio({
             </div>
 
             {flipped ? (
-              <div className="grid grid-cols-2 gap-2 border-t border-border bg-card p-4 sm:grid-cols-4">
-                {(
-                  [
-                    [1, "1 · Quên", "Ôn lại ngay", "border-rose-400 bg-rose-50 text-rose-800 hover:bg-rose-100 dark:bg-rose-950/40 dark:text-rose-200"],
-                    [2, "2 · Khó", "1 ngày", "border-amber-400 bg-amber-50 text-amber-800 hover:bg-amber-100 dark:bg-amber-950/40 dark:text-amber-200"],
-                    [3, "3 · Nhớ", "3–6 ngày", "border-sky-400 bg-sky-50 text-sky-800 hover:bg-sky-100 dark:bg-sky-950/40 dark:text-sky-200"],
-                    [4, "4 · Dễ", "15+ ngày", "border-emerald-400 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-200"],
-                  ] as const
-                ).map(([rating, label, sub, cls]) => (
-                  <button
-                    key={rating}
-                    type="button"
-                    onClick={() => handleRate(rating)}
-                    className={`rounded-2xl border-2 border-b-4 p-2.5 text-center transition active:translate-y-[2px] active:border-b-2 ${cls}`}
-                  >
-                    <div className="text-xs font-extrabold">{label}</div>
-                    <div className="text-[11px] opacity-80">{sub}</div>
-                  </button>
-                ))}
+              <div className="border-t border-border bg-card p-2.5 sm:p-4">
+                <p className="mb-1.5 text-center text-[11px] text-muted-foreground">Bạn nhớ từ này thế nào? Số bên dưới = lần ôn tới</p>
+                <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
+                  {(
+                    [
+                      [1, "Quên", "border-rose-400 bg-rose-50 text-rose-800 hover:bg-rose-100 dark:bg-rose-950/40 dark:text-rose-200"],
+                      [2, "Khó", "border-amber-400 bg-amber-50 text-amber-800 hover:bg-amber-100 dark:bg-amber-950/40 dark:text-amber-200"],
+                      [3, "Nhớ", "border-sky-400 bg-sky-50 text-sky-800 hover:bg-sky-100 dark:bg-sky-950/40 dark:text-sky-200"],
+                      [4, "Dễ", "border-emerald-400 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-200"],
+                    ] as const
+                  ).map(([rating, label, cls]) => (
+                    <button
+                      key={rating}
+                      type="button"
+                      onClick={() => handleRate(rating)}
+                      title={`Phím ${rating}`}
+                      className={`rounded-xl border-2 border-b-4 px-1 py-1.5 text-center transition active:translate-y-[2px] active:border-b-2 sm:rounded-2xl sm:p-2.5 ${cls}`}
+                    >
+                      <div className="text-[13px] font-extrabold leading-tight sm:text-sm">
+                        <span className="opacity-60">{rating}·</span>
+                        {label}
+                      </div>
+                      <div className="text-[11px] font-semibold opacity-80">{previewVocabInterval(store.vocab[current.id], rating)}</div>
+                    </button>
+                  ))}
+                </div>
               </div>
             ) : null}
           </div>
@@ -986,10 +1050,11 @@ export function VocabStudio({
         </div>
       ) : current ? (
         /* Trắc nghiệm Paraphrase / Nghĩa 5 giây */
-        <div className="mx-auto max-w-3xl card p-6">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3 text-xs text-muted-foreground">
+        <div className="mx-auto max-w-3xl card p-3 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2.5 text-xs text-muted-foreground sm:pb-3">
             <span>
-              Câu {safeIdx + 1}/{queue.length} · 1–4 / A–D chọn · Space đọc · Enter câu tiếp · Ctrl+Space Longman · Ctrl+Enter Oxford
+              Câu {safeIdx + 1}/{queue.length}
+              <span className="hidden lg:inline"> · 1–4 / A–D chọn · Space đọc · Enter câu tiếp · Ctrl+Space Longman · Ctrl+Enter Oxford</span>
             </span>
             <div className="flex items-center gap-2">
               <button
@@ -1019,10 +1084,8 @@ export function VocabStudio({
           </div>
 
           <div className="mt-4">
-            <p className="text-xs uppercase tracking-wider text-muted-foreground">
-              Chọn diễn đạt tương đương / nghĩa phù hợp nhất của:
-            </p>
-            <h4 className="mt-1 font-display text-2xl font-extrabold text-foreground">
+            <p className="text-xs text-muted-foreground">Chọn nghĩa / cách diễn đạt tương đương của:</p>
+            <h4 className="mt-1 font-display text-xl font-extrabold leading-tight text-foreground sm:text-2xl">
               {current.term}{" "}
               {current.ipa ? (
                 <span className="ipa text-base font-normal text-sky-800 dark:text-sky-300">{current.ipa}</span>

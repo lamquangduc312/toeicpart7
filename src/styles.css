@@ -324,6 +324,29 @@
   font-size: var(--read-fs, 16px) !important;
 }
 
+/* Hàng chip vuốt ngang (src/lib/hscroll.ts): ẩn thanh cuộn, mép còn nội dung bị che thì mờ dần */
+[data-hscroll] {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+[data-hscroll]::-webkit-scrollbar {
+  display: none;
+}
+[data-hscroll][data-hs] {
+  cursor: grab;
+}
+[data-hscroll][data-hs="end"] {
+  mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+}
+[data-hscroll][data-hs="start"] {
+  mask-image: linear-gradient(to right, transparent, #000 32px);
+}
+[data-hscroll][data-hs="both"] {
+  mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+}
+
 /* Nhảy tới văn bản / câu hỏi trong cụm 2–3 văn bản: chừa chỗ cho thanh công cụ dính + thanh chuyển văn bản */
 .et24-doc-anchor {
   scroll-margin-top: calc(var(--et24-bar-h, 0px) + 3.25rem);

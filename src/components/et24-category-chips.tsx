@@ -4,7 +4,7 @@ import { ET24_CATEGORIES, type Et24CategoryId } from "@/lib/et24";
 /**
  * Thanh chọn chủ điểm dùng chung (trong đề ở chế độ "Chủ điểm" và trang luyện chủ điểm /et24/chu-de/…).
  * - Điện thoại: 1 hàng vuốt ngang, tên ngắn ("Từ loại 10"), chip đang chọn tự cuộn vào giữa.
- * - Từ sm trở lên: xuống dòng, tên đầy đủ.
+ * - Từ sm trở lên: vẫn 1 dòng (kéo chuột / lăn chuột để xem thêm), tên đầy đủ.
  * - Chấm màu theo nhóm: xanh = Part 5–6, cam = Part 7. Có màu cho nền sáng và nền tối.
  */
 export function Et24CategoryChips({
@@ -36,7 +36,8 @@ export function Et24CategoryChips({
         ref={rowRef}
         role="group"
         aria-label={label}
-        className="-mx-1 flex min-w-0 flex-1 gap-1.5 overflow-x-auto px-1 py-0.5 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible"
+        data-hscroll
+        className="-mx-1 flex min-w-0 flex-1 gap-1.5 overflow-x-auto px-1 py-0.5"
       >
         {ids.map((id) => {
           const meta = ET24_CATEGORIES[id];

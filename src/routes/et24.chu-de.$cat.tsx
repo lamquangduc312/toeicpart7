@@ -89,7 +89,7 @@ function Et24CategoryPage() {
                     {ET24_CATEGORY_COUNTS[validCat]} câu từ 10 đề · chia {sets.length} lượt
                   </span>
                 </div>
-                <div className="mt-2 flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none] sm:flex-wrap">
+                <div data-hscroll className="mt-2 flex items-center gap-1.5 overflow-x-auto">
                   <span className="shrink-0 text-xs font-bold text-slate-600 dark:text-slate-200">Lượt:</span>
                   {sets.map((s, i) => (
                     <Link
@@ -103,6 +103,7 @@ function Et24CategoryPage() {
                           : "bg-white text-slate-700 hover:bg-teal-100 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
                       }`}
                       title={s.title}
+                      aria-current={i === setIdx ? "true" : undefined}
                     >
                       {i + 1}
                     </Link>

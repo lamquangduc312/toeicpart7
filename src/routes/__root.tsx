@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { CloudSyncWatcher } from "../components/auth-button";
+import { installHScroll } from "../lib/hscroll";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -120,6 +121,8 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  // Hàng chip [data-hscroll]: vuốt / kéo chuột / lăn chuột để xem phần bị che (mọi màn hình)
+  useEffect(() => installHScroll(), []);
 
   return (
     <QueryClientProvider client={queryClient}>

@@ -305,11 +305,11 @@ function TopicVocabTab({
   return (
     <div className="mx-auto max-w-5xl space-y-2.5">
       {/* Dải chọn phạm vi 1 dòng, vuốt ngang; huy hiệu cam = số từ cần ôn của bài */}
-      <div className="card flex gap-1.5 overflow-x-auto p-2 [scrollbar-width:none]">
+      <div data-hscroll className="card flex gap-1.5 overflow-x-auto p-2">
         <button
           type="button"
           onClick={() => onChangeFilter("all")}
-          className={chip(filter === "all", "border-indigo-700 bg-indigo-600 text-white")}
+          aria-pressed={filter === "all"} className={chip(filter === "all", "border-indigo-700 bg-indigo-600 text-white")}
         >
           Tất cả ({cards.length}){badge(reviewTotal, filter === "all")}
         </button>
@@ -317,7 +317,7 @@ function TopicVocabTab({
           <button
             type="button"
             onClick={() => onChangeFilter("studied")}
-            className={chip(filter === "studied", "border-emerald-700 bg-emerald-600 text-white")}
+            aria-pressed={filter === "studied"} className={chip(filter === "studied", "border-emerald-700 bg-emerald-600 text-white")}
           >
             ✓ Bài đã làm ({studiedLessons.size})
           </button>
@@ -327,7 +327,7 @@ function TopicVocabTab({
             key={idx}
             type="button"
             onClick={() => onChangeFilter(idx)}
-            className={chip(filter === idx, "border-indigo-700 bg-indigo-600 text-white")}
+            aria-pressed={filter === idx} className={chip(filter === idx, "border-indigo-700 bg-indigo-600 text-white")}
             title={studiedLessons.has(idx) ? "Đã làm đề bài này" : undefined}
           >
             {studiedLessons.has(idx) ? "✓ " : ""}Bài {l.n}

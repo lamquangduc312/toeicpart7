@@ -4,9 +4,9 @@ import { Page } from "@/components/site-chrome";
 import { VocabStudio, type VocabCardData } from "@/components/vocab-studio";
 import { loadTopic, TOPICS } from "@/data/topics";
 import { VOCAB_GROUPS } from "@/data/vocab-groups";
-import { savedVocabSource, TEST_SERIES } from "@/data/test-series";
+import { filledExampleForSavedVocab, savedVocabSource, TEST_SERIES } from "@/data/test-series";
 import { lookupIpa } from "@/lib/dictionary";
-import { isVocabDue, setCustomVocabIpa, useProgress } from "@/lib/progress";
+import { isVocabDue, patchCustomVocab, setCustomVocabIpa, useProgress } from "@/lib/progress";
 import { parseTopic } from "@/lib/topic-parser";
 import { buildGroupVocabCards, buildTopicVocabCards } from "@/lib/vocab-cards";
 
@@ -253,6 +253,26 @@ function VocabPage() {
     })();
   }, [extraCustomCards]);
 
+  // Câu ví dụ lưu từ bản cũ còn chỗ trống "-------" → điền đáp án từ câu gốc (mỗi từ thử 1 lần/phiên)
+  const exampleTriedRef = useRef(new Set<string>());
+  useEffect(() => {
+    const blanks = Object.values(store.customVocab)
+      .filter((c) => /-{3,}|_{3,}/.test(c.example) && !exampleTriedRef.current.has(c.id))
+      .slice(0, 30);
+    if (blanks.length === 0) return;
+    for (const c of blanks) exampleTriedRef.current.add(c.id);
+    void (async () => {
+      for (const c of blanks) {
+        try {
+          const ex = await filledExampleForSavedVocab(c);
+          if (ex && !/-{3,}|_{3,}/.test(ex)) patchCustomVocab(c.id, { example: ex });
+        } catch {
+          // bỏ qua: giữ câu cũ
+        }
+      }
+    })();
+  }, [store.customVocab]);
+
   // Từ chuyên đề + từ lưu từ ET24 đứng trước (được ưu tiên khi lấy từ mới), sau đó 14 nhóm từ.
   // Hàng đợi trong VocabStudio tự lọc: hay quên → đến hạn → tối đa 10 từ mới/ngày.
   const todayCards = useMemo(
@@ -361,8 +381,8 @@ function VocabPage() {
         ) : tab === "tests" ? (
           <div className="space-y-3">
             {/* Dải đề 1 dòng, vuốt ngang; huy hiệu cam = số từ cần ôn */}
-            <div className="card flex gap-1.5 overflow-x-auto p-2.5 [scrollbar-width:none]">
-              <button type="button" onClick={() => setSelectedTestGroup("all")} className={chipCls(selectedTestGroup === "all")}>
+            <div data-hscroll className="card flex gap-1.5 overflow-x-auto p-2.5">
+              <button type="button" onClick={() => setSelectedTestGroup("all")} aria-pressed={selectedTestGroup === "all"} className={chipCls(selectedTestGroup === "all")}>
                 Tất cả ({extraCustomCards.length}){badge(testTabDue, selectedTestGroup === "all")}
               </button>
               {testVocabGroups.map((g) => (
@@ -370,7 +390,7 @@ function VocabPage() {
                   key={g.key}
                   type="button"
                   onClick={() => setSelectedTestGroup(g.key)}
-                  className={chipCls(selectedTestGroup === g.key)}
+                  aria-pressed={selectedTestGroup === g.key} className={chipCls(selectedTestGroup === g.key)}
                   title={`${g.cards.length} từ`}
                 >
                   {g.key} <span className="opacity-60">({g.cards.length})</span>
@@ -398,13 +418,13 @@ function VocabPage() {
         ) : tab === "topics" ? (
           <div className="space-y-3">
             {/* Dải chuyên đề 1 dòng, vuốt ngang; huy hiệu cam = số từ đến hạn */}
-            <div className="card flex gap-1.5 overflow-x-auto p-2.5 [scrollbar-width:none]">
+            <div data-hscroll className="card flex gap-1.5 overflow-x-auto p-2.5">
               {TOPICS.map((t, i) => (
                 <button
                   key={t.slug}
                   type="button"
                   onClick={() => setSelectedTopic(t.slug)}
-                  className={chipCls(selectedTopic === t.slug)}
+                  aria-pressed={selectedTopic === t.slug} className={chipCls(selectedTopic === t.slug)}
                   title={t.title}
                 >
                   <span className="opacity-60">{String(i + 1).padStart(2, "0")}</span> {t.name}
@@ -430,20 +450,20 @@ function VocabPage() {
         ) : (
           <div className="space-y-3">
             {/* Dải nhóm 1 dòng, vuốt ngang; huy hiệu cam = số từ cần ôn */}
-            <div className="card flex gap-1.5 overflow-x-auto p-2.5 [scrollbar-width:none]">
+            <div data-hscroll className="card flex gap-1.5 overflow-x-auto p-2.5">
               {VOCAB_GROUPS.map((g) => (
                 <button
                   key={g.id}
                   type="button"
                   onClick={() => setSelectedGroup(g.id)}
-                  className={chipCls(selectedGroup === g.id)}
+                  aria-pressed={selectedGroup === g.id} className={chipCls(selectedGroup === g.id)}
                   title={`${g.items.length} từ`}
                 >
                   {g.title}
                   {badge(groupReviewCount[g.id] ?? 0, selectedGroup === g.id)}
                 </button>
               ))}
-              <button type="button" onClick={() => setSelectedGroup("all")} className={chipCls(selectedGroup === "all")}>
+              <button type="button" onClick={() => setSelectedGroup("all")} aria-pressed={selectedGroup === "all"} className={chipCls(selectedGroup === "all")}>
                 Tất cả ({totalGroupWords}){badge(totalGroupReview, selectedGroup === "all")}
               </button>
             </div>

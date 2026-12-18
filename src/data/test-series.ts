@@ -92,3 +92,30 @@ export function savedVocabSource(entry: { id: string; lessonLabel: string }): {
   }
   return null;
 }
+
+const fillFirstBlank = (text: string, answer?: string) => {
+  const m = text.match(/-{3,}|_{3,}/);
+  if (!m || m.index === undefined || !answer?.trim()) return text;
+  return `${text.slice(0, m.index)}${answer.trim()}${text.slice(m.index + m[0].length)}`;
+};
+
+/**
+ * Câu ví dụ của từ lưu từ đề (bản cũ lưu nguyên câu hỏi còn chỗ trống "-------"):
+ * tải câu gốc, điền đáp án đúng vào cả câu tiếng Anh lẫn tiếng Việt. Trả null nếu không tìm được câu gốc.
+ */
+export async function filledExampleForSavedVocab(entry: { id: string; lessonLabel: string }): Promise<string | null> {
+  const src = savedVocabSource(entry);
+  if (!src || src.questionNo == null) return null;
+  const meta = getTestSeries(src.series);
+  const testId = `test-${pad2(src.testNumber)}`;
+  if (!meta.tests.some((t) => t.id === testId)) return null;
+  const test = await meta.load(testId);
+  const q = [...test.part5, ...test.part6.flatMap((g) => g.questions), ...test.part7.flatMap((g) => g.questions)].find(
+    (x) => x.no === src.questionNo,
+  );
+  if (!q) return null;
+  const ans = q.options.find((o) => o.k === q.answer);
+  const en = fillFirstBlank(q.stem, ans?.text);
+  const vi = q.stemVi ? fillFirstBlank(q.stemVi, ans?.textVi) : "";
+  return vi ? `${en} — ${vi}` : en;
+}

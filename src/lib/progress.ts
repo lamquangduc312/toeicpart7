@@ -409,6 +409,15 @@ export function saveCustomVocab(
   return entry;
 }
 
+/** Sửa vài trường của từ đã lưu (vd. điền chỗ trống trong câu ví dụ lưu từ bản cũ). */
+export function patchCustomVocab(id: string, patch: Partial<Pick<CustomVocabEntry, "example" | "ipa" | "lessonLabel">>): void {
+  const store = loadProgress();
+  const e = store.customVocab[id];
+  if (!e) return;
+  store.customVocab[id] = { ...e, ...patch, updatedAt: Date.now() };
+  saveProgress(store);
+}
+
 export function deleteCustomVocab(id: string): void {
   const store = loadProgress();
   if (!store.customVocab[id]) return;
@@ -419,13 +428,14 @@ export function deleteCustomVocab(id: string): void {
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** Thuật toán Spaced Repetition SM-2 cho từ vựng (1=Quên, 2=Khó, 3=Nhớ, 4=Dễ). */
-export function recordVocabReview(
-  vocabId: string,
-  rating: 1 | 2 | 3 | 4,
-  now = Date.now()
-): ProgressStore {
-  const store = loadProgress();
-  const prev = store.vocab[vocabId];
+/**
+ * Lịch ôn SM-2 rút gọn cho 1 lần chấm (dùng chung cho lưu kết quả và nhãn "lần ôn tới" trên nút 1–4).
+ * 1 Quên  → học lại sau 5 phút, đếm lại từ đầu, giảm độ dễ.
+ * 2 Khó   → 1 ngày (lần đầu) hoặc khoảng cách cũ × 1,2; giảm độ dễ.
+ * 3 Nhớ   → 1 ngày → 4 ngày → khoảng cách × độ dễ (~2,5).
+ * 4 Dễ    → 3 ngày → 7 ngày → khoảng cách × độ dễ × 1,3; tăng độ dễ.
+ */
+export function scheduleVocab(prev: VocabRecord | undefined, rating: 1 | 2 | 3 | 4) {
   let ease = prev?.ease ?? 2.5;
   let reps = prev?.reps ?? 0;
   let intervalDays = prev?.intervalDays ?? 0;
@@ -452,7 +462,25 @@ export function recordVocabReview(
     }
     reps += 1;
   }
+  return { ease, reps, intervalDays, lapses };
+}
 
+/** Nhãn "lần ôn tới" cho nút chấm 1–4 của đúng từ đang học: "5 phút", "1 ngày", "4 ngày", "2 tháng"... */
+export function previewVocabInterval(prev: VocabRecord | undefined, rating: 1 | 2 | 3 | 4): string {
+  if (rating === 1) return "5 phút";
+  const d = scheduleVocab(prev, rating).intervalDays;
+  if (d >= 60) return `${Math.round(d / 30)} tháng`;
+  return `${d} ngày`;
+}
+
+export function recordVocabReview(
+  vocabId: string,
+  rating: 1 | 2 | 3 | 4,
+  now = Date.now()
+): ProgressStore {
+  const store = loadProgress();
+  const prev = store.vocab[vocabId];
+  const { ease, reps, intervalDays, lapses } = scheduleVocab(prev, rating);
   const nextReviewAt = rating === 1 ? now + 5 * 60 * 1000 : now + intervalDays * DAY_MS;
 
   store.vocab[vocabId] = {
