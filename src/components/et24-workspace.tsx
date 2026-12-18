@@ -1141,10 +1141,11 @@ function PassageGroupView({
       <div
         className={
           sideLayout
-            ? "grid gap-5 xl:grid-cols-2 xl:[&>*:last-child]:col-span-2"
+            ? "grid grid-cols-1 gap-5 xl:grid-cols-2 xl:[&>*:last-child]:col-span-2"
             : stacked
-            ? "grid gap-5"
-            : "grid gap-5 lg:grid-cols-[minmax(0,var(--et24-split-l))_minmax(0,var(--et24-split-r))]"
+            ? "grid grid-cols-1 gap-5"
+            : // grid-cols-1 = minmax(0,1fr): cột không bị chữ dài (e-mail, URL) đẩy rộng quá màn hình điện thoại
+              "grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,var(--et24-split-l))_minmax(0,var(--et24-split-r))]"
         }
         style={
           {

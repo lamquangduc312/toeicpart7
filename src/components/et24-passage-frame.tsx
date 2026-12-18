@@ -487,11 +487,11 @@ export function PassageDocumentSegment({
           <span className="inline-block h-3 w-3 border border-slate-500 bg-slate-200" aria-hidden="true" />
         </div>
 
-        <div className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1.5 px-3 py-2.5 text-sm">
+        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1.5 px-3 py-2.5 text-sm">
           {email.headers.map((h, i) => (
             <div key={i} className="contents">
               <span className="font-medium text-slate-800">{h.label}</span>
-              <div className="flex items-center gap-1.5 border border-slate-400 bg-white px-2.5 py-0.5 text-slate-900">
+              <div className="flex min-w-0 items-center gap-1.5 border border-slate-400 bg-white px-2.5 py-0.5 text-slate-900">
                 {h.isAttachment ? <Paperclip className="h-3.5 w-3.5 shrink-0 text-slate-500" /> : null}
                 <span className="min-w-0 break-words">{highlightClues(h.value, revealedClues)}</span>
               </div>

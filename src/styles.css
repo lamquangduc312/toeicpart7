@@ -314,6 +314,9 @@
 /* Khung đoạn văn ET24: đặt ngoài @layer để luôn thắng @layer utilities của Tailwind v4 */
 .et24-passage-scale {
   font-size: var(--read-fs, 16px);
+  /* E-mail, URL, mã sản phẩm dài không có chỗ ngắt: cho xuống dòng thay vì đẩy khung rộng quá màn hình */
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 .et24-passage-scale .text-\[15px\],
 .et24-passage-scale .text-sm,
