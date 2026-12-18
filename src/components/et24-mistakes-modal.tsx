@@ -3,6 +3,7 @@ import { BookOpen, ChevronDown, ChevronUp } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { DictionaryModal } from "@/components/dictionary-drawer";
 import { Et24VocabSection } from "@/components/et24-vocab-section";
+import { docNamesFromHeader, PassageTypeChip } from "@/components/passage-type";
 import { buildBlankFills, fillBlankMarkers } from "@/components/et24-workspace";
 import { getTestSeries } from "@/data/test-series";
 import {
@@ -261,7 +262,13 @@ export function Et24MistakesModal({
                         className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                       >
                         <BookOpen className="h-3.5 w-3.5" />
-                        <span>{isPassageOpen ? "Ẩn đoạn văn" : `Xem đoạn văn (${group.header})`}</span>
+                        <PassageTypeChip kind={group.passageType} />
+                        <span>
+                          {isPassageOpen ? "Ẩn đoạn văn" : "Xem đoạn văn"}
+                          {!isPassageOpen && docNamesFromHeader(group.header).length > 0
+                            ? ` · ${docNamesFromHeader(group.header).join(" + ")}`
+                            : ""}
+                        </span>
                         {isPassageOpen ? (
                           <ChevronUp className="h-3.5 w-3.5" />
                         ) : (

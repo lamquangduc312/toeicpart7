@@ -781,7 +781,18 @@ export function getEt24Analytics(store: ProgressStore, scope: "all" | TestSeries
     .filter((r) => r.key.endsWith(":full"))
     .reduce((mx, r) => Math.max(mx, r.rcScore ?? 0), 0);
 
+  // Part 7 theo loại đoạn (cấu trúc đề ETS: 147–175 Single, 176–185 Double, 186–200 Triple)
+  const passageStats = { single: { answered: 0, correct: 0 }, double: { answered: 0, correct: 0 }, triple: { answered: 0, correct: 0 } };
+  for (const r of records) {
+    const no = Number(r.questionNo);
+    const k = no >= 147 && no <= 175 ? "single" : no >= 176 && no <= 185 ? "double" : no >= 186 && no <= 200 ? "triple" : null;
+    if (!k) continue;
+    passageStats[k].answered += 1;
+    if (r.correct) passageStats[k].correct += 1;
+  }
+
   return {
+    passageStats,
     totalAnswered: records.length,
     totalCorrect: records.filter((r) => r.correct).length,
     wrongItems,

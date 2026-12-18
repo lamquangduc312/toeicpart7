@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { getTestSeries, pad2, TEST_SERIES } from "@/data/test-series";
+import { PassageTypeChip } from "@/components/passage-type";
 import { RcEstimateCard } from "@/components/rc-estimate";
 import { ET24_CATEGORIES, projectRcScore, type Et24CategoryId } from "@/lib/et24";
 import { getEt24Analytics, getTestScoreboard, type ProgressStore, type TestSeries } from "@/lib/progress";
@@ -90,6 +91,34 @@ export function TestPracticeProgress({ store, gmailOk }: { store: ProgressStore;
                 heading={scope === "all" ? "Điểm Reading ước tính (mọi bộ đề)" : `Điểm Reading ước tính · ${getTestSeries(scope).short}`}
               />
 
+              {/* Part 7 theo loại đoạn: nhãn & màu dùng chung với tab Test và Chuyên đề */}
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-2xl border border-slate-200 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-800/60">
+                <span className="font-bold text-slate-700 dark:text-slate-200">Part 7 theo loại đoạn:</span>
+                {(["single", "double", "triple"] as const).map((k) => {
+                  const st = stats.passageStats[k];
+                  const acc = st.answered > 0 ? Math.round((st.correct / st.answered) * 100) : null;
+                  return (
+                    <span key={k} className="inline-flex items-center gap-1.5">
+                      <PassageTypeChip kind={k} />
+                      <strong
+                        className={
+                          acc === null
+                            ? "text-slate-400 dark:text-slate-500"
+                            : acc >= 80
+                              ? "text-emerald-700 dark:text-emerald-300"
+                              : acc >= 60
+                                ? "text-sky-700 dark:text-sky-300"
+                                : "text-rose-700 dark:text-rose-300"
+                        }
+                      >
+                        {acc === null ? "—" : `${acc}%`}
+                      </strong>
+                      <span className="text-slate-500 dark:text-slate-400">({st.answered})</span>
+                    </span>
+                  );
+                })}
+              </div>
+
               {/* Bảng điểm từng đề: mỗi đề 1 hàng gọn, vừa màn hình điện thoại */}
               <div className="rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800/60 sm:p-4">
                 <h3 className="text-xs font-extrabold uppercase tracking-wide text-slate-700 dark:text-slate-200">
@@ -111,7 +140,7 @@ export function TestPracticeProgress({ store, gmailOk }: { store: ProgressStore;
                       <li key={`${r.series}:${r.testId}`} className="flex items-center gap-2 py-2">
                         <div className="min-w-0 flex-1">
                           <p className="text-sm">
-                            <span className="mr-1 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-extrabold text-slate-700 dark:bg-slate-700 dark:text-slate-100">
+                            <span className="mr-1 rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-extrabold text-slate-700 dark:bg-slate-700 dark:text-slate-100">
                               {s.short}
                             </span>
                             <span className="font-bold text-slate-900 dark:text-white">Test {pad2(num)}</span>
@@ -127,7 +156,7 @@ export function TestPracticeProgress({ store, gmailOk }: { store: ProgressStore;
                           >
                             {r.bestRc > 0 ? r.bestRc : `≈${pr.rc}`}
                           </p>
-                          <p className="text-[10px] text-slate-500 dark:text-slate-400">{r.bestRc > 0 ? "RC Full" : "RC ước tính"}</p>
+                          <p className="text-[11px] text-slate-500 dark:text-slate-400">{r.bestRc > 0 ? "RC Full" : "RC ước tính"}</p>
                         </div>
                         <div className="flex shrink-0 flex-col gap-1">
                           <Link
@@ -173,7 +202,7 @@ export function TestPracticeProgress({ store, gmailOk }: { store: ProgressStore;
                           >
                             <div className="flex items-center justify-between gap-2">
                               <span className="text-xs font-extrabold text-slate-900 dark:text-white sm:text-sm">{meta.name}</span>
-                              <span className="shrink-0 rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-700 dark:bg-rose-950/70 dark:text-rose-200">
+                              <span className="shrink-0 rounded-full bg-rose-100 px-2 py-0.5 text-[11px] font-bold text-rose-700 dark:bg-rose-950/70 dark:text-rose-200">
                                 Sai {c.wrong}/{c.answered} ({c.accuracy}%)
                               </span>
                             </div>
@@ -181,7 +210,7 @@ export function TestPracticeProgress({ store, gmailOk }: { store: ProgressStore;
                             <Link
                               to="/et24/chu-de/$cat"
                               params={{ cat: meta.id }}
-                              className="mt-2.5 inline-block text-xs font-bold text-sky-600 hover:underline dark:text-sky-300"
+                              className="mt-2.5 inline-block text-xs font-bold text-sky-700 hover:underline dark:text-sky-300"
                             >
                               Ôn ngay chủ điểm này →
                             </Link>

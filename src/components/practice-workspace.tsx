@@ -14,6 +14,7 @@ import {
   useProgress,
 } from "@/lib/progress";
 import { PassageDocumentSegment, splitPassageSegments, type ClueMark } from "@/components/et24-passage-frame";
+import { compactLessonSource, PASSAGE_KIND_DOT, PASSAGE_KIND_LABEL, passageKindFromText, PassageTypeChip } from "@/components/passage-type";
 import { passageItems, type Answer, type Lesson, type Part, type ParsedTopic, type Question } from "@/lib/topic-parser";
 
 type TopicContentWidth = "narrow" | "medium" | "wide" | "full";
@@ -281,6 +282,12 @@ export function PracticeWorkspace({
                     : "border-orange-100 bg-white hover:bg-orange-50 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:bg-slate-700"
                 }`}
               >
+                {(() => {
+                  const kind = passageKindFromText(l.src);
+                  return kind ? (
+                    <span aria-hidden="true" title={PASSAGE_KIND_LABEL[kind]} className={`h-2 w-2 shrink-0 rounded-full ${PASSAGE_KIND_DOT[kind]}`} />
+                  ) : null;
+                })()}
                 <span>
                   {String(l.n).padStart(2, "0")} · {l.label}
                 </span>
@@ -367,7 +374,11 @@ function LessonPracticeView({
         <div className="min-w-0">
           {/* Tên bài trong dữ liệu viết HOA: điện thoại dùng cỡ 16px, dòng sát để không chiếm 4 dòng */}
           <h2 className="font-display text-base font-extrabold leading-snug sm:text-2xl">{lesson.vi}</h2>
-          <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">{lesson.src}</p>
+          {/* Dòng nguồn gọn: [Double] ETS · Test 1 · Q181–185 (thay "ETS TOEIC Part 7 - Double Passage (Test 1, Questions 181 - 185)") */}
+          <p className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground sm:text-sm">
+            {passageKindFromText(lesson.src) ? <PassageTypeChip kind={passageKindFromText(lesson.src)!} /> : null}
+            <span title={lesson.src}>{compactLessonSource(lesson.src)}</span>
+          </p>
         </div>
         <ScoreRange summary={roundSummary} />
       </div>

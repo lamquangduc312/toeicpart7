@@ -22,6 +22,7 @@ import { DictionaryModal } from "@/components/dictionary-drawer";
 import { documentKind, PassageDocumentSegment, highlightClues, splitPassageSegments } from "@/components/et24-passage-frame";
 import { Et24CategoryChips } from "@/components/et24-category-chips";
 import { Et24VocabSection } from "@/components/et24-vocab-section";
+import { docNamesFromHeader, PassageTypeChip, shortQuestionRange } from "@/components/passage-type";
 import { RcEstimateCard } from "@/components/rc-estimate";
 import {
   ET24_CATEGORIES,
@@ -1121,32 +1122,39 @@ function PassageGroupView({
     .filter((q) => submitted || (instantExplain && Boolean(answers[q.no])))
     .flatMap((q) => (q.clue ?? []).map((text) => ({ text, label: q.label ?? String(q.no) })));
 
-  const badgeLabel =
-    group.passageType === "part6"
-      ? "Part 6"
-      : group.passageType === "triple"
-      ? "Đoạn ba (Triple)"
-      : group.passageType === "double"
-      ? "Đoạn kép (Double)"
-      : "Đoạn đơn (Single)";
+  // Tên từng văn bản lấy từ câu dẫn ETS ("…the following article and e-mail") — khớp số văn bản thì dùng,
+  // không thì đoán theo nội dung (documentKind)
+  const headerDocNames = docNamesFromHeader(group.header);
+  const docName = (i: number, seg: string[]) =>
+    headerDocNames.length === enSegments.length && headerDocNames[i] ? headerDocNames[i]! : documentKind(seg);
+  const qRange = shortQuestionRange(group.header);
 
   return (
     <div className="rounded-3xl border-2 border-slate-200 bg-white p-3 shadow-sm sm:p-5">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-bold text-indigo-700">
-            {badgeLabel}
+      {/* Đầu nhóm câu gọn 1 dòng: [Double] Q176–180 · article + e-mail … [Dịch]; câu dẫn đầy đủ chỉ hiện từ sm */}
+      <div className="mb-3 flex items-center gap-2 border-b border-slate-100 pb-2.5 dark:border-slate-700">
+        <PassageTypeChip kind={group.passageType} />
+        <p className="min-w-0 flex-1 truncate text-sm text-slate-700 dark:text-slate-200 sm:whitespace-normal">
+          <span className="sm:hidden">
+            {qRange ? <strong className="font-bold text-slate-900 dark:text-white">{qRange}</strong> : null}
+            {headerDocNames.length > 0 ? <span className="text-slate-500 dark:text-slate-400"> · {headerDocNames.join(" + ")}</span> : null}
           </span>
-          <span className="text-sm text-slate-700">{renderPassageHeader(group.header)}</span>
-        </div>
+          <span className="hidden sm:inline">{renderPassageHeader(group.header)}</span>
+        </p>
         {group.viParagraphs.length > 0 ? (
           <button
             type="button"
             onClick={() => setLocalVi((v) => !v)}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+            aria-pressed={displayVi}
+            title={displayVi ? "Ẩn bản dịch" : "Xem bản dịch"}
+            className={`inline-flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-xs font-semibold ${
+              displayVi
+                ? "border-teal-300 bg-teal-50 text-teal-800 dark:border-teal-700 dark:bg-teal-950/60 dark:text-teal-200"
+                : "border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-800"
+            }`}
           >
             <BookOpen className="h-3.5 w-3.5" />
-            <span>{displayVi ? "Ẩn bản dịch" : "Xem bản dịch"}</span>
+            <span>Dịch</span>
           </button>
         ) : null}
       </div>
@@ -1183,7 +1191,7 @@ function PassageGroupView({
                   onClick={() => jumpTo(`${docAnchor}-${i}`)}
                   className="shrink-0 rounded-lg bg-indigo-50 px-2 py-1 font-bold text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-200"
                 >
-                  {i + 1}. {documentKind(seg)}
+                  {i + 1}. {docName(i, seg)}
                 </button>
               ))}
               <button
@@ -1199,7 +1207,7 @@ function PassageGroupView({
             <div key={sIdx} id={`${docAnchor}-${sIdx}`} className="et24-doc-anchor">
               {enSegments.length > 1 ? (
                 <p className="mb-1 text-[11px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                  Văn bản {sIdx + 1}/{enSegments.length} · {documentKind(seg)}
+                  Văn bản {sIdx + 1}/{enSegments.length} · <span className="normal-case">{docName(sIdx, seg)}</span>
                 </p>
               ) : null}
               <PassageDocumentSegment
@@ -1389,7 +1397,7 @@ function QuestionCard({
             {reveal && q.part === 5 && q.clue ? highlightClues(q.stem, q.clue.map((text) => ({ text, label: "" }))) : q.stem}
             <span
               title={catMeta.name}
-              className="ml-1.5 inline-block align-middle rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-slate-500 dark:bg-slate-800 dark:text-slate-400"
+              className="ml-1.5 inline-block align-middle rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold leading-none text-slate-600 dark:bg-slate-800 dark:text-slate-300"
             >
               {catMeta.shortName}
             </span>
