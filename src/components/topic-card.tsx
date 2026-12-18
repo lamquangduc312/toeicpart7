@@ -22,13 +22,19 @@ export function TopicCard({ topic, index }: { topic: TopicMeta; index: number })
 
   return (
     <div
-      className={`@container group flex h-full min-w-0 flex-col justify-between rounded-3xl border-2 p-4 shadow-[0_12px_30px_-18px_rgba(234,88,12,0.45)] transition hover:-translate-y-1 hover:border-sky-400 hover:shadow-[0_18px_36px_-18px_rgba(2,132,199,0.4)] dark:hover:border-sky-400 dark:hover:shadow-none sm:p-5 ${tone.card}`}
+      className={`@container group flex h-full min-w-0 flex-col justify-between rounded-3xl border-2 p-3.5 shadow-[0_12px_30px_-18px_rgba(234,88,12,0.45)] transition hover:-translate-y-1 hover:border-sky-400 hover:shadow-[0_18px_36px_-18px_rgba(2,132,199,0.4)] dark:hover:border-sky-400 dark:hover:shadow-none sm:p-5 ${tone.card}`}
     >
       <div>
+        {/* Điện thoại: số thứ tự nằm cùng hàng với tên chuyên đề; từ sm: số to phía trên như cũ */}
         <div className="flex items-start justify-between gap-2">
-          <span className={`font-display text-4xl font-extrabold leading-none ${NUM_COLORS[index % NUM_COLORS.length]}`}>
-            {String(index + 1).padStart(2, "0")}
-          </span>
+          <Link to="/chuyen-de/$slug" params={{ slug: topic.slug }} className="flex min-w-0 items-center gap-2.5 sm:block">
+            <span className={`shrink-0 font-display text-2xl font-extrabold leading-none sm:text-4xl ${NUM_COLORS[index % NUM_COLORS.length]}`}>
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <h3 className="min-w-0 font-display text-lg font-extrabold leading-tight text-card-foreground transition-colors group-hover:text-primary sm:mt-2 sm:text-xl">
+              {topic.name}
+            </h3>
+          </Link>
           {prog.answered > 0 ? (
             <span
               className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${tone.badge}`}
@@ -39,12 +45,11 @@ export function TopicCard({ topic, index }: { topic: TopicMeta; index: number })
           ) : null}
         </div>
 
-        <Link to="/chuyen-de/$slug" params={{ slug: topic.slug }} className="block mt-2">
-          <h3 className="font-display text-xl font-extrabold text-card-foreground group-hover:text-primary transition-colors">
-            {topic.name}
-          </h3>
-          <p className="mt-1 text-xs uppercase tracking-wide text-muted-foreground">{topic.enSub}</p>
-          <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{topic.desc}</p>
+        <Link to="/chuyen-de/$slug" params={{ slug: topic.slug }} className="mt-1.5 block sm:mt-1">
+          <p className="hidden text-xs uppercase tracking-wide text-muted-foreground sm:block">{topic.enSub}</p>
+          <p className="line-clamp-2 text-[13px] leading-snug text-muted-foreground sm:mt-3 sm:line-clamp-none sm:text-sm sm:leading-relaxed">
+            {topic.desc}
+          </p>
         </Link>
 
         {prog.answered > 0 ? (
@@ -72,7 +77,7 @@ export function TopicCard({ topic, index }: { topic: TopicMeta; index: number })
 
       {/* Chân thẻ: số bài/câu + nút hành động – luôn 1 dòng.
           Thẻ hẹp (< 19–21rem, vd. lưới 2–3 cột, điện thoại) tự rút gọn nhãn theo bề rộng CỦA THẺ (container query). */}
-      <div className="mt-4 flex items-center gap-1.5 whitespace-nowrap border-t-2 border-dashed border-orange-100 pt-3 text-xs dark:border-slate-700/80">
+      <div className="mt-3 flex items-center gap-1.5 whitespace-nowrap border-t-2 border-dashed border-orange-100 pt-2.5 text-xs dark:border-slate-700/80 sm:mt-4 sm:pt-3">
         <span className="chip min-w-0 shrink truncate bg-orange-50 px-2.5 text-orange-700 dark:bg-slate-800 dark:text-amber-300" title={`${s.lessons} bài · ${totalQ} câu`}>
           {s.lessons} bài
           <span className="hidden @[19rem]:inline-flex @[19rem]:gap-1">

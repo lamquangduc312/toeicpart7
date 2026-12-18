@@ -14,7 +14,8 @@ export const READ_FS_MAX = 28;
 
 /** Mặc định theo bề rộng màn hình – khớp bảng phương án A (iPhone / iPad·Laptop / Máy tính bàn). */
 export function defaultReadSizes(width = typeof window === "undefined" ? 1280 : window.innerWidth) {
-  if (width < 640) return { fs: 17, qfs: 17 };
+  // Điện thoại: khớp thang chữ trong styles.css (@media max-width 639px): bài đọc 15px, câu hỏi 16px
+  if (width < 640) return { fs: 15, qfs: 16 };
   if (width < 1280) return { fs: 18, qfs: 17 };
   return { fs: 19, qfs: 18 };
 }

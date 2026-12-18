@@ -370,12 +370,25 @@
     font-size: var(--read-vi, 14px);
   }
   .read-q {
-    font-size: var(--read-qfs, 15.5px);
+    font-size: var(--read-qfs, 16px);
     line-height: 1.45;
   }
   .read-opt {
-    font-size: calc(var(--read-qfs, 15.5px) - 0.5px);
+    font-size: calc(var(--read-qfs, 16px) - 1px);
     line-height: 1.4;
+  }
+  /* Chuyên đề: bài đọc, bản dịch, phần giải thích */
+  .read-passage {
+    font-size: var(--read-fs, 15px);
+    line-height: 1.6;
+  }
+  .read-vi {
+    font-size: var(--read-vi, 14px);
+    line-height: 1.55;
+  }
+  .read-body {
+    font-size: 14px;
+    line-height: 1.55;
   }
 }
 

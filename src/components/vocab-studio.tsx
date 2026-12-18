@@ -525,7 +525,7 @@ export function VocabStudio({
 
         <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3 gap-y-0.5 xl:flex-nowrap">
           <h3 className="truncate font-display text-sm font-extrabold sm:text-base">{title}</h3>
-          <p className="flex shrink-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground">
+          <p className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground sm:shrink-0">
             <span>{cards.length} từ</span>
             {counts.weak > 0 ? <span className="font-semibold text-rose-600 dark:text-rose-400">💪 {counts.weak} hay quên</span> : null}
             <span className="font-semibold text-orange-600 dark:text-amber-400">🔥 {counts.due} đến hạn</span>
@@ -534,9 +534,9 @@ export function VocabStudio({
           </p>
         </div>
 
-        <div className="flex w-full shrink-0 flex-wrap items-center justify-end gap-2 sm:w-auto sm:flex-nowrap">
+        <div className="flex w-full shrink-0 flex-col gap-1.5 sm:w-auto sm:flex-row sm:flex-nowrap sm:items-center sm:justify-end sm:gap-2">
           {mode !== "table" ? (
-            <div className="grid grid-cols-2 rounded-xl border-2 border-orange-100 bg-white p-0.5 text-xs dark:border-slate-700 dark:bg-slate-900">
+            <div className="grid w-full grid-cols-2 rounded-xl border-2 border-orange-100 bg-white p-0.5 text-xs dark:border-slate-700 dark:bg-slate-900 sm:w-auto">
               {(
                 [
                   ["today", `Hôm nay (${scope === "today" ? queue.length : reviewCount + Math.min(counts.new, DAILY_NEW_VOCAB)})`],
@@ -560,7 +560,7 @@ export function VocabStudio({
             </div>
           ) : null}
 
-          <div className="grid grid-cols-3 rounded-xl border-2 border-orange-100 bg-white p-0.5 text-xs dark:border-slate-700 dark:bg-slate-900">
+          <div className="grid w-full grid-cols-3 rounded-xl border-2 border-orange-100 bg-white p-0.5 text-xs dark:border-slate-700 dark:bg-slate-900 sm:w-auto">
             {(
               [
                 ["flashcard", "Flashcard"],
@@ -795,14 +795,14 @@ export function VocabStudio({
               aria-label={flipped ? "Ẩn nghĩa" : "Lật thẻ xem nghĩa"}
               aria-expanded={flipped}
               onClick={() => setFlipped((f) => !f)}
-              className="cursor-pointer select-none px-5 pb-6 pt-6 text-center transition hover:bg-orange-50/40 dark:hover:bg-slate-800/40 sm:px-8 sm:pt-8"
+              className="cursor-pointer select-none px-4 pb-5 pt-4 text-center transition hover:bg-orange-50/40 dark:hover:bg-slate-800/40 sm:px-8 sm:pb-6 sm:pt-8"
             >
-              <h4 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+              <h4 className="mt-1 font-display text-2xl font-extrabold leading-tight tracking-tight text-foreground sm:text-4xl">
                 {current.term}
               </h4>
               <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-sm">
                 {current.ipa ? (
-                  <span className="ipa rounded-lg border-2 border-sky-200 bg-sky-50 px-3 py-0.5 text-lg text-slate-800 dark:border-sky-700/70 dark:bg-sky-950/70 dark:text-sky-100 sm:text-xl">
+                  <span className="ipa rounded-lg border-2 border-sky-200 bg-sky-50 px-2.5 py-0.5 text-base text-slate-800 dark:border-sky-700/70 dark:bg-sky-950/70 dark:text-sky-100 sm:text-xl">
                     {current.ipa}
                   </span>
                 ) : null}
@@ -878,7 +878,7 @@ export function VocabStudio({
             </div>
 
             {/* Thanh dưới thẻ – 1 dòng: cụm Tra cứu (+ chọn từ khóa nếu là cụm collocation) */}
-            <div className="flex flex-wrap items-center justify-center gap-2 border-t-2 border-dashed border-orange-100 bg-orange-50/50 px-3 py-3 dark:border-slate-700 dark:bg-slate-800/70 sm:px-6">
+            <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5 border-t-2 border-dashed border-orange-100 bg-orange-50/50 px-2.5 py-2.5 dark:border-slate-700 dark:bg-slate-800/70 sm:px-6 sm:py-3">
               {(() => {
                 const kws = extractLookupKeywords(current.term);
                 const activeKw =
@@ -910,7 +910,7 @@ export function VocabStudio({
                         ))}
                       </div>
                     ) : null}
-                    <div className="flex shrink-0 items-center gap-1.5">
+                    <div className="flex flex-wrap items-center justify-center gap-1.5">
                       <button
                         type="button"
                         onClick={() => setDictTerm(current.term)}
@@ -925,7 +925,7 @@ export function VocabStudio({
                         title={`Tra "${activeKw}" trên Longman (Ctrl + Space)`}
                         className="btn btn-sm border-2 border-b-[3px] border-sky-300 bg-sky-50 px-2.5 text-sky-800 hover:bg-sky-100 dark:border-sky-700 dark:bg-sky-950/70 dark:text-sky-200 dark:hover:bg-sky-900/80"
                       >
-                        Longman{kws.length > 1 ? ` (${activeKw})` : ""}
+                        Longman{kws.length > 1 ? <span className="hidden sm:inline"> ({activeKw})</span> : null}
                       </button>
                       <button
                         type="button"
@@ -933,7 +933,7 @@ export function VocabStudio({
                         title={`Tra "${activeKw}" trên Oxford (Ctrl + Enter)`}
                         className="btn btn-sm border-2 border-b-[3px] border-blue-300 bg-blue-50 px-2.5 text-blue-800 hover:bg-blue-100 dark:border-blue-700 dark:bg-blue-950/70 dark:text-blue-200 dark:hover:bg-blue-900/80"
                       >
-                        Oxford{kws.length > 1 ? ` (${activeKw})` : ""}
+                        Oxford{kws.length > 1 ? <span className="hidden sm:inline"> ({activeKw})</span> : null}
                       </button>
                       {current.context ? (
                         <button

@@ -29,7 +29,7 @@ function TopicsPage() {
   return (
     <Page>
       <section className="mx-auto w-full max-w-[1720px] px-3 pb-12 pt-5 sm:px-6 sm:pt-6 lg:px-8 xl:px-10">
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-5 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-5 xl:grid-cols-4">
           {TOPICS.map((t, i) => (
             <TopicCard key={t.slug} topic={t} index={i} />
           ))}

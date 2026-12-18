@@ -188,9 +188,9 @@ export function PracticeWorkspace({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* Thanh điều khiển dính trên cùng kiểu toanlop5 */}
-      <div ref={barRef} className="sticky top-[var(--header-h,0px)] z-20 rounded-2xl border-2 border-white bg-white/95 p-3 shadow-[0_12px_30px_-18px_rgba(234,88,12,0.45)] backdrop-blur">
+      <div ref={barRef} className="sticky top-[var(--header-h,0px)] z-20 rounded-2xl border-2 border-white bg-white/95 p-2 shadow-[0_12px_30px_-18px_rgba(234,88,12,0.45)] backdrop-blur">
         <div className="flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2">
             <span
@@ -260,7 +260,7 @@ export function PracticeWorkspace({
         </div>
 
         {/* Thanh chọn bài học – điện thoại: 1 dải vuốt ngang; màn lớn: xuống dòng */}
-        <div className="-mx-3 mt-2.5 flex gap-1.5 overflow-x-auto px-3 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+        <div className="-mx-2 mt-2 flex gap-1.5 overflow-x-auto px-2 pb-0.5 [scrollbar-width:none] sm:mx-0 sm:mt-2.5 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
           {topic.lessons.map((l, k) => {
             const round = store.rounds[`${slug}:${k}`];
             const hasWrong = topicProg.wrongItems.some((w) => w.lessonIdx === k);
@@ -270,7 +270,7 @@ export function PracticeWorkspace({
                 key={k}
                 type="button"
                 onClick={() => setLessonIdx(k)}
-                className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border-2 border-b-4 px-2.5 py-1.5 text-xs font-medium transition active:translate-y-[2px] active:border-b-2 sm:text-sm ${
+                className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border-2 border-b-[3px] px-2.5 py-1 text-xs font-medium transition active:translate-y-[2px] active:border-b-2 sm:border-b-4 sm:py-1.5 sm:text-sm ${
                   isActive
                     ? "border-sky-900 bg-sky-700 text-white"
                     : hasWrong
@@ -361,11 +361,12 @@ function LessonPracticeView({
   }, []);
 
   return (
-    <article className="space-y-6">
-      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-3">
-        <div>
-          <h2 className="font-display text-xl font-extrabold sm:text-2xl">{lesson.vi}</h2>
-          <p className="text-sm text-muted-foreground">{lesson.src}</p>
+    <article className="space-y-4 sm:space-y-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-2.5 sm:pb-3">
+        <div className="min-w-0">
+          {/* Tên bài trong dữ liệu viết HOA: điện thoại dùng cỡ 16px, dòng sát để không chiếm 4 dòng */}
+          <h2 className="font-display text-base font-extrabold leading-snug sm:text-2xl">{lesson.vi}</h2>
+          <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">{lesson.src}</p>
         </div>
         <ScoreRange summary={roundSummary} />
       </div>
@@ -672,7 +673,7 @@ function SplitQuestionSession({
           ref={passageRef}
           onMouseUp={handlePassageSelect}
           onTouchEnd={handlePassageSelect}
-          className="max-h-[55vh] overflow-y-auto p-4 lg:max-h-[calc(100vh-var(--header-h,0px)-var(--practice-bar-h,0px)-5rem)]"
+          className="et24-passage-scale max-h-[55vh] overflow-y-auto p-2.5 sm:p-4 lg:max-h-[calc(100vh-var(--header-h,0px)-var(--practice-bar-h,0px)-5rem)]"
         >
           <Lines items={passageRaw} highlightTerm={highlightTerm} clueMarks={clueMarks} header={docHeader} variant="passage" />
           {showTranslation && translationRaw.length > 0 ? (
@@ -688,7 +689,7 @@ function SplitQuestionSession({
 
       {/* Cột phải: Câu hỏi & giải thích */}
       <div className={stacked ? "space-y-4" : "space-y-4 lg:col-span-5"}>
-        <div className="card p-4">
+        <div className="card p-3 sm:p-4">
           <div className="flex items-center justify-between gap-2 border-b-2 border-orange-100 pb-3">
             <div className="min-w-0">
               <h3 className="font-display text-base font-extrabold">
