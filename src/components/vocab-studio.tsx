@@ -968,7 +968,7 @@ export function VocabStudio({
                     <CollocationChips text={current.collocations} term={current.term} />
                   ) : null}
                   {current.example ? (
-                    <div className="rounded-lg border border-border/70 bg-background p-2.5 text-sm text-muted-foreground sm:p-3">
+                    <div className="rounded-lg border border-border/70 bg-background p-2.5 text-[15px] leading-relaxed text-muted-foreground sm:p-3 sm:text-base">
                       <ExampleLines example={current.example} term={current.term} />
                     </div>
                   ) : null}
