@@ -101,7 +101,7 @@
         {
           "term": "domestic flight",
           "meaning": "chuyến bay nội địa",
-          "colloc": "≠ international flight"
+          "colloc": "book a domestic flight; international flight; direct flight"
         }
       ]
     },
@@ -1066,7 +1066,7 @@
         {
           "term": "accidentally delete",
           "meaning": "vô tình xóa",
-          "colloc": "= delete by accident"
+          "colloc": "delete by accident; accidentally omit; recover deleted files"
         },
         {
           "term": "recreate from memory",
@@ -1173,7 +1173,7 @@
         {
           "term": "before the end of the month",
           "meaning": "trước cuối tháng",
-          "colloc": "by the end of the month"
+          "colloc": "by the end of the month; prior to the deadline; at month-end"
         }
       ]
     },
@@ -1271,12 +1271,12 @@
         {
           "term": "meet high standards",
           "meaning": "đáp ứng tiêu chuẩn cao",
-          "colloc": "meet requirements / expectations / deadlines"
+          "colloc": "meet requirements / expectations; strict standards; maintain standards; exceed standards"
         },
         {
           "term": "company handbook",
           "meaning": "sổ tay nhân viên",
-          "colloc": "outline policies"
+          "colloc": "outline policies; employee handbook; consult the handbook"
         }
       ]
     },
@@ -1322,7 +1322,7 @@
         {
           "term": "scheduling conflict",
           "meaning": "trùng lịch",
-          "colloc": "have a scheduling conflict"
+          "colloc": "have a scheduling conflict; resolve a conflict; avoid scheduling conflicts"
         },
         {
           "term": "board meeting",
@@ -1424,7 +1424,7 @@
         {
           "term": "be approved by",
           "meaning": "được phê duyệt bởi",
-          "colloc": "get approval from"
+          "colloc": "get approval from; obtain prior approval; subject to approval"
         }
       ]
     },
@@ -1526,7 +1526,7 @@
         {
           "term": "terms of a loan",
           "meaning": "điều khoản khoản vay",
-          "colloc": "terms and conditions"
+          "colloc": "terms and conditions; agree to the terms; negotiate loan terms"
         }
       ]
     }
