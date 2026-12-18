@@ -315,14 +315,14 @@ function VocabPage() {
   const chipCls = (active: boolean) =>
     `inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-xl border-2 px-3 py-1.5 text-xs font-semibold transition ${
       active
-        ? "border-teal-600 bg-teal-600 text-white shadow-sm"
+        ? "border-teal-800 bg-teal-700 text-white shadow-sm"
         : "border-orange-100 bg-white text-slate-700 hover:bg-orange-50 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:border-slate-500 dark:hover:bg-slate-700 dark:hover:text-white"
     }`;
   const badge = (n: number, active: boolean) =>
     n > 0 ? (
       <span
-        className={`rounded-full px-1.5 text-[10px] font-bold leading-4 ${
-          active ? "bg-white/25 text-white" : "bg-orange-500 text-white"
+        className={`rounded-full px-1.5 text-[11px] font-bold leading-4 ${
+          active ? "bg-white text-teal-800" : "bg-orange-700 text-white"
         }`}
         title={`${n} từ cần ôn`}
       >
@@ -331,10 +331,10 @@ function VocabPage() {
     ) : null;
 
   const TABS: [VocabTab, string, string][] = [
-    ["today", "🔥 Ôn hôm nay", "bg-orange-500"],
-    ["topics", `Chuyên đề (${TOPICS.length})`, "bg-pink-500"],
-    ["groups", `Nhóm từ (${VOCAB_GROUPS.length})`, "bg-teal-500"],
-    ["tests", `Luyện đề (${extraCustomCards.length})`, "bg-sky-600"],
+    ["today", "🔥 Ôn hôm nay", "bg-orange-700"],
+    ["topics", `Chuyên đề (${TOPICS.length})`, "bg-pink-600"],
+    ["groups", `Nhóm từ (${VOCAB_GROUPS.length})`, "bg-teal-700"],
+    ["tests", `Luyện đề (${extraCustomCards.length})`, "bg-sky-700"],
   ];
 
   const tabsBar = (

@@ -587,9 +587,9 @@ export function VocabStudio({
           <p className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground sm:shrink-0">
             <span>{cards.length} từ</span>
             {counts.weak > 0 ? <span className="font-semibold text-rose-600 dark:text-rose-400">💪 {counts.weak} hay quên</span> : null}
-            <span className="font-semibold text-orange-600 dark:text-amber-400">🔥 {counts.due} đến hạn</span>
+            <span className="font-semibold text-orange-700 dark:text-amber-400">🔥 {counts.due} đến hạn</span>
             <span>🆕 {counts.new} mới</span>
-            <span className="font-semibold text-emerald-600 dark:text-emerald-400">🌟 {counts.mastered} vững</span>
+            <span className="font-semibold text-emerald-700 dark:text-emerald-400">🌟 {counts.mastered} vững</span>
           </p>
         </div>
 
@@ -608,7 +608,7 @@ export function VocabStudio({
                   onClick={() => setScope(k)}
                   className={`whitespace-nowrap rounded-lg px-2.5 py-1.5 font-semibold transition ${
                     scope === k
-                      ? "bg-orange-500 text-white shadow-sm"
+                      ? "bg-orange-700 text-white shadow-sm"
                       : "text-slate-600 hover:bg-orange-50 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
                   }`}
                   title={k === "today" ? "Từ hay quên → đến hạn → tối đa 10 từ mới/ngày" : "Toàn bộ từ theo thứ tự bài"}
@@ -637,7 +637,7 @@ export function VocabStudio({
                 }}
                 className={`whitespace-nowrap rounded-lg px-2.5 py-1.5 font-semibold transition ${
                   mode === k
-                    ? "bg-sky-600 text-white shadow-sm"
+                    ? "bg-sky-700 text-white shadow-sm"
                     : "text-slate-600 hover:bg-orange-50 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
                 }`}
               >

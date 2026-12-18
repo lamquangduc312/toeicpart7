@@ -229,7 +229,7 @@
     @apply rounded-lg border-b-[3px] px-2.5 py-1 text-xs active:translate-y-[2px];
   }
   .btn-indigo {
-    @apply border-sky-800 bg-sky-600 text-white hover:bg-sky-500;
+    @apply border-sky-900 bg-sky-700 text-white hover:bg-sky-600;
   }
   .btn-pink {
     @apply border-pink-700 bg-pink-500 text-white hover:bg-pink-400;
@@ -581,6 +581,13 @@
 .dark .text-slate-900,
 .dark .text-slate-800 {
   color: #f8fafc !important;
+}
+/* Nền vàng/hổ phách giữ nguyên ở nền tối → chữ phải giữ màu tối (chip "P7 (54)" đang chọn từng 1.65:1) */
+.dark .bg-amber-300.text-slate-950,
+.dark .bg-amber-400.text-slate-950,
+.dark .bg-yellow-300.text-slate-950,
+.dark .bg-yellow-400.text-slate-950 {
+  color: #020617 !important;
 }
 
 .dark .text-slate-700,

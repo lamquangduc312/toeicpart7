@@ -52,7 +52,7 @@ export function Et24CategoryChips({
               onClick={() => onPick(id)}
               className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-semibold transition ${
                 on
-                  ? "border-teal-700 bg-teal-600 text-white shadow-sm dark:border-teal-400 dark:bg-teal-600"
+                  ? "border-teal-800 bg-teal-700 text-white shadow-sm dark:border-teal-400 dark:bg-teal-700"
                   : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
               }`}
             >
@@ -65,8 +65,8 @@ export function Et24CategoryChips({
               <span className="sm:hidden">{meta.shortName}</span>
               <span className="hidden sm:inline">{meta.name}</span>
               <span
-                className={`rounded-full px-1.5 text-[10px] font-bold ${
-                  on ? "bg-white/25 text-white" : "bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-200"
+                className={`rounded-full px-1.5 text-[11px] font-bold ${
+                  on ? "bg-white text-teal-800" : "bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-200"
                 }`}
               >
                 {counts[id]}

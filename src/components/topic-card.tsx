@@ -4,7 +4,8 @@ import type { TopicMeta } from "@/data/topics";
 import { getTopicProgress, isVocabDue, useProgress } from "@/lib/progress";
 
 // Mỗi chuyên đề một màu số thứ tự cho vui mắt (xoay vòng, bỏ tím gắt)
-const NUM_COLORS = ["text-pink-500 dark:text-pink-400", "text-orange-500 dark:text-amber-400", "text-sky-500 dark:text-sky-400", "text-teal-500 dark:text-teal-400", "text-emerald-500 dark:text-emerald-400", "text-cyan-500 dark:text-cyan-400"];
+// Số thứ tự (chữ lớn, cần ≥ 3:1 trên nền trắng): tông -600
+const NUM_COLORS = ["text-pink-600 dark:text-pink-400", "text-orange-600 dark:text-amber-400", "text-sky-600 dark:text-sky-400", "text-teal-600 dark:text-teal-400", "text-emerald-600 dark:text-emerald-400", "text-cyan-600 dark:text-cyan-400"];
 
 export function TopicCard({ topic, index }: { topic: TopicMeta; index: number }) {
   const s = topic.stats;
@@ -81,7 +82,7 @@ export function TopicCard({ topic, index }: { topic: TopicMeta; index: number })
         <span className="chip min-w-0 shrink truncate bg-orange-50 px-2.5 text-orange-700 dark:bg-slate-800 dark:text-amber-300" title={`${s.lessons} bài · ${totalQ} câu`}>
           {s.lessons} bài
           <span className="hidden @[19rem]:inline-flex @[19rem]:gap-1">
-            <span className="text-orange-300 dark:text-slate-500">·</span>
+            <span aria-hidden="true" className="text-orange-300 dark:text-slate-500">·</span>
             {totalQ} câu
           </span>
         </span>
@@ -116,7 +117,7 @@ export function TopicCard({ topic, index }: { topic: TopicMeta; index: number })
           >
             Từ vựng
             {vocabDue > 0 ? (
-              <span className="rounded-full bg-orange-500 px-1.5 text-[10px] font-bold leading-4 text-white">{vocabDue}</span>
+              <span className="rounded-full bg-orange-700 px-1.5 text-[11px] font-bold leading-4 text-white">{vocabDue}</span>
             ) : null}
           </Link>
           <a

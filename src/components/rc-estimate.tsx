@@ -28,7 +28,7 @@ export function RcEstimateCard({
           <p className="text-[11px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-300">{heading}</p>
           <p className="mt-0.5 font-display text-3xl font-extrabold leading-none text-sky-700 dark:text-sky-300">
             ≈ {pr.rc}
-            <span className="text-sm font-semibold text-slate-400"> /495</span>
+            <span className="text-sm font-semibold text-slate-500 dark:text-slate-400"> /495</span>
           </p>
           <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
             ~{pr.projectedCorrect}/100 câu đúng ·{" "}
@@ -49,7 +49,7 @@ export function RcEstimateCard({
             Full 75p: <strong className="text-slate-800 dark:text-slate-100">{bestFullRc > 0 ? bestFullRc : "—"}</strong>
           </p>
           <p className="mt-0.5">
-            Mục tiêu 750: <strong className={pr.rc >= target ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"}>{target}+</strong>
+            Mục tiêu 750: <strong className={pr.rc >= target ? "text-emerald-700 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"}>{target}+</strong>
           </p>
         </div>
       </div>
@@ -65,7 +65,7 @@ export function RcEstimateCard({
             <li key={p} className="flex items-center gap-2 py-1.5">
               <span className="w-12 shrink-0 font-extrabold text-slate-800 dark:text-white">Part {p}</span>
               {acc === null ? (
-                <span className="flex-1 text-slate-400 dark:text-slate-500">
+                <span className="flex-1 text-slate-500 dark:text-slate-400">
                   Chưa làm · giả định ≤{bench.targetSec}s/câu
                 </span>
               ) : (
@@ -74,13 +74,13 @@ export function RcEstimateCard({
                     {st.answered} câu ·{" "}
                     <strong className="text-sky-700 dark:text-sky-300">{acc}%</strong> ·{" "}
                     {st.avgSec !== null ? (
-                      <strong className={fast ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400"}>
+                      <strong className={fast ? "text-emerald-700 dark:text-emerald-400" : "text-amber-700 dark:text-amber-400"}>
                         {st.avgSec}s
                       </strong>
                     ) : (
                       "—"
                     )}
-                    <span className="text-slate-400">/≤{bench.targetSec}s</span>
+                    <span className="text-slate-500 dark:text-slate-400">/≤{bench.targetSec}s</span>
                   </span>
                   <span
                     className="shrink-0 rounded-md bg-sky-50 px-1.5 py-0.5 font-bold text-sky-800 dark:bg-sky-950/60 dark:text-sky-200"

@@ -9,7 +9,8 @@ Sau khi hoàn tất các thay đổi mã nguồn trong workspace này, hãy tự
 
 1. **Kiểm tra trước khi đẩy**:
    - Chạy `npx.cmd vitest run` (và `npm.cmd run build` nếu có thay đổi giao diện/cấu hình build).
-   - Chỉ commit và push khi tất cả test và build đều thành công.
+   - Nếu có thay đổi nhìn thấy được trên trang: làm đủ `kiem-tra-giao-dien.md` (5 khổ màn hình × sáng/tối, `scripts/ui-check.js`).
+   - Chỉ commit và push khi tất cả test, build và kiểm tra giao diện đều thành công.
 
 2. **Commit & Push an toàn**:
    - Chạy `git status -sb` để kiểm tra danh sách file đã thay đổi.

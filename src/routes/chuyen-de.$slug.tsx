@@ -295,7 +295,7 @@ function TopicVocabTab({
   const badge = (n: number, active: boolean) =>
     n > 0 ? (
       <span
-        className={`rounded-full px-1.5 text-[10px] font-bold leading-4 ${active ? "bg-white/25 text-white" : "bg-orange-500 text-white"}`}
+        className={`rounded-full px-1.5 text-[11px] font-bold leading-4 ${active ? "bg-white text-indigo-800" : "bg-orange-700 text-white"}`}
         title={`${n} từ cần ôn`}
       >
         {n}

@@ -225,14 +225,14 @@ function ProgressPage() {
         <div className="flex flex-col gap-3 xl:flex-row xl:items-stretch">
           <div className="grid flex-1 grid-cols-4 gap-2 sm:gap-3">
             <div className="card flex flex-col items-center justify-center gap-0.5 px-1.5 py-2 text-center sm:flex-row sm:justify-between sm:gap-2 sm:px-4 sm:py-3 sm:text-left">
-              <p className="text-[10px] font-semibold uppercase leading-tight tracking-wide text-muted-foreground sm:text-xs">
+              <p className="text-[11px] font-semibold uppercase leading-tight tracking-wide text-muted-foreground sm:text-xs">
                 <span className="sm:hidden">Đã làm</span>
                 <span className="hidden sm:inline">Tổng câu đã làm</span>
               </p>
               <p className="font-display text-xl font-extrabold sm:text-3xl">{totalAnswered}</p>
             </div>
             <div className="card flex flex-col items-center justify-center gap-0.5 px-1.5 py-2 text-center sm:flex-row sm:justify-between sm:gap-2 sm:px-4 sm:py-3 sm:text-left">
-              <p className="text-[10px] font-semibold uppercase leading-tight tracking-wide text-muted-foreground sm:text-xs">
+              <p className="text-[11px] font-semibold uppercase leading-tight tracking-wide text-muted-foreground sm:text-xs">
                 <span className="sm:hidden">Đúng</span>
                 <span className="hidden sm:inline">Tỉ lệ đúng</span>
               </p>
@@ -241,7 +241,7 @@ function ProgressPage() {
               </p>
             </div>
             <div className="card flex flex-col items-center justify-center gap-0.5 px-1.5 py-2 text-center sm:flex-row sm:justify-between sm:gap-2 sm:px-4 sm:py-3 sm:text-left">
-              <p className="text-[10px] font-semibold uppercase leading-tight tracking-wide text-muted-foreground sm:text-xs">
+              <p className="text-[11px] font-semibold uppercase leading-tight tracking-wide text-muted-foreground sm:text-xs">
                 <span className="sm:hidden">Còn sai</span>
                 <span className="hidden sm:inline">Câu còn sai</span>
               </p>
@@ -250,7 +250,7 @@ function ProgressPage() {
               </p>
             </div>
             <div className="card flex flex-col items-center justify-center gap-0.5 px-1.5 py-2 text-center sm:flex-row sm:justify-between sm:gap-2 sm:px-4 sm:py-3 sm:text-left">
-              <p className="text-[10px] font-semibold uppercase leading-tight tracking-wide text-muted-foreground sm:text-xs">
+              <p className="text-[11px] font-semibold uppercase leading-tight tracking-wide text-muted-foreground sm:text-xs">
                 <span className="sm:hidden">Hôm nay</span>
                 <span className="hidden sm:inline">Hôm nay</span>
               </p>

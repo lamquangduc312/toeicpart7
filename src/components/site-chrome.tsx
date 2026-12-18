@@ -43,11 +43,12 @@ export function SiteHeader({ slot }: { slot?: ReactNode } = {}) {
 
   // Mỗi tab một màu riêng khi đang chọn (giống toanlop5), dạng nút "bấm lún"
   const TAB_ACTIVE = {
-    topics: "border-pink-700 bg-pink-500 text-white",
-    et24: "border-amber-700 bg-amber-500 text-white",
-    vocab: "border-teal-700 bg-teal-500 text-white",
-    progress: "border-emerald-700 bg-emerald-500 text-white",
-    method: "border-sky-800 bg-sky-600 text-white",
+    // Tông đậm hơn 1 bậc để chữ trắng đạt ≥ 4.5:1 (kiểm bằng scripts/ui-check.js)
+    topics: "border-pink-800 bg-pink-600 text-white",
+    et24: "border-amber-800 bg-amber-700 text-white",
+    vocab: "border-teal-800 bg-teal-700 text-white",
+    progress: "border-emerald-800 bg-emerald-700 text-white",
+    method: "border-sky-900 bg-sky-700 text-white",
   } as const;
 
   const tabCls = (tab: keyof typeof TAB_ACTIVE) =>
@@ -67,7 +68,7 @@ export function SiteHeader({ slot }: { slot?: ReactNode } = {}) {
           </span>
           <span className={`hidden min-w-0 leading-tight ${slot ? "2xl:block" : "md:block"}`}>
             <span className="block truncate font-display text-lg font-extrabold leading-none text-slate-800 dark:text-white">
-              TOEIC <span className="text-sky-600 dark:text-sky-400">Part 7</span>
+              TOEIC <span className="text-sky-700 dark:text-sky-400">Part 7</span>
             </span>
           </span>
         </Link>
