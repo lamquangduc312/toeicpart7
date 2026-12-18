@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { DictionaryModal } from "@/components/dictionary-drawer";
-import { PassageDocumentSegment, highlightClues, splitPassageSegments } from "@/components/et24-passage-frame";
+import { documentKind, PassageDocumentSegment, highlightClues, splitPassageSegments } from "@/components/et24-passage-frame";
 import { Et24VocabSection } from "@/components/et24-vocab-section";
 import { RcEstimateCard } from "@/components/rc-estimate";
 import {
@@ -107,6 +107,21 @@ export function Et24Workspace({
   };
 
   const hasAnyAnswer = Object.keys(answers).length > 0;
+
+  // Chiều cao thanh công cụ dính → biến CSS --et24-bar-h (thanh chuyển văn bản & điểm neo đặt ngay bên dưới)
+  useEffect(() => {
+    const bar = rootRef.current?.querySelector<HTMLElement>(".et24-sticky-bar");
+    if (!bar) return;
+    const root = document.documentElement;
+    const set = () => root.style.setProperty("--et24-bar-h", `${bar.offsetHeight}px`);
+    set();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(set) : null;
+    ro?.observe(bar);
+    return () => {
+      ro?.disconnect();
+      root.style.removeProperty("--et24-bar-h");
+    };
+  }, []);
 
   useEffect(() => {
     syncToolbarScroll();
@@ -1102,6 +1117,10 @@ function PassageGroupView({
   const displayVi = showVi || localVi;
   const qs = group.questions.filter((q) => activeNoSet.has(q.no));
   const blankFills = useMemo(() => buildBlankFills(group.questions), [group.questions]);
+  const enSegments = useMemo(() => splitPassageSegments(group.enParagraphs), [group.enParagraphs]);
+  const docAnchor = `doc-${group.questions[0]?.no ?? 0}`;
+  // Cuộn tới văn bản / khối câu hỏi (scroll-margin trong .et24-doc-anchor chừa chỗ cho các thanh dính)
+  const jumpTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   const sideLayout = viSide && (showVi || localVi) && group.viParagraphs.length > 0;
   // Manh mối chỉ tô sáng trong đoạn văn khi câu tương ứng đã được chấm / xem đáp án
   const revealedClues = qs
@@ -1118,7 +1137,7 @@ function PassageGroupView({
       : "Đoạn đơn (Single)";
 
   return (
-    <div className="rounded-3xl border-2 border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+    <div className="rounded-3xl border-2 border-slate-200 bg-white p-3 shadow-sm sm:p-5">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-bold text-indigo-700">
@@ -1156,14 +1175,45 @@ function PassageGroupView({
       >
         {/* Left: Passage */}
         <div className="et24-passage-scale space-y-4 self-start">
-          {splitPassageSegments(group.enParagraphs).map((seg, sIdx) => (
-            <PassageDocumentSegment
-              key={sIdx}
-              lines={seg}
-              header={group.header}
-              passageType={group.passageType}
-              revealedClues={revealedClues}
-            />
+          {enSegments.length > 1 ? (
+            // Cụm 2–3 văn bản: thanh dính để nhảy nhanh giữa các văn bản và tới câu hỏi (chỉ màn hình nhỏ)
+            <nav
+              aria-label="Chuyển nhanh giữa các văn bản"
+              className="sticky top-[calc(var(--et24-bar-h,0px)+0.25rem)] z-10 -mx-1 flex gap-1 overflow-x-auto rounded-xl border border-indigo-100 bg-white/95 p-1 text-xs shadow-sm backdrop-blur [scrollbar-width:none] dark:border-slate-700 dark:bg-slate-900/95 lg:hidden"
+            >
+              {enSegments.map((seg, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => jumpTo(`${docAnchor}-${i}`)}
+                  className="shrink-0 rounded-lg bg-indigo-50 px-2 py-1 font-bold text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-200"
+                >
+                  {i + 1}. {documentKind(seg)}
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={() => jumpTo(`${docAnchor}-q`)}
+                className="ml-auto shrink-0 rounded-lg bg-amber-100 px-2 py-1 font-bold text-amber-900 dark:bg-amber-900/50 dark:text-amber-100"
+              >
+                Câu hỏi ↓
+              </button>
+            </nav>
+          ) : null}
+          {enSegments.map((seg, sIdx) => (
+            <div key={sIdx} id={`${docAnchor}-${sIdx}`} className="et24-doc-anchor">
+              {enSegments.length > 1 ? (
+                <p className="mb-1 text-[11px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                  Văn bản {sIdx + 1}/{enSegments.length} · {documentKind(seg)}
+                </p>
+              ) : null}
+              <PassageDocumentSegment
+                lines={seg}
+                header={group.header}
+                passageType={group.passageType}
+                revealedClues={revealedClues}
+              />
+            </div>
           ))}
           {displayVi && !sideLayout && group.viParagraphs.length > 0 ? (
             <div className="et24-vi-box space-y-3 pt-1">
@@ -1203,7 +1253,7 @@ function PassageGroupView({
         ) : null}
 
         {/* Right: Questions */}
-        <div className="space-y-2.5">
+        <div id={`${docAnchor}-q`} className="et24-doc-anchor space-y-2.5">
           {qs.map((q) => (
             <QuestionCard
               key={q.no}

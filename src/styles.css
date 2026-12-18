@@ -324,6 +324,61 @@
   font-size: var(--read-fs, 16px) !important;
 }
 
+/* Nhảy tới văn bản / câu hỏi trong cụm 2–3 văn bản: chừa chỗ cho thanh công cụ dính + thanh chuyển văn bản */
+.et24-doc-anchor {
+  scroll-margin-top: calc(var(--et24-bar-h, 0px) + 3.25rem);
+}
+
+/* ===== Điện thoại (< 640px): cỡ chữ & khoảng cách riêng cho Full / Part 5 / 6 / 7 =====
+   - Chỉ đổi giá trị MẶC ĐỊNH: nếu người dùng đã chỉnh A−/A+ (--read-fs / --read-qfs) thì vẫn theo lựa chọn đó.
+   - Bài đọc 15px / dòng 1.6 (≈ 38–40 ký tự/dòng trên 375px), câu hỏi 15.5px, đáp án 15px, bản dịch 14px.
+   - Khung văn bản bớt lề (p-5 → 12px) để chữ có thêm ~40px bề ngang, đỡ phải cuộn ở cụm 2–3 văn bản. */
+@media (max-width: 639px) {
+  .et24-passage-scale {
+    font-size: var(--read-fs, 15px);
+    line-height: 1.6;
+    letter-spacing: 0;
+  }
+  .et24-passage-scale .text-\[15px\],
+  .et24-passage-scale .text-sm,
+  .et24-passage-scale .text-base {
+    font-size: var(--read-fs, 15px) !important;
+    line-height: 1.6;
+  }
+  .et24-passage-scale .leading-relaxed {
+    line-height: 1.6;
+  }
+  .et24-passage-scale .space-y-3 > :not(:last-child),
+  .et24-passage-scale .space-y-4 > :not(:last-child) {
+    margin-bottom: 0.6em;
+  }
+  .et24-passage-scale .p-5,
+  .et24-passage-scale .p-4 {
+    padding: 0.75rem;
+  }
+  .et24-passage-scale .px-5,
+  .et24-passage-scale .px-4 {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+  .et24-passage-scale .mx-2\.5 {
+    margin-left: 0.375rem;
+    margin-right: 0.375rem;
+  }
+  .et24-passage-scale .et24-vi-box,
+  .et24-passage-scale.et24-vi-box {
+    font-size: var(--read-vi, 14px);
+  }
+  .read-q {
+    font-size: var(--read-qfs, 15.5px);
+    line-height: 1.45;
+  }
+  .read-opt {
+    font-size: calc(var(--read-qfs, 15.5px) - 0.5px);
+    line-height: 1.4;
+  }
+}
+
 /* Part 6: bấm số câu → chỗ trống trong bài đọc nháy sáng */
 .et24-blank-flash {
   box-shadow: 0 0 0 3px #f59e0b;

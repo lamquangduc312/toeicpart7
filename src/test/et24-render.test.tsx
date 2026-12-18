@@ -3,6 +3,7 @@ import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { Et24VocabSection } from "@/components/et24-vocab-section";
 import { buildBlankFills, Et24Workspace, fillBlankMarkers } from "@/components/et24-workspace";
+import { splitPassageSegments } from "@/components/et24-passage-frame";
 import { ET24_TESTS, loadEt24Test } from "@/data/et24";
 import { ET26_TESTS, loadEt26Test } from "@/data/et26";
 
@@ -44,6 +45,27 @@ describe("Part 6: câu hỏi gọn & câu ngữ cảnh", () => {
       }
     }
     expect(n).toBe(all.length * 16);
+  });
+});
+
+describe("Cụm 2–3 văn bản Part 7", () => {
+  it("đoạn kép tách đúng 2 văn bản, đoạn ba tách đúng 3 (cả bản gốc lẫn bản dịch)", async () => {
+    const all = [
+      ...(await Promise.all(ET24_TESTS.map((m) => loadEt24Test(m.id)))),
+      ...(await Promise.all(ET26_TESTS.map((m) => loadEt26Test(m.id)))),
+    ];
+    let checked = 0;
+    for (const test of all) {
+      for (const g of test.part7) {
+        if (g.passageType !== "double" && g.passageType !== "triple") continue;
+        const want = g.passageType === "double" ? 2 : 3;
+        const id = `${test.id} Q${g.questions[0]?.no}`;
+        expect(splitPassageSegments(g.enParagraphs).length, `${id} EN`).toBe(want);
+        if (g.viParagraphs.length > 0) expect(splitPassageSegments(g.viParagraphs).length, `${id} VI`).toBe(want);
+        checked++;
+      }
+    }
+    expect(checked).toBe(all.length * 5);
   });
 });
 

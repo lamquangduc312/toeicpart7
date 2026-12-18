@@ -26,11 +26,14 @@ function isBoldSubheading(p: string): boolean {
   return /[A-Z]/.test(trimmed) && !/[a-z]/.test(trimmed);
 }
 
+/** Dòng ngăn cách các văn bản trong cụm 2–3 văn bản: "────────" (ET24 T01–03, ET26 T02) hoặc "---" (các đề còn lại). */
+export const SEGMENT_SEPARATOR = /^(?:─+|-{3,})$/;
+
 export function splitPassageSegments(paragraphs: string[]): string[][] {
   const segments: string[][] = [];
   let cur: string[] = [];
   for (const p of paragraphs) {
-    if (/^─+$/.test(p.trim())) {
+    if (SEGMENT_SEPARATOR.test(p.trim())) {
       if (cur.length > 0) {
         segments.push(cur);
         cur = [];
@@ -428,6 +431,21 @@ function renderDocumentBody(
 }
 
 /** Hiển thị một văn bản (E-mail, Chat, Phone, Web, Invoice, Ticket, Forum, Article, Notice...) theo khung đề thi TOEIC. */
+/** Tên ngắn của loại văn bản (cho thanh chuyển văn bản trên điện thoại). */
+export function documentKind(lines: string[]): string {
+  const first = (lines[0] ?? "").trim();
+  const head = lines.slice(0, 6).join("\n");
+  if (/e-?mail/i.test(first) || /^To:/m.test(head)) return "E-mail";
+  if (/^(?:MEMO|BẢN GHI NHỚ)/i.test(first)) return "Memo";
+  if (/^https?:\/\/|^www\./i.test(first)) return "Trang web";
+  if (/\(\d{1,2}:\d{2}|\[\d{1,2}:\d{2}/.test(head)) return "Tin nhắn";
+  if (/invoice|receipt|order number|hóa đơn/i.test(lines.slice(0, 12).join("\n"))) return "Hóa đơn";
+  if (lines.some((l) => l.includes(" | "))) return "Bảng";
+  if (/notice|announcement|thông báo/i.test(head)) return "Thông báo";
+  if (/article|review|đánh giá/i.test(head)) return "Bài viết";
+  return "Văn bản";
+}
+
 export function PassageDocumentSegment({
   lines,
   header = "",
