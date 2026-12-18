@@ -20,6 +20,7 @@ import {
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { DictionaryModal } from "@/components/dictionary-drawer";
 import { documentKind, PassageDocumentSegment, highlightClues, splitPassageSegments } from "@/components/et24-passage-frame";
+import { Et24CategoryChips } from "@/components/et24-category-chips";
 import { Et24VocabSection } from "@/components/et24-vocab-section";
 import { RcEstimateCard } from "@/components/rc-estimate";
 import {
@@ -279,6 +280,11 @@ export function Et24Workspace({
       ...test.part7.flatMap((g) => g.questions),
     ];
   }, [test]);
+  const categoryCounts = useMemo(() => {
+    const m: Partial<Record<Et24CategoryId, number>> = {};
+    for (const q of allQuestions) m[q.category] = (m[q.category] ?? 0) + 1;
+    return m;
+  }, [allQuestions]);
 
   // Câu sai đã lưu: tra theo đề gốc + số câu gốc (bộ luyện chủ điểm gộp câu từ nhiều đề)
   const wrongSet = useMemo(() => {
@@ -804,34 +810,22 @@ export function Et24Workspace({
         </div>
         </div>
 
-        {/* Category selector when in category mode */}
-        {mode === "category" && !isPooled ? (
-          <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2.5">
-            <span className="text-xs font-bold text-slate-600">Chọn chủ điểm:</span>
-            {(Object.keys(ET24_CATEGORIES) as Et24CategoryId[]).map((cid) => {
-              const count = allQuestions.filter((q) => q.category === cid).length;
-              if (count === 0) return null;
-              return (
-                <button
-                  key={cid}
-                  type="button"
-                  onClick={() => {
-                    setSelectedCategory(cid);
-                    resetSession("category");
-                  }}
-                  className={`rounded-lg px-2 py-1 text-[11px] font-semibold transition ${
-                    selectedCategory === cid
-                      ? "bg-teal-600 text-white"
-                      : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                  }`}
-                >
-                  {ET24_CATEGORIES[cid].name} ({count})
-                </button>
-              );
-            })}
-          </div>
-        ) : null}
       </div>
+
+      {/* Chọn chủ điểm (chế độ "Chủ điểm"): đặt NGOÀI thanh dính để không chiếm nửa màn hình điện thoại */}
+      {mode === "category" && !isPooled ? (
+        <div className="-mt-3 mb-4 rounded-2xl border border-slate-200 bg-white/90 px-2.5 py-2 dark:border-slate-700 dark:bg-slate-900/90">
+          <Et24CategoryChips
+            label="Chọn chủ điểm"
+            selected={selectedCategory}
+            counts={categoryCounts}
+            onPick={(cid) => {
+              setSelectedCategory(cid);
+              resetSession("category");
+            }}
+          />
+        </div>
+      ) : null}
 
       {/* Post-submit Result Summary */}
       {submitted && summaryBreakdown ? (() => {
