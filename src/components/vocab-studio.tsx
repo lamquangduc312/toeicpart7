@@ -275,19 +275,18 @@ export function VocabStatusBadge({ status, className = "" }: { status: VocabStat
 type Mode = "flashcard" | "quiz" | "table";
 type Scope = "today" | "all";
 
-function readUiPref(key: string | undefined): { mode?: Mode; scope?: Scope } {
+function readUiPref(key: string | undefined): { mode?: Mode } {
   if (!key || typeof window === "undefined") return {};
   try {
     return JSON.parse(window.localStorage.getItem(`toeicpart7:vocab-ui:${key}`) ?? "{}") as {
       mode?: Mode;
-      scope?: Scope;
     };
   } catch {
     return {};
   }
 }
 
-function writeUiPref(key: string | undefined, val: { mode: Mode; scope: Scope }) {
+function writeUiPref(key: string | undefined, val: { mode: Mode }) {
   if (!key || typeof window === "undefined") return;
   try {
     window.localStorage.setItem(`toeicpart7:vocab-ui:${key}`, JSON.stringify(val));
@@ -335,7 +334,7 @@ export function VocabStudio({
 }: VocabStudioProps) {
   const store = useProgress();
   const [mode, setMode] = useState<Mode>(() => readUiPref(storageKey).mode ?? defaultMode);
-  const [scope, setScope] = useState<Scope>(() => readUiPref(storageKey).scope ?? defaultScope);
+  const [scope, setScope] = useState<Scope>(defaultScope);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [contextCard, setContextCard] = useState<VocabCardData | null>(null);
@@ -368,8 +367,8 @@ export function VocabStudio({
   const [selectedKw, setSelectedKw] = useState<string | null>(null);
 
   useEffect(() => {
-    writeUiPref(storageKey, { mode, scope });
-  }, [storageKey, mode, scope]);
+    writeUiPref(storageKey, { mode });
+  }, [storageKey, mode]);
 
   const cardById = useMemo(() => new Map(cards.map((c) => [c.id, c])), [cards]);
   const cardsKey = useMemo(() => cards.map((c) => c.id).join("|"), [cards]);
