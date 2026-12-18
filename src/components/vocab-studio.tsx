@@ -950,13 +950,18 @@ export function VocabStudio({
 
               {flipped ? (
                 <div className="animate-pop mt-4 space-y-2.5 border-t-2 border-dashed border-orange-100 pt-3 text-left sm:mt-5 sm:pt-4">
-                  <div className="space-y-1 text-[15px] font-semibold text-foreground sm:text-base">
+                  <div className="space-y-1 text-[15px] sm:text-base">
                     {current.meaning
                       .split(/\s*;\s+/)
                       .map((s) => s.trim())
                       .filter(Boolean)
                       .map((part, i) => (
-                        <p key={i}>{i === 0 ? part : `- ${part}`}</p>
+                        <p
+                          key={i}
+                          className={i === 0 ? "font-semibold text-foreground" : "font-normal text-slate-600 dark:text-slate-300"}
+                        >
+                          {i === 0 ? part : `- ${part}`}
+                        </p>
                       ))}
                   </div>
                   {current.collocations ? (
