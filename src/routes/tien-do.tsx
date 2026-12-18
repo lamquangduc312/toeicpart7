@@ -220,37 +220,41 @@ function ProgressPage() {
 
   return (
     <Page>
-      <section className="w-full space-y-5 px-3 py-5 sm:px-5 lg:px-6">
+      <section className="w-full space-y-4 px-3 py-4 sm:space-y-5 sm:px-5 sm:py-5 lg:px-6">
         {/* Thống kê nhanh + nút hành động trên 1 dòng ngang full màn hình */}
         <div className="flex flex-col gap-3 xl:flex-row xl:items-stretch">
-          <div className="grid flex-1 grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="card flex items-center justify-between gap-2 px-4 py-3">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground sm:text-xs">
-                Tổng câu đã làm
+          <div className="grid flex-1 grid-cols-4 gap-2 sm:gap-3">
+            <div className="card flex flex-col items-center justify-center gap-0.5 px-1.5 py-2 text-center sm:flex-row sm:justify-between sm:gap-2 sm:px-4 sm:py-3 sm:text-left">
+              <p className="text-[10px] font-semibold uppercase leading-tight tracking-wide text-muted-foreground sm:text-xs">
+                <span className="sm:hidden">Đã làm</span>
+                <span className="hidden sm:inline">Tổng câu đã làm</span>
               </p>
-              <p className="font-display text-2xl font-extrabold sm:text-3xl">{totalAnswered}</p>
+              <p className="font-display text-xl font-extrabold sm:text-3xl">{totalAnswered}</p>
             </div>
-            <div className="card flex items-center justify-between gap-2 px-4 py-3">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground sm:text-xs">
-                Tỉ lệ đúng
+            <div className="card flex flex-col items-center justify-center gap-0.5 px-1.5 py-2 text-center sm:flex-row sm:justify-between sm:gap-2 sm:px-4 sm:py-3 sm:text-left">
+              <p className="text-[10px] font-semibold uppercase leading-tight tracking-wide text-muted-foreground sm:text-xs">
+                <span className="sm:hidden">Đúng</span>
+                <span className="hidden sm:inline">Tỉ lệ đúng</span>
               </p>
-              <p className="font-display text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 sm:text-3xl">
+              <p className="font-display text-xl font-extrabold text-emerald-600 dark:text-emerald-400 sm:text-3xl">
                 {totalAnswered > 0 ? `${accuracy}%` : "—"}
               </p>
             </div>
-            <div className="card flex items-center justify-between gap-2 px-4 py-3">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground sm:text-xs">
-                Câu còn sai
+            <div className="card flex flex-col items-center justify-center gap-0.5 px-1.5 py-2 text-center sm:flex-row sm:justify-between sm:gap-2 sm:px-4 sm:py-3 sm:text-left">
+              <p className="text-[10px] font-semibold uppercase leading-tight tracking-wide text-muted-foreground sm:text-xs">
+                <span className="sm:hidden">Còn sai</span>
+                <span className="hidden sm:inline">Câu còn sai</span>
               </p>
-              <p className="font-display text-2xl font-extrabold text-rose-600 dark:text-rose-400 sm:text-3xl">
+              <p className="font-display text-xl font-extrabold text-rose-600 dark:text-rose-400 sm:text-3xl">
                 {allWrong.length}
               </p>
             </div>
-            <div className="card flex items-center justify-between gap-2 px-4 py-3">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground sm:text-xs">
-                Hôm nay
+            <div className="card flex flex-col items-center justify-center gap-0.5 px-1.5 py-2 text-center sm:flex-row sm:justify-between sm:gap-2 sm:px-4 sm:py-3 sm:text-left">
+              <p className="text-[10px] font-semibold uppercase leading-tight tracking-wide text-muted-foreground sm:text-xs">
+                <span className="sm:hidden">Hôm nay</span>
+                <span className="hidden sm:inline">Hôm nay</span>
               </p>
-              <p className="font-display text-2xl font-extrabold sm:text-3xl">
+              <p className="font-display text-xl font-extrabold sm:text-3xl">
                 {store.daily.count}
                 <span className="text-sm font-normal text-muted-foreground">/{DAILY_GOAL}</span>
               </p>

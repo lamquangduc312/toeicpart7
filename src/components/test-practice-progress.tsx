@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { getTestSeries, pad2, TEST_SERIES } from "@/data/test-series";
-import { ET24_CATEGORIES, PACE_BENCHMARKS, type Et24CategoryId } from "@/lib/et24";
+import { RcEstimateCard } from "@/components/rc-estimate";
+import { ET24_CATEGORIES, projectRcScore, type Et24CategoryId } from "@/lib/et24";
 import { getEt24Analytics, getTestScoreboard, type ProgressStore, type TestSeries } from "@/lib/progress";
 
 /**
@@ -27,19 +28,19 @@ export function TestPracticeProgress({ store, gmailOk }: { store: ProgressStore;
     }`;
 
   return (
-    <div className="space-y-4 rounded-3xl border-2 border-amber-200 bg-gradient-to-br from-amber-50/60 via-white to-sky-50/40 p-4 dark:border-slate-700 dark:from-slate-900 dark:via-slate-900 dark:to-sky-950/40 sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="font-display text-lg font-extrabold text-slate-900 dark:text-white sm:text-xl">
-            🎯 Tiến độ Luyện đề Reading (620 → 750)
+    <div className="space-y-3 rounded-3xl border-2 border-amber-200 bg-gradient-to-br from-amber-50/60 via-white to-sky-50/40 p-3 sm:space-y-4 dark:border-slate-700 dark:from-slate-900 dark:via-slate-900 dark:to-sky-950/40 sm:p-6">
+      <div className="flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <h2 className="font-display text-base font-extrabold text-slate-900 dark:text-white sm:text-xl">
+            🎯 Luyện đề Reading <span className="text-slate-500 dark:text-slate-400">620 → 750</span>
           </h2>
-          <p className="mt-1 text-xs text-slate-600 dark:text-slate-300 sm:text-sm">
+          <p className="mt-1 hidden text-xs text-slate-600 dark:text-slate-300 sm:block sm:text-sm">
             Gộp mọi bộ đề ({seriesNames}): điểm RC quy đổi (5–495), tốc độ từng Part, chủ điểm sai nhiều và bảng điểm từng
             đề.
           </p>
         </div>
-        <Link to="/et24" className="btn btn-sm btn-indigo">
-          Vào luyện đề →
+        <Link to="/et24" className="btn btn-sm btn-indigo shrink-0">
+          Luyện đề →
         </Link>
       </div>
 
@@ -78,115 +79,79 @@ export function TestPracticeProgress({ store, gmailOk }: { store: ProgressStore;
               để hệ thống đo điểm RC và tốc độ ban đầu!
             </div>
           ) : (
-            <div className="space-y-4">
-              <div className="grid gap-3 sm:grid-cols-4">
-                <div className="rounded-2xl border border-sky-200 bg-white p-3.5 dark:border-sky-800/60 dark:bg-slate-800/80">
-                  <p className="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-300">Điểm RC cao nhất</p>
-                  <p className="mt-1 font-display text-2xl font-extrabold text-sky-700 dark:text-sky-300">
-                    {stats.bestRcScore > 0 ? stats.bestRcScore : "—"}
-                    <span className="text-xs font-normal text-slate-400"> /495</span>
-                  </p>
-                </div>
-                {([5, 6, 7] as const).map((p) => {
-                  const ps = stats.partStats[p];
-                  const bench = PACE_BENCHMARKS[p];
-                  return (
-                    <div key={p} className="rounded-2xl border border-slate-200 bg-white p-3.5 dark:border-slate-700 dark:bg-slate-800/80">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-extrabold text-slate-800 dark:text-white sm:text-sm">Part {p}</span>
-                        <span className="text-xs font-bold text-sky-600 dark:text-sky-300">
-                          {ps.answered > 0 ? `${ps.accuracy}%` : "—"}
-                        </span>
-                      </div>
-                      <p className="mt-1 text-xs text-slate-500 dark:text-slate-300">
-                        {ps.answered} câu · Tốc độ:{" "}
-                        {ps.avgTimeSec !== null ? (
-                          <strong
-                            className={
-                              ps.avgTimeSec <= bench.targetSec
-                                ? "text-emerald-600 dark:text-emerald-400"
-                                : "text-amber-600 dark:text-amber-400"
-                            }
-                          >
-                            {ps.avgTimeSec}s/câu
-                          </strong>
-                        ) : (
-                          "—"
-                        )}
-                      </p>
-                    </div>
-                  );
-                })}
-              </div>
+            <div className="space-y-3 sm:space-y-4">
+              <RcEstimateCard
+                parts={{
+                  5: { answered: stats.partStats[5].answered, correct: stats.partStats[5].correct, avgSec: stats.partStats[5].avgTimeSec },
+                  6: { answered: stats.partStats[6].answered, correct: stats.partStats[6].correct, avgSec: stats.partStats[6].avgTimeSec },
+                  7: { answered: stats.partStats[7].answered, correct: stats.partStats[7].correct, avgSec: stats.partStats[7].avgTimeSec },
+                }}
+                bestFullRc={stats.bestRcScore}
+                heading={scope === "all" ? "Điểm Reading ước tính (mọi bộ đề)" : `Điểm Reading ước tính · ${getTestSeries(scope).short}`}
+              />
 
-              {/* Bảng điểm từng đề */}
+              {/* Bảng điểm từng đề: mỗi đề 1 hàng gọn, vừa màn hình điện thoại */}
               <div className="rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800/60 sm:p-4">
                 <h3 className="text-xs font-extrabold uppercase tracking-wide text-slate-700 dark:text-slate-200">
                   Bảng điểm từng đề ({board.length} đề đã làm)
                 </h3>
-                <div className="mt-2 overflow-x-auto">
-                  <table className="w-full min-w-[560px] text-left text-xs sm:text-sm" aria-label="Bảng điểm từng đề">
-                    <thead className="text-[11px] uppercase text-slate-500 dark:text-slate-400">
-                      <tr className="border-b border-slate-200 dark:border-slate-700">
-                        <th className="py-1.5 pr-2 font-bold">Đề</th>
-                        <th className="px-2 py-1.5 text-right font-bold">Đã làm</th>
-                        <th className="px-2 py-1.5 text-right font-bold">Đúng</th>
-                        <th className="px-2 py-1.5 text-right font-bold">RC (Full)</th>
-                        <th className="px-2 py-1.5 text-right font-bold">Lượt</th>
-                        <th className="py-1.5 pl-2 text-right font-bold">Ôn lại</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {board.map((r) => {
-                        const s = getTestSeries(r.series);
-                        const num = s.tests.find((t) => t.id === r.testId)?.testNumber ?? r.testId.replace(/\D/g, "");
-                        const tone =
-                          r.accuracy >= 80
-                            ? "text-emerald-700 dark:text-emerald-300"
-                            : r.accuracy >= 60
-                              ? "text-sky-700 dark:text-sky-300"
-                              : "text-rose-700 dark:text-rose-300";
-                        return (
-                          <tr key={`${r.series}:${r.testId}`} className="border-b border-slate-100 last:border-0 dark:border-slate-700/60">
-                            <td className="py-1.5 pr-2">
-                              <span className="mr-1.5 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-extrabold text-slate-700 dark:bg-slate-700 dark:text-slate-100">
-                                {s.short}
-                              </span>
-                              <span className="font-bold text-slate-900 dark:text-white">Test {pad2(num)}</span>
-                            </td>
-                            <td className="px-2 py-1.5 text-right text-slate-600 dark:text-slate-300">{r.answered} câu</td>
-                            <td className={`px-2 py-1.5 text-right font-bold ${tone}`}>{r.accuracy}%</td>
-                            <td className="px-2 py-1.5 text-right font-bold text-slate-900 dark:text-white">
-                              {r.bestRc > 0 ? r.bestRc : "—"}
-                            </td>
-                            <td className="px-2 py-1.5 text-right text-slate-600 dark:text-slate-300">{r.attempts}</td>
-                            <td className="py-1.5 pl-2 text-right">
-                              <span className="inline-flex gap-1.5">
-                                {r.wrong > 0 ? (
-                                  <Link
-                                    to={s.route}
-                                    params={{ testId: r.testId }}
-                                    search={{ mode: "wrong" }}
-                                    className="rounded-lg border border-rose-200 bg-rose-50 px-2 py-0.5 text-xs font-bold text-rose-700 hover:bg-rose-100 dark:border-rose-700/70 dark:bg-rose-950/60 dark:text-rose-200"
-                                  >
-                                    Sai ({r.wrong})
-                                  </Link>
-                                ) : null}
-                                <Link
-                                  to={s.route}
-                                  params={{ testId: r.testId }}
-                                  className="rounded-lg border border-slate-200 px-2 py-0.5 text-xs font-bold text-sky-700 hover:bg-sky-50 dark:border-slate-600 dark:text-sky-300 dark:hover:bg-slate-700"
-                                >
-                                  Làm lại
-                                </Link>
-                              </span>
-                            </td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
+                <ul className="mt-1.5 divide-y divide-slate-100 dark:divide-slate-700" aria-label="Bảng điểm từng đề">
+                  {board.map((r) => {
+                    const s = getTestSeries(r.series);
+                    const num = s.tests.find((t) => t.id === r.testId)?.testNumber ?? r.testId.replace(/D/g, "");
+                    const pr = projectRcScore(r.parts);
+                    const tone =
+                      r.accuracy >= 80
+                        ? "text-emerald-700 dark:text-emerald-300"
+                        : r.accuracy >= 60
+                          ? "text-sky-700 dark:text-sky-300"
+                          : "text-rose-700 dark:text-rose-300";
+                    const doneParts = ([5, 6, 7] as const).filter((p) => r.parts[p].answered > 0);
+                    return (
+                      <li key={`${r.series}:${r.testId}`} className="flex items-center gap-2 py-2">
+                        <div className="min-w-0 flex-1">
+                          <p className="text-sm">
+                            <span className="mr-1 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-extrabold text-slate-700 dark:bg-slate-700 dark:text-slate-100">
+                              {s.short}
+                            </span>
+                            <span className="font-bold text-slate-900 dark:text-white">Test {pad2(num)}</span>
+                          </p>
+                          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                            {r.answered} câu (P{doneParts.join(", P")}) · <strong className={tone}>{r.accuracy}%</strong> · {r.attempts} lượt
+                          </p>
+                        </div>
+                        <div className="shrink-0 text-right">
+                          <p
+                            className="font-display text-base font-extrabold leading-none text-slate-900 dark:text-white"
+                            title={r.bestRc > 0 ? "Điểm RC thật của lượt Full 75p tốt nhất" : "Điểm RC ước tính theo độ chính xác và tốc độ từng Part"}
+                          >
+                            {r.bestRc > 0 ? r.bestRc : `≈${pr.rc}`}
+                          </p>
+                          <p className="text-[10px] text-slate-500 dark:text-slate-400">{r.bestRc > 0 ? "RC Full" : "RC ước tính"}</p>
+                        </div>
+                        <div className="flex shrink-0 flex-col gap-1">
+                          <Link
+                            to={s.route}
+                            params={{ testId: r.testId }}
+                            className="rounded-lg border border-slate-200 px-2 py-0.5 text-center text-[11px] font-bold text-sky-700 hover:bg-sky-50 dark:border-slate-600 dark:text-sky-300 dark:hover:bg-slate-700"
+                          >
+                            Làm lại
+                          </Link>
+                          {r.wrong > 0 ? (
+                            <Link
+                              to={s.route}
+                              params={{ testId: r.testId }}
+                              search={{ mode: "wrong" }}
+                              className="rounded-lg border border-rose-200 bg-rose-50 px-2 py-0.5 text-center text-[11px] font-bold text-rose-700 hover:bg-rose-100 dark:border-rose-700/70 dark:bg-rose-950/60 dark:text-rose-200"
+                            >
+                              Sai {r.wrong}
+                            </Link>
+                          ) : null}
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
               </div>
 
               {stats.categoryStats.filter((c) => c.wrong > 0).length > 0 ? (

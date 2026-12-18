@@ -21,11 +21,14 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNod
 import { DictionaryModal } from "@/components/dictionary-drawer";
 import { PassageDocumentSegment, highlightClues, splitPassageSegments } from "@/components/et24-passage-frame";
 import { Et24VocabSection } from "@/components/et24-vocab-section";
+import { RcEstimateCard } from "@/components/rc-estimate";
 import {
   ET24_CATEGORIES,
   PACE_BENCHMARKS,
   estimateRcScore,
+  projectRcScore,
   type Et24CategoryId,
+  type PartPerf,
   type Et24PassageGroup,
   type Et24Question,
   type Et24Test,
@@ -817,10 +820,7 @@ export function Et24Workspace({
 
       {/* Post-submit Result Summary */}
       {submitted && summaryBreakdown ? (() => {
-        const activeParts = ([5, 6, 7] as const).filter((p) => summaryBreakdown.byPart[p].total > 0);
         const wrongInAttempt = activeQuestions.length - correctCount;
-        const partCols =
-          activeParts.length === 1 ? "grid-cols-1" : activeParts.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3";
         const weakCols =
           summaryBreakdown.weakCats.length === 1
             ? "grid-cols-1"
@@ -829,14 +829,14 @@ export function Et24Workspace({
             : "md:grid-cols-2 xl:grid-cols-3";
 
         return (
-          <div className="et24-result-card mb-8 rounded-3xl border-2 border-emerald-200 bg-gradient-to-br from-emerald-50/70 via-white to-indigo-50/50 p-5 shadow-sm sm:p-6">
+          <div className="et24-result-card mb-8 rounded-3xl border-2 border-emerald-200 bg-gradient-to-br from-emerald-50/70 via-white to-indigo-50/50 p-3 shadow-sm sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
                   <Target className="h-3.5 w-3.5" />
                   Kết quả {test.title}
                 </span>
-                <h2 className="mt-2 font-display text-2xl font-extrabold text-slate-900">
+                <h2 className="mt-2 font-display text-xl font-extrabold sm:text-2xl text-slate-900">
                   Đúng {correctCount}/{activeQuestions.length} câu ({Math.round((correctCount / Math.max(1, activeQuestions.length)) * 100)}%)
                 </h2>
                 <p className="mt-1 text-sm text-slate-600">
@@ -848,9 +848,20 @@ export function Et24Workspace({
                       <span className="text-xs text-slate-500">(Mục tiêu 750 tổng cần ~380+ RC)</span>
                     </>
                   ) : (
-                    <span className="ml-2 text-xs text-slate-500">
-                      (Điểm RC quy đổi tính khi làm trọn đề Full 75p)
-                    </span>
+                    <>
+                      {" "}· RC ước tính:{" "}
+                      <strong className="text-indigo-700">
+                        ≈{" "}
+                        {
+                          projectRcScore({
+                            5: partPerf(summaryBreakdown.byPart[5]),
+                            6: partPerf(summaryBreakdown.byPart[6]),
+                            7: partPerf(summaryBreakdown.byPart[7]),
+                          }).rc
+                        }{" "}
+                        / 495
+                      </strong>
+                    </>
                   )}
                 </p>
               </div>
@@ -873,34 +884,17 @@ export function Et24Workspace({
               </div>
             </div>
 
-            {/* Part accuracy + pace */}
-            <div className={`mt-4 grid gap-3 ${partCols}`}>
-              {activeParts.map((p) => {
-                const st = summaryBreakdown.byPart[p];
-                const acc = Math.round((st.correct / st.total) * 100);
-                const avg = st.timed > 0 ? Math.round(st.time / st.timed) : null;
-                const bench = PACE_BENCHMARKS[p];
-                return (
-                  <div key={p} className="rounded-2xl border border-slate-200 bg-white p-3.5">
-                    <div className="flex items-center justify-between">
-                      <span className="font-display text-sm font-extrabold text-slate-800">Part {p}</span>
-                      <span className="text-xs font-bold text-indigo-600">
-                        {st.correct}/{st.total} ({acc}%)
-                      </span>
-                    </div>
-                    <p className="mt-1 text-xs text-slate-500">
-                      Tốc độ TB:{" "}
-                      {avg !== null ? (
-                        <span className={avg <= bench.targetSec ? "font-bold text-emerald-600" : "font-bold text-amber-600"}>
-                          {avg}s/câu (mục tiêu ≤{bench.targetSec}s)
-                        </span>
-                      ) : (
-                        "Chưa đo"
-                      )}
-                    </p>
-                  </div>
-                );
-              })}
+            {/* Điểm RC ước tính từ lượt này: độ chính xác + tốc độ từng Part (Part chưa làm tính giả định) */}
+            <div className="mt-4">
+              <RcEstimateCard
+                parts={{
+                  5: partPerf(summaryBreakdown.byPart[5]),
+                  6: partPerf(summaryBreakdown.byPart[6]),
+                  7: partPerf(summaryBreakdown.byPart[7]),
+                }}
+                bestFullRc={isFullMock ? estimatedRc : 0}
+                heading={isFullMock ? "Điểm Reading của lượt Full 75p" : "Nếu thi thật 75 phút với kết quả này"}
+              />
             </div>
 
             {/* Weak categories in this test */}
@@ -1488,6 +1482,11 @@ export function fillBlankMarkers(text: string, currentNo: number, fills: BlankFi
       })}
     </>
   );
+}
+
+/** Kết quả 1 Part trong lượt làm bài → dữ liệu cho ước tính điểm RC. */
+function partPerf(st: { total: number; correct: number; time: number; timed: number }): PartPerf {
+  return { answered: st.total, correct: st.correct, avgSec: st.timed > 0 ? Math.round(st.time / st.timed) : null };
 }
 
 /** Điền đáp án đúng vào chỗ trống đầu tiên ("-------" hoặc "___") và tô nổi bật. */

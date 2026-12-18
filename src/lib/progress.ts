@@ -805,6 +805,8 @@ export interface TestScoreRow {
   /** Tổng số lượt nộp bài (mọi chế độ). */
   attempts: number;
   updatedAt: number;
+  /** Thống kê từng Part của đề (để ước tính điểm RC có tính tốc độ). */
+  parts: Record<5 | 6 | 7, { answered: number; correct: number; avgSec: number | null }>;
 }
 
 /** Bảng điểm từng đề đã làm của mọi bộ đề (hoặc 1 bộ), đề làm gần nhất đứng trước. */
@@ -814,7 +816,22 @@ export function getTestScoreboard(store: ProgressStore, scope: "all" | TestSerie
     const key = `${series}:${testId}`;
     let r = rows.get(key);
     if (!r) {
-      r = { series, testId, answered: 0, correct: 0, wrong: 0, accuracy: 0, bestRc: 0, attempts: 0, updatedAt: 0 };
+      r = {
+        series,
+        testId,
+        answered: 0,
+        correct: 0,
+        wrong: 0,
+        accuracy: 0,
+        bestRc: 0,
+        attempts: 0,
+        updatedAt: 0,
+        parts: {
+          5: { answered: 0, correct: 0, avgSec: null },
+          6: { answered: 0, correct: 0, avgSec: null },
+          7: { answered: 0, correct: 0, avgSec: null },
+        },
+      };
       rows.set(key, r);
     }
     return r;
@@ -825,6 +842,7 @@ export function getTestScoreboard(store: ProgressStore, scope: "all" | TestSerie
     if (scope !== "all" && series !== scope) return null;
     return [series as TestSeries, testId];
   };
+  const timeAcc = new Map<string, { sum: number; n: number }>();
   for (const q of Object.values(store.questions)) {
     const k = split(q.slug);
     if (!k) continue;
@@ -833,6 +851,23 @@ export function getTestScoreboard(store: ProgressStore, scope: "all" | TestSerie
     if (q.correct) r.correct += 1;
     else r.wrong += 1;
     r.updatedAt = Math.max(r.updatedAt, q.updatedAt);
+    const part = (q.part ?? (q.lessonIdx === 5 || q.lessonIdx === 6 ? q.lessonIdx : 7)) as 5 | 6 | 7;
+    const ps = r.parts[part];
+    ps.answered += 1;
+    if (q.correct) ps.correct += 1;
+    if (typeof q.timeSec === "number" && q.timeSec > 0) {
+      const key = `${k[0]}:${k[1]}:${part}`;
+      const t = timeAcc.get(key) ?? { sum: 0, n: 0 };
+      t.sum += q.timeSec;
+      t.n += 1;
+      timeAcc.set(key, t);
+    }
+  }
+  for (const r of rows.values()) {
+    for (const part of [5, 6, 7] as const) {
+      const t = timeAcc.get(`${r.series}:${r.testId}:${part}`);
+      r.parts[part].avgSec = t && t.n > 0 ? Math.round(t.sum / t.n) : null;
+    }
   }
   for (const [key, sum] of Object.entries(store.rounds)) {
     const k = split(key);

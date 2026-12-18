@@ -260,3 +260,77 @@ export function estimateRcScore(correctCount: number, totalCount = 100): number 
   const raw = Math.round((scaled100 * 5.2 - 30) / 5) * 5;
   return Math.max(5, Math.min(495, raw));
 }
+
+/** Số câu mỗi Part trong một đề Reading thật (100 câu / 75 phút). */
+export const PART_QUESTION_COUNTS: Record<5 | 6 | 7, number> = { 5: 30, 6: 16, 7: 54 };
+export const READING_TIME_SEC = 75 * 60;
+
+export interface PartPerf {
+  answered: number;
+  correct: number;
+  /** Giây trung bình mỗi câu (null nếu chưa đo). */
+  avgSec: number | null;
+}
+
+export interface RcProjection {
+  /** Điểm RC ước tính khi thi thật 75 phút với độ chính xác + tốc độ hiện tại. */
+  rc: number;
+  /** Điểm RC nếu đủ thời gian làm hết 100 câu (chỉ tính độ chính xác). */
+  rcNoTime: number;
+  /** Số câu đúng dự kiến trên 100. */
+  projectedCorrect: number;
+  /** Thời gian cần để làm hết 100 câu với tốc độ hiện tại (giây). */
+  neededSec: number;
+  /** Số câu không kịp làm trong 75 phút (tính đoán bừa 25%). */
+  unanswered: number;
+  /** Part chưa có dữ liệu → dùng giả định (độ chính xác TB các Part đã làm, tốc độ mục tiêu). */
+  assumedParts: (5 | 6 | 7)[];
+  /** Điểm RC tương đương nếu cả bài giữ đúng tỉ lệ của riêng từng Part (null nếu chưa làm Part đó). */
+  perPartRc: Record<5 | 6 | 7, number | null>;
+}
+
+/**
+ * Ước tính điểm RC từ kết quả từng Part (kể cả khi chỉ luyện lẻ từng Part):
+ * 1. Mỗi Part dùng tỉ lệ đúng và tốc độ thật của bạn; Part chưa làm dùng tỉ lệ đúng trung bình các Part đã làm
+ *    và tốc độ mục tiêu (đánh dấu "giả định").
+ * 2. Làm lần lượt Part 5 → 6 → 7 trong 75 phút; câu không kịp làm tính đoán bừa đúng 25%.
+ * 3. Quy đổi số câu đúng /100 sang RC bằng estimateRcScore.
+ */
+export function projectRcScore(parts: Record<5 | 6 | 7, PartPerf>): RcProjection {
+  const ps = [5, 6, 7] as const;
+  const known = ps.filter((p) => parts[p].answered > 0);
+  const knownAnswered = known.reduce((a, p) => a + parts[p].answered, 0);
+  const knownCorrect = known.reduce((a, p) => a + parts[p].correct, 0);
+  const fallbackAcc = knownAnswered > 0 ? knownCorrect / knownAnswered : 0.5;
+  const assumedParts = ps.filter((p) => parts[p].answered === 0);
+
+  let remaining = READING_TIME_SEC;
+  let correct = 0;
+  let correctNoTime = 0;
+  let unanswered = 0;
+  let neededSec = 0;
+  const perPartRc = { 5: null, 6: null, 7: null } as Record<5 | 6 | 7, number | null>;
+  for (const p of ps) {
+    const n = PART_QUESTION_COUNTS[p];
+    const perf = parts[p];
+    const acc = perf.answered > 0 ? perf.correct / perf.answered : fallbackAcc;
+    const sec = Math.max(1, perf.avgSec ?? PACE_BENCHMARKS[p].targetSec);
+    if (perf.answered > 0) perPartRc[p] = estimateRcScore(Math.round(acc * 100), 100);
+    neededSec += n * sec;
+    const done = Math.min(n, Math.floor(remaining / sec));
+    remaining -= done * sec;
+    correct += acc * done + 0.25 * (n - done);
+    correctNoTime += acc * n;
+    unanswered += n - done;
+  }
+  const projectedCorrect = Math.round(correct);
+  return {
+    rc: estimateRcScore(projectedCorrect, 100),
+    rcNoTime: estimateRcScore(Math.round(correctNoTime), 100),
+    projectedCorrect,
+    neededSec: Math.round(neededSec),
+    unanswered,
+    assumedParts,
+    perPartRc,
+  };
+}
