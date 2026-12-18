@@ -1061,10 +1061,6 @@ export function VocabStudio({
 
           {flipped ? (
             <div className="sticky bottom-2 z-20 rounded-2xl border-2 border-orange-200/90 bg-white/95 p-2 shadow-lg backdrop-blur dark:border-slate-700 dark:bg-slate-900/95 sm:static sm:rounded-3xl sm:border-2 sm:border-white sm:bg-card sm:p-4 sm:shadow-[0_12px_30px_-18px_rgba(234,88,12,0.45)] sm:backdrop-blur-none dark:sm:border-slate-700">
-              <p className="mb-1 text-center text-[11px] text-muted-foreground sm:mb-1.5">
-                Bạn nhớ từ này thế nào? Số bên dưới = lần ôn tới
-                <span className="hidden lg:inline"> · Enter = 4·Dễ</span>
-              </p>
               <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
                 {(
                   [
