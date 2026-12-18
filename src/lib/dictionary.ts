@@ -19,19 +19,26 @@ export function oxfordUrl(term: string): string {
 }
 
 /**
- * Mở Longman hoặc Oxford trên ĐÚNG 1 tab đặt tên "toeic-dict" để tái sử dụng cho mọi lần tra sau,
- * tránh mở tràn nhiều tab mới. (Không dùng "noopener" vì trình duyệt sẽ cô lập và không ghi đè lại tab cũ).
+ * Mở Longman hoặc Oxford:
+ * - Trên máy tính: tái sử dụng 1 tab đặt tên "toeic-dict" để tránh mở tràn nhiều tab.
+ * - Trên điện thoại (iOS/Android): mở trực tiếp với "_blank" (đồng bộ trong click handler)
+ *   vì trình duyệt mobile không cho phép JS focus() lại tab nền "toeic-dict" ở lần bấm thứ 2.
  */
 export function openDictTab(url: string): void {
   if (typeof window === "undefined") return;
-  window.setTimeout(() => {
-    const win = window.open(url, "toeic-dict");
-    try {
-      win?.focus();
-    } catch {
-      // ignore cross-origin focus restrictions
-    }
-  }, 0);
+  const isMobile =
+    window.matchMedia?.("(pointer: coarse)").matches ||
+    /iPhone|iPad|iPod|Android/i.test(window.navigator.userAgent);
+  if (isMobile) {
+    window.open(url, "_blank", "noopener,noreferrer");
+    return;
+  }
+  const win = window.open(url, "toeic-dict");
+  try {
+    win?.focus();
+  } catch {
+    // ignore cross-origin focus restrictions
+  }
 }
 
 const DICT_STOP_WORDS = new Set([
