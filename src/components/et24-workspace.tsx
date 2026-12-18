@@ -1310,7 +1310,7 @@ function QuestionCard({
 
   return (
     <div
-      className={`rounded-2xl border-2 p-3.5 transition ${
+      className={`rounded-2xl border-2 p-2.5 transition sm:p-3.5 ${
         reveal
           ? isCorrect
             ? "border-emerald-300 bg-emerald-50/30"
@@ -1383,7 +1383,7 @@ function QuestionCard({
       </div>
 
       {reveal ? (
-        <div className="mt-3 rounded-xl border border-slate-200 bg-white/90 p-3 text-xs text-slate-700 dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-200">
+        <div className="mt-2.5 rounded-xl border border-slate-200 bg-white/90 p-2.5 text-xs sm:mt-3 sm:p-3 text-slate-700 dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-200">
           <p className="font-bold text-slate-900 dark:text-white">
             Đáp án đúng: <span className="text-emerald-700 dark:text-emerald-400">({q.answer})</span>
             <span className="ml-2 font-medium text-slate-500 dark:text-slate-400">· {catMeta.name}</span>
@@ -1401,10 +1401,17 @@ function QuestionCard({
             <div className="mt-2 rounded-lg border border-amber-200 bg-amber-50/70 p-2">
               <p className="font-bold text-amber-900">🔎 Manh mối {q.part === 5 ? "trong câu" : "trong bài"}</p>
               {q.clue.map((c) => (
-                <p key={c} className="mt-0.5 italic text-slate-800">“{fillBlankMarkers(c, q.no, blankFills)}”</p>
+                <p key={c} className="mt-0.5 italic text-slate-800">
+                  “{q.part === 5 ? fillBlank(c, answerOpt?.text ?? "") : fillBlankMarkers(c, q.no, blankFills)}”
+                </p>
               ))}
               {q.clueVi ? (
-                <p className="mt-0.5 text-slate-600">→ {fillBlankMarkers(q.clueVi, q.no, blankFills, true)}</p>
+                <p className="mt-0.5 text-slate-600">
+                  →{" "}
+                  {q.part === 5
+                    ? fillBlank(q.clueVi, answerOpt?.textVi ?? "")
+                    : fillBlankMarkers(q.clueVi, q.no, blankFills, true)}
+                </p>
               ) : null}
             </div>
           ) : null}

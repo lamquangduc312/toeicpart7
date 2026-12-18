@@ -135,12 +135,17 @@ describe("ET24/ET26 Vocab & Collocation", () => {
     const html = renderToString(
       <Et24VocabSection q={q} testTitle={test.title} compact onOpenDict={() => {}} />,
     );
-    expect(html).toContain("Collocations:");
-    expect(html).toContain("Đọc");
-    expect(html).toContain("Chậm");
+    // Thẻ gọn: nút nghe dạng biểu tượng cạnh từ, 1 hàng nút nhỏ
+    expect(html).toContain(`aria-label="Nghe &quot;${q.vocab![0]!.term}&quot;"`);
+    expect(html).toContain("Nghe chậm");
+    expect(html).toContain(q.vocab![0]!.colloc!);
     expect(html).toContain("Tra từ");
     expect(html).toContain("Longman");
     expect(html).toContain("Oxford");
-    expect(html).toContain("Lưu để ôn");
+    expect(html).toContain("Lưu ôn");
+    // Bản đầy đủ (cửa sổ Câu sai) giữ nhãn chữ
+    const full = renderToString(<Et24VocabSection q={q} testTitle={test.title} onOpenDict={() => {}} />);
+    expect(full).toContain("Collocations:");
+    expect(full).toContain("Lưu để ôn");
   });
 });

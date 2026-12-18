@@ -35,6 +35,8 @@ export function openDictTab(url: string): void {
 }
 
 const DICT_STOP_WORDS = new Set([
+  // ký hiệu mẫu câu trong collocation ("be estimated to V", "remind sb of sth"), không phải từ cần tra
+  "v", "n", "ving", "v-ing", "sb", "sth", "adj", "adv", "o", "s",
   "a", "an", "the", "in", "on", "at", "to", "for", "of", "with", "by", "from",
   "and", "or", "as", "into", "onto", "upon", "about", "over", "under",
   "between", "among", "through", "during", "before", "after", "is", "are",
