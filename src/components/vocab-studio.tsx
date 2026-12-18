@@ -857,7 +857,7 @@ export function VocabStudio({
               aria-label={flipped ? "Ẩn nghĩa" : "Lật thẻ xem nghĩa"}
               aria-expanded={flipped}
               onClick={() => setFlipped((f) => !f)}
-              className="cursor-pointer select-none px-4 pb-5 pt-4 text-center transition hover:bg-orange-50/40 dark:hover:bg-slate-800/40 sm:px-8 sm:pb-6 sm:pt-8"
+              className="cursor-pointer select-none px-3.5 pb-3.5 pt-3 text-center transition hover:bg-orange-50/40 dark:hover:bg-slate-800/40 sm:px-8 sm:pb-6 sm:pt-8"
             >
               <h4 className="mt-1 font-display text-2xl font-extrabold leading-tight tracking-tight text-foreground sm:text-4xl">
                 {current.term}
@@ -1009,40 +1009,40 @@ export function VocabStudio({
                 );
               })()}
             </div>
-
-            {flipped ? (
-              <div className="border-t border-border bg-card p-2.5 sm:p-4">
-                <p className="mb-1.5 text-center text-[11px] text-muted-foreground">
-                  Bạn nhớ từ này thế nào? Số bên dưới = lần ôn tới
-                  <span className="hidden lg:inline"> · Enter = 4·Dễ</span>
-                </p>
-                <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
-                  {(
-                    [
-                      [1, "Quên", "border-rose-400 bg-rose-50 text-rose-800 hover:bg-rose-100 dark:bg-rose-950/40 dark:text-rose-200"],
-                      [2, "Khó", "border-amber-400 bg-amber-50 text-amber-800 hover:bg-amber-100 dark:bg-amber-950/40 dark:text-amber-200"],
-                      [3, "Nhớ", "border-sky-400 bg-sky-50 text-sky-800 hover:bg-sky-100 dark:bg-sky-950/40 dark:text-sky-200"],
-                      [4, "Dễ", "border-emerald-400 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-200"],
-                    ] as const
-                  ).map(([rating, label, cls]) => (
-                    <button
-                      key={rating}
-                      type="button"
-                      onClick={() => handleRate(rating)}
-                      title={rating === 4 ? "Phím 4 hoặc Enter" : `Phím ${rating}`}
-                      className={`rounded-xl border-2 border-b-4 px-1 py-1.5 text-center transition active:translate-y-[2px] active:border-b-2 sm:rounded-2xl sm:p-2.5 ${cls}`}
-                    >
-                      <div className="text-[13px] font-extrabold leading-tight sm:text-sm">
-                        <span className="opacity-60">{rating}·</span>
-                        {label}
-                      </div>
-                      <div className="text-[11px] font-semibold opacity-80">{previewVocabInterval(store.vocab[current.id], rating)}</div>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            ) : null}
           </div>
+
+          {flipped ? (
+            <div className="sticky bottom-2 z-20 rounded-2xl border-2 border-orange-200/90 bg-white/95 p-2 shadow-lg backdrop-blur dark:border-slate-700 dark:bg-slate-900/95 sm:static sm:rounded-3xl sm:border-2 sm:border-white sm:bg-card sm:p-4 sm:shadow-[0_12px_30px_-18px_rgba(234,88,12,0.45)] sm:backdrop-blur-none dark:sm:border-slate-700">
+              <p className="mb-1 text-center text-[11px] text-muted-foreground sm:mb-1.5">
+                Bạn nhớ từ này thế nào? Số bên dưới = lần ôn tới
+                <span className="hidden lg:inline"> · Enter = 4·Dễ</span>
+              </p>
+              <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
+                {(
+                  [
+                    [1, "Quên", "border-rose-400 bg-rose-50 text-rose-800 hover:bg-rose-100 dark:bg-rose-950/40 dark:text-rose-200"],
+                    [2, "Khó", "border-amber-400 bg-amber-50 text-amber-800 hover:bg-amber-100 dark:bg-amber-950/40 dark:text-amber-200"],
+                    [3, "Nhớ", "border-sky-400 bg-sky-50 text-sky-800 hover:bg-sky-100 dark:bg-sky-950/40 dark:text-sky-200"],
+                    [4, "Dễ", "border-emerald-400 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-200"],
+                  ] as const
+                ).map(([rating, label, cls]) => (
+                  <button
+                    key={rating}
+                    type="button"
+                    onClick={() => handleRate(rating)}
+                    title={rating === 4 ? "Phím 4 hoặc Enter" : `Phím ${rating}`}
+                    className={`rounded-xl border-2 border-b-4 px-1 py-1.5 text-center transition active:translate-y-[2px] active:border-b-2 sm:rounded-2xl sm:p-2.5 ${cls}`}
+                  >
+                    <div className="text-[13px] font-extrabold leading-tight sm:text-sm">
+                      <span className="opacity-60">{rating}·</span>
+                      {label}
+                    </div>
+                    <div className="text-[11px] font-semibold opacity-80">{previewVocabInterval(store.vocab[current.id], rating)}</div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : null}
           <div className="hidden items-center justify-center gap-x-3 whitespace-nowrap text-xs text-slate-600 dark:text-slate-300 lg:flex">
             {VOCAB_SHORTCUTS.map(([k, label]) => (
               <span key={k} className="inline-flex items-center gap-1">
