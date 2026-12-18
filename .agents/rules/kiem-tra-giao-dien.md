@@ -9,6 +9,13 @@ description: Bắt buộc kiểm tra giao diện trên điện thoại, iPad, la
 (theo `auto-push-github.md`) khi các bước dưới đây đều đạt. Thay đổi không hiển thị (script dữ liệu nội bộ,
 test, tài liệu) thì bỏ qua quy tắc này.
 
+## 0. Nguyên tắc thiết kế: Ưu tiên Mobile-first (`375px` đầu tiên)
+
+- **Luôn thiết kế và kiểm tra từ khổ điện thoại (`375px`) trước**, sau đó mới mở rộng lên iPad (`768px`, `1024px`) và Laptop/Máy tính (`1280px`, `1440px`).
+- **Font & Thang cỡ chữ mặc định**: `--font-sans` (`Be Vietnam Pro`), `--font-display` (`Baloo 2`), `.ipa` (`Noto Sans`). Trên `< 640px`: bài đọc `15px`, câu hỏi `16px`, đáp án `15px`, bản dịch `14px`, giảm padding khung (`0.75rem`) để tối ưu bề ngang chữ; `640–1279px`: bài đọc `18px`, câu hỏi `17px`; `≥ 1280px`: bài đọc `19px`, câu hỏi `18px`. Không để chữ `< 11px`.
+- **Phối màu Sáng/Tối (`oklch`)**: Sáng nền kem ấm (`#fff9ef`) chữ tối; Tối nền xanh đen sâu (`#0b1120` / `#111827`) chữ sáng (`#f8fafc`), luôn đảm bảo tương phản WCAG ≥ `4.5:1`.
+- **Điều hướng & Modal an toàn**: Nút quay lại (`←`) quay đúng lịch sử trước đó (`router.history.back()` + fallback `/et24`); modal hỗ trợ Back (`history.pushState`) không gọi `window.history.back()` trong cleanup của `useEffect` để tránh tự đóng ở React StrictMode.
+
 ## 1. Ma trận bắt buộc: 5 khổ màn hình × 2 chế độ
 
 | Thiết bị | Bề rộng |
