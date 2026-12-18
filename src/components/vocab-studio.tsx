@@ -312,7 +312,7 @@ const AUTO_SPEAK_KEY = "toeicpart7:vocab-ui:auto-speak";
 
 /** Bảng phím tắt hiển thị dưới thẻ (màn hình lớn). */
 const VOCAB_SHORTCUTS: [string, string][] = [
-  ["Enter", "lật"],
+  ["Enter", "lật / 4·Dễ"],
   ["Space", "đọc"],
   ["⇧ Space", "đọc chậm"],
   ["Ctrl Space", "Longman"],
@@ -539,7 +539,11 @@ export function VocabStudio({
         if (e.key === "Enter") {
           e.preventDefault();
           releaseButton();
-          setFlipped((f) => !f);
+          if (flipped) {
+            handleRate(4);
+          } else {
+            setFlipped(true);
+          }
           return;
         }
         if (flipped && ["1", "2", "3", "4"].includes(e.key)) {
@@ -578,11 +582,11 @@ export function VocabStudio({
 
   return (
     <div className="space-y-3">
-      {/* Thanh điều khiển: toàn bộ trên 1 dòng, kéo full chiều ngang */}
-      <div className="card flex w-full flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5 xl:flex-nowrap xl:gap-3 xl:px-5">
+      {/* Thanh điều khiển: mobile 2 tầng gọn, iPad/laptop 2 tầng cân đối, màn hình rất rộng 1 hàng */}
+      <div className="card flex w-full flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5 2xl:flex-nowrap 2xl:gap-3 2xl:px-5">
         {headerLeft ? <div className="w-full sm:w-auto sm:shrink-0">{headerLeft}</div> : null}
 
-        <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3 gap-y-0.5 xl:flex-nowrap">
+        <div className="order-last flex w-full min-w-0 flex-wrap items-baseline gap-x-3 gap-y-0.5 2xl:order-none 2xl:w-auto 2xl:flex-1 2xl:flex-nowrap">
           <h3 className="truncate font-display text-sm font-extrabold sm:text-base">{title}</h3>
           <p className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground sm:shrink-0">
             <span>{cards.length} từ</span>
@@ -593,7 +597,7 @@ export function VocabStudio({
           </p>
         </div>
 
-        <div className="flex w-full shrink-0 flex-col gap-1.5 sm:w-auto sm:flex-row sm:flex-nowrap sm:items-center sm:justify-end sm:gap-2">
+        <div className="flex w-full shrink-0 flex-col gap-1.5 sm:ml-auto sm:w-auto sm:flex-row sm:flex-nowrap sm:items-center sm:justify-end sm:gap-2 2xl:ml-0">
           {mode !== "table" ? (
             <div className="grid w-full grid-cols-2 rounded-xl border-2 border-orange-100 bg-white p-0.5 text-xs dark:border-slate-700 dark:bg-slate-900 sm:w-auto">
               {(
@@ -1009,7 +1013,10 @@ export function VocabStudio({
 
             {flipped ? (
               <div className="border-t border-border bg-card p-2.5 sm:p-4">
-                <p className="mb-1.5 text-center text-[11px] text-muted-foreground">Bạn nhớ từ này thế nào? Số bên dưới = lần ôn tới</p>
+                <p className="mb-1.5 text-center text-[11px] text-muted-foreground">
+                  Bạn nhớ từ này thế nào? Số bên dưới = lần ôn tới
+                  <span className="hidden lg:inline"> · Enter = 4·Dễ</span>
+                </p>
                 <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
                   {(
                     [
@@ -1023,7 +1030,7 @@ export function VocabStudio({
                       key={rating}
                       type="button"
                       onClick={() => handleRate(rating)}
-                      title={`Phím ${rating}`}
+                      title={rating === 4 ? "Phím 4 hoặc Enter" : `Phím ${rating}`}
                       className={`rounded-xl border-2 border-b-4 px-1 py-1.5 text-center transition active:translate-y-[2px] active:border-b-2 sm:rounded-2xl sm:p-2.5 ${cls}`}
                     >
                       <div className="text-[13px] font-extrabold leading-tight sm:text-sm">

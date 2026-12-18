@@ -338,7 +338,7 @@ function VocabPage() {
   ];
 
   const tabsBar = (
-    <div className="grid w-full grid-cols-2 rounded-xl border-2 border-orange-100 bg-white p-0.5 text-xs dark:border-slate-700 dark:bg-slate-900 sm:inline-grid sm:w-auto">
+    <div className="grid w-full grid-cols-2 rounded-xl border-2 border-orange-100 bg-white p-0.5 text-xs dark:border-slate-700 dark:bg-slate-900 sm:inline-flex sm:w-auto sm:items-center">
       {TABS.map(([k, label, on]) => (
         <button
           key={k}
